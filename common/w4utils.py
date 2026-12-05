@@ -38,7 +38,7 @@ CASES = (
     {"Re": 400, "split": "train"},
 )
 CASE_MAP = {i + 1: dict(case) for i, case in enumerate(CASES)}
-PACKAGE_VERSION = "W4-v6.3"
+PACKAGE_VERSION = "W4-v7.0"
 
 
 def require_file(name: str | Path) -> Path:
@@ -271,10 +271,23 @@ def recover_pressure(u,v,Re,x,y):
     return p,{"pressure_grad_rel_residual":rel,"pressure_lsqr_iterations":int(sol[2])}
 
 
-def run_cavity(Re=100,N=65,dt=1e-3,max_steps=24000,U=1.0,
-               check_every=250,min_steps=5000,tol=5e-6,
-               consecutive_required=3,verbose=True):
+def run_cavity(Re=100,N=65,dt=1e-3,max_steps=1_000_000,U=1.0,
+               check_every=250,min_steps=5000,steady_tol=1e-7,
+               consecutive_required=3,verbose=True,tol=None):
+    """March the vorticity equation in pseudo-time until the field is steady.
+
+    Stopping rule (v7): the relative steady residual
+    ``||omega^{n+1}-omega^n|| / (dt*||omega||)``, i.e. ``||d(omega)/dt||/||omega||``,
+    must stay below ``steady_tol`` (default 1e-7 per unit time) for
+    ``consecutive_required`` checks. Up to v6.3 the per-step change
+    ``||omega^{n+1}-omega^n||/||omega||`` was compared with 5e-6, which with
+    dt=1e-3 only bounds the rate at 5e-3 and stopped Re=400 at t~17, long
+    before the field is steady (t~120-140). ``tol`` (per-step) is kept for old
+    calls and is converted to a rate.
+    """
     if Re<=0 or N<17 or dt<=0: raise ValueError("Require Re>0, N>=17, and dt>0.")
+    if tol is not None:  # legacy per-step criterion
+        steady_tol=float(tol)/dt
     x,y,X,Y,dx,dy=build_grid(N)
     diffusion_limit=Re*min(dx,dy)**2/4.
     if dt>.8*diffusion_limit:
@@ -292,8 +305,10 @@ def run_cavity(Re=100,N=65,dt=1e-3,max_steps=24000,U=1.0,
         if step%check_every==0:
             residual=np.linalg.norm(omega-old)/(np.linalg.norm(omega)+1e-30)
             history_steps.append(step); history_residual.append(residual)
-            if verbose: print(f"Re={Re:>4g} | step {step:6d} | residual {residual:.3e}")
-            passed=passed+1 if (step>=min_steps and residual<tol) else 0
+            rate=residual/dt
+            if verbose and step%(20*check_every)==0:
+                print(f"Re={Re:>4g} | step {step:7d} | t={step*dt:7.2f} | steady residual {rate:.3e}")
+            passed=passed+1 if (step>=min_steps and rate<steady_tol) else 0
             if passed>=consecutive_required:
                 converged=True; final_step=step; break
     psi=solve_poisson_dst(omega,dx,dy)
@@ -305,6 +320,8 @@ def run_cavity(Re=100,N=65,dt=1e-3,max_steps=24000,U=1.0,
             "converged":bool(converged),"residual_steps":np.asarray(history_steps),
             "residual_values":np.asarray(history_residual),
             "final_residual":float(history_residual[-1]) if history_residual else np.nan,
+            "final_steady_residual":float(history_residual[-1]/dt) if history_residual else np.nan,
+            "steady_tol":float(steady_tol),"t_final":float(final_step*dt),
             "solver":"streamfunction-vorticity + DST Poisson; pressure recovered from momentum",
             **pinfo}
 
@@ -347,10 +364,18 @@ def physical_metrics(result):
             "pressure_grad_rel_residual":float(result["pressure_grad_rel_residual"])}
 
 
-def quality_gate(result,residual_limit=1e-5,ghia_limit=.20):
+def quality_gate(result,steady_limit=1e-7,ghia_limit=.08,residual_limit=None):
+    """v7 gate: steady residual ||d(omega)/dt||/||omega|| below steady_limit and Ghia errors below 8 %.
+
+    The 8 % Ghia limit is set from the steady N=65 family (Re=400: E_u 2.9 %, E_v 5.9 %);
+    the old 20 % limit accepted fields stopped at t~17 for Re=400. residual_limit, if given,
+    is the legacy per-step limit and is converted to a rate with dt.
+    """
+    if residual_limit is not None: steady_limit=float(residual_limit)/float(result["dt"])
     m=physical_metrics(result)
+    steady=result.get("final_steady_residual",float(result["final_residual"])/float(result["dt"]))
     checks={"finite_fields":bool(all(np.isfinite(result[k]).all() for k in ("u","v","p","psi","omega"))),
-            "residual_below_limit":bool(result["final_residual"]<residual_limit),
+            "steady_residual_below_limit":bool(steady<=steady_limit),
             "reasonable_speed":bool(m["speed_max"]<=1.25*result["U"]),
             "converged_flag":bool(result["converged"]),
             "pressure_zero_mean":bool(abs(m["pressure_mean"])<1e-10)}

@@ -1,0 +1,31 @@
+{
+  "schema": "flowmllab.cavity.steady_v7.changes",
+  "date": "2026-12-05",
+  "status": "local only; not pushed (author's decision pending)",
+  "reason": "The shipped Week-4 cavity labels (W4-v6) stopped when the per-step change ||omega^{n+1}-omega^n||/||omega|| fell below 5e-6 with dt=1e-3, i.e. a rate of 5e-3. Re=400 stopped at t~17 while the flow is steady only near t~60. The labels differed from the steady fields by 1.3-4.3 % (more than the reported surrogate errors), and the Ghia error at Re=400 was 5.2 % (u) and 11.0 % (v).",
+  "changes": [
+    "common/w4utils.py: run_cavity stops on the steady rate ||omega^{n+1}-omega^n||/(dt ||omega||) < 1e-7 for 3 consecutive checks (min 5000 steps); returns final_steady_residual, steady_tol, t_final. Legacy tol= is converted to a rate.",
+    "common/w4utils.py: quality_gate checks the steady residual (<= 1e-7) and Ghia errors < 8 % (was final per-step residual < 1e-5 and Ghia < 20 %). The old v6 dataset fails this gate at Re=400 (E_v 11.0 %).",
+    "common/w4utils.py: PACKAGE_VERSION W4-v6.3 -> W4-v7.0.",
+    "notebooks/week04/cavity_project_utils.py: the Lab-1 copy of the solver (Jacobi Poisson, 60 iterations) now delegates to common/w4utils.py; same quality gate.",
+    "notebooks/week04/W4_Lab1_CFD_Data_Production_Student.ipynb: the two run_cavity calls use the steady rule. Stored outputs are stale and must be re-executed.",
+    "data/cavity_data.npz: regenerated (11 cases, N=65, dt=1e-3) with the v7 rule on Unity (array job 2704664); all 11 cases pass the v7 gate.",
+    "qa/regenerate_cavity_steady.py: run/collect script used for the regeneration."
+  ],
+  "sha256": {
+    "data/cavity_data.npz_old_v6": "09b96b744ee4d18126d8dcc92feb60e128774a1b4d41bb3d8c90a63ccfbabc36",
+    "data/cavity_data.npz_new_v7": "53b29a394602db6c4c974f9141f58c1dcdc2d0962a55d5460b72d563a0210213",
+    "common/w4utils.py": "5a8325a8a04a4f674ecd758443190c08052e8463212940195fa369b3a9258743",
+    "notebooks/week04/cavity_project_utils.py": "6bfc0ec3abcd27c06cd33988678a858a7cf1fa9eded135d7c861deac12d1d40f",
+    "qa/regenerate_cavity_steady.py": "6ec9aa7fd330dab37fe21c32558b47b3b720ab3c8f46297f72d9e17fa8369480",
+    "notebooks/week04/W4_Lab1_CFD_Data_Production_Student.ipynb": "a4d1d613ecd608349af53910c5dd105dd6de56c4d5e5f64a5ad1768eddf35ddd"
+  },
+  "results": {
+    "comparison": "results/cavity_steady_v7/comparison.json",
+    "figure": "results/cavity_steady_v7/cavity_centrelines_v6_v7.pdf",
+    "label_change_relative_L2": "u 1.4-3.5 %, v 2.0-4.3 %, p 1.0-3.5 % (largest at Re=400)",
+    "ghia_errors": {"Re100_old": [0.0086, 0.0242], "Re100_new": [0.0030, 0.0213], "Re400_old": [0.0524, 0.1103], "Re400_new": [0.0293, 0.0586], "Re400_N129": [0.0060, 0.0090]},
+    "open_issue": "pressure_grad_rel_residual stays 0.51-0.64 after convergence, so it is not a convergence symptom: the pressure reconstruction or that metric needs separate checking."
+  },
+  "downstream_to_rerun": "Week-4 Lab 1-3 outputs, surrogate metrics and figures that read data/cavity_data.npz (author's decision)."
+}
