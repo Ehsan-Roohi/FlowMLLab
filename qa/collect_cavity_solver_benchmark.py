@@ -1,6 +1,6 @@
 """Collect compact frozen solver evidence; leave full recovery fields on Unity."""
 from pathlib import Path
-import argparse, hashlib, json, subprocess, sys, datetime
+import argparse, hashlib, json, os, subprocess, sys, datetime
 
 
 def collect():
@@ -31,7 +31,7 @@ for phase in ['pilot','pilot_strong','production']:
 print(json.dumps(data,allow_nan=False))
 '''
     code='ROOT='+repr(args.root)+'\n'+remote
-    ssh=[r'C:\Windows\System32\OpenSSH\ssh.exe','-i',str(args.identity),'-o','BatchMode=yes','-o','ConnectTimeout=15','-o','StrictHostKeyChecking=yes','-m','hmac-sha2-512-etm@openssh.com','-c','aes256-ctr','roohie_umass_edu@login.unityhpc.org',str(Path(args.root).parent).replace('\\','/')+'/venv/bin/python -']
+    ssh=[r'C:\Windows\System32\OpenSSH\ssh.exe','-i',str(args.identity),'-o','BatchMode=yes','-o','ConnectTimeout=15','-o','StrictHostKeyChecking=yes','-m','hmac-sha2-512-etm@openssh.com','-c','aes256-ctr',os.environ.get('UNITY_USER', '<unity-user>')+'@login.unityhpc.org',str(Path(args.root).parent).replace('\\','/')+'/venv/bin/python -']
     # Windows Path does not represent POSIX parent consistently: use string split.
     ssh[-1]=args.root.rsplit('/',1)[0]+'/venv/bin/python -'
     run=subprocess.run(ssh,input=code,text=True,encoding='utf-8',capture_output=True,timeout=90)

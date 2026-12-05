@@ -31,7 +31,7 @@ plot or prediction wrapper would still not correct the retained source fields.
 ## Required correction and publication sequence
 
 1. Start from the fifteen full-domain back-pressure derivatives recovered at
-   `/work/pi_roohie_umass_edu/Nozzle`, then recover the exact solver revision,
+   `/work/<pi-account>/Nozzle`, then recover the exact solver revision,
    input decks, raw accumulated moments, exporter revision, grid convention and
    sampling metadata for each snapshot. Available derived fields alone cannot
    establish those details; see the [Unity inventory](../qa/UNITY_BIRD_SOURCE_INVENTORY.md).

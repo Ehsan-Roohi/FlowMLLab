@@ -17,7 +17,7 @@ import argparse,datetime as dt,gc,hashlib,importlib.util,json,math,os,shlex,shut
 import statistics,subprocess,sys,tempfile,time,traceback
 from pathlib import Path
 
-BASE=Path('/scratch4/workspace/roohie_umass_edu-mfc-a40-cv/flowmllab-geomdeeponet')
+BASE=Path(f"/scratch4/workspace/{os.environ.get('USER', '<unity-user>')}-mfc-a40-cv/flowmllab-geomdeeponet")
 SOURCE=BASE/'runs/geom-controlled-v3-20260904T222528Z-qae2wap3'
 V3_SHA='89ef8cdce612bc5e606aea8433aa802be412101a255f2fdfb6f2b8736a16ba84'
 POINTER='LATEST_GEOM_PHYSICAL_V4'
@@ -303,7 +303,7 @@ def submit(args):
        'export PATH='+q(str(env/'bin'))+':"$PATH"','nvidia-smi',
        'exec '+shlex.join([str(python),'-I','-u',str(out/'geom_physical_v4.py'),'run',str(out/'config.json')]),''])
     (out/'job.sbatch').write_text(batch)
-    job=cmd(['sbatch','--parsable','--account=pi_roohie_umass_edu','--partition=gpu','--gpus=1','--constraint=a40',
+    job=cmd(['sbatch','--parsable','--account=' + os.environ['SBATCH_ACCOUNT'],'--partition=gpu','--gpus=1','--constraint=a40',
              '--cpus-per-task=4','--mem=24G','--time=01:00:00','--job-name=geom-v4','--chdir='+str(out),
              '--output='+str(out/'slurm-%j.out'),'--error='+str(out/'slurm-%j.err'),
              '--mail-type=END,FAIL','--mail-user=roohie@umass.edu',str(out/'job.sbatch')]).split(';')[0]

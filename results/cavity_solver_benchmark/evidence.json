@@ -1,6 +1,6 @@
 {
   "retrieved_utc": "2026-11-15T20:26:23.777517+00:00",
-  "remote_root": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1",
+  "remote_root": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1",
   "trials": [
     {
       "path": "pilot/n128/00_warm7500_direct_r0/result.json",
@@ -30,9 +30,9 @@
           "original_relative_gate": 1e-07,
           "refinement_limit": 3
         },
-        "seed_path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n128/re6500.npz",
+        "seed_path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n128/re6500.npz",
         "seed_sha256": "75004dc68cd0a0d845b2ce42fc3a142d468ff70a72b995c807f1fd17dcf894a5",
-        "reference_path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n128/re7500.npz",
+        "reference_path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n128/re7500.npz",
         "reference_sha256": "f8e3fb52f27d7b11c0686dc07a0417b28b971ba97f3e40033754849540e4d364",
         "source_sha256_lf": {
           "flowmllab/cavity_steady.py": "a06c580ec90e04dcd997882590711759ba478b75500bb46a4b848cc9b6cd6039",
@@ -875,9 +875,9 @@
           "original_relative_gate": 1e-07,
           "refinement_limit": 3
         },
-        "seed_path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n128/re9000.npz",
+        "seed_path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n128/re9000.npz",
         "seed_sha256": "0b1abba017f36d8c914c4e2d7ea6587b7eb4d33ec8e4e2c15369a62319578dea",
-        "reference_path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n128/re10000.npz",
+        "reference_path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n128/re10000.npz",
         "reference_sha256": "b99771f79a2bd3233550b4c381a87b61c3a152087de41a59e2f18aaf6d415f03",
         "source_sha256_lf": {
           "flowmllab/cavity_steady.py": "a06c580ec90e04dcd997882590711759ba478b75500bb46a4b848cc9b6cd6039",
@@ -1720,9 +1720,9 @@
           "original_relative_gate": 1e-07,
           "refinement_limit": 3
         },
-        "seed_path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n128/re6500.npz",
+        "seed_path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n128/re6500.npz",
         "seed_sha256": "75004dc68cd0a0d845b2ce42fc3a142d468ff70a72b995c807f1fd17dcf894a5",
-        "reference_path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n128/re7500.npz",
+        "reference_path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n128/re7500.npz",
         "reference_sha256": "f8e3fb52f27d7b11c0686dc07a0417b28b971ba97f3e40033754849540e4d364",
         "source_sha256_lf": {
           "flowmllab/cavity_steady.py": "a06c580ec90e04dcd997882590711759ba478b75500bb46a4b848cc9b6cd6039",
@@ -1804,9 +1804,9 @@
           "original_relative_gate": 1e-07,
           "refinement_limit": 3
         },
-        "seed_path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n128/re9000.npz",
+        "seed_path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n128/re9000.npz",
         "seed_sha256": "0b1abba017f36d8c914c4e2d7ea6587b7eb4d33ec8e4e2c15369a62319578dea",
-        "reference_path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n128/re10000.npz",
+        "reference_path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n128/re10000.npz",
         "reference_sha256": "b99771f79a2bd3233550b4c381a87b61c3a152087de41a59e2f18aaf6d415f03",
         "source_sha256_lf": {
           "flowmllab/cavity_steady.py": "a06c580ec90e04dcd997882590711759ba478b75500bb46a4b848cc9b6cd6039",
@@ -1888,9 +1888,9 @@
           "original_relative_gate": 1e-07,
           "refinement_limit": 3
         },
-        "seed_path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n128/re6500.npz",
+        "seed_path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n128/re6500.npz",
         "seed_sha256": "75004dc68cd0a0d845b2ce42fc3a142d468ff70a72b995c807f1fd17dcf894a5",
-        "reference_path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n128/re7500.npz",
+        "reference_path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n128/re7500.npz",
         "reference_sha256": "f8e3fb52f27d7b11c0686dc07a0417b28b971ba97f3e40033754849540e4d364",
         "source_sha256_lf": {
           "flowmllab/cavity_steady.py": "a06c580ec90e04dcd997882590711759ba478b75500bb46a4b848cc9b6cd6039",
@@ -1972,9 +1972,9 @@
           "original_relative_gate": 1e-07,
           "refinement_limit": 3
         },
-        "seed_path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n128/re9000.npz",
+        "seed_path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n128/re9000.npz",
         "seed_sha256": "0b1abba017f36d8c914c4e2d7ea6587b7eb4d33ec8e4e2c15369a62319578dea",
-        "reference_path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n128/re10000.npz",
+        "reference_path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n128/re10000.npz",
         "reference_sha256": "b99771f79a2bd3233550b4c381a87b61c3a152087de41a59e2f18aaf6d415f03",
         "source_sha256_lf": {
           "flowmllab/cavity_steady.py": "a06c580ec90e04dcd997882590711759ba478b75500bb46a4b848cc9b6cd6039",
@@ -3883,9 +3883,9 @@
           "original_relative_gate": 1e-07,
           "refinement_limit": 3
         },
-        "seed_path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n128/re6500.npz",
+        "seed_path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n128/re6500.npz",
         "seed_sha256": "75004dc68cd0a0d845b2ce42fc3a142d468ff70a72b995c807f1fd17dcf894a5",
-        "reference_path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n128/re7500.npz",
+        "reference_path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n128/re7500.npz",
         "reference_sha256": "f8e3fb52f27d7b11c0686dc07a0417b28b971ba97f3e40033754849540e4d364",
         "source_sha256_lf": {
           "flowmllab/cavity_steady.py": "a06c580ec90e04dcd997882590711759ba478b75500bb46a4b848cc9b6cd6039",
@@ -5794,9 +5794,9 @@
           "original_relative_gate": 1e-07,
           "refinement_limit": 3
         },
-        "seed_path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n128/re9000.npz",
+        "seed_path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n128/re9000.npz",
         "seed_sha256": "0b1abba017f36d8c914c4e2d7ea6587b7eb4d33ec8e4e2c15369a62319578dea",
-        "reference_path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n128/re10000.npz",
+        "reference_path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n128/re10000.npz",
         "reference_sha256": "b99771f79a2bd3233550b4c381a87b61c3a152087de41a59e2f18aaf6d415f03",
         "source_sha256_lf": {
           "flowmllab/cavity_steady.py": "a06c580ec90e04dcd997882590711759ba478b75500bb46a4b848cc9b6cd6039",
@@ -7705,9 +7705,9 @@
           "original_relative_gate": 1e-07,
           "refinement_limit": 3
         },
-        "seed_path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n128/re6500.npz",
+        "seed_path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n128/re6500.npz",
         "seed_sha256": "75004dc68cd0a0d845b2ce42fc3a142d468ff70a72b995c807f1fd17dcf894a5",
-        "reference_path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n128/re7500.npz",
+        "reference_path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n128/re7500.npz",
         "reference_sha256": "f8e3fb52f27d7b11c0686dc07a0417b28b971ba97f3e40033754849540e4d364",
         "source_sha256_lf": {
           "flowmllab/cavity_steady.py": "a06c580ec90e04dcd997882590711759ba478b75500bb46a4b848cc9b6cd6039",
@@ -8550,9 +8550,9 @@
           "original_relative_gate": 1e-07,
           "refinement_limit": 3
         },
-        "seed_path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n128/re9000.npz",
+        "seed_path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n128/re9000.npz",
         "seed_sha256": "0b1abba017f36d8c914c4e2d7ea6587b7eb4d33ec8e4e2c15369a62319578dea",
-        "reference_path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n128/re10000.npz",
+        "reference_path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n128/re10000.npz",
         "reference_sha256": "b99771f79a2bd3233550b4c381a87b61c3a152087de41a59e2f18aaf6d415f03",
         "source_sha256_lf": {
           "flowmllab/cavity_steady.py": "a06c580ec90e04dcd997882590711759ba478b75500bb46a4b848cc9b6cd6039",
@@ -9395,9 +9395,9 @@
           "original_relative_gate": 1e-07,
           "refinement_limit": 3
         },
-        "seed_path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n128/re6500.npz",
+        "seed_path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n128/re6500.npz",
         "seed_sha256": "75004dc68cd0a0d845b2ce42fc3a142d468ff70a72b995c807f1fd17dcf894a5",
-        "reference_path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n128/re7500.npz",
+        "reference_path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n128/re7500.npz",
         "reference_sha256": "f8e3fb52f27d7b11c0686dc07a0417b28b971ba97f3e40033754849540e4d364",
         "source_sha256_lf": {
           "flowmllab/cavity_steady.py": "a06c580ec90e04dcd997882590711759ba478b75500bb46a4b848cc9b6cd6039",
@@ -10341,9 +10341,9 @@
           "original_relative_gate": 1e-07,
           "refinement_limit": 3
         },
-        "seed_path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n128/re9000.npz",
+        "seed_path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n128/re9000.npz",
         "seed_sha256": "0b1abba017f36d8c914c4e2d7ea6587b7eb4d33ec8e4e2c15369a62319578dea",
-        "reference_path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n128/re10000.npz",
+        "reference_path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n128/re10000.npz",
         "reference_sha256": "b99771f79a2bd3233550b4c381a87b61c3a152087de41a59e2f18aaf6d415f03",
         "source_sha256_lf": {
           "flowmllab/cavity_steady.py": "a06c580ec90e04dcd997882590711759ba478b75500bb46a4b848cc9b6cd6039",
@@ -11285,9 +11285,9 @@
           "original_relative_gate": 1e-07,
           "refinement_limit": 3
         },
-        "seed_path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n128/re6500.npz",
+        "seed_path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n128/re6500.npz",
         "seed_sha256": "75004dc68cd0a0d845b2ce42fc3a142d468ff70a72b995c807f1fd17dcf894a5",
-        "reference_path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n128/re7500.npz",
+        "reference_path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n128/re7500.npz",
         "reference_sha256": "f8e3fb52f27d7b11c0686dc07a0417b28b971ba97f3e40033754849540e4d364",
         "source_sha256_lf": {
           "flowmllab/cavity_steady.py": "a06c580ec90e04dcd997882590711759ba478b75500bb46a4b848cc9b6cd6039",
@@ -12190,9 +12190,9 @@
           "original_relative_gate": 1e-07,
           "refinement_limit": 3
         },
-        "seed_path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n128/re9000.npz",
+        "seed_path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n128/re9000.npz",
         "seed_sha256": "0b1abba017f36d8c914c4e2d7ea6587b7eb4d33ec8e4e2c15369a62319578dea",
-        "reference_path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n128/re10000.npz",
+        "reference_path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n128/re10000.npz",
         "reference_sha256": "b99771f79a2bd3233550b4c381a87b61c3a152087de41a59e2f18aaf6d415f03",
         "source_sha256_lf": {
           "flowmllab/cavity_steady.py": "a06c580ec90e04dcd997882590711759ba478b75500bb46a4b848cc9b6cd6039",
@@ -13095,9 +13095,9 @@
           "original_relative_gate": 1e-07,
           "refinement_limit": 3
         },
-        "seed_path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n256/re6500.npz",
+        "seed_path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n256/re6500.npz",
         "seed_sha256": "bcd782e5dd32a56997b3aaa15bfcf8b4a032119cc955d1ea93a2bd664ee47beb",
-        "reference_path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n256/re7500.npz",
+        "reference_path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n256/re7500.npz",
         "reference_sha256": "5565c13320c28bb21566feb06e5d02f8796d9c59cd9d35a29656f17f1fb4f00f",
         "source_sha256_lf": {
           "flowmllab/cavity_steady.py": "a06c580ec90e04dcd997882590711759ba478b75500bb46a4b848cc9b6cd6039",
@@ -14580,9 +14580,9 @@
           "original_relative_gate": 1e-07,
           "refinement_limit": 3
         },
-        "seed_path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n256/re6500.npz",
+        "seed_path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n256/re6500.npz",
         "seed_sha256": "bcd782e5dd32a56997b3aaa15bfcf8b4a032119cc955d1ea93a2bd664ee47beb",
-        "reference_path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n256/re7500.npz",
+        "reference_path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n256/re7500.npz",
         "reference_sha256": "5565c13320c28bb21566feb06e5d02f8796d9c59cd9d35a29656f17f1fb4f00f",
         "source_sha256_lf": {
           "flowmllab/cavity_steady.py": "a06c580ec90e04dcd997882590711759ba478b75500bb46a4b848cc9b6cd6039",
@@ -16129,9 +16129,9 @@
           "original_relative_gate": 1e-07,
           "refinement_limit": 3
         },
-        "seed_path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n256/re6500.npz",
+        "seed_path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n256/re6500.npz",
         "seed_sha256": "bcd782e5dd32a56997b3aaa15bfcf8b4a032119cc955d1ea93a2bd664ee47beb",
-        "reference_path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n256/re7500.npz",
+        "reference_path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n256/re7500.npz",
         "reference_sha256": "5565c13320c28bb21566feb06e5d02f8796d9c59cd9d35a29656f17f1fb4f00f",
         "source_sha256_lf": {
           "flowmllab/cavity_steady.py": "a06c580ec90e04dcd997882590711759ba478b75500bb46a4b848cc9b6cd6039",
@@ -16380,9 +16380,9 @@
           "original_relative_gate": 1e-07,
           "refinement_limit": 3
         },
-        "seed_path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n256/re6500.npz",
+        "seed_path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n256/re6500.npz",
         "seed_sha256": "bcd782e5dd32a56997b3aaa15bfcf8b4a032119cc955d1ea93a2bd664ee47beb",
-        "reference_path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n256/re7500.npz",
+        "reference_path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n256/re7500.npz",
         "reference_sha256": "5565c13320c28bb21566feb06e5d02f8796d9c59cd9d35a29656f17f1fb4f00f",
         "source_sha256_lf": {
           "flowmllab/cavity_steady.py": "a06c580ec90e04dcd997882590711759ba478b75500bb46a4b848cc9b6cd6039",
@@ -16567,9 +16567,9 @@
           "original_relative_gate": 1e-07,
           "refinement_limit": 3
         },
-        "seed_path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n256/re6500.npz",
+        "seed_path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n256/re6500.npz",
         "seed_sha256": "bcd782e5dd32a56997b3aaa15bfcf8b4a032119cc955d1ea93a2bd664ee47beb",
-        "reference_path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n256/re7500.npz",
+        "reference_path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n256/re7500.npz",
         "reference_sha256": "5565c13320c28bb21566feb06e5d02f8796d9c59cd9d35a29656f17f1fb4f00f",
         "source_sha256_lf": {
           "flowmllab/cavity_steady.py": "a06c580ec90e04dcd997882590711759ba478b75500bb46a4b848cc9b6cd6039",
@@ -16754,9 +16754,9 @@
           "original_relative_gate": 1e-07,
           "refinement_limit": 3
         },
-        "seed_path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n256/re6500.npz",
+        "seed_path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n256/re6500.npz",
         "seed_sha256": "bcd782e5dd32a56997b3aaa15bfcf8b4a032119cc955d1ea93a2bd664ee47beb",
-        "reference_path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n256/re7500.npz",
+        "reference_path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n256/re7500.npz",
         "reference_sha256": "5565c13320c28bb21566feb06e5d02f8796d9c59cd9d35a29656f17f1fb4f00f",
         "source_sha256_lf": {
           "flowmllab/cavity_steady.py": "a06c580ec90e04dcd997882590711759ba478b75500bb46a4b848cc9b6cd6039",
@@ -17005,9 +17005,9 @@
           "original_relative_gate": 1e-07,
           "refinement_limit": 3
         },
-        "seed_path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n256/re9000.npz",
+        "seed_path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n256/re9000.npz",
         "seed_sha256": "a9d94be10142eedc0cc63ec5f71fadf6f1cac206c0fdecf360051ce5efcc83c0",
-        "reference_path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n256/re10000.npz",
+        "reference_path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n256/re10000.npz",
         "reference_sha256": "9ff7761ab992b7544553de4fbf31f52554a2cf4312840922de4924ce77f879ce",
         "source_sha256_lf": {
           "flowmllab/cavity_steady.py": "a06c580ec90e04dcd997882590711759ba478b75500bb46a4b848cc9b6cd6039",
@@ -18490,9 +18490,9 @@
           "original_relative_gate": 1e-07,
           "refinement_limit": 3
         },
-        "seed_path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n256/re9000.npz",
+        "seed_path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n256/re9000.npz",
         "seed_sha256": "a9d94be10142eedc0cc63ec5f71fadf6f1cac206c0fdecf360051ce5efcc83c0",
-        "reference_path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n256/re10000.npz",
+        "reference_path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n256/re10000.npz",
         "reference_sha256": "9ff7761ab992b7544553de4fbf31f52554a2cf4312840922de4924ce77f879ce",
         "source_sha256_lf": {
           "flowmllab/cavity_steady.py": "a06c580ec90e04dcd997882590711759ba478b75500bb46a4b848cc9b6cd6039",
@@ -20039,9 +20039,9 @@
           "original_relative_gate": 1e-07,
           "refinement_limit": 3
         },
-        "seed_path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n256/re9000.npz",
+        "seed_path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n256/re9000.npz",
         "seed_sha256": "a9d94be10142eedc0cc63ec5f71fadf6f1cac206c0fdecf360051ce5efcc83c0",
-        "reference_path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n256/re10000.npz",
+        "reference_path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n256/re10000.npz",
         "reference_sha256": "9ff7761ab992b7544553de4fbf31f52554a2cf4312840922de4924ce77f879ce",
         "source_sha256_lf": {
           "flowmllab/cavity_steady.py": "a06c580ec90e04dcd997882590711759ba478b75500bb46a4b848cc9b6cd6039",
@@ -20290,9 +20290,9 @@
           "original_relative_gate": 1e-07,
           "refinement_limit": 3
         },
-        "seed_path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n256/re9000.npz",
+        "seed_path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n256/re9000.npz",
         "seed_sha256": "a9d94be10142eedc0cc63ec5f71fadf6f1cac206c0fdecf360051ce5efcc83c0",
-        "reference_path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n256/re10000.npz",
+        "reference_path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n256/re10000.npz",
         "reference_sha256": "9ff7761ab992b7544553de4fbf31f52554a2cf4312840922de4924ce77f879ce",
         "source_sha256_lf": {
           "flowmllab/cavity_steady.py": "a06c580ec90e04dcd997882590711759ba478b75500bb46a4b848cc9b6cd6039",
@@ -20477,9 +20477,9 @@
           "original_relative_gate": 1e-07,
           "refinement_limit": 3
         },
-        "seed_path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n256/re9000.npz",
+        "seed_path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n256/re9000.npz",
         "seed_sha256": "a9d94be10142eedc0cc63ec5f71fadf6f1cac206c0fdecf360051ce5efcc83c0",
-        "reference_path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n256/re10000.npz",
+        "reference_path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n256/re10000.npz",
         "reference_sha256": "9ff7761ab992b7544553de4fbf31f52554a2cf4312840922de4924ce77f879ce",
         "source_sha256_lf": {
           "flowmllab/cavity_steady.py": "a06c580ec90e04dcd997882590711759ba478b75500bb46a4b848cc9b6cd6039",
@@ -20664,9 +20664,9 @@
           "original_relative_gate": 1e-07,
           "refinement_limit": 3
         },
-        "seed_path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n256/re9000.npz",
+        "seed_path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n256/re9000.npz",
         "seed_sha256": "a9d94be10142eedc0cc63ec5f71fadf6f1cac206c0fdecf360051ce5efcc83c0",
-        "reference_path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n256/re10000.npz",
+        "reference_path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n256/re10000.npz",
         "reference_sha256": "9ff7761ab992b7544553de4fbf31f52554a2cf4312840922de4924ce77f879ce",
         "source_sha256_lf": {
           "flowmllab/cavity_steady.py": "a06c580ec90e04dcd997882590711759ba478b75500bb46a4b848cc9b6cd6039",
@@ -20934,9 +20934,9 @@
           "original_relative_gate": 1e-07,
           "refinement_limit": 3
         },
-        "seed_path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n128/re1000.npz",
+        "seed_path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n128/re1000.npz",
         "seed_sha256": "1bb5a959c931c7db688a61f1b709597ce7b3b895d9d52c88d9d036ac1449561b",
-        "reference_path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n256/re10000.npz",
+        "reference_path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n256/re10000.npz",
         "reference_sha256": "9ff7761ab992b7544553de4fbf31f52554a2cf4312840922de4924ce77f879ce",
         "source_sha256_lf": {
           "flowmllab/cavity_steady.py": "a06c580ec90e04dcd997882590711759ba478b75500bb46a4b848cc9b6cd6039",
@@ -24045,9 +24045,9 @@
           "original_relative_gate": 1e-07,
           "refinement_limit": 3
         },
-        "seed_path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n128/re1000.npz",
+        "seed_path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n128/re1000.npz",
         "seed_sha256": "1bb5a959c931c7db688a61f1b709597ce7b3b895d9d52c88d9d036ac1449561b",
-        "reference_path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n256/re10000.npz",
+        "reference_path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n256/re10000.npz",
         "reference_sha256": "9ff7761ab992b7544553de4fbf31f52554a2cf4312840922de4924ce77f879ce",
         "source_sha256_lf": {
           "flowmllab/cavity_steady.py": "a06c580ec90e04dcd997882590711759ba478b75500bb46a4b848cc9b6cd6039",
@@ -28287,9 +28287,9 @@
           "original_relative_gate": 1e-07,
           "refinement_limit": 3
         },
-        "seed_path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n512/re6500.npz",
+        "seed_path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n512/re6500.npz",
         "seed_sha256": "772a4432a65aaa9d9b9c0fdb7d734ce0ed5c8e09a1db24bf66b0ec560f70d344",
-        "reference_path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n512/re7500.npz",
+        "reference_path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n512/re7500.npz",
         "reference_sha256": "cc92ec96737bebdfb43e8e18babc39d553375827c239cbd1fac48bb7bc6b2723",
         "source_sha256_lf": {
           "flowmllab/cavity_steady.py": "a06c580ec90e04dcd997882590711759ba478b75500bb46a4b848cc9b6cd6039",
@@ -31052,9 +31052,9 @@
           "original_relative_gate": 1e-07,
           "refinement_limit": 3
         },
-        "seed_path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n512/re6500.npz",
+        "seed_path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n512/re6500.npz",
         "seed_sha256": "772a4432a65aaa9d9b9c0fdb7d734ce0ed5c8e09a1db24bf66b0ec560f70d344",
-        "reference_path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n512/re7500.npz",
+        "reference_path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n512/re7500.npz",
         "reference_sha256": "cc92ec96737bebdfb43e8e18babc39d553375827c239cbd1fac48bb7bc6b2723",
         "source_sha256_lf": {
           "flowmllab/cavity_steady.py": "a06c580ec90e04dcd997882590711759ba478b75500bb46a4b848cc9b6cd6039",
@@ -33881,9 +33881,9 @@
           "original_relative_gate": 1e-07,
           "refinement_limit": 3
         },
-        "seed_path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n512/re6500.npz",
+        "seed_path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n512/re6500.npz",
         "seed_sha256": "772a4432a65aaa9d9b9c0fdb7d734ce0ed5c8e09a1db24bf66b0ec560f70d344",
-        "reference_path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n512/re7500.npz",
+        "reference_path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n512/re7500.npz",
         "reference_sha256": "cc92ec96737bebdfb43e8e18babc39d553375827c239cbd1fac48bb7bc6b2723",
         "source_sha256_lf": {
           "flowmllab/cavity_steady.py": "a06c580ec90e04dcd997882590711759ba478b75500bb46a4b848cc9b6cd6039",
@@ -34132,9 +34132,9 @@
           "original_relative_gate": 1e-07,
           "refinement_limit": 3
         },
-        "seed_path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n512/re6500.npz",
+        "seed_path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n512/re6500.npz",
         "seed_sha256": "772a4432a65aaa9d9b9c0fdb7d734ce0ed5c8e09a1db24bf66b0ec560f70d344",
-        "reference_path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n512/re7500.npz",
+        "reference_path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n512/re7500.npz",
         "reference_sha256": "cc92ec96737bebdfb43e8e18babc39d553375827c239cbd1fac48bb7bc6b2723",
         "source_sha256_lf": {
           "flowmllab/cavity_steady.py": "a06c580ec90e04dcd997882590711759ba478b75500bb46a4b848cc9b6cd6039",
@@ -34319,9 +34319,9 @@
           "original_relative_gate": 1e-07,
           "refinement_limit": 3
         },
-        "seed_path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n512/re6500.npz",
+        "seed_path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n512/re6500.npz",
         "seed_sha256": "772a4432a65aaa9d9b9c0fdb7d734ce0ed5c8e09a1db24bf66b0ec560f70d344",
-        "reference_path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n512/re7500.npz",
+        "reference_path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n512/re7500.npz",
         "reference_sha256": "cc92ec96737bebdfb43e8e18babc39d553375827c239cbd1fac48bb7bc6b2723",
         "source_sha256_lf": {
           "flowmllab/cavity_steady.py": "a06c580ec90e04dcd997882590711759ba478b75500bb46a4b848cc9b6cd6039",
@@ -34506,9 +34506,9 @@
           "original_relative_gate": 1e-07,
           "refinement_limit": 3
         },
-        "seed_path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n512/re6500.npz",
+        "seed_path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n512/re6500.npz",
         "seed_sha256": "772a4432a65aaa9d9b9c0fdb7d734ce0ed5c8e09a1db24bf66b0ec560f70d344",
-        "reference_path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n512/re7500.npz",
+        "reference_path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n512/re7500.npz",
         "reference_sha256": "cc92ec96737bebdfb43e8e18babc39d553375827c239cbd1fac48bb7bc6b2723",
         "source_sha256_lf": {
           "flowmllab/cavity_steady.py": "a06c580ec90e04dcd997882590711759ba478b75500bb46a4b848cc9b6cd6039",
@@ -34757,9 +34757,9 @@
           "original_relative_gate": 1e-07,
           "refinement_limit": 3
         },
-        "seed_path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n512/re9000.npz",
+        "seed_path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n512/re9000.npz",
         "seed_sha256": "ec875f8ace003da1c1208111cbf56e8df3cb09e4fd5a079ed648df8ea202e69e",
-        "reference_path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n512/re10000.npz",
+        "reference_path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n512/re10000.npz",
         "reference_sha256": "eb66dfcdc7795d031bae5bcc185a9ebef79d3ed0cfebe3d8605f82e8ce7eb3ef",
         "source_sha256_lf": {
           "flowmllab/cavity_steady.py": "a06c580ec90e04dcd997882590711759ba478b75500bb46a4b848cc9b6cd6039",
@@ -37522,9 +37522,9 @@
           "original_relative_gate": 1e-07,
           "refinement_limit": 3
         },
-        "seed_path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n512/re9000.npz",
+        "seed_path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n512/re9000.npz",
         "seed_sha256": "ec875f8ace003da1c1208111cbf56e8df3cb09e4fd5a079ed648df8ea202e69e",
-        "reference_path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n512/re10000.npz",
+        "reference_path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n512/re10000.npz",
         "reference_sha256": "eb66dfcdc7795d031bae5bcc185a9ebef79d3ed0cfebe3d8605f82e8ce7eb3ef",
         "source_sha256_lf": {
           "flowmllab/cavity_steady.py": "a06c580ec90e04dcd997882590711759ba478b75500bb46a4b848cc9b6cd6039",
@@ -40351,9 +40351,9 @@
           "original_relative_gate": 1e-07,
           "refinement_limit": 3
         },
-        "seed_path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n512/re9000.npz",
+        "seed_path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n512/re9000.npz",
         "seed_sha256": "ec875f8ace003da1c1208111cbf56e8df3cb09e4fd5a079ed648df8ea202e69e",
-        "reference_path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n512/re10000.npz",
+        "reference_path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n512/re10000.npz",
         "reference_sha256": "eb66dfcdc7795d031bae5bcc185a9ebef79d3ed0cfebe3d8605f82e8ce7eb3ef",
         "source_sha256_lf": {
           "flowmllab/cavity_steady.py": "a06c580ec90e04dcd997882590711759ba478b75500bb46a4b848cc9b6cd6039",
@@ -40602,9 +40602,9 @@
           "original_relative_gate": 1e-07,
           "refinement_limit": 3
         },
-        "seed_path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n512/re9000.npz",
+        "seed_path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n512/re9000.npz",
         "seed_sha256": "ec875f8ace003da1c1208111cbf56e8df3cb09e4fd5a079ed648df8ea202e69e",
-        "reference_path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n512/re10000.npz",
+        "reference_path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n512/re10000.npz",
         "reference_sha256": "eb66dfcdc7795d031bae5bcc185a9ebef79d3ed0cfebe3d8605f82e8ce7eb3ef",
         "source_sha256_lf": {
           "flowmllab/cavity_steady.py": "a06c580ec90e04dcd997882590711759ba478b75500bb46a4b848cc9b6cd6039",
@@ -40789,9 +40789,9 @@
           "original_relative_gate": 1e-07,
           "refinement_limit": 3
         },
-        "seed_path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n512/re9000.npz",
+        "seed_path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n512/re9000.npz",
         "seed_sha256": "ec875f8ace003da1c1208111cbf56e8df3cb09e4fd5a079ed648df8ea202e69e",
-        "reference_path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n512/re10000.npz",
+        "reference_path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n512/re10000.npz",
         "reference_sha256": "eb66dfcdc7795d031bae5bcc185a9ebef79d3ed0cfebe3d8605f82e8ce7eb3ef",
         "source_sha256_lf": {
           "flowmllab/cavity_steady.py": "a06c580ec90e04dcd997882590711759ba478b75500bb46a4b848cc9b6cd6039",
@@ -40976,9 +40976,9 @@
           "original_relative_gate": 1e-07,
           "refinement_limit": 3
         },
-        "seed_path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n512/re9000.npz",
+        "seed_path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n512/re9000.npz",
         "seed_sha256": "ec875f8ace003da1c1208111cbf56e8df3cb09e4fd5a079ed648df8ea202e69e",
-        "reference_path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n512/re10000.npz",
+        "reference_path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n512/re10000.npz",
         "reference_sha256": "eb66dfcdc7795d031bae5bcc185a9ebef79d3ed0cfebe3d8605f82e8ce7eb3ef",
         "source_sha256_lf": {
           "flowmllab/cavity_steady.py": "a06c580ec90e04dcd997882590711759ba478b75500bb46a4b848cc9b6cd6039",
@@ -41204,10 +41204,10 @@
     "protocol.json": {
       "created_utc": "2026-11-15T19:08:42.897068+00:00",
       "workspace_id": "flowml-ghia-highre-20261115",
-      "workspace_actual": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115",
+      "workspace_actual": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115",
       "workspace_expiry": "2026-12-15 14:04:59",
-      "remote_run_root": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1",
-      "archive_local": "D:\\ChatGPT Backup\\Projects\\FlowMLLab\\Cavity_Solver_Benchmark_Current",
+      "remote_run_root": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1",
+      "archive_local": "<local>\\FlowMLLab\\Cavity_Solver_Benchmark_Current",
       "workspace_allocated_bytes_before": 354905600,
       "workspace_apparent_bytes_before": 420991194,
       "quota_status": "quota command unavailable; filesystem free bytes are not personal quota",
@@ -41278,7 +41278,7 @@
     },
     "staging_manifest.json": {
       "verified_utc": "2026-11-15T19:20:00.269811+00:00",
-      "workspace": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115",
+      "workspace": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115",
       "sources": {
         "flowmllab/cavity_steady.py": "a06c580ec90e04dcd997882590711759ba478b75500bb46a4b848cc9b6cd6039",
         "flowmllab/cavity_krylov.py": "9ab6905069f7b8d35a9e70034ace07f114394b13cb10ea9c7d05ba574a5ca5b0",
@@ -41983,7 +41983,7 @@
       "verification": "Every x,y,psi,omega,u,v array has identical dtype, shape and SHA256 to local retained reference. Captured n512 Re6500/Re9000 use same arrays with different ZIP compression bytes; their new NPZ hashes are frozen for both methods.",
       "replaced_incomplete_staging": [
         {
-          "path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n256/re10000.npz",
+          "path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1/input/n256/re10000.npz",
           "old_bytes": 940544,
           "reason": "interrupted transfer; original retained and new scientific arrays verified"
         }
@@ -42031,15 +42031,15 @@
     "submission_receipt.json": {
       "pilot_job_id": "1791728",
       "submitted_utc": "2026-11-15T19:20:33.011166+00:00",
-      "run_root": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1",
+      "run_root": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1",
       "command": [
         "sbatch",
         "--parsable",
         "--job-name=FlowML-solver-pilot",
-        "--chdir=/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1",
-        "--output=/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1/logs/pilot-%j.log",
-        "--export=ALL,TASK_ROOT=/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1,PYTHON_BIN=/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/venv/bin/python",
-        "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1/source/qa/cavity_solver_benchmark_unity.sbatch",
+        "--chdir=/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1",
+        "--output=/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1/logs/pilot-%j.log",
+        "--export=ALL,TASK_ROOT=/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1,PYTHON_BIN=/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/venv/bin/python",
+        "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1/source/qa/cavity_solver_benchmark_unity.sbatch",
         "pilot"
       ],
       "pilot_wall_limit_adjustment": {
@@ -42066,10 +42066,10 @@
         "sbatch",
         "--parsable",
         "--job-name=FlowML-solver-compare",
-        "--chdir=/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1",
-        "--output=/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1/logs/production-%j.log",
-        "--export=ALL,TASK_ROOT=/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1,PYTHON_BIN=/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/venv/bin/python",
-        "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1/source/qa/cavity_solver_compare_unity.sbatch"
+        "--chdir=/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1",
+        "--output=/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1/logs/production-%j.log",
+        "--export=ALL,TASK_ROOT=/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1,PYTHON_BIN=/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/venv/bin/python",
+        "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1/source/qa/cavity_solver_compare_unity.sbatch"
       ],
       "selection": {
         "fill": 40.0,
@@ -42113,10 +42113,10 @@
       "protocol": {
         "created_utc": "2026-11-15T19:08:42.897068+00:00",
         "workspace_id": "flowml-ghia-highre-20261115",
-        "workspace_actual": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115",
+        "workspace_actual": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115",
         "workspace_expiry": "2026-12-15 14:04:59",
-        "remote_run_root": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1",
-        "archive_local": "D:\\ChatGPT Backup\\Projects\\FlowMLLab\\Cavity_Solver_Benchmark_Current",
+        "remote_run_root": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1",
+        "archive_local": "<local>\\FlowMLLab\\Cavity_Solver_Benchmark_Current",
         "workspace_allocated_bytes_before": 354905600,
         "workspace_apparent_bytes_before": 420991194,
         "quota_status": "quota command unavailable; filesystem free bytes are not personal quota",
@@ -42193,7 +42193,7 @@
       "command": [
         "sbatch",
         "--parsable",
-        "--account=pi_roohie_umass_edu",
+        "--account=<pi-account>",
         "--partition=cpu",
         "--qos=short",
         "--nodes=1",
@@ -42201,9 +42201,9 @@
         "--mem=4G",
         "--time=00:25:00",
         "--job-name=FlowML-solver-strong",
-        "--chdir=/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1",
-        "--output=/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1/logs/strong-%j.log",
-        "--wrap=env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 /scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/venv/bin/python -u /scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1/source/qa/run_cavity_solver_strong_pilot.py /scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/solver-benchmark-v1"
+        "--chdir=/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1",
+        "--output=/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1/logs/strong-%j.log",
+        "--wrap=env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 /scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/venv/bin/python -u /scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1/source/qa/run_cavity_solver_strong_pilot.py /scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/solver-benchmark-v1"
       ]
     },
     "hardware_audit.json": {

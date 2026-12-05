@@ -8,7 +8,7 @@
 #SBATCH --output=week15_deeponet-%j.out
 
 set -euo pipefail
-BASE=/scratch4/workspace/roohie_umass_edu-mfc-a40-cv/flowmllab-geomdeeponet
+BASE=/scratch4/workspace/${USER}-mfc-a40-cv/flowmllab-geomdeeponet
 RUN="$BASE/week15-ordinary-deeponet-${SLURM_JOB_ID}"
 mkdir -p "$RUN"
 "$BASE/conda-tf220-clean/bin/python" "$BASE/train_week15_vanilla_deeponet.py" \

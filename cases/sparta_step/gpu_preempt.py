@@ -40,7 +40,7 @@ def lock(path):
 def ensure_guard(out, job):
     out = Path(out); meta = gpu.load(out/'manifest.json')
     if job in meta.get('guards', {}): return meta['guards'][job]
-    raw = call(['sbatch', '--parsable', '--account=pi_roohie_umass_edu',
+    raw = call(['sbatch', '--parsable', '--account=' + os.environ['SBATCH_ACCOUNT'],
         '--partition=cpu', '--nodes=1', '--ntasks=1', '--cpus-per-task=1',
         '--mem=512M', '--time=00:05:00', '--job-name=step-gpu-resume',
         '--no-requeue', '--export=ALL', f'--dependency=afterany:{job}',
@@ -58,7 +58,7 @@ def launch_again(out):
     out = Path(out); meta = gpu.load(out/'manifest.json')
     if len(meta['allocations']) >= meta['max_allocations']:
         raise RuntimeError('PREEMPT_RETRY_LIMIT_REACHED; checkpoints retained')
-    raw = call(['sbatch', '--parsable', '--hold', '--account=pi_roohie_umass_edu',
+    raw = call(['sbatch', '--parsable', '--hold', '--account=' + os.environ['SBATCH_ACCOUNT'],
         '--partition=gpu-preempt', '--nodes=1', '--ntasks=16', '--cpus-per-task=1',
         '--gpus=1', f"--constraint={meta['gpu_type']}", '--mem=48G', '--time=04:00:00',
         '--job-name=step-gpu-bench', '--export=ALL', '--requeue', '--open-mode=append',

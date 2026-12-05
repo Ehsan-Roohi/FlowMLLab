@@ -41,7 +41,7 @@
     "runs": [
       {
         "command": [
-          "D:\\ChatGPT Backup\\Projects\\FlowMLLab\\Teaching_Current\\repo\\tmp\\week01_4_runtime\\Scripts\\python.exe",
+          "<repo>\\tmp\\week01_4_runtime\\Scripts\\python.exe",
           "-m",
           "qa.build_week14_notebook"
         ],
@@ -53,7 +53,7 @@
       },
       {
         "command": [
-          "D:\\ChatGPT Backup\\Projects\\FlowMLLab\\Teaching_Current\\repo\\tmp\\week01_4_runtime\\Scripts\\python.exe",
+          "<repo>\\tmp\\week01_4_runtime\\Scripts\\python.exe",
           "-m",
           "qa.build_week14_lecture"
         ],

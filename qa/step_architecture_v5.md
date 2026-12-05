@@ -117,7 +117,7 @@ The successful submission records its job ID and updates
 change the parent shell's environment, activate conda, or exit the login shell.
 
 ```bash
-(FLOW_BASE=/scratch4/workspace/roohie_umass_edu-mfc-a40-cv/flowmllab-geomdeeponet; FLOW_OUT=$(cat "$FLOW_BASE/LATEST_STEP_ARCHITECTURE_V5") && "$FLOW_BASE/conda-tf220-clean/bin/python" -I "$FLOW_OUT/step_architecture_v5.py" status) || echo V5_STATUS_FAILED
+(FLOW_BASE=/scratch4/workspace/<unity-user>-mfc-a40-cv/flowmllab-geomdeeponet; FLOW_OUT=$(cat "$FLOW_BASE/LATEST_STEP_ARCHITECTURE_V5") && "$FLOW_BASE/conda-tf220-clean/bin/python" -I "$FLOW_OUT/step_architecture_v5.py" status) || echo V5_STATUS_FAILED
 ```
 
 Replace `status` with `bundle` to build a review ZIP with histories, source,

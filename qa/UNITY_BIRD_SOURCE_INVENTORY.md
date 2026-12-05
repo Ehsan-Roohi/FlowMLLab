@@ -4,7 +4,7 @@ This inventory records read-only inspection of the author's Unity storage. It di
 
 ## Micro-nozzle
 
-The working directory is `/work/pi_roohie_umass_edu/Nozzle`.
+The working directory is `/work/<pi-account>/Nozzle`.
 
 It contains fifteen full-domain Tecplot derivatives named `P=<kPa>full.dat` for back pressures 15, 16, 18, 19, 20, 22--30 and 33 kPa. Multiple scripts in the same directory consume the glob `P=*full.dat`; examples label these inputs as DSMC Tecplot files and define held-out back pressures such as 15, 25 and 33 kPa. The directory also contains later transformed and predicted files, so an unqualified `P=*full.dat` glob matches more than the fifteen selected inputs.
 
@@ -20,7 +20,7 @@ The full-domain files are deterministic derivatives of the article repository's
 half-domain exports: all non-`Y` values in the first two zones match exactly at
 float32 precision, `Y` is translated by -92 micrometres, and two Tecplot mirror
 zones are appended. Those mirror zones share `QY`, `V` and `Txy` without the
-required sign reversal. The similarly named `/project/pi_roohie_umass_edu/Nozzle_Heat`
+required sign reversal. The similarly named `/project/<pi-account>/Nozzle_Heat`
 directory and recovered 7-kPa/300-K and 2026 GHS archives are later wall-heat-
 flux/model studies, not the producing archive for the article snapshots.
 
@@ -28,9 +28,9 @@ flux/model studies, not the producing archive for the article snapshots.
 
 The source and derived fields are under:
 
-- `/project/pi_roohie_umass_edu/cylinderNew`
-- `/project/pi_roohie_umass_edu/cylinderNew/structured`
-- `/work/pi_roohie_umass_edu/Argon-Nitrogen-cylinder`
+- `/project/<pi-account>/cylinderNew`
+- `/project/<pi-account>/cylinderNew/structured`
+- `/work/<pi-account>/Argon-Nitrogen-cylinder`
 
 `cylinderNew` contains triangulated Tecplot fields. `Allconvert.py` explicitly converts the `*GridM*.dat` finite-element fields to 400 by 400 ordered POINT files named `structured/StructuredGridM*.dat`. The structured directory has Mach 5--15 data and intermediate Mach values, model checkpoints and figure scripts. Several `*_Extra.py` scripts reserve `StructuredGridM15.dat` as the manual test file; `40_Extra.py` loads `models/deeponet_v29_fourier_residual.h5` before fine tuning.
 
@@ -38,7 +38,7 @@ The work directory also contains `Ar-Bird Prop-Kn-Part1.rar` and Part 2. A read-
 
 ## Diatomic nitrogen cylinder
 
-`/project/pi_roohie_umass_edu/cylinderNew/CylinderNitrogen` contains Tecplot finite-element fields `Mach5.dat` through `Mach14.dat`, nonequilibrium DeepONet scripts and surface/contour figures for density, pressure, translational and rotational temperature and related quantities.
+`/project/<pi-account>/cylinderNew/CylinderNitrogen` contains Tecplot finite-element fields `Mach5.dat` through `Mach14.dat`, nonequilibrium DeepONet scripts and surface/contour figures for density, pressure, translational and rotational temperature and related quantities.
 
 The work directory contains four explicitly named Bird archives:
 

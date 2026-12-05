@@ -2,12 +2,12 @@
   "verified_utc": "2026-11-20T22:54:26.0891356Z",
   "actual_removed": [
     {
-      "Path": "D:\\ChatGPT Backup\\Projects\\FlowMLLab\\Teaching_Current\\repo\\tmp\\week04_lab2\\unity_inputs.tar.gz",
+      "Path": "<repo>\\tmp\\week04_lab2\\unity_inputs.tar.gz",
       "Bytes": 2034086,
       "SHA256BeforeRemoval": "fd0f1f6cb9b31519de353b8ebe161d047fb30013c8f2e4df908c8e59de549376"
     },
     {
-      "Path": "D:\\ChatGPT Backup\\Projects\\FlowMLLab\\Teaching_Current\\repo\\tmp\\week04_lab2\\verified_outputs.tar.gz",
+      "Path": "<repo>\\tmp\\week04_lab2\\verified_outputs.tar.gz",
       "Bytes": 10282791,
       "SHA256BeforeRemoval": "013debcfbd03311f36e05e6ce1d59ae751579347aca7de8dd9d2c0620aa579e2"
     }

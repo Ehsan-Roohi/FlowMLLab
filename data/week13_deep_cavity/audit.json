@@ -1,6 +1,6 @@
 {
-  "source": "/project/pi_roohie_umass_edu/FlowMLLab_chris_deep_tf_20260913/training/source/CavityTrapREDepthSSB20.py",
-  "checkpoint": "/project/pi_roohie_umass_edu/FlowMLLab_chris_deep_tf_20260913/training/model/restart-55118.ckpt",
+  "source": "/project/<pi-account>/FlowMLLab_chris_deep_tf_20260913/training/source/CavityTrapREDepthSSB20.py",
+  "checkpoint": "/project/<pi-account>/FlowMLLab_chris_deep_tf_20260913/training/model/restart-55118.ckpt",
   "case": {
     "Re": 1000.0,
     "depth_over_width": 2.2,

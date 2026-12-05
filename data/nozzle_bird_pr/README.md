@@ -1,6 +1,6 @@
 # Recovered full-domain micro-nozzle DSMC derivatives
 
-This directory contains fifteen full-domain Tecplot files recovered from the author's Unity working directory `/work/pi_roohie_umass_edu/Nozzle` on 2026-09-06. Their back pressures are 15, 16, 18, 19, 20, 22--30 and 33 kPa. An author-supplied legacy input with `PIN=100 kPa` and `POUT=25 kPa` confirms that `P=25` denotes back pressure, not pressure ratio.
+This directory contains fifteen full-domain Tecplot files recovered from the author's Unity working directory `/work/<pi-account>/Nozzle` on 2026-09-06. Their back pressures are 15, 16, 18, 19, 20, 22--30 and 33 kPa. An author-supplied legacy input with `PIN=100 kPa` and `POUT=25 kPa` confirms that `P=25` denotes back pressure, not pressure ratio.
 
 Only files named exactly `P=<integer>full.dat` are included. The Unity directory also contains transformed files such as `P=*_full.dat`, `P=*_full_full.dat` and model predictions; those are excluded so that the recovered inputs are not mixed with later processing outputs.
 

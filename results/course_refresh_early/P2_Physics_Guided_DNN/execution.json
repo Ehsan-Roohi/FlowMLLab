@@ -3,7 +3,7 @@
   "utc": "2026-11-21T03:13:11.611313+00:00",
   "elapsed_run_all_seconds": 383.1372034419328,
   "host": "uri-cpu078",
-  "kernel": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/week04-lab2-qa-20261120/venv/bin/python",
+  "kernel": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/week04-lab2-qa-20261120/venv/bin/python",
   "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
   "cpu_only": true,
   "failure": null,

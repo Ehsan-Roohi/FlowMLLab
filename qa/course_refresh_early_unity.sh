@@ -10,7 +10,7 @@
 set -euo pipefail
 root="${EARLY_QA_ROOT:?}"
 cd "$root/repo"
-py="/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/week04-lab2-qa-20261120/venv/bin/python"
+py="/scratch3/workspace/${USER}-flowml-ghia-highre-20261115/week04-lab2-qa-20261120/venv/bin/python"
 export PYTHONDONTWRITEBYTECODE=1 CUDA_VISIBLE_DEVICES=-1
 export FLOWMLLAB_EARLY_TMP="$root/tmp/task_${SLURM_ARRAY_TASK_ID}"
 export TMPDIR="$FLOWMLLAB_EARLY_TMP/temp"

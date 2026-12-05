@@ -15,7 +15,7 @@
       "seed": 12345,
       "method": "adam_lbfgs",
       "outcome": "cost_smoke_unscored",
-      "run_directory": "D:\\ChatGPT Backup\\Projects\\FlowMLLab\\Cavity_PINN_Campaign_Current\\d5_cost_evidence\\runs\\cost_adam_lbfgs_seed12345",
+      "run_directory": "<local>\\FlowMLLab\\Cavity_PINN_Campaign_Current\\d5_cost_evidence\\runs\\cost_adam_lbfgs_seed12345",
       "run_manifest_sha256": "95a778716d36b22adfd79f99d31d03af2362348a73bba2d6544f2c8b60799fc0",
       "training_manifest": {
         "path": "run_provenance/adam_lbfgs_s12345_manifest.json",
@@ -322,7 +322,7 @@
       "seed": 12345,
       "method": "soap_ssb",
       "outcome": "cost_smoke_unscored",
-      "run_directory": "D:\\ChatGPT Backup\\Projects\\FlowMLLab\\Cavity_PINN_Campaign_Current\\d5_cost_evidence\\runs\\cost_soap_ssb_seed12345",
+      "run_directory": "<local>\\FlowMLLab\\Cavity_PINN_Campaign_Current\\d5_cost_evidence\\runs\\cost_soap_ssb_seed12345",
       "run_manifest_sha256": "27b4dd4bfa2932472c4930a90d18867e17fe385fc01727a8143036e7da34d64a",
       "training_manifest": {
         "path": "run_provenance/soap_ssb_s12345_manifest.json",

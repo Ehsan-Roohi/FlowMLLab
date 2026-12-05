@@ -3136,7 +3136,7 @@
   ],
   "input": {
     "canonical_json_sha256": "8575bb981d04f65b93942a3e72fae57a4e0d0daf3cf23c7e2b3e627f5e1f4adb",
-    "path": "/scratch3/workspace/roohie_umass_edu-teaching-teno-cavity-20261121/cavity-settling-v1/qa/resolution_after_current.json",
+    "path": "/scratch3/workspace/<unity-user>-teaching-teno-cavity-20261121/cavity-settling-v1/qa/resolution_after_current.json",
     "sha256": "317748d8323f0eb4ba19aa04b41567c121a916fded0050870600e7d38a1f4802"
   },
   "renderer_sha256": "f60a17ee40965fd81768eb0cc653244fa85268fb7fd0a916d6c920158163f696",

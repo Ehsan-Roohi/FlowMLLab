@@ -2,7 +2,7 @@
   "schema": 1,
   "inspection_date": "2026-09-06",
   "method": "read-only Unity shell; sha256sum and h5py metadata, no model deserialization",
-  "source_directory": "/project/pi_roohie_umass_edu/AllMachNNCylinder",
+  "source_directory": "/project/<pi-account>/AllMachNNCylinder",
   "paper_identity_verified": false,
   "inference_executed": false,
   "source_sha256": {

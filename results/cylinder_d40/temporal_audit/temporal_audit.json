@@ -2,7 +2,7 @@
   "method": "Time-weighted window means and complete positive-going lift cycles; descriptive sensitivity, not independent-sample confidence intervals",
   "cases": {
     "18": {
-      "source": "/project/pi_roohie_umass_edu/FlowMLLab_modal_6f463ac_uniform/results/cylinder_grid_convergence/re100_D018.npz",
+      "source": "/project/<pi-account>/FlowMLLab_modal_6f463ac_uniform/results/cylinder_grid_convergence/re100_D018.npz",
       "sha256": "d6a0899d02abe37943afb51e3b4f359655ebeaa9d7919ee98cadf406b5098bf5",
       "window": [
         45.0,
@@ -30,7 +30,7 @@
       "Lr_temporal_uncertainty": "UNAVAILABLE: only one time-mean velocity field retained; no time-resolved velocity snapshots"
     },
     "27": {
-      "source": "/project/pi_roohie_umass_edu/FlowMLLab_modal_6f463ac_uniform/results/cylinder_grid_convergence/re100_D027.npz",
+      "source": "/project/<pi-account>/FlowMLLab_modal_6f463ac_uniform/results/cylinder_grid_convergence/re100_D027.npz",
       "sha256": "a9f854931d8e8b637100f84a6f788c56b7c5f9df4126c336c66430248e81d986",
       "window": [
         45.0,
@@ -58,7 +58,7 @@
       "Lr_temporal_uncertainty": "UNAVAILABLE: only one time-mean velocity field retained; no time-resolved velocity snapshots"
     },
     "40": {
-      "source": "/project/pi_roohie_umass_edu/FlowMLLab_modal_6f463ac_uniform/tmp/unity-d40-64026823/production/re100_D040.npz",
+      "source": "/project/<pi-account>/FlowMLLab_modal_6f463ac_uniform/tmp/unity-d40-64026823/production/re100_D040.npz",
       "sha256": "8fd1f50c9d27adf2f07f0acaae7606aaaafa0b0e0538afc2fe989e3260c35043",
       "window": [
         45.0,

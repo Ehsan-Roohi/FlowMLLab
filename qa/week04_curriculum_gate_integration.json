@@ -15,7 +15,7 @@
       "directories": 26,
       "deletion_verified": true,
       "reason": "Completed synthetic test fixtures only; pytest process exited successfully before removal",
-      "path": "C:\\Users\\roohie\\AppData\\Local\\Temp\\pytest-of-roohie\\pytest-25",
+      "path": "<home>\\AppData\\Local\\Temp\\pytest-of-<user>\\pytest-25",
       "files": 101,
       "removed_bytes": 1029496.0
     }

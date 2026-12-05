@@ -7,7 +7,7 @@ if [[ ! "$REF" =~ ^[0-9a-f]{40}$ ]]; then
   echo FULL_COMMIT_SHA_REQUIRED >&2
   exit 2
 fi
-BASE="${FLOW_SPARTA_BASE:-/scratch4/workspace/roohie_umass_edu-mfc-a40-cv/flowmllab-sparta-step}"
+BASE="${FLOW_SPARTA_BASE:-/scratch4/workspace/${USER}-mfc-a40-cv/flowmllab-sparta-step}"
 mkdir -p "$BASE/downloads"
 CODE="$(mktemp -d "$BASE/downloads/code-${REF:0:12}-XXXXXXXX")"
 URL="https://raw.githubusercontent.com/Ehsan-Roohi/FlowMLLab/$REF/cases/sparta_step"

@@ -42,7 +42,7 @@
   "upstream_sha256": "391a2174cb9f6e8863c14d7b350077e54209134de9f85a17719c398146f91458",
   "slurm_job_id": "64059767",
   "cfd_comparison": {
-    "reference": "/project/pi_roohie_umass_edu/FlowMLLab_week42_20260907/data/cavity_data.npz",
+    "reference": "/project/<pi-account>/FlowMLLab_week42_20260907/data/cavity_data.npz",
     "reference_case_index": 0,
     "note": "PINN smooth lid versus classical-lid CFD: near-matched comparison.",
     "metrics": {

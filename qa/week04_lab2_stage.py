@@ -16,7 +16,7 @@ files = sorted(set(files))
 assert all(p.is_file() and p.is_relative_to(ROOT) for p in files)
 manifest = {"created_utc": datetime.now(timezone.utc).isoformat(),
             "purpose": "One isolated CPU Run All verification; no new CFD cases or model sweep.",
-            "workspace": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115",
+            "workspace": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115",
             "workspace_expiry": "2026-12-15 14:04:59",
             "run_directory": "week04-lab2-qa-20261120", "files": {}}
 for p in files:

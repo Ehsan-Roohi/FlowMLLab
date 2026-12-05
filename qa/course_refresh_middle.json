@@ -18,7 +18,7 @@
       "execution": {
         "path": "notebooks/week07/W7_Lab2_Modal_Forecasting.ipynb",
         "source_sha256": "1274a30583317079ac7f4ab4d9359e5ccc4cc9217be82bc078f8bafd76d2569a",
-        "python": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/pinn-venv/bin/python",
+        "python": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/pinn-venv/bin/python",
         "mode": "default CPU Run All",
         "started_utc": "2026-11-21T03:35:20Z",
         "status": "passed",
@@ -82,7 +82,7 @@
       "execution": {
         "path": "notebooks/week07_3/W7_3_Masked_Pretraining_Label_Efficiency.ipynb",
         "source_sha256": "f9fb1705b5d6a46445628127868598ddd1d2659db16adda2c15dffd7a672abf8",
-        "python": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/pinn-venv/bin/python",
+        "python": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/pinn-venv/bin/python",
         "mode": "default CPU Run All",
         "started_utc": "2026-11-21T03:07:57Z",
         "status": "passed",
@@ -107,7 +107,7 @@
       "execution": {
         "path": "notebooks/week07_4/W7_4_Diverse_Wake_Pretraining.ipynb",
         "source_sha256": "519457fd2c725665410bc1d08360eddea6d2e5fd9e9a826d6bcb8a35916ad161",
-        "python": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/pinn-venv/bin/python",
+        "python": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/pinn-venv/bin/python",
         "mode": "default CPU Run All",
         "started_utc": "2026-11-21T03:23:43Z",
         "status": "passed",
@@ -145,7 +145,7 @@
       "execution": {
         "path": "notebooks/week08/W8_Lab2_Gas_Dynamics_SciML_Evidence_Student.ipynb",
         "source_sha256": "28d014bed531df2b8740e66bc2f2c6f59354aee58bad04c8dbfabb55c4cc25cf",
-        "python": "D:\\ChatGPT Backup\\Projects\\FlowMLLab\\Teaching_Current\\repo\\tmp\\week01_4_runtime\\Scripts\\python.exe",
+        "python": "<repo>\\tmp\\week01_4_runtime\\Scripts\\python.exe",
         "mode": "default CPU Run All",
         "started_utc": "2026-11-21T02:24:33Z",
         "status": "passed",
@@ -196,7 +196,7 @@
       "execution": {
         "path": "notebooks/week09/W9_Lab3_Nozzle_Data_Alignment_Audit.ipynb",
         "source_sha256": "b67e2da2ee5f4cc41107bac25f7a27597f295f62f4f1d3c4b2eed97f162289ad",
-        "python": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/pinn-venv/bin/python",
+        "python": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/pinn-venv/bin/python",
         "mode": "default CPU Run All",
         "started_utc": "2026-11-21T03:35:22Z",
         "status": "passed",
@@ -234,7 +234,7 @@
       "execution": {
         "path": "notebooks/week10_1/W10_1_Collision_Map_Surrogate_Audit.ipynb",
         "source_sha256": "7abf4ecd7274bbca61f278b152bdf2ef737dd57ffd058139b255be5fabc64188",
-        "python": "D:\\ChatGPT Backup\\Projects\\FlowMLLab\\Teaching_Current\\repo\\tmp\\week01_4_runtime\\Scripts\\python.exe",
+        "python": "<repo>\\tmp\\week01_4_runtime\\Scripts\\python.exe",
         "mode": "default CPU Run All",
         "started_utc": "2026-11-21T02:27:05Z",
         "status": "passed",
@@ -363,7 +363,7 @@
       "execution": {
         "path": "notebooks/week14/W14_pyCALC_RANS_PINN_NN.ipynb",
         "source_sha256": "4379405ab11ed394d1164427a5e8d10587bd3ef955a5e3158550e585c9590224",
-        "python": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/pinn-venv/bin/python",
+        "python": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/pinn-venv/bin/python",
         "mode": "default CPU Run All",
         "started_utc": "2026-11-21T03:08:28Z",
         "status": "passed",
@@ -1742,7 +1742,7 @@
       "2061663_0",
       "2061663_1"
     ],
-    "workspace": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115",
+    "workspace": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115",
     "workspace_expiry": "2026-12-15T14:04:59",
     "shared_filesystem_free_space_is_not_personal_quota": true,
     "unity_runtime": {
@@ -2011,32 +2011,32 @@
     "reason": "Disposable local transfer archives; verified current source, scientific inputs, returned outputs and compact manifests retained. Final render caches retained for publication review.",
     "deleted_paths": [
       {
-        "path": "D:\\ChatGPT Backup\\Projects\\FlowMLLab\\Teaching_Current\\repo\\tmp\\course_middle\\unity_input.tar.gz",
+        "path": "<repo>\\tmp\\course_middle\\unity_input.tar.gz",
         "bytes": 33087750,
         "sha256": "23eacad64b6216e1c4c01be81155a0646f06871405dcd672d5b67287ee329f11"
       },
       {
-        "path": "D:\\ChatGPT Backup\\Projects\\FlowMLLab\\Teaching_Current\\repo\\tmp\\course_middle\\unity_return.tar.gz",
+        "path": "<repo>\\tmp\\course_middle\\unity_return.tar.gz",
         "bytes": 1769580,
         "sha256": "81b353abbb07b5c05eaa3a9c112ca2f11932069f7e96659d0002064860a11ed3"
       },
       {
-        "path": "D:\\ChatGPT Backup\\Projects\\FlowMLLab\\Teaching_Current\\repo\\tmp\\course_middle\\unity_plot_input.tar.gz",
+        "path": "<repo>\\tmp\\course_middle\\unity_plot_input.tar.gz",
         "bytes": 1421178,
         "sha256": "6b0cc5e4b7d7a6e6e812d40b670fdca07a07e73b104eb0197293292c9b56167a"
       },
       {
-        "path": "D:\\ChatGPT Backup\\Projects\\FlowMLLab\\Teaching_Current\\repo\\tmp\\course_middle\\unity_plot_return.tar.gz",
+        "path": "<repo>\\tmp\\course_middle\\unity_plot_return.tar.gz",
         "bytes": 3674146,
         "sha256": "fbb0ff979d9227605aac810b4d1390ae89d41a577ba38ca3d44f178b780a8409"
       },
       {
-        "path": "D:\\ChatGPT Backup\\Projects\\FlowMLLab\\Teaching_Current\\repo\\tmp\\course_middle\\final_input.tar.gz",
+        "path": "<repo>\\tmp\\course_middle\\final_input.tar.gz",
         "bytes": 527421,
         "sha256": "c08718feac1e70e50d8ccc0b5ed87bafbe17c04430e913c3b353064c36ae925b"
       },
       {
-        "path": "D:\\ChatGPT Backup\\Projects\\FlowMLLab\\Teaching_Current\\repo\\tmp\\course_middle\\unity_final_return.tar.gz",
+        "path": "<repo>\\tmp\\course_middle\\unity_final_return.tar.gz",
         "bytes": 2805175,
         "sha256": "602fe32deec92143311fc0131784758aeb9984ad13a7f3abd8f14f3294ac81a1"
       }

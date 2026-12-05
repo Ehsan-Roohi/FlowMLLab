@@ -15,7 +15,7 @@
       "seed": 12345,
       "method": "adam_lbfgs",
       "outcome": "controlled_pilot_scored",
-      "run_directory": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/deep-cavity-ablation-v1/runs/full_adam_lbfgs_seed12345",
+      "run_directory": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/deep-cavity-ablation-v1/runs/full_adam_lbfgs_seed12345",
       "run_manifest_sha256": "33520e7107b5dfb93a5dd9e0cdf6da546d22f7cc9fb3c895cd943d2b87a15b7a",
       "training_manifest": {
         "path": "run_provenance/adam_lbfgs_s12345_manifest.json",
@@ -318,7 +318,7 @@
       "reference": {
         "path": "comparison_reference.npz",
         "sha256": "907ec47b752ffe0fd82b3fdc47d89392f63122105e2560084b5f00fbcc80b170",
-        "source_path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/deep-cavity-ablation-v1/evaluation_source/data/week13_d5/reynolds_common_fields.npz",
+        "source_path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/deep-cavity-ablation-v1/evaluation_source/data/week13_d5/reynolds_common_fields.npz",
         "source_sha256": "e491c85e542f0414e7527f00bd01440813588d0aa63d625f74a27ee8f997ada7",
         "source_manifest_sha256": "58b794678a848f9a6fa61f1f4c90b891a9b5b50b0d18e0b9ecd44afa86e7f2cd",
         "Re": 1000.0,
@@ -400,7 +400,7 @@
       "seed": 12345,
       "method": "soap_ssb",
       "outcome": "controlled_pilot_scored",
-      "run_directory": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/deep-cavity-ablation-v1/runs/full_soap_ssb_seed12345",
+      "run_directory": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/deep-cavity-ablation-v1/runs/full_soap_ssb_seed12345",
       "run_manifest_sha256": "073224a162cb9c7a141a20181f9522599be06be620ee48a3099fd0e2e347d312",
       "training_manifest": {
         "path": "run_provenance/soap_ssb_s12345_manifest.json",
@@ -703,7 +703,7 @@
       "reference": {
         "path": "comparison_reference.npz",
         "sha256": "907ec47b752ffe0fd82b3fdc47d89392f63122105e2560084b5f00fbcc80b170",
-        "source_path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/deep-cavity-ablation-v1/evaluation_source/data/week13_d5/reynolds_common_fields.npz",
+        "source_path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/deep-cavity-ablation-v1/evaluation_source/data/week13_d5/reynolds_common_fields.npz",
         "source_sha256": "e491c85e542f0414e7527f00bd01440813588d0aa63d625f74a27ee8f997ada7",
         "source_manifest_sha256": "58b794678a848f9a6fa61f1f4c90b891a9b5b50b0d18e0b9ecd44afa86e7f2cd",
         "Re": 1000.0,
@@ -785,7 +785,7 @@
       "seed": 23456,
       "method": "adam_lbfgs",
       "outcome": "controlled_pilot_scored",
-      "run_directory": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/deep-cavity-ablation-v1/runs/full_adam_lbfgs_seed23456",
+      "run_directory": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/deep-cavity-ablation-v1/runs/full_adam_lbfgs_seed23456",
       "run_manifest_sha256": "a392df60b88710e3000f8d2576f500079306f6512839ba5a90198baaea8140cd",
       "training_manifest": {
         "path": "run_provenance/adam_lbfgs_s23456_manifest.json",
@@ -1088,7 +1088,7 @@
       "reference": {
         "path": "comparison_reference.npz",
         "sha256": "907ec47b752ffe0fd82b3fdc47d89392f63122105e2560084b5f00fbcc80b170",
-        "source_path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/deep-cavity-ablation-v1/evaluation_source/data/week13_d5/reynolds_common_fields.npz",
+        "source_path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/deep-cavity-ablation-v1/evaluation_source/data/week13_d5/reynolds_common_fields.npz",
         "source_sha256": "e491c85e542f0414e7527f00bd01440813588d0aa63d625f74a27ee8f997ada7",
         "source_manifest_sha256": "58b794678a848f9a6fa61f1f4c90b891a9b5b50b0d18e0b9ecd44afa86e7f2cd",
         "Re": 1000.0,
@@ -1170,7 +1170,7 @@
       "seed": 23456,
       "method": "soap_ssb",
       "outcome": "controlled_pilot_scored",
-      "run_directory": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/deep-cavity-ablation-v1/runs/full_soap_ssb_seed23456",
+      "run_directory": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/deep-cavity-ablation-v1/runs/full_soap_ssb_seed23456",
       "run_manifest_sha256": "ccecc9c86792544968f239ee6bddd7eda15c4b0d957e0e2642702bdb4deafc45",
       "training_manifest": {
         "path": "run_provenance/soap_ssb_s23456_manifest.json",
@@ -1473,7 +1473,7 @@
       "reference": {
         "path": "comparison_reference.npz",
         "sha256": "907ec47b752ffe0fd82b3fdc47d89392f63122105e2560084b5f00fbcc80b170",
-        "source_path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/deep-cavity-ablation-v1/evaluation_source/data/week13_d5/reynolds_common_fields.npz",
+        "source_path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/deep-cavity-ablation-v1/evaluation_source/data/week13_d5/reynolds_common_fields.npz",
         "source_sha256": "e491c85e542f0414e7527f00bd01440813588d0aa63d625f74a27ee8f997ada7",
         "source_manifest_sha256": "58b794678a848f9a6fa61f1f4c90b891a9b5b50b0d18e0b9ecd44afa86e7f2cd",
         "Re": 1000.0,
@@ -1555,7 +1555,7 @@
       "seed": 34567,
       "method": "adam_lbfgs",
       "outcome": "controlled_pilot_scored",
-      "run_directory": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/deep-cavity-ablation-v1/runs/full_adam_lbfgs_seed34567",
+      "run_directory": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/deep-cavity-ablation-v1/runs/full_adam_lbfgs_seed34567",
       "run_manifest_sha256": "6d45ddb90831d3b208bafd7a176b97b6452008bd8d054c2857960bb456d47976",
       "training_manifest": {
         "path": "run_provenance/adam_lbfgs_s34567_manifest.json",
@@ -1858,7 +1858,7 @@
       "reference": {
         "path": "comparison_reference.npz",
         "sha256": "907ec47b752ffe0fd82b3fdc47d89392f63122105e2560084b5f00fbcc80b170",
-        "source_path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/deep-cavity-ablation-v1/evaluation_source/data/week13_d5/reynolds_common_fields.npz",
+        "source_path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/deep-cavity-ablation-v1/evaluation_source/data/week13_d5/reynolds_common_fields.npz",
         "source_sha256": "e491c85e542f0414e7527f00bd01440813588d0aa63d625f74a27ee8f997ada7",
         "source_manifest_sha256": "58b794678a848f9a6fa61f1f4c90b891a9b5b50b0d18e0b9ecd44afa86e7f2cd",
         "Re": 1000.0,
@@ -1940,7 +1940,7 @@
       "seed": 34567,
       "method": "soap_ssb",
       "outcome": "controlled_pilot_scored",
-      "run_directory": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/deep-cavity-ablation-v1/runs/full_soap_ssb_seed34567",
+      "run_directory": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/deep-cavity-ablation-v1/runs/full_soap_ssb_seed34567",
       "run_manifest_sha256": "661b3db8cbf46915744c4abc5c41d5ff788c2133e011a7f1b1c590fb3f7dc54f",
       "training_manifest": {
         "path": "run_provenance/soap_ssb_s34567_manifest.json",
@@ -2243,7 +2243,7 @@
       "reference": {
         "path": "comparison_reference.npz",
         "sha256": "907ec47b752ffe0fd82b3fdc47d89392f63122105e2560084b5f00fbcc80b170",
-        "source_path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/deep-cavity-ablation-v1/evaluation_source/data/week13_d5/reynolds_common_fields.npz",
+        "source_path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/deep-cavity-ablation-v1/evaluation_source/data/week13_d5/reynolds_common_fields.npz",
         "source_sha256": "e491c85e542f0414e7527f00bd01440813588d0aa63d625f74a27ee8f997ada7",
         "source_manifest_sha256": "58b794678a848f9a6fa61f1f4c90b891a9b5b50b0d18e0b9ecd44afa86e7f2cd",
         "Re": 1000.0,
@@ -3314,7 +3314,7 @@
   "reference": {
     "path": "comparison_reference.npz",
     "sha256": "907ec47b752ffe0fd82b3fdc47d89392f63122105e2560084b5f00fbcc80b170",
-    "source_path": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/deep-cavity-ablation-v1/evaluation_source/data/week13_d5/reynolds_common_fields.npz",
+    "source_path": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/deep-cavity-ablation-v1/evaluation_source/data/week13_d5/reynolds_common_fields.npz",
     "source_sha256": "e491c85e542f0414e7527f00bd01440813588d0aa63d625f74a27ee8f997ada7",
     "source_manifest_sha256": "58b794678a848f9a6fa61f1f4c90b891a9b5b50b0d18e0b9ecd44afa86e7f2cd",
     "Re": 1000.0,

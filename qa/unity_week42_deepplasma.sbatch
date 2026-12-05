@@ -1,7 +1,7 @@
 #!/bin/bash
 #SBATCH --job-name=flowml-w42-pinn
 #SBATCH --partition=gpu-preempt
-#SBATCH --account=pi_roohie_umass_edu
+# Slurm account: export SBATCH_ACCOUNT=<pi-account> before sbatch
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=4

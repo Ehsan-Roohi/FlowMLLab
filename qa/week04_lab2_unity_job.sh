@@ -45,7 +45,7 @@ receipt={
     'end_utc':datetime.now(timezone.utc).isoformat(),
     'scratch_working_directory':str(root),
     'workspace_expiry':'2026-12-15 14:04:59',
-    'durable_destination':r'D:\ChatGPT Backup\Projects\FlowMLLab\Teaching_Current\repo',
+    'durable_destination':r'<repo>',
     'shared_environment_mutated':False,
     'input_archive_sha256':hashlib.sha256((work/'unity_inputs.tar.gz').read_bytes()).hexdigest(),
     'job_script_sha256':hashlib.sha256((root/'qa/week04_lab2_unity_job.sh').read_bytes()).hexdigest(),

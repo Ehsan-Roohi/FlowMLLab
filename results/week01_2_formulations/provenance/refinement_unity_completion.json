@@ -1,10 +1,10 @@
 {
   "job_id": "1885139",
   "submitted_utc": "2026-11-17T00:12:38.763338+00:00",
-  "workspace": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115",
+  "workspace": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115",
   "workspace_expiry": "2026-12-15T14:04:59",
-  "live_io": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/week01-2-refinement-v1",
-  "durable_archive": "D:/ChatGPT Backup/Projects/FlowMLLab/Teaching_Current/repo/results/week01_2_formulations",
+  "live_io": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/week01-2-refinement-v1",
+  "durable_archive": "<repo>/results/week01_2_formulations",
   "source_archive_sha256": "4873fed859154d0cc5b5d0985ebad5bb2aab67b11907074c01d3703b1ea7628b",
   "cases": [
     "piso-re400-n64",
@@ -16,10 +16,10 @@
     "sbatch",
     "--parsable",
     "--job-name=FlowML-W12-refine",
-    "--chdir=/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/week01-2-refinement-v1",
-    "--output=/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/week01-2-refinement-v1/logs/case-%A_%a.log",
-    "--export=ALL,TASK_ROOT=/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/week01-2-refinement-v1,PYTHON_BIN=/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/release-venv/bin/python,SOURCE_COMMIT=b4e9adf79f432101997626b54c8cada2315dd0a0",
-    "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/week01-2-refinement-v1/source/qa/week01_2_refinement_unity.sbatch"
+    "--chdir=/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/week01-2-refinement-v1",
+    "--output=/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/week01-2-refinement-v1/logs/case-%A_%a.log",
+    "--export=ALL,TASK_ROOT=/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/week01-2-refinement-v1,PYTHON_BIN=/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/release-venv/bin/python,SOURCE_COMMIT=b4e9adf79f432101997626b54c8cada2315dd0a0",
+    "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/week01-2-refinement-v1/source/qa/week01_2_refinement_unity.sbatch"
   ],
   "capacity_check": "65T shared filesystem free at preflight; personal quota command unavailable; projected new output below 20 MB",
   "checkpoint_writes": false,
@@ -83,7 +83,7 @@
   "source_archive_present_sha256": "4873fed859154d0cc5b5d0985ebad5bb2aab67b11907074c01d3703b1ea7628b",
   "external_byte_verification": {
     "matched_files": 8,
-    "exact_source_archive_retained": "D:\\ChatGPT Backup\\Projects\\FlowMLLab\\Teaching_Current\\Week01_2_Refinement_Current\\source.tar.gz",
+    "exact_source_archive_retained": "<local>\\FlowMLLab\\Teaching_Current\\Week01_2_Refinement_Current\\source.tar.gz",
     "result": "All closed remote result bytes match the D: archive."
   }
 }

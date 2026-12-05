@@ -3,7 +3,7 @@
   "utc": "2026-11-21T02:42:35.225709+00:00",
   "elapsed_run_all_seconds": 437.61189070000546,
   "host": "ECS-200417",
-  "kernel": "D:\\ChatGPT Backup\\Projects\\FlowMLLab\\Teaching_Current\\repo\\tmp\\week01_4_runtime\\Scripts\\python.exe",
+  "kernel": "<repo>\\tmp\\week01_4_runtime\\Scripts\\python.exe",
   "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
   "cpu_only": true,
   "failure": null,

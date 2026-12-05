@@ -1,6 +1,6 @@
 {
   "acceptance": "Frozen multivariate physical-time window gates mark candidates only. Tighter coupling, timestep and spatial convergence remain separate.",
-  "campaign_directory": "/scratch3/workspace/roohie_umass_edu-teaching-teno-cavity-20261121/cavity-settling-v1",
+  "campaign_directory": "/scratch3/workspace/<unity-user>-teaching-teno-cavity-20261121/cavity-settling-v1",
   "cases": [
     {
       "cells": 128,
@@ -14,8 +14,8 @@
       "purpose": "continue",
       "reynolds": 100,
       "seed_mode": "existing_native_t10",
-      "seed_path": "/scratch3/workspace/roohie_umass_edu-teaching-teno-cavity-20261121/cavity-startup-v1/refinement/runs/fine128/re100.npz",
-      "seed_receipt": "/scratch3/workspace/roohie_umass_edu-teaching-teno-cavity-20261121/cavity-startup-v1/refinement/runs/fine128/re100.json",
+      "seed_path": "/scratch3/workspace/<unity-user>-teaching-teno-cavity-20261121/cavity-startup-v1/refinement/runs/fine128/re100.npz",
+      "seed_receipt": "/scratch3/workspace/<unity-user>-teaching-teno-cavity-20261121/cavity-startup-v1/refinement/runs/fine128/re100.json",
       "seed_receipt_sha256": "0a3283f2b54614062c689793056a2f2f5c624a631c7f2a9d942d1cb86d9afc18",
       "seed_sha256": "343a75fb1f77f96b45ccc500822a1593a69f75643ce55f41ce520fa796c7bb6c"
     },
@@ -31,8 +31,8 @@
       "purpose": "continue",
       "reynolds": 400,
       "seed_mode": "existing_native_t10",
-      "seed_path": "/scratch3/workspace/roohie_umass_edu-teaching-teno-cavity-20261121/cavity-startup-v1/refinement/runs/fine128/re400.npz",
-      "seed_receipt": "/scratch3/workspace/roohie_umass_edu-teaching-teno-cavity-20261121/cavity-startup-v1/refinement/runs/fine128/re400.json",
+      "seed_path": "/scratch3/workspace/<unity-user>-teaching-teno-cavity-20261121/cavity-startup-v1/refinement/runs/fine128/re400.npz",
+      "seed_receipt": "/scratch3/workspace/<unity-user>-teaching-teno-cavity-20261121/cavity-startup-v1/refinement/runs/fine128/re400.json",
       "seed_receipt_sha256": "522628764d69b15c5ac358a8b474d77b45a37115b785a4f1cef3a749f127a49b",
       "seed_sha256": "9844d1436f14ad3bb75e2dfe9731d1ebd09fdd346b5e5cb6884cf95ee50d9198"
     },
@@ -48,8 +48,8 @@
       "purpose": "continue",
       "reynolds": 1000,
       "seed_mode": "existing_native_t10",
-      "seed_path": "/scratch3/workspace/roohie_umass_edu-teaching-teno-cavity-20261121/cavity-startup-v1/refinement/runs/fine128/re1000.npz",
-      "seed_receipt": "/scratch3/workspace/roohie_umass_edu-teaching-teno-cavity-20261121/cavity-startup-v1/refinement/runs/fine128/re1000.json",
+      "seed_path": "/scratch3/workspace/<unity-user>-teaching-teno-cavity-20261121/cavity-startup-v1/refinement/runs/fine128/re1000.npz",
+      "seed_receipt": "/scratch3/workspace/<unity-user>-teaching-teno-cavity-20261121/cavity-startup-v1/refinement/runs/fine128/re1000.json",
       "seed_receipt_sha256": "0dff095494b7c405d4dec2a401b8b363a21cf9c9ca32de422a548193cfc41592",
       "seed_sha256": "526f23e0546531334ae4c39a3c0720ff18659d34f63f9909326287c6be6f2978"
     },
@@ -65,8 +65,8 @@
       "purpose": "continue",
       "reynolds": 3200,
       "seed_mode": "existing_native_t10",
-      "seed_path": "/scratch3/workspace/roohie_umass_edu-teaching-teno-cavity-20261121/cavity-startup-v1/refinement/runs/fine128/re3200.npz",
-      "seed_receipt": "/scratch3/workspace/roohie_umass_edu-teaching-teno-cavity-20261121/cavity-startup-v1/refinement/runs/fine128/re3200.json",
+      "seed_path": "/scratch3/workspace/<unity-user>-teaching-teno-cavity-20261121/cavity-startup-v1/refinement/runs/fine128/re3200.npz",
+      "seed_receipt": "/scratch3/workspace/<unity-user>-teaching-teno-cavity-20261121/cavity-startup-v1/refinement/runs/fine128/re3200.json",
       "seed_receipt_sha256": "53aa96f1f48eee41529a5c837be3d09a0fbc7519675958f256c559d5ab3d7327",
       "seed_sha256": "31ec6b1b023976d1cf7b214fed884879ed62444cabb3c86e308168a173a345a5"
     },
@@ -82,8 +82,8 @@
       "purpose": "continue",
       "reynolds": 5000,
       "seed_mode": "existing_native_t10",
-      "seed_path": "/scratch3/workspace/roohie_umass_edu-teaching-teno-cavity-20261121/cavity-startup-v1/refinement/runs/fine128/re5000.npz",
-      "seed_receipt": "/scratch3/workspace/roohie_umass_edu-teaching-teno-cavity-20261121/cavity-startup-v1/refinement/runs/fine128/re5000.json",
+      "seed_path": "/scratch3/workspace/<unity-user>-teaching-teno-cavity-20261121/cavity-startup-v1/refinement/runs/fine128/re5000.npz",
+      "seed_receipt": "/scratch3/workspace/<unity-user>-teaching-teno-cavity-20261121/cavity-startup-v1/refinement/runs/fine128/re5000.json",
       "seed_receipt_sha256": "3458ea1b401e1bb4fb3e78c4097f99d0fa15c05950d5331cde67a8300988de29",
       "seed_sha256": "bce2198dba97444948120c64bb6c62e6a1f40604fec4f2e395b30b3edd566a34"
     },
@@ -99,8 +99,8 @@
       "purpose": "continue",
       "reynolds": 7500,
       "seed_mode": "existing_native_t10",
-      "seed_path": "/scratch3/workspace/roohie_umass_edu-teaching-teno-cavity-20261121/cavity-startup-v1/refinement/runs/fine128/re7500.npz",
-      "seed_receipt": "/scratch3/workspace/roohie_umass_edu-teaching-teno-cavity-20261121/cavity-startup-v1/refinement/runs/fine128/re7500.json",
+      "seed_path": "/scratch3/workspace/<unity-user>-teaching-teno-cavity-20261121/cavity-startup-v1/refinement/runs/fine128/re7500.npz",
+      "seed_receipt": "/scratch3/workspace/<unity-user>-teaching-teno-cavity-20261121/cavity-startup-v1/refinement/runs/fine128/re7500.json",
       "seed_receipt_sha256": "a7e85f4343d3f64f1ebb47776497e484180175fe6c3d6a0fc459c364049790b0",
       "seed_sha256": "bf24282794806bac2a7f76838af5cf2556130fe2e3eb9ef85dbbccd03ae03cd1"
     },
@@ -116,8 +116,8 @@
       "purpose": "continue",
       "reynolds": 10000,
       "seed_mode": "existing_native_t10",
-      "seed_path": "/scratch3/workspace/roohie_umass_edu-teaching-teno-cavity-20261121/cavity-startup-v1/refinement/runs/fine128/re10000.npz",
-      "seed_receipt": "/scratch3/workspace/roohie_umass_edu-teaching-teno-cavity-20261121/cavity-startup-v1/refinement/runs/fine128/re10000.json",
+      "seed_path": "/scratch3/workspace/<unity-user>-teaching-teno-cavity-20261121/cavity-startup-v1/refinement/runs/fine128/re10000.npz",
+      "seed_receipt": "/scratch3/workspace/<unity-user>-teaching-teno-cavity-20261121/cavity-startup-v1/refinement/runs/fine128/re10000.json",
       "seed_receipt_sha256": "373e7a29e692e55cb65d338fa90902434610c7f3fd30e5b597b4c28178e0ee62",
       "seed_sha256": "698943ca62d09a88077f7a602b7174f57a6ae9f07211c474bc02765afde4392b"
     },
@@ -317,7 +317,7 @@
       "seed_mode": "fresh_rest_start"
     }
   ],
-  "durable_destination": "D:\\ChatGPT Backup\\Projects\\FlowMLLab\\Teaching_Current\\cavity_settling_verified",
+  "durable_destination": "<local>\\FlowMLLab\\Teaching_Current\\cavity_settling_verified",
   "numerics": "Unmodified2D impulsive unit-lid MAC/PIMPLE, central convection. No damping or steady solve substitution.",
   "personal_quota": "unavailable; shared capacity is not user quota",
   "schema": "flowmllab.cavity.settling.campaign.v1",
@@ -402,7 +402,7 @@
     "tests/test_cavity_startup_continuation.py": "0081e0b56e933df61967cbcd157372ea985980430962d964323f2435575b40f7"
   },
   "storage": "Shared allocated Workspace; current+previous complete restart; bounded closed native snapshots; no scientific deletion.",
-  "workspace": "/scratch3/workspace/roohie_umass_edu-teaching-teno-cavity-20261121",
+  "workspace": "/scratch3/workspace/<unity-user>-teaching-teno-cavity-20261121",
   "workspace_expiry": "2026-12-05T18:47:09",
   "workspace_id": "teaching-teno-cavity-20261121"
 }

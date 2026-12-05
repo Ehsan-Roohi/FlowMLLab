@@ -1,6 +1,6 @@
 {
   "array_job": "2080224",
-  "workspace": "/scratch3/workspace/roohie_umass_edu-teaching-teno-cavity-20261121/cavity-startup-v1",
+  "workspace": "/scratch3/workspace/<unity-user>-teaching-teno-cavity-20261121/cavity-startup-v1",
   "exit_states": {
     "2080224_0": [
       "COMPLETED",

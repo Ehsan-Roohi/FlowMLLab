@@ -64,7 +64,7 @@ def collect(project, output, deeponet_nout=98, exact_nout=98):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--project',type=Path,default=Path('/project/pi_roohie_umass_edu/Ab-initio-shock/ABINITIO_SHOCK_TESTS_v2'))
+    parser.add_argument('--project',type=Path,default=Path('/project/<pi-account>/Ab-initio-shock/ABINITIO_SHOCK_TESTS_v2'))
     parser.add_argument('--output',type=Path,default=Path('DEEPO_NET_CYLINDER_CONTOURS_'+uuid.uuid4().hex[:8]+'.zip'))
     parser.add_argument('--deeponet-nout',type=int,default=98)
     parser.add_argument('--exact-nout',type=int,default=98)

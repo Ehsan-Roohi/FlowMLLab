@@ -464,7 +464,7 @@
       "execution": {
         "method": "fresh Jupyter kernel",
         "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
-        "executable": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/pinn-venv/bin/python",
+        "executable": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/pinn-venv/bin/python",
         "seconds": 4.897934508044273,
         "code_cells": 16,
         "image_outputs": 3,
@@ -1006,7 +1006,7 @@
       "execution": {
         "path": "notebooks/week07/W7_Lab2_Modal_Forecasting.ipynb",
         "source_sha256": "1274a30583317079ac7f4ab4d9359e5ccc4cc9217be82bc078f8bafd76d2569a",
-        "python": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/pinn-venv/bin/python",
+        "python": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/pinn-venv/bin/python",
         "mode": "default CPU Run All",
         "started_utc": "2026-11-21T03:35:20Z",
         "status": "passed",
@@ -1058,7 +1058,7 @@
       "execution": {
         "path": "notebooks/week07_3/W7_3_Masked_Pretraining_Label_Efficiency.ipynb",
         "source_sha256": "f9fb1705b5d6a46445628127868598ddd1d2659db16adda2c15dffd7a672abf8",
-        "python": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/pinn-venv/bin/python",
+        "python": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/pinn-venv/bin/python",
         "mode": "default CPU Run All",
         "started_utc": "2026-11-21T03:07:57Z",
         "status": "passed",
@@ -1080,7 +1080,7 @@
       "execution": {
         "path": "notebooks/week07_4/W7_4_Diverse_Wake_Pretraining.ipynb",
         "source_sha256": "519457fd2c725665410bc1d08360eddea6d2e5fd9e9a826d6bcb8a35916ad161",
-        "python": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/pinn-venv/bin/python",
+        "python": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/pinn-venv/bin/python",
         "mode": "default CPU Run All",
         "started_utc": "2026-11-21T03:23:43Z",
         "status": "passed",
@@ -1112,7 +1112,7 @@
       "execution": {
         "path": "notebooks/week08/W8_Lab2_Gas_Dynamics_SciML_Evidence_Student.ipynb",
         "source_sha256": "28d014bed531df2b8740e66bc2f2c6f59354aee58bad04c8dbfabb55c4cc25cf",
-        "python": "D:\\ChatGPT Backup\\Projects\\FlowMLLab\\Teaching_Current\\repo\\tmp\\week01_4_runtime\\Scripts\\python.exe",
+        "python": "<repo>\\tmp\\week01_4_runtime\\Scripts\\python.exe",
         "mode": "default CPU Run All",
         "started_utc": "2026-11-21T02:24:33Z",
         "status": "passed",
@@ -1154,7 +1154,7 @@
       "execution": {
         "path": "notebooks/week09/W9_Lab3_Nozzle_Data_Alignment_Audit.ipynb",
         "source_sha256": "b67e2da2ee5f4cc41107bac25f7a27597f295f62f4f1d3c4b2eed97f162289ad",
-        "python": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/pinn-venv/bin/python",
+        "python": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/pinn-venv/bin/python",
         "mode": "default CPU Run All",
         "started_utc": "2026-11-21T03:35:22Z",
         "status": "passed",
@@ -1186,7 +1186,7 @@
       "execution": {
         "path": "notebooks/week10_1/W10_1_Collision_Map_Surrogate_Audit.ipynb",
         "source_sha256": "7abf4ecd7274bbca61f278b152bdf2ef737dd57ffd058139b255be5fabc64188",
-        "python": "D:\\ChatGPT Backup\\Projects\\FlowMLLab\\Teaching_Current\\repo\\tmp\\week01_4_runtime\\Scripts\\python.exe",
+        "python": "<repo>\\tmp\\week01_4_runtime\\Scripts\\python.exe",
         "mode": "default CPU Run All",
         "started_utc": "2026-11-21T02:27:05Z",
         "status": "passed",
@@ -1288,7 +1288,7 @@
       "execution": {
         "path": "notebooks/week14/W14_pyCALC_RANS_PINN_NN.ipynb",
         "source_sha256": "4379405ab11ed394d1164427a5e8d10587bd3ef955a5e3158550e585c9590224",
-        "python": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/pinn-venv/bin/python",
+        "python": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/pinn-venv/bin/python",
         "mode": "default CPU Run All",
         "started_utc": "2026-11-21T03:08:28Z",
         "status": "passed",
@@ -1310,7 +1310,7 @@
       "execution": {
         "method": "fresh Jupyter kernel",
         "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
-        "executable": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/pinn-venv/bin/python",
+        "executable": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/pinn-venv/bin/python",
         "seconds": 8.632245608139783,
         "code_cells": 20,
         "image_outputs": 14,
@@ -1329,7 +1329,7 @@
       "execution": {
         "method": "fresh Jupyter kernel",
         "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
-        "executable": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/pinn-venv/bin/python",
+        "executable": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/pinn-venv/bin/python",
         "seconds": 11.945593563999864,
         "code_cells": 13,
         "image_outputs": 12,
@@ -1348,7 +1348,7 @@
       "execution": {
         "method": "fresh Jupyter kernel",
         "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
-        "executable": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/pinn-venv/bin/python",
+        "executable": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/pinn-venv/bin/python",
         "seconds": 1.2304477139841765,
         "code_cells": 8,
         "image_outputs": 4,
@@ -1367,7 +1367,7 @@
       "execution": {
         "method": "fresh Jupyter kernel",
         "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
-        "executable": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/pinn-venv/bin/python",
+        "executable": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/pinn-venv/bin/python",
         "seconds": 6.658458118094131,
         "code_cells": 5,
         "image_outputs": 4,
@@ -1386,7 +1386,7 @@
       "execution": {
         "method": "fresh Jupyter kernel",
         "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
-        "executable": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/pinn-venv/bin/python",
+        "executable": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/pinn-venv/bin/python",
         "seconds": 5.601437879027799,
         "code_cells": 4,
         "image_outputs": 7,
@@ -1405,7 +1405,7 @@
       "execution": {
         "method": "fresh Jupyter kernel",
         "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
-        "executable": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/pinn-venv/bin/python",
+        "executable": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/pinn-venv/bin/python",
         "seconds": 7.944128320086747,
         "code_cells": 19,
         "image_outputs": 11,
@@ -1424,7 +1424,7 @@
       "execution": {
         "method": "fresh Jupyter kernel",
         "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
-        "executable": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/pinn-venv/bin/python",
+        "executable": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/pinn-venv/bin/python",
         "seconds": 9.35709703201428,
         "code_cells": 15,
         "image_outputs": 4,
@@ -1443,7 +1443,7 @@
       "execution": {
         "method": "fresh Jupyter kernel",
         "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
-        "executable": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/pinn-venv/bin/python",
+        "executable": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/pinn-venv/bin/python",
         "seconds": 22.312575404008385,
         "code_cells": 14,
         "image_outputs": 2,
@@ -1462,7 +1462,7 @@
       "execution": {
         "method": "fresh Jupyter kernel",
         "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
-        "executable": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/pinn-venv/bin/python",
+        "executable": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/pinn-venv/bin/python",
         "seconds": 10.169465807033703,
         "code_cells": 14,
         "image_outputs": 5,
@@ -1481,7 +1481,7 @@
       "execution": {
         "method": "fresh Jupyter kernel",
         "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
-        "executable": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/pinn-venv/bin/python",
+        "executable": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/pinn-venv/bin/python",
         "seconds": 14.74490143591538,
         "code_cells": 15,
         "image_outputs": 8,
@@ -1500,7 +1500,7 @@
       "execution": {
         "method": "fresh Jupyter kernel",
         "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
-        "executable": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/pinn-venv/bin/python",
+        "executable": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/pinn-venv/bin/python",
         "seconds": 12.377381570171565,
         "code_cells": 14,
         "image_outputs": 8,
@@ -1519,7 +1519,7 @@
       "execution": {
         "method": "fresh Jupyter kernel",
         "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
-        "executable": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/pinn-venv/bin/python",
+        "executable": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/pinn-venv/bin/python",
         "seconds": 11.828770313877612,
         "code_cells": 14,
         "image_outputs": 7,
@@ -1552,7 +1552,7 @@
       "execution": {
         "method": "fresh Jupyter kernel",
         "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
-        "executable": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/pinn-venv/bin/python",
+        "executable": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/pinn-venv/bin/python",
         "seconds": 4.918014127295464,
         "code_cells": 16,
         "image_outputs": 3,
@@ -1565,7 +1565,7 @@
       "execution": {
         "method": "fresh Jupyter kernel",
         "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
-        "executable": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/pinn-venv/bin/python",
+        "executable": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/pinn-venv/bin/python",
         "seconds": 8.581673632375896,
         "code_cells": 15,
         "image_outputs": 4,
@@ -1578,7 +1578,7 @@
       "execution": {
         "method": "fresh Jupyter kernel",
         "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
-        "executable": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/pinn-venv/bin/python",
+        "executable": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/pinn-venv/bin/python",
         "seconds": 9.597340390086174,
         "code_cells": 14,
         "image_outputs": 2,
@@ -1591,7 +1591,7 @@
       "execution": {
         "method": "fresh Jupyter kernel",
         "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
-        "executable": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/pinn-venv/bin/python",
+        "executable": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/pinn-venv/bin/python",
         "seconds": 9.944418914150447,
         "code_cells": 14,
         "image_outputs": 5,
@@ -1604,7 +1604,7 @@
       "execution": {
         "method": "fresh Jupyter kernel",
         "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
-        "executable": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/pinn-venv/bin/python",
+        "executable": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/pinn-venv/bin/python",
         "seconds": 14.371098540723324,
         "code_cells": 15,
         "image_outputs": 8,
@@ -1617,7 +1617,7 @@
       "execution": {
         "method": "fresh Jupyter kernel",
         "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
-        "executable": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/pinn-venv/bin/python",
+        "executable": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/pinn-venv/bin/python",
         "seconds": 14.798868536017835,
         "code_cells": 14,
         "image_outputs": 8,
@@ -1630,7 +1630,7 @@
       "execution": {
         "method": "fresh Jupyter kernel",
         "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
-        "executable": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/pinn-venv/bin/python",
+        "executable": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/pinn-venv/bin/python",
         "seconds": 13.193293377291411,
         "code_cells": 14,
         "image_outputs": 7,

@@ -10,25 +10,25 @@
   ],
   "removed": [
     {
-      "path": "D:\\ChatGPT Backup\\Projects\\FlowMLLab\\Teaching_Current\\repo\\tmp\\course_refresh\\overlay_check",
+      "path": "<repo>\\tmp\\course_refresh\\overlay_check",
       "bytes": 3802433,
       "files": 7,
       "removed": true
     },
     {
-      "path": "D:\\ChatGPT Backup\\Projects\\FlowMLLab\\Teaching_Current\\repo\\tmp\\course_refresh\\assembly_check",
+      "path": "<repo>\\tmp\\course_refresh\\assembly_check",
       "bytes": 6871698,
       "files": 20,
       "removed": true
     },
     {
-      "path": "D:\\ChatGPT Backup\\Projects\\FlowMLLab\\Teaching_Current\\repo\\tmp\\course_refresh\\week14_builder_check",
+      "path": "<repo>\\tmp\\course_refresh\\week14_builder_check",
       "bytes": 26422,
       "files": 1,
       "removed": true
     },
     {
-      "path": "D:\\ChatGPT Backup\\Projects\\FlowMLLab\\Teaching_Current\\course_refresh_test_tmp",
+      "path": "<local>\\FlowMLLab\\Teaching_Current\\course_refresh_test_tmp",
       "bytes": 565,
       "files": 2,
       "removed": true

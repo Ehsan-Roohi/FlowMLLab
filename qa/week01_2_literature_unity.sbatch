@@ -1,5 +1,5 @@
 #!/bin/bash
-#SBATCH --account=pi_roohie_umass_edu
+# Slurm account: export SBATCH_ACCOUNT=<pi-account> before sbatch
 #SBATCH --partition=cpu,cpu-preempt
 #SBATCH --qos=short
 #SBATCH --nodes=1

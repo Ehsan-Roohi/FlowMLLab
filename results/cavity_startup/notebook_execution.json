@@ -10,7 +10,7 @@
   "video_players": 3,
   "error_outputs": 0,
   "runtime_seconds": 56.55934539998998,
-  "kernel_python": "D:\\ChatGPT Backup\\Projects\\FlowMLLab\\Teaching_Current\\repo\\tmp\\week01_4_runtime\\Scripts\\python.exe",
+  "kernel_python": "<repo>\\tmp\\week01_4_runtime\\Scripts\\python.exe",
   "fresh_default": {
     "Re": 100,
     "cells": 16,

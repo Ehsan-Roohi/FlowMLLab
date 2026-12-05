@@ -2,7 +2,7 @@
 
 The current teaching update adds reading guides to 21 notebooks and integrates
 corresponding typeset sections into 17 lecture PDFs. Twenty-seven diagnostic code
-cells were adapted from Aryan Mohta's student submission, then checked in the
+cells were adapted from a student submission, then checked in the
 current course environment. Submitted execution outputs were not copied as
 author-verified results. Source-cell attribution is recorded in
 [the provenance ledger](../qa/student_feedback_cell_sources.json).

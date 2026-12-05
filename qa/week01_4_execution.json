@@ -2,7 +2,7 @@
   "notebook": "notebooks\\week01_4\\W1_4_Spectral_DG_CPU.ipynb",
   "executed_on": "2026-11-20",
   "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
-  "kernel_executable": "D:\\ChatGPT Backup\\Projects\\FlowMLLab\\Teaching_Current\\repo\\tmp\\week01_4_runtime\\Scripts\\python.exe",
+  "kernel_executable": "<repo>\\tmp\\week01_4_runtime\\Scripts\\python.exe",
   "elapsed_run_all_seconds": 127.40515010000126,
   "code_cells": 18,
   "markdown_cells": 19,

@@ -17,7 +17,7 @@ import tempfile
 import time
 
 SPARTA_COMMIT = "95b9abaa8bd548991cc3c3f1c58b34722f7ade74"
-DEFAULT_BASE = "/scratch4/workspace/roohie_umass_edu-mfc-a40-cv/flowmllab-sparta-step"
+DEFAULT_BASE = f"/scratch4/workspace/{os.environ.get('USER', '<unity-user>')}-mfc-a40-cv/flowmllab-sparta-step"
 KB = 1.380649e-23  # SI constant used by this pinned SPARTA revision
 MASS = 4.65e-26
 DIAM = 4.17e-10
@@ -403,7 +403,7 @@ def main():
     s.add_argument("--root", default=str(Path(__file__).resolve().parent))
     s.add_argument("--base", default=DEFAULT_BASE)
     s.add_argument("--ref", required=True)
-    s.add_argument("--account", default="pi_roohie_umass_edu")
+    s.add_argument("--account", default=os.environ.get("SBATCH_ACCOUNT", ""))
     s.add_argument("--module", default="openmpi/5.0.3")
     s.add_argument("--ranks", type=int, default=16)
     st = sub.add_parser("status")
