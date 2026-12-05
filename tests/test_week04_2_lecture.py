@@ -9,7 +9,7 @@ class PINNCavityLectureTests(unittest.TestCase):
         self.assertLess(result['kovasznay_max_residual'], 1e-12)
         self.assertLess(result['lifting_max_wall_error'], 1e-12)
         self.assertEqual(result['cfd_archive_sha256'],
-                         '09b96b744ee4d18126d8dcc92feb60e128774a1b4d41bb3d8c90a63ccfbabc36')
+                         '53b29a394602db6c4c974f9141f58c1dcdc2d0962a55d5460b72d563a0210213')
 
     def test_source_directives_and_evidence_boundaries(self):
         source = (ROOT/'lectures/source/week04_2_pinn_cavity.md').read_text(encoding='utf-8')

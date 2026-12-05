@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 # Direct script/CLI execution must find repository-local QA helpers without PYTHONPATH.
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
-EXPECTED_DATA_SHA256 = "09b96b744ee4d18126d8dcc92feb60e128774a1b4d41bb3d8c90a63ccfbabc36"
+EXPECTED_DATA_SHA256 = "53b29a394602db6c4c974f9141f58c1dcdc2d0962a55d5460b72d563a0210213"
 
 
 REQUIRED = [

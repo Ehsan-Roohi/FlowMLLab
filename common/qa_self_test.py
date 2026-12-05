@@ -17,7 +17,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 DATA = HERE / "cavity_data.npz"
-EXPECTED_SHA = "09b96b744ee4d18126d8dcc92feb60e128774a1b4d41bb3d8c90a63ccfbabc36"
+EXPECTED_SHA = "53b29a394602db6c4c974f9141f58c1dcdc2d0962a55d5460b72d563a0210213"
 
 sys.path.insert(0, str(HERE))
 import w4utils
@@ -62,7 +62,7 @@ def main() -> None:
     print("w4utils", w4utils.W4_UTILS_VERSION)
     print("w5_common", w5_common.W5_COMMON_VERSION)
     print("mini_dsmc", mini_dsmc.MINI_DSMC_VERSION)
-    assert w4utils.W4_UTILS_VERSION == "6.3"
+    assert w4utils.W4_UTILS_VERSION == "7.0"
     assert w5_common.W5_COMMON_VERSION == "1.2"
     assert mini_dsmc.MINI_DSMC_VERSION == "1.2"
 

@@ -1,4 +1,4 @@
-"""Week 4 cavity-project utilities (v6.3).
+"""Week 4 cavity-project utilities (v7.0).
 
 Each student generates the full Reynolds-number family. The primary
 streamfunction-vorticity solver produces velocity, streamfunction, and
@@ -17,7 +17,7 @@ from pathlib import Path
 
 import numpy as np
 
-W4_UTILS_VERSION = "6.3"
+W4_UTILS_VERSION = "7.0"
 from scipy.fft import dstn, idstn
 from scipy.sparse import coo_matrix
 from scipy.sparse.linalg import lsqr
