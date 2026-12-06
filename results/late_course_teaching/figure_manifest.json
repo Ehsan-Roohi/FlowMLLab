@@ -1,7 +1,7 @@
 {
   "15": {
     "notebook": "notebooks/week15/W15_Complete_Geometry_Generalization.ipynb",
-    "notebook_sha256": "eb6b42e579a976008b866b06b1930e46a5a35dba57ae92c133a86c4998e0ee7a",
+    "notebook_sha256": "931965ad7c7ac0f7e55d3d4e67051999505217a3a44cf67421653e7b329cf120",
     "figures": [
       {
         "path": "results/late_course_teaching/week15_geometry_01.png",
@@ -49,7 +49,7 @@
   },
   "bridge": {
     "notebook": "notebooks/optional_geometry_time_bridge/Geometry_Time_Operator_Bridge.ipynb",
-    "notebook_sha256": "949ba2449e5aa4840f8a705d1c49c75db0563392524c76291a143e9b811c6ae6",
+    "notebook_sha256": "bfbd72c1e5c250b4761121c7b4b98d03e06d06adc94cd1e3eb46757cdd7a1711",
     "figures": [
       {
         "path": "results/late_course_teaching/weekbridge_feedback_phase_01.png",
@@ -69,7 +69,7 @@
   },
   "17": {
     "notebook": "notebooks/week17/W17_CFD_Transformer.ipynb",
-    "notebook_sha256": "98e5890015a83bd3af87652c6018d17d9e07e273976be1dbbc967514bd2a5393",
+    "notebook_sha256": "c172e4c6354a438c26aa43f708088cb7d57f620b2588cfa98b165ddc2a1c7d02",
     "figures": [
       {
         "path": "results/late_course_teaching/week17_sensors_01.png",
@@ -82,7 +82,7 @@
   },
   "18": {
     "notebook": "notebooks/week18/W18_CFD_Transformer.ipynb",
-    "notebook_sha256": "090056d7a4fdb5882b6876038a6badd0240acebf0dae5d86f66bd7c79e7db573",
+    "notebook_sha256": "a20956fb7dc1b85c52cd622ff39d4941b231ed6b71eb09e739a75e336861c296",
     "figures": [
       {
         "path": "results/late_course_teaching/week18_causal_response_01.png",
@@ -95,7 +95,7 @@
   },
   "19": {
     "notebook": "notebooks/week19/W19_CFD_Transformer.ipynb",
-    "notebook_sha256": "1ee0bededcfd403b3b5fe80433d1451b41e613b76cd9b141b337320d2bca0079",
+    "notebook_sha256": "2aaf8be94d1afc9eeea260455a62709270d5436b71e9a6353647f734ca5208de",
     "figures": [
       {
         "path": "results/late_course_teaching/week19_reconstruction_01.png",
@@ -129,7 +129,7 @@
   },
   "16": {
     "notebook": "notebooks/week16/W16_Supersonic_Shape_Optimization.ipynb",
-    "notebook_sha256": "f18a04fd5c3d9347255768a28b30e556aabc2a82669b235ae1392abbb198a497",
+    "notebook_sha256": "b2bf067e20f4e1bdd6b2d66618df02ba00f88c63c1f380a3b6bc7f96d8bee405",
     "figures": [
       {
         "path": "results/late_course_teaching/week16_validation_models_01.png",
@@ -142,7 +142,7 @@
   },
   "20": {
     "notebook": "notebooks/week20/W20_CFD_Transformer.ipynb",
-    "notebook_sha256": "41a2f4ea026661c1eb383e6f5a3330ee0b4665b815845a3f972b7f210982a168",
+    "notebook_sha256": "360533a8fe763170eb43aff7a4d2cc65194693a8594e37339b99be2dc51de026",
     "figures": [
       {
         "path": "results/late_course_teaching/week20_classroom_fit_01.png",
@@ -197,7 +197,7 @@
   },
   "21": {
     "notebook": "notebooks/week21/W21_CFD_Transformer.ipynb",
-    "notebook_sha256": "06a5daea963fcd7c2b0137d5ab33ce0681277b6e683a323fbd5a95c38f3bd0d3",
+    "notebook_sha256": "a7999c6686cbf1ed7224e2f72c757840b0e228e03be6c46f9ecbd07f42f2a0d7",
     "figures": [
       {
         "path": "results/late_course_teaching/week21_full_rollout_error_01.png",
@@ -259,7 +259,7 @@
   },
   "22": {
     "notebook": "notebooks/week22/W22_CFD_Transformer.ipynb",
-    "notebook_sha256": "f0063ab4d84113cf45fefc22776c8e9cbd04651d45f3ff35ac1459421a7ae2f0",
+    "notebook_sha256": "2efee16326feb62690cb42dacc5c9a6ca6d753192d4eab1c3856fbb8790c92cb",
     "figures": [
       {
         "path": "results/late_course_teaching/week22_transfer_label_curves_01.png",

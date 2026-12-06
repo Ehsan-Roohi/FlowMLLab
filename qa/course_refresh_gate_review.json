@@ -653,62 +653,62 @@
     "independent_exact_source_check": [
       {
         "path": "notebooks/week17/W17_CFD_Transformer.ipynb",
-        "sha256": "98e5890015a83bd3af87652c6018d17d9e07e273976be1dbbc967514bd2a5393",
+        "sha256": "c172e4c6354a438c26aa43f708088cb7d57f620b2588cfa98b165ddc2a1c7d02",
         "all_cell_sources_equal_canonical_UTF8": true
       },
       {
         "path": "instructor/week17/W17_Solutions.ipynb",
-        "sha256": "9d7d21f97d2294b11b471650fa97f8ae5576f7bc5ca33ac1e0c32b9eaa98be31",
+        "sha256": "16f3dd46170dd1c581a7641a1ee9c70e2a424dbedfe078f4992d0d701d1cfd99",
         "all_cell_sources_equal_canonical_UTF8": true
       },
       {
         "path": "notebooks/week18/W18_CFD_Transformer.ipynb",
-        "sha256": "090056d7a4fdb5882b6876038a6badd0240acebf0dae5d86f66bd7c79e7db573",
+        "sha256": "a20956fb7dc1b85c52cd622ff39d4941b231ed6b71eb09e739a75e336861c296",
         "all_cell_sources_equal_canonical_UTF8": true
       },
       {
         "path": "instructor/week18/W18_Solutions.ipynb",
-        "sha256": "d90bffafdb1e8ebb7b0b742b6a3047853f3b6d5a3b03d4bf475971bfe90e3c7d",
+        "sha256": "638426cd7328106e000dabb40e18caaf4873328082fbbc72ff364afe0f617fb5",
         "all_cell_sources_equal_canonical_UTF8": true
       },
       {
         "path": "notebooks/week19/W19_CFD_Transformer.ipynb",
-        "sha256": "1ee0bededcfd403b3b5fe80433d1451b41e613b76cd9b141b337320d2bca0079",
+        "sha256": "2aaf8be94d1afc9eeea260455a62709270d5436b71e9a6353647f734ca5208de",
         "all_cell_sources_equal_canonical_UTF8": true
       },
       {
         "path": "instructor/week19/W19_Solutions.ipynb",
-        "sha256": "ed2e66190c48a7cabbf32cece9295b1449ad48dec82b887834dc8435dc076f15",
+        "sha256": "4d2e3188c5bcb4b139e78e209e09a7957635d085ddc1fa36983a7a77fc286bae",
         "all_cell_sources_equal_canonical_UTF8": true
       },
       {
         "path": "notebooks/week20/W20_CFD_Transformer.ipynb",
-        "sha256": "41a2f4ea026661c1eb383e6f5a3330ee0b4665b815845a3f972b7f210982a168",
+        "sha256": "360533a8fe763170eb43aff7a4d2cc65194693a8594e37339b99be2dc51de026",
         "all_cell_sources_equal_canonical_UTF8": true
       },
       {
         "path": "instructor/week20/W20_Solutions.ipynb",
-        "sha256": "75338d8d13b372604b93c7ed8a9bcbe3dfac751f697cfceb86fb527160c18905",
+        "sha256": "d84bf53aa68bc4be4e7cec7847fb9f1f400188d9f195657793aca7db57eb6c60",
         "all_cell_sources_equal_canonical_UTF8": true
       },
       {
         "path": "notebooks/week21/W21_CFD_Transformer.ipynb",
-        "sha256": "06a5daea963fcd7c2b0137d5ab33ce0681277b6e683a323fbd5a95c38f3bd0d3",
+        "sha256": "a7999c6686cbf1ed7224e2f72c757840b0e228e03be6c46f9ecbd07f42f2a0d7",
         "all_cell_sources_equal_canonical_UTF8": true
       },
       {
         "path": "instructor/week21/W21_Solutions.ipynb",
-        "sha256": "fd99c021f71951c7539f10cace40c049e35eac0926bf8446ccdc2571073c65d1",
+        "sha256": "20c2e7274004fabcf5b24b1ce78aaf9b6c66b76628ba98d6a0cbab757512bfd5",
         "all_cell_sources_equal_canonical_UTF8": true
       },
       {
         "path": "notebooks/week22/W22_CFD_Transformer.ipynb",
-        "sha256": "f0063ab4d84113cf45fefc22776c8e9cbd04651d45f3ff35ac1459421a7ae2f0",
+        "sha256": "2efee16326feb62690cb42dacc5c9a6ca6d753192d4eab1c3856fbb8790c92cb",
         "all_cell_sources_equal_canonical_UTF8": true
       },
       {
         "path": "instructor/week22/W22_Solutions.ipynb",
-        "sha256": "16e5cba5dba247180d15b49025e7db717f41bcfd0394911ecb1b2e76f07ba391",
+        "sha256": "a0b12d07f52c478f20ea353bc6df2ec73ed8c60f56e95880097ed3c8e552fb1b",
         "all_cell_sources_equal_canonical_UTF8": true
       }
     ],
@@ -720,7 +720,7 @@
     },
     "parent_complete_parsed_source_scan": {
       "path": "qa/course_refresh_source_scan.json",
-      "sha256": "bbf6f8bc656aee71abc25de9766c3b6b5a81ce3b3b8ef49d00b9bef75986e02e",
+      "sha256": "eee5f852a8b5762a7b2441eae55b0b98425421cb2706f79a408d647c7bce046b",
       "status": "passed"
     }
   },

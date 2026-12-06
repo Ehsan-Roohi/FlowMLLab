@@ -29,8 +29,8 @@
     },
     {
       "path": "notebooks/week01/02_tensorflow_for_ai_fluids.ipynb",
-      "initial_sha256": "b9eb18f8a77b8da0e73859e1c5220bb7117b65041fa6d94e078349233a448bca",
-      "sha256": "b9eb18f8a77b8da0e73859e1c5220bb7117b65041fa6d94e078349233a448bca",
+      "initial_sha256": "17cde01527a9c836d903da222064e11ee5e64251bc3da3e498e56b0fc333604d",
+      "sha256": "17cde01527a9c836d903da222064e11ee5e64251bc3da3e498e56b0fc333604d",
       "bytes": 572168,
       "changed": false,
       "lecture": "lectures/week01_02_tensorflow_keras.pdf",
@@ -42,8 +42,8 @@
     },
     {
       "path": "notebooks/week01/03_cavity_ghia.ipynb",
-      "initial_sha256": "35fed5500f78605bc003101681833249d5249d601fe47dbd810d2f8b706ed0be",
-      "sha256": "35fed5500f78605bc003101681833249d5249d601fe47dbd810d2f8b706ed0be",
+      "initial_sha256": "dfdbe1f10b64632a059f0debf3ee70c61310c6ae523a3180aa1e19b98139d035",
+      "sha256": "dfdbe1f10b64632a059f0debf3ee70c61310c6ae523a3180aa1e19b98139d035",
       "bytes": 3906666,
       "changed": false,
       "lecture": "lectures/week01_numerical_foundations.pdf",
@@ -55,8 +55,8 @@
     },
     {
       "path": "notebooks/week01_1/W1_1_AI_Assisted_Scientific_Software.ipynb",
-      "initial_sha256": "06628727383e65e4d3e6898bee436f10529e7009365d73158e643e3e29347a7a",
-      "sha256": "06628727383e65e4d3e6898bee436f10529e7009365d73158e643e3e29347a7a",
+      "initial_sha256": "f0a380511bad7c826b4af15bfcba49c213b7ea627b1919b0a5c8b6f723381fcb",
+      "sha256": "f0a380511bad7c826b4af15bfcba49c213b7ea627b1919b0a5c8b6f723381fcb",
       "bytes": 184833,
       "changed": false,
       "lecture": "lectures/week01_1_ai_assisted_scientific_software.pdf",
@@ -94,8 +94,8 @@
     },
     {
       "path": "notebooks/week01_4/W1_4_Spectral_DG_CPU.ipynb",
-      "initial_sha256": "22d369172ae90eba1359ab0032e64738c41d03697e9da25b967738eaa490511d",
-      "sha256": "22d369172ae90eba1359ab0032e64738c41d03697e9da25b967738eaa490511d",
+      "initial_sha256": "154489422b41cee514026b0afa3f1461e289eb7848109864c8a8e75c4f76d855",
+      "sha256": "154489422b41cee514026b0afa3f1461e289eb7848109864c8a8e75c4f76d855",
       "bytes": 1466938,
       "changed": false,
       "lecture": "lectures/week01_4_spectral_dg.pdf",
@@ -115,7 +115,7 @@
       "action_reason": "Network depth/activation controls now construct the actual graph; parameter counts, label targets, CPU figures and engineering experiments explained.",
       "execution": {
         "receipt": "results/course_refresh_early/AI_in_Fluids_Week2_Colab_Expanded/execution.json",
-        "receipt_sha256": "5409a132af0d538584987440ac1673f37648ea0bccf0fc2e009132691227a659",
+        "receipt_sha256": "b889c49e36ad3a973289a54b4fbd72fab2447a0356dacaf6cf831aa0496df92a",
         "elapsed_run_all_seconds": 165.29853049712256,
         "host": "uri-cpu078",
         "cpu_only": true,
@@ -128,8 +128,8 @@
     },
     {
       "path": "notebooks/week02_1/Probabilistic_UQ_CFD.ipynb",
-      "initial_sha256": "dba69e24666f8097df3ef192520d334ee114ffc11e213a364d3c9da405f8eef4",
-      "sha256": "dba69e24666f8097df3ef192520d334ee114ffc11e213a364d3c9da405f8eef4",
+      "initial_sha256": "2a96b4bad5739d85fd668bb58f5bca41b54f790e64a81902d44de935c8c37e3e",
+      "sha256": "2a96b4bad5739d85fd668bb58f5bca41b54f790e64a81902d44de935c8c37e3e",
       "bytes": 95189,
       "changed": false,
       "lecture": "lectures/week02_1_probabilistic_uq.pdf",
@@ -149,7 +149,7 @@
       "action_reason": "Dimensional moment definitions, finite-N bias, paired unbiased comparison, nondimensional error diagnostics, exposed neural controls and concrete experiments.",
       "execution": {
         "receipt": "results/course_refresh_early/AI_in_Fluids_Week3_Lab1_Maxwellian_Noise_ML_Student/execution.json",
-        "receipt_sha256": "f331589eb06e0b3a672e7fffd1df00a337df0ef161abbb2cbef0b8c2ed4ef019",
+        "receipt_sha256": "3c164330d0214ffe662138fe0bebed064ff0d2354eb93757640cee75381e17a8",
         "elapsed_run_all_seconds": 198.43912030000502,
         "host": "ECS-200417",
         "cpu_only": true,
@@ -163,14 +163,14 @@
     {
       "path": "notebooks/week03/AI_in_Fluids_Week3_Lab2_Mini_DSMC_Cavity_Revised_Student.ipynb",
       "initial_sha256": "39bd1e406c430f03c5ba78ee71dbdc8ae4b96543c601a7b455d1281a5c7ffdd0",
-      "sha256": "9d0f844f0f96e88ffd15cf7a1ed6bcb7164d5b0e7bb74a8cbdcda9fd3c5d98c0",
+      "sha256": "8507364b484cbe0fe9d48c46d5cf0fb90fe617a827f88d9bae508eaaa1887673",
       "bytes": 1584589,
       "changed": true,
       "lecture": "lectures/week03_kinetic_dsmc.pdf",
       "action_reason": "Collision invariants, actual physical sampling windows, native fields/profiles and full errors; matched-time exercise corrected without changing simulations.",
       "execution": {
         "receipt": "results/course_refresh_early/AI_in_Fluids_Week3_Lab2_Mini_DSMC_Cavity_Revised_Student/execution.json",
-        "receipt_sha256": "f7730597fbd476521ca14b35b7497fbaee1ada351f71356271db25b5ea9941bc",
+        "receipt_sha256": "affef58efb41611dfec08d3f8cc673a501fd9acbdc9bda6df2db183cf0e708e1",
         "elapsed_run_all_seconds": 624.0482166000002,
         "host": "ECS-200417",
         "cpu_only": true,
@@ -195,14 +195,14 @@
     {
       "path": "notebooks/week05_06/P0_Project_Setup.ipynb",
       "initial_sha256": "608cc05af413ab0db9b90fb5d880d554cfa6e05d465381e8847178d590216529",
-      "sha256": "2bc0a685f05cad4153a42f785a159bc6be76b855937eaa54b0036ecba66be559",
+      "sha256": "5665e29e0cc5c330892d705a451dbf5c25f2c459d12aa68619d8473f5636f241",
       "bytes": 309053,
       "changed": true,
       "lecture": "lectures/week05_06_project_guide.pdf",
       "action_reason": "Retained project controls/exercises; shared helper now displays physical CFD/model fields, pressure gauges, profiles and full errors; actual CPU output retained.",
       "execution": {
         "receipt": "results/course_refresh_early/P0_Project_Setup/execution.json",
-        "receipt_sha256": "1b4187c00b2727ceed1dc4198b8a41d2ef7d8b07406672e76cad2ae2a6db46ca",
+        "receipt_sha256": "4c37f97a21ab6beb00a27bd4b27af50b5431fb78c7b1ce76eb37a6b10b75f404",
         "elapsed_run_all_seconds": 198.794650799995,
         "host": "ECS-200417",
         "cpu_only": true,
@@ -216,20 +216,20 @@
     {
       "path": "notebooks/week05_06/P1_Re_Generalization.ipynb",
       "initial_sha256": "925ceb9f4a7069a47b4e556adbbdaa471aa3b8f4c50d8c77ececa7b67223f1e3",
-      "sha256": "fd33e8e39a1896f5fe1c937a357e24045ac4122deac738cd091455310f72982d",
+      "sha256": "641ba5bb836fc0b174b21a4c5904ae126e8ba33d5d02df6357e4a45179534510",
       "bytes": 635556,
       "changed": true,
       "lecture": "lectures/week05_06_project_guide.pdf",
       "action_reason": "Retained project controls/splits; actual default CPU fit and physical comparison including unfavorable corner errors retained.",
       "execution": {
         "receipt": "results/course_refresh_early/P1_Re_Generalization/execution.json",
-        "receipt_sha256": "1e5465f3ca7fe3053cb7ce5fbb9618723ab04b8b01f4909e72247d2b2b520e10",
+        "receipt_sha256": "1b20e4bf7baf363386fba2114353ef7fee204b03cf1aaad3415a6461ec81771a",
         "elapsed_run_all_seconds": 468.6234333431348,
         "host": "uri-cpu083",
         "cpu_only": true,
         "executed_code_cells": 7,
         "figure_count": 1,
-        "original_execution_sha256": "fd33e8e39a1896f5fe1c937a357e24045ac4122deac738cd091455310f72982d",
+        "original_execution_sha256": "641ba5bb836fc0b174b21a4c5904ae126e8ba33d5d02df6357e4a45179534510",
         "post_execution_changes": {}
       },
       "review_status": "fresh_cpu_executed_and_physical_figures_reviewed"
@@ -237,20 +237,20 @@
     {
       "path": "notebooks/week05_06/P2_Physics_Guided_DNN.ipynb",
       "initial_sha256": "3ad5aa8081f782433487dcbbedac4d0c6fe7760d07d1069fb29b9a0eacc0829c",
-      "sha256": "3add1c3e51783b4f61e0b42e73e752b1782b640d409c4dc61b654caebc210415",
+      "sha256": "a0481be2f1a077a40424a69dee5b942a5c17a38dab33f097c5bd5fdb16dd5b14",
       "bytes": 716597,
       "changed": true,
       "lecture": "lectures/week05_06_project_guide.pdf",
       "action_reason": "Retained physics tradeoff and validation selection; physical pressure/velocity outputs added through helper; outline histogram and external legend.",
       "execution": {
         "receipt": "results/course_refresh_early/P2_Physics_Guided_DNN/execution.json",
-        "receipt_sha256": "485f300a18a4692b2ffba964d9ea857c9d53646bd1138ba92994fca67fc3515c",
+        "receipt_sha256": "03f655e24ecb31e10ae5d6382feb68736474206b5522a40f1d5d1ff0cfc8e265",
         "elapsed_run_all_seconds": 383.1372034419328,
         "host": "uri-cpu078",
         "cpu_only": true,
         "executed_code_cells": 7,
         "figure_count": 3,
-        "original_execution_sha256": "3add1c3e51783b4f61e0b42e73e752b1782b640d409c4dc61b654caebc210415",
+        "original_execution_sha256": "a0481be2f1a077a40424a69dee5b942a5c17a38dab33f097c5bd5fdb16dd5b14",
         "post_execution_changes": {}
       },
       "review_status": "fresh_cpu_executed_and_physical_figures_reviewed"
@@ -258,20 +258,20 @@
     {
       "path": "notebooks/week05_06/P3_POD_Study.ipynb",
       "initial_sha256": "bbea66778fb4e3cd298a5c32b6e8ec40cc8393466ed981e0503a9892ebd774e8",
-      "sha256": "4479add632363557eedfeed40b22c28f38f8d9c73152a4e90c14ec74edc29ccc",
+      "sha256": "28857d8efe8f80637c37b77edd013eb156a5a078bd6d70dd777ccc5539b3a124",
       "bytes": 1380299,
       "changed": true,
       "lecture": "lectures/week05_06_project_guide.pdf",
       "action_reason": "Low-rank reconstruction compared with full-field POD oracle using physical fields/profiles; original rank study preserved.",
       "execution": {
         "receipt": "results/course_refresh_early/P3_POD_Study/execution.json",
-        "receipt_sha256": "c073ac46c693a9993612f824696c142c42c531c3a873c0c307b4040b7afcacca",
+        "receipt_sha256": "83b63fdb0eee26283726dd2905ede3e8897d4dd1351d81ea35958c3e7e32fb94",
         "elapsed_run_all_seconds": 12.260024282615632,
         "host": "uri-cpu083",
         "cpu_only": true,
         "executed_code_cells": 8,
         "figure_count": 3,
-        "original_execution_sha256": "4479add632363557eedfeed40b22c28f38f8d9c73152a4e90c14ec74edc29ccc",
+        "original_execution_sha256": "28857d8efe8f80637c37b77edd013eb156a5a078bd6d70dd777ccc5539b3a124",
         "post_execution_changes": {}
       },
       "review_status": "fresh_cpu_executed_and_physical_figures_reviewed"
@@ -279,14 +279,14 @@
     {
       "path": "notebooks/week05_06/P4_Uncertainty_Study.ipynb",
       "initial_sha256": "86252c7b16bb68690645cd81ac680c4569e6e3629a1dca6710f6b81315f10c96",
-      "sha256": "ffc8234ecfbaf94c154fdde9ac1d4b89cc413a9bd94d9cb44150cb2624973cd4",
+      "sha256": "1574c8ef60a4a7304e3410907b81a9ebb3b72ea4e6a357ec202c625c3d425e84",
       "bytes": 493506,
       "changed": true,
       "lecture": "lectures/week05_06_project_guide.pdf",
       "action_reason": "Physical ensemble mean/error/spread/profiles, honest one-sample-SD band, all seeds preserved; fit timing excludes later evaluation.",
       "execution": {
         "receipt": "results/course_refresh_early/P4_Uncertainty_Study/execution.json",
-        "receipt_sha256": "3718e1ed8702b3b31feaedc6b688d65850eb2aa5b2ef00af32d88d444e1c03cd",
+        "receipt_sha256": "b24b1e2267bdf9a2b15f7f83a7caad3eb9a37bc7ee49159b45c1c00b74727eaa",
         "elapsed_run_all_seconds": 554.3551526330411,
         "host": "uri-cpu084",
         "cpu_only": true,
@@ -306,20 +306,20 @@
     {
       "path": "notebooks/week05_06/P5_Rarefied_Cavity.ipynb",
       "initial_sha256": "9c096ce625af1eb27792d39a3982332bb55486b7d3f4fc744955071107a466fb",
-      "sha256": "91c8a08c2626e12083a65ab021d2ace69dfb9ca0fd743c599b53783ce4f78111",
+      "sha256": "3c455a1d98e001bf359953ce8c79c970ac998ef183c7bd9ad49be946cec9425a",
       "bytes": 791980,
       "changed": true,
       "lecture": "lectures/week05_06_project_guide.pdf",
       "action_reason": "Complete CPU Track5A default, native speed/streamlines/errors and signed temperature profiles; coarse noisy reference and poor neural behavior remain visible.",
       "execution": {
         "receipt": "results/course_refresh_early/P5_Rarefied_Cavity/execution.json",
-        "receipt_sha256": "77481fbeff72d9e25888299d682ddbc691807ef3c0ac9acf6c2326d98f1249af",
+        "receipt_sha256": "dbda07da62ba19aa0851c861a938a695090c3103e1caab870e882d60675032ac",
         "elapsed_run_all_seconds": 27.69669646769762,
         "host": "uri-cpu084",
         "cpu_only": true,
         "executed_code_cells": 8,
         "figure_count": 2,
-        "original_execution_sha256": "91c8a08c2626e12083a65ab021d2ace69dfb9ca0fd743c599b53783ce4f78111",
+        "original_execution_sha256": "3c455a1d98e001bf359953ce8c79c970ac998ef183c7bd9ad49be946cec9425a",
         "post_execution_changes": {},
         "cold_generation_seconds": 134.39606683980674,
         "final_run_used_existing_configuration_matched_cache": true
@@ -349,7 +349,7 @@
       "action_reason": "POD/sensor derivation and real rank/budget/noise/seed controls; train90/110, validation100, assessment105; conditioning and physical diagnostics; explicit optional dynamics bridge.",
       "execution": {
         "receipt": "results/course_refresh_early/W5_Lab2_Sparse_Sensing_Dynamics/execution.json",
-        "receipt_sha256": "6f13c36da3084a9d5148aced68f86a4211a2df4827599837eaba8eda01e42532",
+        "receipt_sha256": "88877cbc391a524167decd0d0f092a0a567f77b8128717bfa189125934349123",
         "elapsed_run_all_seconds": 437.61189070000546,
         "host": "ECS-200417",
         "cpu_only": true,
@@ -1105,7 +1105,7 @@
         },
         "qa/course_refresh_early_unity.sh": {
           "bytes": 1062,
-          "sha256": "a6f621b5ce1f05283cd0e7929cface75d43f16cf1ec85aa42478ceba03e20345"
+          "sha256": "77d9dcc24576de51e6d8bf338e430adcd53c7d3beb9c3cd02f2f395d2bb9c546"
         },
         "notebooks/week02/AI_in_Fluids_Week2_Colab_Expanded.ipynb": {
           "bytes": 248508,
@@ -1188,7 +1188,7 @@
             "bytes": 74360
           },
           "results/course_refresh_early/AI_in_Fluids_Week2_Colab_Expanded/execution.json": {
-            "sha256": "5409a132af0d538584987440ac1673f37648ea0bccf0fc2e009132691227a659",
+            "sha256": "b889c49e36ad3a973289a54b4fbd72fab2447a0356dacaf6cf831aa0496df92a",
             "bytes": 2474
           },
           "results/course_refresh_early/AI_in_Fluids_Week2_Colab_Expanded/cell_31_00.png": {
@@ -1204,7 +1204,7 @@
             "bytes": 73399
           },
           "notebooks/week05_06/P1_Re_Generalization.ipynb": {
-            "sha256": "fd33e8e39a1896f5fe1c937a357e24045ac4122deac738cd091455310f72982d",
+            "sha256": "641ba5bb836fc0b174b21a4c5904ae126e8ba33d5d02df6357e4a45179534510",
             "bytes": 635556
           },
           "results/course_refresh_early/P1_Re_Generalization/cell_17_00.png": {
@@ -1212,7 +1212,7 @@
             "bytes": 446092
           },
           "results/course_refresh_early/P1_Re_Generalization/execution.json": {
-            "sha256": "1e5465f3ca7fe3053cb7ce5fbb9618723ab04b8b01f4909e72247d2b2b520e10",
+            "sha256": "1b20e4bf7baf363386fba2114353ef7fee204b03cf1aaad3415a6461ec81771a",
             "bytes": 920
           },
           "student_runs/course_refresh_early/P1_Re_Generalization/P1_results.csv": {
@@ -1244,11 +1244,11 @@
             "bytes": 2582
           },
           "notebooks/week05_06/P3_POD_Study.ipynb": {
-            "sha256": "4479add632363557eedfeed40b22c28f38f8d9c73152a4e90c14ec74edc29ccc",
+            "sha256": "28857d8efe8f80637c37b77edd013eb156a5a078bd6d70dd777ccc5539b3a124",
             "bytes": 1380299
           },
           "results/course_refresh_early/P3_POD_Study/execution.json": {
-            "sha256": "c073ac46c693a9993612f824696c142c42c531c3a873c0c307b4040b7afcacca",
+            "sha256": "83b63fdb0eee26283726dd2905ede3e8897d4dd1351d81ea35958c3e7e32fb94",
             "bytes": 1245
           },
           "results/course_refresh_early/P3_POD_Study/cell_17_01.png": {
@@ -1322,7 +1322,7 @@
             "bytes": 892813
           },
           "results/course_refresh_early/P5_Rarefied_Cavity/execution.json": {
-            "sha256": "c684f4d7fc4266e92201732e7ecd582e3cfc22414f7df8a1eb1d3c5f94847943",
+            "sha256": "295fb902ff6fedaa4f3787ad8c29292edd0d3e201d5f6c970298fc1a6a293f72",
             "bytes": 1093
           },
           "results/course_refresh_early/P5_Rarefied_Cavity/cell_20_01.png": {
@@ -1348,7 +1348,7 @@
         "archive_sha256": "fb3a8e802d62914adc139cdaeb5eeed6785297f8945b0f8c09b404464dce4a8d",
         "files": {
           "notebooks/week05_06/P2_Physics_Guided_DNN.ipynb": {
-            "sha256": "3add1c3e51783b4f61e0b42e73e752b1782b640d409c4dc61b654caebc210415",
+            "sha256": "a0481be2f1a077a40424a69dee5b942a5c17a38dab33f097c5bd5fdb16dd5b14",
             "bytes": 716597
           },
           "results/course_refresh_early/P2_Physics_Guided_DNN/cell_16_02.png": {
@@ -1360,7 +1360,7 @@
             "bytes": 11530
           },
           "results/course_refresh_early/P2_Physics_Guided_DNN/execution.json": {
-            "sha256": "485f300a18a4692b2ffba964d9ea857c9d53646bd1138ba92994fca67fc3515c",
+            "sha256": "03f655e24ecb31e10ae5d6382feb68736474206b5522a40f1d5d1ff0cfc8e265",
             "bytes": 1280
           },
           "results/course_refresh_early/P2_Physics_Guided_DNN/cell_19_01.png": {
@@ -1372,11 +1372,11 @@
             "bytes": 2582
           },
           "notebooks/week05_06/P5_Rarefied_Cavity.ipynb": {
-            "sha256": "91c8a08c2626e12083a65ab021d2ace69dfb9ca0fd743c599b53783ce4f78111",
+            "sha256": "3c455a1d98e001bf359953ce8c79c970ac998ef183c7bd9ad49be946cec9425a",
             "bytes": 791980
           },
           "results/course_refresh_early/P5_Rarefied_Cavity/execution.json": {
-            "sha256": "77481fbeff72d9e25888299d682ddbc691807ef3c0ac9acf6c2326d98f1249af",
+            "sha256": "dbda07da62ba19aa0851c861a938a695090c3103e1caab870e882d60675032ac",
             "bytes": 1092
           },
           "results/course_refresh_early/P5_Rarefied_Cavity/cell_20_01.png": {
@@ -1396,7 +1396,7 @@
             "bytes": 1728
           },
           "results/course_refresh_early/P5_Rarefied_Cavity/initial_cold_execution.json": {
-            "sha256": "c684f4d7fc4266e92201732e7ecd582e3cfc22414f7df8a1eb1d3c5f94847943",
+            "sha256": "295fb902ff6fedaa4f3787ad8c29292edd0d3e201d5f6c970298fc1a6a293f72",
             "bytes": 1093
           }
         },
@@ -1431,7 +1431,7 @@
         "cpu_only": true,
         "failure": null,
         "code_sha256": "ecc3e6d19af0f924364f93f26c3d3c2b2799beb1c525d70d683d030f835462d7",
-        "notebook_sha256": "fd33e8e39a1896f5fe1c937a357e24045ac4122deac738cd091455310f72982d"
+        "notebook_sha256": "641ba5bb836fc0b174b21a4c5904ae126e8ba33d5d02df6357e4a45179534510"
       },
       {
         "notebook": "notebooks/week05_06/P2_Physics_Guided_DNN.ipynb",
@@ -1455,7 +1455,7 @@
         "cpu_only": true,
         "failure": null,
         "code_sha256": "1a40be2477a4d69d3a867bcf3b0b9aab6ce78d15b50108cfe34ba57bf76fac2a",
-        "notebook_sha256": "4479add632363557eedfeed40b22c28f38f8d9c73152a4e90c14ec74edc29ccc"
+        "notebook_sha256": "28857d8efe8f80637c37b77edd013eb156a5a078bd6d70dd777ccc5539b3a124"
       },
       {
         "notebook": "notebooks/week05_06/P4_Uncertainty_Study.ipynb",
@@ -1491,7 +1491,7 @@
         "cpu_only": true,
         "failure": null,
         "code_sha256": "dd776091f33f934d8b7452f73911a8931167f085c540cb2e7a684181dc0ca5d8",
-        "notebook_sha256": "3add1c3e51783b4f61e0b42e73e752b1782b640d409c4dc61b654caebc210415"
+        "notebook_sha256": "a0481be2f1a077a40424a69dee5b942a5c17a38dab33f097c5bd5fdb16dd5b14"
       },
       {
         "notebook": "notebooks/week05_06/P5_Rarefied_Cavity.ipynb",
@@ -1503,7 +1503,7 @@
         "cpu_only": true,
         "failure": null,
         "code_sha256": "3a570065c48be7117a86eee86f93c4bbbb8f7cd3bfa70dfde6f9624acf81b809",
-        "notebook_sha256": "91c8a08c2626e12083a65ab021d2ace69dfb9ca0fd743c599b53783ce4f78111"
+        "notebook_sha256": "3c455a1d98e001bf359953ce8c79c970ac998ef183c7bd9ad49be946cec9425a"
       }
     ],
     "historical_numeric_tables": [],

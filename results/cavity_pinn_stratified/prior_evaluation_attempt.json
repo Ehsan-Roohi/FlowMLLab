@@ -2,7 +2,7 @@
   "schema_version": 1,
   "sampler_forensics": {
     "path": "results/cavity_pinn_stratified/sampler_restore_forensics.json",
-    "sha256": "834814f4aec9c6542de4e0096a46795bf40de103b5a5ca5d3c75d76a9c29af68"
+    "sha256": "b064171ed7c17f61df3c201aa5ec05a30d77ea6fc8fd6ea39b92d3d5b372fe48"
   },
   "original_manifest_sha256": "e4c6cf1d470977152c48af4c9c214a58c604552ebb1a7ed04eae415c998a10b6",
   "original_manifest": {

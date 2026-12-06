@@ -252,12 +252,12 @@
       "bytes": 1097246
     },
     "movies.json": {
-      "sha256": "60a355cb5a508bdcdaddf19691a0656d793d853385efbdfa2bb47e12eb743fad",
+      "sha256": "882da1cba357129ba34a7edeff5b2065e87464acfda6bee7f014ca5ce9768708",
       "bytes": 821596
     }
   },
   "provenance": {
-    "campaign_sha256": "cf7b07c891843121e52b593fd61aadbd1df6d7d959cb60d2d5775d00982fe6d7",
+    "campaign_sha256": "5c1025c0089b9338b90340affe26c0d40b0e402b7749069d699d10e26136c0b6",
     "frozen_remote_renderer_sha256": "86453af069a8a516a98ebbe6db4a2c3c70387ab09b789eeb35499ead0c60e0f6",
     "video_verification_sha256": "1292fd3109b5455b2429a23c8eb29016a3e03ee02b9d4ece1cf50f3d0e612427",
     "retained_external_archive": {

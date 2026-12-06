@@ -42,7 +42,7 @@
     },
     {
       "path": "notebooks/week01_4/W1_4_Spectral_DG_CPU.ipynb",
-      "sha256": "22d369172ae90eba1359ab0032e64738c41d03697e9da25b967738eaa490511d"
+      "sha256": "154489422b41cee514026b0afa3f1461e289eb7848109864c8a8e75c4f76d855"
     },
     {
       "path": "notebooks/week04/README.md",
@@ -50,19 +50,19 @@
     },
     {
       "path": "notebooks/week04/W4_1_Classical_ROM_Cavity.ipynb",
-      "sha256": "ee7213e68df8ba0b1bf48e5eb0e5426acdfdfc390b9892e55e8b13b8bd7c7c93"
+      "sha256": "690fcf36e358f4b8c17b5bef0b3c1742dfb66cb1138416c3981d9f96436b2ac1"
     },
     {
       "path": "notebooks/week04/W4_Lab1_CFD_Data_Production_Student.ipynb",
-      "sha256": "4ad82dfb9b9fdf6430d17295338c009bb719936e008eb25017a4ffd25871a2e4"
+      "sha256": "d279c61e58499578e6f9954229045b60960b28e330bab1cd47fbc27d02578eaa"
     },
     {
       "path": "notebooks/week04/W4_Lab2_Scalar_and_Field_Surrogates_Student.ipynb",
-      "sha256": "6f9f107de269954ee917aa26943db22138a1d9c39e24e02689c71a9ad1045406"
+      "sha256": "86320acb04b6b70a265f5670353a40ae40ff58aad231807353dc9aae2eb63014"
     },
     {
       "path": "notebooks/week04/W4_Lab3_DeepONet_Cavity_Student.ipynb",
-      "sha256": "cd6ed36f1e0f0c9740e5a885ced17e7beb4d43c1d302740620be5619d18b034f"
+      "sha256": "a9eb34f3a9e0350dc4973f07431a3be1c009771bdda2bbb47b59ab3b6bf6f055"
     },
     {
       "path": "notebooks/week04/W4_Lab4_Grid51_Validation.ipynb",
@@ -90,7 +90,7 @@
     },
     {
       "path": "notebooks/week04/W4_Lab9_Label_Free_Ghia_PINN_Audit.ipynb",
-      "sha256": "23aeff7c55e5215aa480300f33fc4d783d041c3725822342c5391364e595f13d"
+      "sha256": "6aecebff38a3e35004ff784fad1b3225a5ba7e46c26c7f9629a291d8572e3a78"
     },
     {
       "path": "qa/build_week01_4_lecture.py",
@@ -130,19 +130,19 @@
     },
     {
       "path": "qa/week01_4_cleanup.json",
-      "sha256": "942032610dd173e89a5e8e3e354f13948810e8a078e1fc1f9a900f793ac20e11"
+      "sha256": "e5af6fd25909dc51653a53fe48cae7c38fe98509ba7d7ca7f18b5d5812021610"
     },
     {
       "path": "qa/week01_4_entrypoint.json",
-      "sha256": "99f6e0a35a378490bf1932d69c23990f1a68b715f85ecf48f1ecbf2ddbfaf69c"
+      "sha256": "45ed588c5e96d76899b695f5bad68492f2618d64fc1a8f64939ec4607b8dbd7d"
     },
     {
       "path": "qa/week01_4_execution.json",
-      "sha256": "c5a1708650b1ec5801ebef201c0d4ff5fcbce93bf9f8c2215f4009441b02f424"
+      "sha256": "18c8d18cebd1f6907f301b8c18d7a518dccc610bc3e9387bfe1a69a015990187"
     },
     {
       "path": "qa/week01_4_validation.json",
-      "sha256": "ccd878a6f2ea3d21ddb7cf0a91dffafd97827267b5f3c75e4be330bc50515787"
+      "sha256": "9f55ce4a2ee31532354833e828c3bb41519ac815e57ecc8f96fb743057bdeaea"
     },
     {
       "path": "qa/week01_4_visual_review.json",
@@ -150,7 +150,7 @@
     },
     {
       "path": "qa/week04_curriculum_gate_integration.json",
-      "sha256": "d9864604ce4ce2c1b72b1847cb9c5b670c8c901d3a3aca3c243a4dcd4517c784"
+      "sha256": "923fcca1b54485b9115d19e4bc4375088e3f2e68010b4e88238eed7dbffa7ac3"
     },
     {
       "path": "qa/week04_evidence_presentation.py",
@@ -178,7 +178,7 @@
     },
     {
       "path": "qa/week04_lab2_execution.json",
-      "sha256": "a846db1df8737823b534375dd39757d8df4d1a2ee4fc87095be6a6019a6bb7b3"
+      "sha256": "2e0d75a6239af8e8c68d3ff40ade2a00abc735b7a342ca10f49544c94847c443"
     },
     {
       "path": "qa/week04_lab2_gradient_check.json",
@@ -190,7 +190,7 @@
     },
     {
       "path": "qa/week04_lab2_local_cleanup.json",
-      "sha256": "50ea08590a6f1bc2065bf585b65290b5b6ef13c596e3379f0a48145d4170cee1"
+      "sha256": "3c67ae174b25ef4ccb658e3e79e989e71df6918fb2ded699f75709a7a97a67ae"
     },
     {
       "path": "qa/week04_lab2_presentation.json",
@@ -198,7 +198,7 @@
     },
     {
       "path": "qa/week04_lab2_remote_cleanup.json",
-      "sha256": "2d0d89f279e097fc9e8b2562adae89ba9a8c82a43f070d6eaa6f8c7c7ca15866"
+      "sha256": "6c897d733d6b3f9e2f6a7de11c81ca7e3a96482dffd192f021165a6d3c214b81"
     },
     {
       "path": "qa/week04_lab2_replot.py",
@@ -210,15 +210,15 @@
     },
     {
       "path": "qa/week04_lab2_return_manifest.json",
-      "sha256": "5127b3cabc991521b14d759b7f703c2002b8034f27ab806e7058191313dc3597"
+      "sha256": "14fb87a34c4d4f303bea6bdccb70fbae31ad06200cae68f5bf1147a20fd8df1b"
     },
     {
       "path": "qa/week04_lab2_stage.py",
-      "sha256": "6c60c2f9b4d33b341ca5f50e1039ad209ca83a53b076e161e27382199ba5a4ea"
+      "sha256": "dd2884f18b7786bd3b473178c249b50c53e555a5909689363a136239e9697286"
     },
     {
       "path": "qa/week04_lab2_staging.json",
-      "sha256": "881bd08580f323bc66a6eb8a631851ef14665a524f685295dd92a493e6285bbb"
+      "sha256": "3312032b34d0fd74dd83f86f0cecc513dac82d0ef93739716eff7638ecbcb9db"
     },
     {
       "path": "qa/week04_lab2_tests.txt",
@@ -226,19 +226,19 @@
     },
     {
       "path": "qa/week04_lab2_transfer.json",
-      "sha256": "e707e4aa6de99018308e112761264aba2580a59feb2db2aa5f65d0767c958a6a"
+      "sha256": "0a3061ede99a7c6332dd23ebdf37c5ba0502a41cf92da81eb728cbdea080ba3d"
     },
     {
       "path": "qa/week04_lab2_unity_job.sh",
-      "sha256": "1fc2c94c373454ba2e4c0e2ad26f6f7d8e42f5bb0e3f4e5168a9ec67e043ca6b"
+      "sha256": "004c933eb83c133a18a04e6832532d10a0d5e502493257eb236e08dc1222f259"
     },
     {
       "path": "qa/week04_lab2_unity_run.json",
-      "sha256": "77c4fd74ea8d2d42a2c842379d05515656735b6285a4abe58318b2b93233e9a3"
+      "sha256": "e9c55b4c182533dbb20ff47d7733223fc6ca93b78ac337b34abf111bfc7cf99a"
     },
     {
       "path": "qa/week04_lab2_visual_review.json",
-      "sha256": "354ddb3e556a870ae2bf9bead815cbe36e7b9164a7059e3a5e589a5da809682f"
+      "sha256": "eb0fa21ea1833cdb0d8edfda551210913b9a3f19f4c0838e42c0d4948ab00207"
     },
     {
       "path": "qa/week04_lecture_cleanup.json",
@@ -266,7 +266,7 @@
     },
     {
       "path": "qa/week04_test_cleanup.json",
-      "sha256": "bb1befc44d39360a70be73056f1ae9b66f8111ee85ad70543f06d592fc49a6a4"
+      "sha256": "0f733c8f1ecd999d39b09654fc691b8b549929191a9bd9c9f32715241abaa07d"
     },
     {
       "path": "results/week01_4_spectral_dg/README.md",
@@ -554,7 +554,7 @@
     },
     {
       "path": "results/week04_lab2/product_lifting_baseline/initial_execution.json",
-      "sha256": "277e129f40f85fe51129e6bedf20235ccc735048270b86f12dbd2ea3abf7d5f0"
+      "sha256": "af7616ba68afe16626e44d35e1b3b345e564266329805926de1d50d850320d9e"
     },
     {
       "path": "results/week04_lab2/product_lifting_baseline/native_test_predictions.npz",
@@ -678,11 +678,11 @@
     },
     {
       "path": "results/week04_teaching_outputs/cleanup.json",
-      "sha256": "f22631fa11b68459499f266299415a6cf650f3d3cc53364d2fc261a13ba2de7b"
+      "sha256": "d708c6ed8300f54cbc6b43376cbec3889591fda157dd49490324ab1d322fc9e2"
     },
     {
       "path": "results/week04_teaching_outputs/execution.json",
-      "sha256": "bcaf264eb9857431422086be3553b20c9aa99ce4effc3cd77758c14f60728490"
+      "sha256": "6b1de082daec4e4a6da88b2b390916c44a5d186f49cc2b8c2eab3cac461c0ce2"
     },
     {
       "path": "results/week04_teaching_outputs/lab1_production/cavity_Re0100_N065_student01.npz",

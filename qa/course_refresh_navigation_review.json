@@ -72,10 +72,10 @@
     "overlay_receipt": "qa/course_refresh_overlay_validation.json",
     "assembly_receipt": "qa/course_refresh_pdf_assembly.json",
     "week14_receipt": "qa/course_refresh_week14_builder.json",
-    "week14_receipt_sha256": "9600c8f0545e7fb4a97c86d5778206f589d8e201f1f9c47ba620ee5a335c303a",
+    "week14_receipt_sha256": "f77f756d1648683f490dedeb9d7dc1e38e8fa3ed8b3ad52ee1515dace7109d9b",
     "live_files_unchanged": true,
     "scientific_execution_performed": false,
-    "course_refresh_overlay_validation_sha256": "a4847c589d48b8f9a0c47ceaf16ab3fadaec842fb462a18e8ba26597f84bf0af",
+    "course_refresh_overlay_validation_sha256": "70cc75837db30cfc1ff538cb0ca3c975fd065e6754adff97287a15a00feb6578",
     "course_refresh_pdf_assembly_sha256": "522b99fcadb441a3e82068d7c69519f70f9b2107a87d7c52f321dde23b4879c1"
   },
   "limits": [

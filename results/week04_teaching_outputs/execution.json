@@ -1,27 +1,45 @@
 {
   "lab3": {
     "notebook": "notebooks/week04/W4_Lab3_DeepONet_Cavity_Student.ipynb",
-    "elapsed_seconds": 395.0227692999979,
-    "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
-    "executed_utc": "2026-11-20T22:35:09Z",
+    "elapsed_seconds": 17.590655923995655,
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "executed_utc": "2026-12-06T11:20:58.516079+00:00",
     "code_cells": 10,
     "png_outputs": 12,
-    "sha256": "cd6ed36f1e0f0c9740e5a885ced17e7beb4d43c1d302740620be5619d18b034f",
+    "sha256": "f94c31cb46eb25256f699811a924ccdbf71735098babc8ee5556a7a0e44e2d4d",
     "code_sha256": "e10fd0d35fc281f220752e150e8425d4b996e814ecadb17e34fee876955f1c81",
     "errors": 0,
-    "scope": "Fresh local CPU Run All; retained evidence explicitly distinguished from new solves/fits; no hosted Colab execution claimed"
+    "scope": "Fresh CPU Run All on Unity with the W4-v7.0 cavity labels (qa/course_refresh_early_execute.py; receipt results/course_refresh_early/W4_Lab3_DeepONet_Cavity_Student/execution.json).",
+    "previous_execution": {
+      "sha256": "a9eb34f3a9e0350dc4973f07431a3be1c009771bdda2bbb47b59ab3b6bf6f055",
+      "elapsed_seconds": 395.0227692999979,
+      "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+      "executed_utc": "2026-11-20T22:35:09Z",
+      "code_sha256": "e10fd0d35fc281f220752e150e8425d4b996e814ecadb17e34fee876955f1c81",
+      "scope": "Fresh local CPU Run All; retained evidence explicitly distinguished from new solves/fits; no hosted Colab execution claimed"
+    },
+    "host": "ceewater-cpu001"
   },
   "lab1": {
     "notebook": "notebooks/week04/W4_Lab1_CFD_Data_Production_Student.ipynb",
-    "elapsed_seconds": 126.47454849999849,
-    "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
-    "executed_utc": "2026-11-20T21:34:55Z",
+    "elapsed_seconds": 28.29148387501482,
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "executed_utc": "2026-12-06T11:20:40.371104+00:00",
     "code_cells": 6,
     "png_outputs": 4,
-    "sha256": "4ad82dfb9b9fdf6430d17295338c009bb719936e008eb25017a4ffd25871a2e4",
-    "code_sha256": "74983dd340a86722ebebd1fdf5711de7875b1def046e391b631e213768ef7b65",
+    "sha256": "db7eb285dad9a38c8927170689621b4775a7bc9ad2890066154b89209a22b4be",
+    "code_sha256": "215137fd046100e9b98516c1bf1d5b3c680e5e91432fe25d5eead76fc16d1549",
     "errors": 0,
-    "scope": "Fresh local CPU Run All; retained evidence explicitly distinguished from new solves/fits; no hosted Colab execution claimed"
+    "scope": "Fresh CPU Run All on Unity with the W4-v7.0 cavity labels (qa/course_refresh_early_execute.py; receipt results/course_refresh_early/W4_Lab1_CFD_Data_Production_Student/execution.json).",
+    "previous_execution": {
+      "sha256": "d279c61e58499578e6f9954229045b60960b28e330bab1cd47fbc27d02578eaa",
+      "elapsed_seconds": 126.47454849999849,
+      "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+      "executed_utc": "2026-11-20T21:34:55Z",
+      "code_sha256": "74983dd340a86722ebebd1fdf5711de7875b1def046e391b631e213768ef7b65",
+      "scope": "Fresh local CPU Run All; retained evidence explicitly distinguished from new solves/fits; no hosted Colab execution claimed"
+    },
+    "host": "ceewater-cpu001"
   },
   "lab6": {
     "notebook": "notebooks/week04/W4_Lab6_Ghia_Profile_Optimizer_Depth.ipynb",
@@ -54,11 +72,13 @@
     "executed_utc": "2026-11-20T22:10:18Z",
     "code_cells": 15,
     "png_outputs": 24,
-    "sha256": "b6c95c20fe7c29d4c54197555484f334db16343842c93255736f55404fcf2604",
+    "sha256": "546438fff4dfe7c020cac44e294bed1aa55562cae046d7de61fa11b979b28f23",
     "code_sha256": "73627739389a93abd6bb21a7b88013943bfc49576e6f2ede6edb994e28d82107",
     "errors": 0,
     "scope": "Fresh local CPU Run All; retained evidence explicitly distinguished from new solves/fits; no hosted Colab execution claimed",
-    "copyedit_after_execution": "Aims/captions/lecture-link text only; executed code unchanged."
+    "copyedit_after_execution": "Aims/captions/lecture-link text only; executed code unchanged.",
+    "executed_notebook_sha256": "b6c95c20fe7c29d4c54197555484f334db16343842c93255736f55404fcf2604",
+    "rebind_note": "2026-12-06: sha256 rebound to the saved notebook after the recorded text-only copyedit and the 2026-12-04 privacy redaction (qa/privacy_redaction_20261204.json); code_sha256 verified unchanged; executed_notebook_sha256 keeps the hash at execution."
   },
   "rom": {
     "notebook": "notebooks/week04/W4_1_Classical_ROM_Cavity.ipynb",
@@ -67,7 +87,7 @@
     "executed_utc": "2026-11-20T21:38:47Z",
     "code_cells": 11,
     "png_outputs": 4,
-    "sha256": "ee7213e68df8ba0b1bf48e5eb0e5426acdfdfc390b9892e55e8b13b8bd7c7c93",
+    "sha256": "690fcf36e358f4b8c17b5bef0b3c1742dfb66cb1138416c3981d9f96436b2ac1",
     "code_sha256": "d7dbd4245e7ce6be6603f191430632f4a38b114479dc5d21d27f6f81d7a2ac50",
     "errors": 0,
     "scope": "Fresh local CPU Run All; retained evidence explicitly distinguished from new solves/fits; no hosted Colab execution claimed"
@@ -105,7 +125,7 @@
     "executed_utc": "2026-11-20T22:21:28Z",
     "code_cells": 8,
     "png_outputs": 30,
-    "sha256": "23aeff7c55e5215aa480300f33fc4d783d041c3725822342c5391364e595f13d",
+    "sha256": "6aecebff38a3e35004ff784fad1b3225a5ba7e46c26c7f9629a291d8572e3a78",
     "code_sha256": "11244d4d2d86e86d60f3cfb6f0360c5f808d1fe3eca1b56accc2b62a030b0c0b",
     "errors": 0,
     "scope": "Fresh local CPU Run All; retained evidence explicitly distinguished from new solves/fits; no hosted Colab execution claimed"

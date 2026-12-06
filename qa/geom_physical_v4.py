@@ -19,7 +19,7 @@ from pathlib import Path
 
 BASE=Path(f"/scratch4/workspace/{os.environ.get('USER', '<unity-user>')}-mfc-a40-cv/flowmllab-geomdeeponet")
 SOURCE=BASE/'runs/geom-controlled-v3-20260904T222528Z-qae2wap3'
-V3_SHA='89ef8cdce612bc5e606aea8433aa802be412101a255f2fdfb6f2b8736a16ba84'
+V3_SHA='d91f2683fdcbf62592b08234a49a8ed2cdba05f0a9fe0ba823cda338a1b056cf'
 POINTER='LATEST_GEOM_PHYSICAL_V4'
 ARMS=('continued_scaled','physical_global','physical_regional')
 SEEDS=(690,691,692)

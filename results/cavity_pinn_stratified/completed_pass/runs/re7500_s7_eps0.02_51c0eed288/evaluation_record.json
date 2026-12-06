@@ -91,7 +91,7 @@
       "slurm_job_id": "1816436",
       "role": "frozen inference only",
       "restoration": {
-        "adapter_sha256": "5625fdba3f85c40f338ec559f08247b14b700575243675a833498b571580fe8f",
+        "adapter_sha256": "40b3b3729c0edbb91f288c9c2269224e878ab9d332592c0a24ef110cdebe5562",
         "checkpoint_sha256": "79a6a0999b204d336e7fb52114b34aa124f82e02582af1846bc154ae0f981930",
         "complete_checkpoint_state_sha256": "adce57e80b1521ab06652a6e11498da0c40d113361251cf9ac177eb0fc11bb4f",
         "serialized_objective_sha256": "cc9d7b16294a29670a0ba99f898663fab55ca2998f39c959dde79bab0b8577b3",
@@ -105,9 +105,9 @@
     "evaluation_device": "cuda",
     "ghia_source_sha256": "49f3141ea0840c0d1a204dba2ca7b1c358cdad9924f083340099f72251d8b680",
     "evaluator_source_sha256": "1d7118052fcf0eea1550433484cb799a598e8a4c23130b1c3a85cd2b3610817c",
-    "evaluation_wrapper_sha256": "5625fdba3f85c40f338ec559f08247b14b700575243675a833498b571580fe8f",
+    "evaluation_wrapper_sha256": "40b3b3729c0edbb91f288c9c2269224e878ab9d332592c0a24ef110cdebe5562",
     "restoration": {
-      "adapter_sha256": "5625fdba3f85c40f338ec559f08247b14b700575243675a833498b571580fe8f",
+      "adapter_sha256": "40b3b3729c0edbb91f288c9c2269224e878ab9d332592c0a24ef110cdebe5562",
       "checkpoint_sha256": "79a6a0999b204d336e7fb52114b34aa124f82e02582af1846bc154ae0f981930",
       "complete_checkpoint_state_sha256": "adce57e80b1521ab06652a6e11498da0c40d113361251cf9ac177eb0fc11bb4f",
       "serialized_objective_sha256": "cc9d7b16294a29670a0ba99f898663fab55ca2998f39c959dde79bab0b8577b3",

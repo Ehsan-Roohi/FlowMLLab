@@ -11,6 +11,6 @@
   "durable_destination": "<repo>",
   "shared_environment_mutated": false,
   "input_archive_sha256": "fd0f1f6cb9b31519de353b8ebe161d047fb30013c8f2e4df908c8e59de549376",
-  "job_script_sha256": "1fc2c94c373454ba2e4c0e2ad26f6f7d8e42f5bb0e3f4e5168a9ec67e043ca6b",
+  "job_script_sha256": "004c933eb83c133a18a04e6832532d10a0d5e502493257eb236e08dc1222f259",
   "capacity_note": "Shared filesystem availability is not personal quota; personal quota was unavailable."
 }

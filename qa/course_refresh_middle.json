@@ -13,7 +13,7 @@
       "outputs_and_execution_scope": "New current physical vorticity-probe and signed discrepancy; default CPU fits executed separately from retained research.",
       "preservation": "Existing worthwhile exercises, numerical evidence and checkpoints retained.",
       "runtime_validation": "Default CPU Run All passed; optional heavyweight research paths not rerun.",
-      "sha256_after": "3e90784a99f3869874e34fe618048f28c90e1168bdcc11326f9d3e7a4f2bc3d4",
+      "sha256_after": "81951541d41e03760a9939b146eed13c968b7106f03bd093f99cc6ae060ebed5",
       "cells_after": 18,
       "execution": {
         "path": "notebooks/week07/W7_Lab2_Modal_Forecasting.ipynb",
@@ -24,7 +24,7 @@
         "status": "passed",
         "cell_errors": 0,
         "figures": 3,
-        "notebook_sha256": "3e90784a99f3869874e34fe618048f28c90e1168bdcc11326f9d3e7a4f2bc3d4",
+        "notebook_sha256": "81951541d41e03760a9939b146eed13c968b7106f03bd093f99cc6ae060ebed5",
         "elapsed_s": 9.539968735072762
       }
     },
@@ -140,7 +140,7 @@
       "outputs_and_execution_scope": "Matched branch/information explanations and width/interpolation/edge-band exercises; static lecture figure now uses the actual current classroom predictions.",
       "preservation": "Existing worthwhile exercises, numerical evidence and checkpoints retained.",
       "runtime_validation": "Default CPU Run All passed; optional heavyweight research paths not rerun.",
-      "sha256_after": "8d2629ae9a064973b1b87b346752d37b272ea6d62ac39f18d091c22edd14bdd5",
+      "sha256_after": "e577e528fcaa8afb342f45c905618e6674bd31c63515c2d7ee6dcdbeee23c4fb",
       "cells_after": 28,
       "execution": {
         "path": "notebooks/week08/W8_Lab2_Gas_Dynamics_SciML_Evidence_Student.ipynb",
@@ -229,7 +229,7 @@
       "outputs_and_execution_scope": "Concrete impact resolution, cutoff, width, clipping and Gamma-tail experiments; no learned DSMC deployment or accepted-collision claim.",
       "preservation": "Existing worthwhile exercises, numerical evidence and checkpoints retained.",
       "runtime_validation": "Default CPU Run All passed; optional heavyweight research paths not rerun.",
-      "sha256_after": "fe859ef586bd6c8542f1f9f301585551f2e884bd031f7c19c53481b043be3dc6",
+      "sha256_after": "12cf6c667830eaf841c4d9a864932eb3be9c926aaf5b34338c674a37bf80c1ac",
       "cells_after": 23,
       "execution": {
         "path": "notebooks/week10_1/W10_1_Collision_Map_Surrogate_Audit.ipynb",
@@ -311,7 +311,7 @@
     },
     {
       "path": "notebooks/week13/W13_D5_Controlled_Optimizer_Study.ipynb",
-      "sha256_before": "52d99a41657948eb256f808a5b962f08a0557aa5a04dbc2aa96f94006b9801a3",
+      "sha256_before": "8ce86a537b980185fa5ddfb3c3c0e5f5334af422cadba48b3ecaa9361ce43447",
       "cells_before": 16,
       "status": "preserved_after_source_audit",
       "lecture": "lectures/week13_rectangular_cavity_pinn.pdf",
@@ -319,7 +319,7 @@
       "outputs_and_execution_scope": "Existing eighteen physical figures, CPU replay and study limits retained; no new fits or checkpoint edits.",
       "preservation": "Existing worthwhile exercises, numerical evidence and checkpoints retained.",
       "runtime_validation": "Source and existing evidence audited; not newly executed in this refresh.",
-      "sha256_after": "52d99a41657948eb256f808a5b962f08a0557aa5a04dbc2aa96f94006b9801a3",
+      "sha256_after": "8ce86a537b980185fa5ddfb3c3c0e5f5334af422cadba48b3ecaa9361ce43447",
       "cells_after": 16
     },
     {
@@ -536,7 +536,7 @@
       {
         "path": "notebooks/week08/W8_Lab2_Gas_Dynamics_SciML_Evidence_Student.ipynb",
         "before_sha256": "074da010adadeab1e332fe1f66b60dfd79a7e5017b02837f3ce218931a04591d",
-        "after_sha256": "8d2629ae9a064973b1b87b346752d37b272ea6d62ac39f18d091c22edd14bdd5",
+        "after_sha256": "e577e528fcaa8afb342f45c905618e6674bd31c63515c2d7ee6dcdbeee23c4fb",
         "change": "CRLF to LF only; parsed notebook code, outputs and metadata identical"
       },
       {
@@ -563,7 +563,7 @@
     "week10_markdown_encoding": {
       "path": "notebooks/week10_1/W10_1_Collision_Map_Surrogate_Audit.ipynb",
       "before_sha256": "0b33514f7c6f15deb0287f6ec4c4ac846a6c3e45575cd4292531b3969d9b0750",
-      "after_sha256": "fe859ef586bd6c8542f1f9f301585551f2e884bd031f7c19c53481b043be3dc6",
+      "after_sha256": "12cf6c667830eaf841c4d9a864932eb3be9c926aaf5b34338c674a37bf80c1ac",
       "changes": [
         {
           "cell": 1,
@@ -1990,7 +1990,7 @@
     "final_return_manifest.json": {
       "manifest_sha256": "7808eed1afd1eaa6a3f1077631c638ce2d377e12c01ebcf2da3eedd27cf87308",
       "files": {
-        "notebooks/week07/W7_Lab2_Modal_Forecasting.ipynb": "3e90784a99f3869874e34fe618048f28c90e1168bdcc11326f9d3e7a4f2bc3d4",
+        "notebooks/week07/W7_Lab2_Modal_Forecasting.ipynb": "81951541d41e03760a9939b146eed13c968b7106f03bd093f99cc6ae060ebed5",
         "notebooks/week09/W9_Lab3_Nozzle_Data_Alignment_Audit.ipynb": "69d5dafa80812b8fe29acb75de99f61bb5b524c27e2ded18a8d4f0fc3c6f3dca",
         "run_final.sbatch": "22a0a1a0c0452812d7d8b3cfcfe341d0ae373ebce088a4378be7f8a4c2bafc09",
         "tmp/course_middle/final-job-0/W7_Lab2_Modal_Forecasting_execution.json": "af91bd2149bf41ff23408f5c931d8e11aaaffb76bcebc9a37ca934e12b130053",

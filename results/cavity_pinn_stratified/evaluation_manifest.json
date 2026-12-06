@@ -96,7 +96,7 @@
           "slurm_job_id": "1816436",
           "role": "frozen inference only",
           "restoration": {
-            "adapter_sha256": "5625fdba3f85c40f338ec559f08247b14b700575243675a833498b571580fe8f",
+            "adapter_sha256": "40b3b3729c0edbb91f288c9c2269224e878ab9d332592c0a24ef110cdebe5562",
             "checkpoint_sha256": "1ab1c70dbeabff28c8249ea674cc2474e657a9463a3d8bffc86249231134c877",
             "complete_checkpoint_state_sha256": "15562b6aa3da2192d8ce2a20365c2986169b4edc8f5f4c670d30b2a6d59bde57",
             "serialized_objective_sha256": "8f15a7723164f95110dc64a33f3cfce90d0c4d8cfb8b4d584229582179cba04f",
@@ -110,9 +110,9 @@
         "evaluation_device": "cuda",
         "ghia_source_sha256": "49f3141ea0840c0d1a204dba2ca7b1c358cdad9924f083340099f72251d8b680",
         "evaluator_source_sha256": "1d7118052fcf0eea1550433484cb799a598e8a4c23130b1c3a85cd2b3610817c",
-        "evaluation_wrapper_sha256": "5625fdba3f85c40f338ec559f08247b14b700575243675a833498b571580fe8f",
+        "evaluation_wrapper_sha256": "40b3b3729c0edbb91f288c9c2269224e878ab9d332592c0a24ef110cdebe5562",
         "restoration": {
-          "adapter_sha256": "5625fdba3f85c40f338ec559f08247b14b700575243675a833498b571580fe8f",
+          "adapter_sha256": "40b3b3729c0edbb91f288c9c2269224e878ab9d332592c0a24ef110cdebe5562",
           "checkpoint_sha256": "1ab1c70dbeabff28c8249ea674cc2474e657a9463a3d8bffc86249231134c877",
           "complete_checkpoint_state_sha256": "15562b6aa3da2192d8ce2a20365c2986169b4edc8f5f4c670d30b2a6d59bde57",
           "serialized_objective_sha256": "8f15a7723164f95110dc64a33f3cfce90d0c4d8cfb8b4d584229582179cba04f",
@@ -480,7 +480,7 @@
           "slurm_job_id": "1816436",
           "role": "frozen inference only",
           "restoration": {
-            "adapter_sha256": "5625fdba3f85c40f338ec559f08247b14b700575243675a833498b571580fe8f",
+            "adapter_sha256": "40b3b3729c0edbb91f288c9c2269224e878ab9d332592c0a24ef110cdebe5562",
             "checkpoint_sha256": "7e834cae22d634db655f70a5d4d9df9d3e950920d851f61e62e1cad4c13b551b",
             "complete_checkpoint_state_sha256": "e85785e8a48ba6af936400ebc7a3b7daba908f5b5e754c1f08f8ca02902c496d",
             "serialized_objective_sha256": "cd998e0a09f73e1359ae2a3883c495e38e095fad8dbed3ca057f9ecca6df5809",
@@ -494,9 +494,9 @@
         "evaluation_device": "cuda",
         "ghia_source_sha256": "49f3141ea0840c0d1a204dba2ca7b1c358cdad9924f083340099f72251d8b680",
         "evaluator_source_sha256": "1d7118052fcf0eea1550433484cb799a598e8a4c23130b1c3a85cd2b3610817c",
-        "evaluation_wrapper_sha256": "5625fdba3f85c40f338ec559f08247b14b700575243675a833498b571580fe8f",
+        "evaluation_wrapper_sha256": "40b3b3729c0edbb91f288c9c2269224e878ab9d332592c0a24ef110cdebe5562",
         "restoration": {
-          "adapter_sha256": "5625fdba3f85c40f338ec559f08247b14b700575243675a833498b571580fe8f",
+          "adapter_sha256": "40b3b3729c0edbb91f288c9c2269224e878ab9d332592c0a24ef110cdebe5562",
           "checkpoint_sha256": "7e834cae22d634db655f70a5d4d9df9d3e950920d851f61e62e1cad4c13b551b",
           "complete_checkpoint_state_sha256": "e85785e8a48ba6af936400ebc7a3b7daba908f5b5e754c1f08f8ca02902c496d",
           "serialized_objective_sha256": "cd998e0a09f73e1359ae2a3883c495e38e095fad8dbed3ca057f9ecca6df5809",
@@ -864,7 +864,7 @@
           "slurm_job_id": "1816436",
           "role": "frozen inference only",
           "restoration": {
-            "adapter_sha256": "5625fdba3f85c40f338ec559f08247b14b700575243675a833498b571580fe8f",
+            "adapter_sha256": "40b3b3729c0edbb91f288c9c2269224e878ab9d332592c0a24ef110cdebe5562",
             "checkpoint_sha256": "74b8c8edff10bf1db87c03bd6ac22837f07789cccc24e047a39d8982bea23d6e",
             "complete_checkpoint_state_sha256": "141cedddbeae19d2a4db18fb12d7e8cf07dad51f55d0010a91d3e01ad15d5526",
             "serialized_objective_sha256": "c1e4a317bcb288500f910befbe711c427df6daf2d1f4d32d1834f4a4c159222e",
@@ -878,9 +878,9 @@
         "evaluation_device": "cuda",
         "ghia_source_sha256": "49f3141ea0840c0d1a204dba2ca7b1c358cdad9924f083340099f72251d8b680",
         "evaluator_source_sha256": "1d7118052fcf0eea1550433484cb799a598e8a4c23130b1c3a85cd2b3610817c",
-        "evaluation_wrapper_sha256": "5625fdba3f85c40f338ec559f08247b14b700575243675a833498b571580fe8f",
+        "evaluation_wrapper_sha256": "40b3b3729c0edbb91f288c9c2269224e878ab9d332592c0a24ef110cdebe5562",
         "restoration": {
-          "adapter_sha256": "5625fdba3f85c40f338ec559f08247b14b700575243675a833498b571580fe8f",
+          "adapter_sha256": "40b3b3729c0edbb91f288c9c2269224e878ab9d332592c0a24ef110cdebe5562",
           "checkpoint_sha256": "74b8c8edff10bf1db87c03bd6ac22837f07789cccc24e047a39d8982bea23d6e",
           "complete_checkpoint_state_sha256": "141cedddbeae19d2a4db18fb12d7e8cf07dad51f55d0010a91d3e01ad15d5526",
           "serialized_objective_sha256": "c1e4a317bcb288500f910befbe711c427df6daf2d1f4d32d1834f4a4c159222e",
@@ -1248,7 +1248,7 @@
           "slurm_job_id": "1816436",
           "role": "frozen inference only",
           "restoration": {
-            "adapter_sha256": "5625fdba3f85c40f338ec559f08247b14b700575243675a833498b571580fe8f",
+            "adapter_sha256": "40b3b3729c0edbb91f288c9c2269224e878ab9d332592c0a24ef110cdebe5562",
             "checkpoint_sha256": "2be3ac5c9ee9fe60a64b49e1dbde70497703462ef26b85e5fc952fd0102545ea",
             "complete_checkpoint_state_sha256": "132154a0362f2de964b319b751c60f162a15aa05e1de659ef8576378b53c06c0",
             "serialized_objective_sha256": "2c448717c6ade715c071549819070eb779b27459e3aab8d1554ad577ac6ca4d1",
@@ -1262,9 +1262,9 @@
         "evaluation_device": "cuda",
         "ghia_source_sha256": "49f3141ea0840c0d1a204dba2ca7b1c358cdad9924f083340099f72251d8b680",
         "evaluator_source_sha256": "1d7118052fcf0eea1550433484cb799a598e8a4c23130b1c3a85cd2b3610817c",
-        "evaluation_wrapper_sha256": "5625fdba3f85c40f338ec559f08247b14b700575243675a833498b571580fe8f",
+        "evaluation_wrapper_sha256": "40b3b3729c0edbb91f288c9c2269224e878ab9d332592c0a24ef110cdebe5562",
         "restoration": {
-          "adapter_sha256": "5625fdba3f85c40f338ec559f08247b14b700575243675a833498b571580fe8f",
+          "adapter_sha256": "40b3b3729c0edbb91f288c9c2269224e878ab9d332592c0a24ef110cdebe5562",
           "checkpoint_sha256": "2be3ac5c9ee9fe60a64b49e1dbde70497703462ef26b85e5fc952fd0102545ea",
           "complete_checkpoint_state_sha256": "132154a0362f2de964b319b751c60f162a15aa05e1de659ef8576378b53c06c0",
           "serialized_objective_sha256": "2c448717c6ade715c071549819070eb779b27459e3aab8d1554ad577ac6ca4d1",
@@ -1632,7 +1632,7 @@
           "slurm_job_id": "1816436",
           "role": "frozen inference only",
           "restoration": {
-            "adapter_sha256": "5625fdba3f85c40f338ec559f08247b14b700575243675a833498b571580fe8f",
+            "adapter_sha256": "40b3b3729c0edbb91f288c9c2269224e878ab9d332592c0a24ef110cdebe5562",
             "checkpoint_sha256": "33d2f3e8a22c6d9bc88f5e551ca0b95891a0136d0d734f747f82a0257c412831",
             "complete_checkpoint_state_sha256": "8a6f4eee51e86d4558bbf35051bc0a1f9eb9fb966bfb9fd454d3c313b97a81d0",
             "serialized_objective_sha256": "38b6e396e00fb11d4b2833aae6f3bddf289834814bc5d71effe07cd233d972f2",
@@ -1646,9 +1646,9 @@
         "evaluation_device": "cuda",
         "ghia_source_sha256": "49f3141ea0840c0d1a204dba2ca7b1c358cdad9924f083340099f72251d8b680",
         "evaluator_source_sha256": "1d7118052fcf0eea1550433484cb799a598e8a4c23130b1c3a85cd2b3610817c",
-        "evaluation_wrapper_sha256": "5625fdba3f85c40f338ec559f08247b14b700575243675a833498b571580fe8f",
+        "evaluation_wrapper_sha256": "40b3b3729c0edbb91f288c9c2269224e878ab9d332592c0a24ef110cdebe5562",
         "restoration": {
-          "adapter_sha256": "5625fdba3f85c40f338ec559f08247b14b700575243675a833498b571580fe8f",
+          "adapter_sha256": "40b3b3729c0edbb91f288c9c2269224e878ab9d332592c0a24ef110cdebe5562",
           "checkpoint_sha256": "33d2f3e8a22c6d9bc88f5e551ca0b95891a0136d0d734f747f82a0257c412831",
           "complete_checkpoint_state_sha256": "8a6f4eee51e86d4558bbf35051bc0a1f9eb9fb966bfb9fd454d3c313b97a81d0",
           "serialized_objective_sha256": "38b6e396e00fb11d4b2833aae6f3bddf289834814bc5d71effe07cd233d972f2",
@@ -2016,7 +2016,7 @@
           "slurm_job_id": "1816436",
           "role": "frozen inference only",
           "restoration": {
-            "adapter_sha256": "5625fdba3f85c40f338ec559f08247b14b700575243675a833498b571580fe8f",
+            "adapter_sha256": "40b3b3729c0edbb91f288c9c2269224e878ab9d332592c0a24ef110cdebe5562",
             "checkpoint_sha256": "56babf1302cf3f6e48f306ca8eb9b1c418db78a107d67fcb8d5126b1bdc5a6bd",
             "complete_checkpoint_state_sha256": "e318c9ead04fc6f00b27721e342e6abfb126a0527f7693b50dc9d301a12a1079",
             "serialized_objective_sha256": "256d70285df98af01a6feb18df644b6caa9d80b75dee9c12687dff5895bf4b38",
@@ -2030,9 +2030,9 @@
         "evaluation_device": "cuda",
         "ghia_source_sha256": "49f3141ea0840c0d1a204dba2ca7b1c358cdad9924f083340099f72251d8b680",
         "evaluator_source_sha256": "1d7118052fcf0eea1550433484cb799a598e8a4c23130b1c3a85cd2b3610817c",
-        "evaluation_wrapper_sha256": "5625fdba3f85c40f338ec559f08247b14b700575243675a833498b571580fe8f",
+        "evaluation_wrapper_sha256": "40b3b3729c0edbb91f288c9c2269224e878ab9d332592c0a24ef110cdebe5562",
         "restoration": {
-          "adapter_sha256": "5625fdba3f85c40f338ec559f08247b14b700575243675a833498b571580fe8f",
+          "adapter_sha256": "40b3b3729c0edbb91f288c9c2269224e878ab9d332592c0a24ef110cdebe5562",
           "checkpoint_sha256": "56babf1302cf3f6e48f306ca8eb9b1c418db78a107d67fcb8d5126b1bdc5a6bd",
           "complete_checkpoint_state_sha256": "e318c9ead04fc6f00b27721e342e6abfb126a0527f7693b50dc9d301a12a1079",
           "serialized_objective_sha256": "256d70285df98af01a6feb18df644b6caa9d80b75dee9c12687dff5895bf4b38",
@@ -2400,7 +2400,7 @@
           "slurm_job_id": "1816436",
           "role": "frozen inference only",
           "restoration": {
-            "adapter_sha256": "5625fdba3f85c40f338ec559f08247b14b700575243675a833498b571580fe8f",
+            "adapter_sha256": "40b3b3729c0edbb91f288c9c2269224e878ab9d332592c0a24ef110cdebe5562",
             "checkpoint_sha256": "14ad2324085c9b8f067c47c5d66ce77ef49a929277f30f531ba9ca6cebd1870d",
             "complete_checkpoint_state_sha256": "ac88e25f0f0dcd7371893afe276dff986418e8dca4e597251a00ff086fdc47cd",
             "serialized_objective_sha256": "6c316fcb71a64ead8476e6d3e6c55e949a8749f54d682fbfa0fca6f17269dc14",
@@ -2414,9 +2414,9 @@
         "evaluation_device": "cuda",
         "ghia_source_sha256": "49f3141ea0840c0d1a204dba2ca7b1c358cdad9924f083340099f72251d8b680",
         "evaluator_source_sha256": "1d7118052fcf0eea1550433484cb799a598e8a4c23130b1c3a85cd2b3610817c",
-        "evaluation_wrapper_sha256": "5625fdba3f85c40f338ec559f08247b14b700575243675a833498b571580fe8f",
+        "evaluation_wrapper_sha256": "40b3b3729c0edbb91f288c9c2269224e878ab9d332592c0a24ef110cdebe5562",
         "restoration": {
-          "adapter_sha256": "5625fdba3f85c40f338ec559f08247b14b700575243675a833498b571580fe8f",
+          "adapter_sha256": "40b3b3729c0edbb91f288c9c2269224e878ab9d332592c0a24ef110cdebe5562",
           "checkpoint_sha256": "14ad2324085c9b8f067c47c5d66ce77ef49a929277f30f531ba9ca6cebd1870d",
           "complete_checkpoint_state_sha256": "ac88e25f0f0dcd7371893afe276dff986418e8dca4e597251a00ff086fdc47cd",
           "serialized_objective_sha256": "6c316fcb71a64ead8476e6d3e6c55e949a8749f54d682fbfa0fca6f17269dc14",
@@ -2784,7 +2784,7 @@
           "slurm_job_id": "1816436",
           "role": "frozen inference only",
           "restoration": {
-            "adapter_sha256": "5625fdba3f85c40f338ec559f08247b14b700575243675a833498b571580fe8f",
+            "adapter_sha256": "40b3b3729c0edbb91f288c9c2269224e878ab9d332592c0a24ef110cdebe5562",
             "checkpoint_sha256": "79a6a0999b204d336e7fb52114b34aa124f82e02582af1846bc154ae0f981930",
             "complete_checkpoint_state_sha256": "adce57e80b1521ab06652a6e11498da0c40d113361251cf9ac177eb0fc11bb4f",
             "serialized_objective_sha256": "cc9d7b16294a29670a0ba99f898663fab55ca2998f39c959dde79bab0b8577b3",
@@ -2798,9 +2798,9 @@
         "evaluation_device": "cuda",
         "ghia_source_sha256": "49f3141ea0840c0d1a204dba2ca7b1c358cdad9924f083340099f72251d8b680",
         "evaluator_source_sha256": "1d7118052fcf0eea1550433484cb799a598e8a4c23130b1c3a85cd2b3610817c",
-        "evaluation_wrapper_sha256": "5625fdba3f85c40f338ec559f08247b14b700575243675a833498b571580fe8f",
+        "evaluation_wrapper_sha256": "40b3b3729c0edbb91f288c9c2269224e878ab9d332592c0a24ef110cdebe5562",
         "restoration": {
-          "adapter_sha256": "5625fdba3f85c40f338ec559f08247b14b700575243675a833498b571580fe8f",
+          "adapter_sha256": "40b3b3729c0edbb91f288c9c2269224e878ab9d332592c0a24ef110cdebe5562",
           "checkpoint_sha256": "79a6a0999b204d336e7fb52114b34aa124f82e02582af1846bc154ae0f981930",
           "complete_checkpoint_state_sha256": "adce57e80b1521ab06652a6e11498da0c40d113361251cf9ac177eb0fc11bb4f",
           "serialized_objective_sha256": "cc9d7b16294a29670a0ba99f898663fab55ca2998f39c959dde79bab0b8577b3",
@@ -3168,7 +3168,7 @@
           "slurm_job_id": "1816436",
           "role": "frozen inference only",
           "restoration": {
-            "adapter_sha256": "5625fdba3f85c40f338ec559f08247b14b700575243675a833498b571580fe8f",
+            "adapter_sha256": "40b3b3729c0edbb91f288c9c2269224e878ab9d332592c0a24ef110cdebe5562",
             "checkpoint_sha256": "8da8ed254d81f20ca103a53e83cd084b48af64ab4a5f518d8938e00ff8b4578f",
             "complete_checkpoint_state_sha256": "c0b423e0737e26dffca041237c38150276f9dfbbbe336e68126c13488d3e25fd",
             "serialized_objective_sha256": "00bfe8a6797e27e6680586ea491e1749cfefb222cd11a9888da218ffcc265d63",
@@ -3182,9 +3182,9 @@
         "evaluation_device": "cuda",
         "ghia_source_sha256": "49f3141ea0840c0d1a204dba2ca7b1c358cdad9924f083340099f72251d8b680",
         "evaluator_source_sha256": "1d7118052fcf0eea1550433484cb799a598e8a4c23130b1c3a85cd2b3610817c",
-        "evaluation_wrapper_sha256": "5625fdba3f85c40f338ec559f08247b14b700575243675a833498b571580fe8f",
+        "evaluation_wrapper_sha256": "40b3b3729c0edbb91f288c9c2269224e878ab9d332592c0a24ef110cdebe5562",
         "restoration": {
-          "adapter_sha256": "5625fdba3f85c40f338ec559f08247b14b700575243675a833498b571580fe8f",
+          "adapter_sha256": "40b3b3729c0edbb91f288c9c2269224e878ab9d332592c0a24ef110cdebe5562",
           "checkpoint_sha256": "8da8ed254d81f20ca103a53e83cd084b48af64ab4a5f518d8938e00ff8b4578f",
           "complete_checkpoint_state_sha256": "c0b423e0737e26dffca041237c38150276f9dfbbbe336e68126c13488d3e25fd",
           "serialized_objective_sha256": "00bfe8a6797e27e6680586ea491e1749cfefb222cd11a9888da218ffcc265d63",
@@ -3552,7 +3552,7 @@
           "slurm_job_id": "1816436",
           "role": "frozen inference only",
           "restoration": {
-            "adapter_sha256": "5625fdba3f85c40f338ec559f08247b14b700575243675a833498b571580fe8f",
+            "adapter_sha256": "40b3b3729c0edbb91f288c9c2269224e878ab9d332592c0a24ef110cdebe5562",
             "checkpoint_sha256": "6b9a28d1dadd50b97a327e70149b4f27195a6b2e5a512800aa682283d032f97b",
             "complete_checkpoint_state_sha256": "660bb4023dd4fda5afd9834b1f68c70677ab9df6a8a055baa98f2fd71c2e0567",
             "serialized_objective_sha256": "6ebb5de5cffc121be1ea0b05a5f0c2d25d1103afe8dc6e12e3855a8fcf8aff6c",
@@ -3566,9 +3566,9 @@
         "evaluation_device": "cuda",
         "ghia_source_sha256": "49f3141ea0840c0d1a204dba2ca7b1c358cdad9924f083340099f72251d8b680",
         "evaluator_source_sha256": "1d7118052fcf0eea1550433484cb799a598e8a4c23130b1c3a85cd2b3610817c",
-        "evaluation_wrapper_sha256": "5625fdba3f85c40f338ec559f08247b14b700575243675a833498b571580fe8f",
+        "evaluation_wrapper_sha256": "40b3b3729c0edbb91f288c9c2269224e878ab9d332592c0a24ef110cdebe5562",
         "restoration": {
-          "adapter_sha256": "5625fdba3f85c40f338ec559f08247b14b700575243675a833498b571580fe8f",
+          "adapter_sha256": "40b3b3729c0edbb91f288c9c2269224e878ab9d332592c0a24ef110cdebe5562",
           "checkpoint_sha256": "6b9a28d1dadd50b97a327e70149b4f27195a6b2e5a512800aa682283d032f97b",
           "complete_checkpoint_state_sha256": "660bb4023dd4fda5afd9834b1f68c70677ab9df6a8a055baa98f2fd71c2e0567",
           "serialized_objective_sha256": "6ebb5de5cffc121be1ea0b05a5f0c2d25d1103afe8dc6e12e3855a8fcf8aff6c",
@@ -3936,7 +3936,7 @@
           "slurm_job_id": "1816436",
           "role": "frozen inference only",
           "restoration": {
-            "adapter_sha256": "5625fdba3f85c40f338ec559f08247b14b700575243675a833498b571580fe8f",
+            "adapter_sha256": "40b3b3729c0edbb91f288c9c2269224e878ab9d332592c0a24ef110cdebe5562",
             "checkpoint_sha256": "862f689d801df22942d918ddbf1ea7c6f99f08c036317f92f4a3cdd71b732b5e",
             "complete_checkpoint_state_sha256": "bfd659d457d18ae0f693f143852ccba10186308a2201113ae6eaad5b9f4b08df",
             "serialized_objective_sha256": "38b6e396e00fb11d4b2833aae6f3bddf289834814bc5d71effe07cd233d972f2",
@@ -3950,9 +3950,9 @@
         "evaluation_device": "cuda",
         "ghia_source_sha256": "49f3141ea0840c0d1a204dba2ca7b1c358cdad9924f083340099f72251d8b680",
         "evaluator_source_sha256": "1d7118052fcf0eea1550433484cb799a598e8a4c23130b1c3a85cd2b3610817c",
-        "evaluation_wrapper_sha256": "5625fdba3f85c40f338ec559f08247b14b700575243675a833498b571580fe8f",
+        "evaluation_wrapper_sha256": "40b3b3729c0edbb91f288c9c2269224e878ab9d332592c0a24ef110cdebe5562",
         "restoration": {
-          "adapter_sha256": "5625fdba3f85c40f338ec559f08247b14b700575243675a833498b571580fe8f",
+          "adapter_sha256": "40b3b3729c0edbb91f288c9c2269224e878ab9d332592c0a24ef110cdebe5562",
           "checkpoint_sha256": "862f689d801df22942d918ddbf1ea7c6f99f08c036317f92f4a3cdd71b732b5e",
           "complete_checkpoint_state_sha256": "bfd659d457d18ae0f693f143852ccba10186308a2201113ae6eaad5b9f4b08df",
           "serialized_objective_sha256": "38b6e396e00fb11d4b2833aae6f3bddf289834814bc5d71effe07cd233d972f2",
@@ -4334,7 +4334,7 @@
           "slurm_job_id": "1816436",
           "role": "frozen inference only",
           "restoration": {
-            "adapter_sha256": "5625fdba3f85c40f338ec559f08247b14b700575243675a833498b571580fe8f",
+            "adapter_sha256": "40b3b3729c0edbb91f288c9c2269224e878ab9d332592c0a24ef110cdebe5562",
             "checkpoint_sha256": "65628f559df700c71bdb5e09276ada0f93457862b7e1d3594e9f45006179c272",
             "complete_checkpoint_state_sha256": "0b1d023add5af57f14c41a5538cd9daeb2c502438128bebb34b1e2bda3e8c3aa",
             "serialized_objective_sha256": "256d70285df98af01a6feb18df644b6caa9d80b75dee9c12687dff5895bf4b38",
@@ -4348,9 +4348,9 @@
         "evaluation_device": "cuda",
         "ghia_source_sha256": "49f3141ea0840c0d1a204dba2ca7b1c358cdad9924f083340099f72251d8b680",
         "evaluator_source_sha256": "1d7118052fcf0eea1550433484cb799a598e8a4c23130b1c3a85cd2b3610817c",
-        "evaluation_wrapper_sha256": "5625fdba3f85c40f338ec559f08247b14b700575243675a833498b571580fe8f",
+        "evaluation_wrapper_sha256": "40b3b3729c0edbb91f288c9c2269224e878ab9d332592c0a24ef110cdebe5562",
         "restoration": {
-          "adapter_sha256": "5625fdba3f85c40f338ec559f08247b14b700575243675a833498b571580fe8f",
+          "adapter_sha256": "40b3b3729c0edbb91f288c9c2269224e878ab9d332592c0a24ef110cdebe5562",
           "checkpoint_sha256": "65628f559df700c71bdb5e09276ada0f93457862b7e1d3594e9f45006179c272",
           "complete_checkpoint_state_sha256": "0b1d023add5af57f14c41a5538cd9daeb2c502438128bebb34b1e2bda3e8c3aa",
           "serialized_objective_sha256": "256d70285df98af01a6feb18df644b6caa9d80b75dee9c12687dff5895bf4b38",
@@ -4684,22 +4684,22 @@
     100,
     7500
   ],
-  "evaluation_wrapper_sha256": "5625fdba3f85c40f338ec559f08247b14b700575243675a833498b571580fe8f",
+  "evaluation_wrapper_sha256": "40b3b3729c0edbb91f288c9c2269224e878ab9d332592c0a24ef110cdebe5562",
   "original_evaluator_source_sha256": "1d7118052fcf0eea1550433484cb799a598e8a4c23130b1c3a85cd2b3610817c",
   "projection_barrier": {
     "path": "results/cavity_pinn_stratified/completed_pass/projection_barrier.json",
-    "sha256": "5586634d0214128800954ea162e0f5e9c86e8d40738065922b7f0541f2493c6d"
+    "sha256": "e9d828b955cc77c24f09bdd6a27eb11079526221f9e07938053e5d7506be3d17"
   },
   "information_policy": "All twelve trained endpoints predate any recorded target access; prior partial evaluation is disclosed and no endpoint was changed",
   "projection_policy": "All twelve native projections preceded target reads in the completed pass; not a claim of no earlier partial target access",
   "restoration_policy": "Exact serialized weighted objective and model state; evaluation only, no cross-platform optimizer-continuation certification",
   "prior_evaluation_receipt": {
     "path": "results/cavity_pinn_stratified/prior_evaluation_attempt.json",
-    "sha256": "d232892f44b447b125baebde2a8632c8fc778b9473394747c372e364cb6507b7"
+    "sha256": "750a282ff72646c2e7b86c71a3ef758f3465ddc10b9d866a3754762ca1115086"
   },
   "sampler_forensics": {
     "path": "results/cavity_pinn_stratified/sampler_restore_forensics.json",
-    "sha256": "834814f4aec9c6542de4e0096a46795bf40de103b5a5ca5d3c75d76a9c29af68"
+    "sha256": "b064171ed7c17f61df3c201aa5ec05a30d77ea6fc8fd6ea39b92d3d5b372fe48"
   },
   "model_or_fitting_changes_after_prior_access": false,
   "limitations": "CFD has no pressure truth; incomplete original evaluation retained; no model selection or retraining"

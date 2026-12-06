@@ -1738,12 +1738,12 @@
     },
     "provenance/campaign.json": {
       "bytes": 20881,
-      "sha256": "cf7b07c891843121e52b593fd61aadbd1df6d7d959cb60d2d5775d00982fe6d7",
+      "sha256": "5c1025c0089b9338b90340affe26c0d40b0e402b7749069d699d10e26136c0b6",
       "source_relative": "campaign.json"
     },
     "provenance/plot_receipt.json": {
       "bytes": 97371,
-      "sha256": "fa01f793815455430fcae51053ed25bb44415d96f9783a213e39a28e133b4ab8",
+      "sha256": "f5d1e5a8129cfa302e1891c43491bd0b189a2842ce25b7697f8545be5df55acb",
       "source_relative": "resolution_controls_current/plot_receipt.json"
     },
     "provenance/policies/re100.json": {

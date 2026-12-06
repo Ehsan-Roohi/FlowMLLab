@@ -289,7 +289,7 @@ def main():
     core.validate_evaluation_device(args.device)
     require(args.forensics.is_file(), 'The compact platform-regeneration forensic receipt is required')
     forensic_entry = core.file_entry(args.forensics)
-    require(forensic_entry['sha256'] == '834814f4aec9c6542de4e0096a46795bf40de103b5a5ca5d3c75d76a9c29af68',
+    require(forensic_entry['sha256'] == 'b064171ed7c17f61df3c201aa5ec05a30d77ea6fc8fd6ea39b92d3d5b372fe48',
             'The independently inspected forensic receipt changed')
     with core.writer_lock(output/'evaluation.lock'):
         path = completed_pass(args.run, output, core, engine, args.device, forensic_entry)

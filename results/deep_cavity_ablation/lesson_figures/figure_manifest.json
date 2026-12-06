@@ -3,7 +3,7 @@
   "campaign_kind": "d5_gaussian_lid",
   "source_evaluation": {
     "path": "results/deep_cavity_ablation/evaluation_manifest.json",
-    "sha256": "2e14fbdc9b20fb0375962849cea24221701bc3e2b77014c0d09c4c674876ce4b"
+    "sha256": "5bebf0891f71e8044ec6c61186a895e2cb5c5fa62ac5e733e7d612e30fe7966b"
   },
   "figures": [
     {

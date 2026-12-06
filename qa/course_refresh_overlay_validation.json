@@ -7,7 +7,7 @@
   "results": [
     {
       "path": "notebooks/week07/W7_Lab2_Modal_Forecasting.ipynb",
-      "input_sha256": "3e90784a99f3869874e34fe618048f28c90e1168bdcc11326f9d3e7a4f2bc3d4",
+      "input_sha256": "81951541d41e03760a9939b146eed13c968b7106f03bd093f99cc6ae060ebed5",
       "status": "pass",
       "byte_idempotent": true,
       "existing_code_and_outputs_unchanged": true
@@ -28,7 +28,7 @@
     },
     {
       "path": "notebooks/week08/W8_Lab2_Gas_Dynamics_SciML_Evidence_Student.ipynb",
-      "input_sha256": "8d2629ae9a064973b1b87b346752d37b272ea6d62ac39f18d091c22edd14bdd5",
+      "input_sha256": "e577e528fcaa8afb342f45c905618e6674bd31c63515c2d7ee6dcdbeee23c4fb",
       "status": "pass",
       "byte_idempotent": true,
       "existing_code_and_outputs_unchanged": true
@@ -42,7 +42,7 @@
     },
     {
       "path": "notebooks/week10_1/W10_1_Collision_Map_Surrogate_Audit.ipynb",
-      "input_sha256": "fe859ef586bd6c8542f1f9f301585551f2e884bd031f7c19c53481b043be3dc6",
+      "input_sha256": "12cf6c667830eaf841c4d9a864932eb3be9c926aaf5b34338c674a37bf80c1ac",
       "status": "pass",
       "byte_idempotent": true,
       "existing_code_and_outputs_unchanged": true

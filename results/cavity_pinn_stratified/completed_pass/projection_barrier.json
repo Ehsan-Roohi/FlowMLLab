@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "evaluation_wrapper_sha256": "5625fdba3f85c40f338ec559f08247b14b700575243675a833498b571580fe8f",
+  "evaluation_wrapper_sha256": "40b3b3729c0edbb91f288c9c2269224e878ab9d332592c0a24ef110cdebe5562",
   "scope": "All twelve native predictions frozen before THIS completed-pass target read",
   "target_access_started_at_utc": "2026-11-16T02:46:08.415784Z",
   "prior_evaluation_receipt": {
     "path": "results/cavity_pinn_stratified/prior_evaluation_attempt.json",
-    "sha256": "d232892f44b447b125baebde2a8632c8fc778b9473394747c372e364cb6507b7"
+    "sha256": "750a282ff72646c2e7b86c71a3ef758f3465ddc10b9d866a3754762ca1115086"
   },
   "sampler_forensics": {
     "path": "results/cavity_pinn_stratified/sampler_restore_forensics.json",
-    "sha256": "834814f4aec9c6542de4e0096a46795bf40de103b5a5ca5d3c75d76a9c29af68"
+    "sha256": "b064171ed7c17f61df3c201aa5ec05a30d77ea6fc8fd6ea39b92d3d5b372fe48"
   },
   "predictions": [
     {

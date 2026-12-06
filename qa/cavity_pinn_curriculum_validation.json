@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "status": "passed",
-  "checked_at_utc": "2026-11-16T03:14:30.338175+00:00",
+  "checked_at_utc": "2026-12-06T13:24:22.198887+00:00",
   "validator": {
     "path": "qa/validate_cavity_pinn_curriculum.py",
-    "sha256": "3c583754ffc73401132b25ee866a335363a66db7ffeaf922722e6d17d498d3d0"
+    "sha256": "9b4bb1d27f13121a2bd4d7554f682ceb9bddca49cd3d795a24b42c209273bca7"
   },
   "execution_mode": "sequential",
   "reviewed_evidence": {
     "studies": {
       "path": "qa/cavity_pinn_studies_validation.json",
-      "sha256": "660321b9841df6fc9ba2b5c49d39141e310c142a45b5a52e6c5e8a83dfd05268"
+      "sha256": "311aa961b53b580e45b03a4ba939a912ed02fe8c3966d733df1f50a2a46ef806"
     },
     "lecture_review": {
       "path": "qa/cavity_pinn_lecture_review.json",
@@ -18,7 +18,7 @@
     },
     "figure_review": {
       "path": "qa/cavity_pinn_figure_review.json",
-      "sha256": "73266ac1ef3734bea060be9d316f539069a058ce534329b67dc590ef89b03d55"
+      "sha256": "0c760044da52c8367f92305d91998a8c8e25403f59615e3aeabc782d093e68a1"
     },
     "scientific_manifests": [
       {
@@ -31,19 +31,19 @@
       },
       {
         "path": "results/deep_cavity_ablation/evaluation_manifest.json",
-        "sha256": "2e14fbdc9b20fb0375962849cea24221701bc3e2b77014c0d09c4c674876ce4b"
+        "sha256": "5bebf0891f71e8044ec6c61186a895e2cb5c5fa62ac5e733e7d612e30fe7966b"
       },
       {
         "path": "results/cavity_pinn_stratified/experiment_manifest.json",
-        "sha256": "11a488e49db5a51501769faa86d31ab712e98035c084eaebdc6388d4f7da8678"
+        "sha256": "65fb005ab3bb25613f66ab0295e3511137562125d4fd0e8678a028fc9225969b"
       },
       {
         "path": "results/cavity_pinn_stratified/comparison/comparison_manifest.json",
-        "sha256": "c97d1368634593a9d5f78187566be3887d981e2491276891f57667e04daa945c"
+        "sha256": "bbaff04a5efbd0375c9d15fa485ade301307403e4aea3fd69ccd6055a42d17f8"
       },
       {
         "path": "results/cavity_pinn_stratified/evaluation_manifest.json",
-        "sha256": "599ae30ad6a61c79ec967de8d604fd9063b602ed4d0a497b5c4622163637f435"
+        "sha256": "1d7285f775cfe4404d7c24b4aeaf6f9ee2ee31bdfa5e25bec6b3271c11a361d0"
       }
     ],
     "lecture_sources": {
@@ -54,15 +54,29 @@
       "preparer": {
         "path": "qa/prepare_cavity_pinn_lecture_extension.py",
         "sha256": "3ffeb8e48cefce8132691e4d9bc3ce32319899d4a0601b0af8287bac7eca3e8e"
+      },
+      "week04_replacement_source": {
+        "path": "lectures/source/week04_lab_guide.py",
+        "sha256": "e8574ec6e31b4d65ce114d3f99cc7f084dd727dee77e825744a28a9d3a28725b"
+      }
+    },
+    "replacement_lecture_reviews": {
+      "week04_cavity_surrogates_deeponet": {
+        "path": "qa/week04_lecture_review.json",
+        "sha256": "980d2058a33fcbd34be02772071b2240a6f6bb92a678c9bd4944fdb0c9664d14"
       }
     },
     "pdfs": {
       "week04_cavity_surrogates_deeponet": {
         "path": "lectures/week04_cavity_surrogates_deeponet.pdf",
-        "sha256": "f7e9a57c0966959142bc84316f040306dc576d85931dc96c0ef6197ea8b36d6b",
-        "pages": 65,
-        "preserved_pages": 34,
-        "individually_reviewed_pages": 31
+        "sha256": "994c0aa0789e55cf611a1042708636eeaddf3dac897b11ace05decb1c745e726",
+        "pages": 103,
+        "guide_pages": 49,
+        "retained_evidence_pages": 54,
+        "preserved_pages": 0,
+        "individually_reviewed_pages": 103,
+        "review_mode": "fully_reviewed_replacement; no old-page identity claim",
+        "available_render_files_checked": 103
       },
       "week13_rectangular_cavity_pinn": {
         "path": "lectures/week13_rectangular_cavity_pinn.pdf",
@@ -289,7 +303,7 @@
   "notebooks": {
     "ghia": {
       "path": "notebooks/week04/W4_Lab9_Label_Free_Ghia_PINN_Audit.ipynb",
-      "sha256": "31a8ea5fed1b9e8430962ae84026eaff5de3bd4877a1e6b0ddda51fd436c5ca3",
+      "sha256": "6aecebff38a3e35004ff784fad1b3225a5ba7e46c26c7f9629a291d8572e3a78",
       "execution_method": "Sequential plain-Python code cells in a fresh child process; no Jupyter-kernel certification",
       "jupyter_kernel_executed": false,
       "original_code_cells": 8,
@@ -299,34 +313,35 @@
         "ghia_cases": 42,
         "stratified_pairs": 12
       },
-      "output_count": 48,
+      "output_count": 49,
       "displayed_png_sha256": [
         "04e7be62d584f126ea1f5008187514ef3f7b93309ed5687f9d179b8970f93a76",
-        "085e79c64d76a7bb06633e1715580a58185e99f15899f9259f18e4464ba86c8a",
         "0b20a609d23fa4771b97cafaa1e8ffb7f1ae0da855b890acb1bb5b92b915f370",
         "0eb066f30059c96051c9742753b39dda8c05c7dcd09d3e703a05279b0c59f883",
         "108c1a13e8a7c790393a60a8963223648cd86a766df73389d455d12cbc9db688",
         "1551e1e0105fa5cfa7c8f25e1b7542210477fb07162591661be4bebe83eac205",
         "1b56c55581d10e22b3d9c67e83abe320ad44ea81ecd082f8097505669a52b3a6",
         "23994523c62c331f211c6672c25550e9996a14a3c6b74a6903f97a8a81ce863d",
+        "2e7863f841295c36cf65483fecf07e5c0c6e2a590c49e57096600f99a6fa8045",
         "357a21c6f15ee0a55af4bb317dcad8bedf1be70b0fd78ab075b8373928f648c4",
         "4077271382bd2fecd89fd42cae4a963f16193e1932096e07040923cd3adf3fff",
         "4317b434446eda08a4fcf40fb28196111464d27cdcb4b83e32497f1818696f76",
-        "4d3bbeecb0fa5165477a3e3bd9b452a5a5906cc0f65db240604869b27401344f",
         "5c13eed4af63916d236d73c962e6763afd7aa534224ff4c2bb8ca432a3e87b87",
+        "6e172fe25eb0b28e72331b258b3b921621f07068fddad5b5b481cd352146c057",
         "8f41707515464b7a4cff397108be257f7378972f9993eaf24e817693d042de32",
         "9ef39600aae0a9bdbdb1cdfc5ba27b17b8858bd9b819e4966c5b6ab24fde94e6",
         "a0d30bb7e222c76d7bc411d85e18255813bd071102e28d2f4b5fc27f45543f66",
         "a3de883c32eb857709ca6f72e171fef33c056478917246b5349a5d9475c957e6",
+        "c082eb87bebe02ca32b299116d40711862d4332167a584079c9bdbd114bfca74",
+        "c10f8e4c5c675604f94ab9bad61cd2d36866543b86c18ca623b7c10b00923825",
+        "c2203f449d8f7025542019a1cd9ef9fcc2ecc94c12b30bded0798189fb6f9934",
         "d426153b94fcf58a972250d7ce3227f28e51f98c3e3224ca114a57f9bd9cbd2f",
         "d7306184155e4d013f598469b576d56449750262cbece7a9b63a09fbfb52eb60",
         "d8b64dc23196cdcdd33bdee03b0eaf814804f3b148255d2de672c8ca3f30bc43",
         "df149fd625f641a863cb3533b97aa30dc49baa81632a5ee1665229e7bf4e9a4d",
         "dfab7f2f16daf0c25f66b1f341a17d0b74c14b15efde1db3031e2563a9cfeb31",
         "e2bc6f96a83a2720c61f7fffcb3a7d65bef8f90b7fa552a3c2c0bb263374f48a",
-        "ef2d5537ca9bfac1d609d8dc57298683da45b5731ab3082e5d36497113c826f3",
-        "efd483bbee2f96ea69301e8e8a26e6e8e217bb949d7fd53a1c47b173ff8140ac",
-        "f55d9718d8153490dc5a28eab0ea2e16c47ff27ff67d2f450096a1825f36a16d"
+        "ef2d5537ca9bfac1d609d8dc57298683da45b5731ab3082e5d36497113c826f3"
       ],
       "missing_local_links": [],
       "source_notebook_unchanged": true,
@@ -337,7 +352,7 @@
     },
     "d5": {
       "path": "notebooks/week13/W13_D5_Controlled_Optimizer_Study.ipynb",
-      "sha256": "52d99a41657948eb256f808a5b962f08a0557aa5a04dbc2aa96f94006b9801a3",
+      "sha256": "8ce86a537b980185fa5ddfb3c3c0e5f5334af422cadba48b3ecaa9361ce43447",
       "execution_method": "Sequential plain-Python code cells in a fresh child process; no Jupyter-kernel certification",
       "jupyter_kernel_executed": false,
       "original_code_cells": 6,
@@ -348,23 +363,23 @@
       },
       "output_count": 35,
       "displayed_png_sha256": [
-        "144d0a141804ef996e4215fcde8ab44585406d7756a52ad7c8485bd3178b983f",
+        "0d558d57d6dcc3e30b33c1ae629c8cc6df88e911c89c223d1de99bc0f4789ab6",
         "2d78aef6b7710e6aeeaa4a87ad4ca76f9d670d1b8f9cf11a343a31034ecd4508",
         "3cdd3709b895d3954df419bf63cf6f4dc52fa93da8dfdff3e29b78a71b83e438",
+        "4900ddb8102e0efe1034f64e4b6c4720e8d0e1e3cd42a3e33750c7118971be33",
         "5b60eb65df64b29d821b46ae71b8ea3dfadb40044fa00f5fe7420dfcb3361da3",
+        "618168548b0bd4781f470fe6702cb31e60920a490c5127b2060ae8bdfbc091fe",
         "633057282eec4d64a460a3c9da36451b60b8db05037c5cb159b5693dc48753f0",
-        "73eadec696ffcf54b5314016786f79e6bb188128b761cd15b2b128d72d463206",
+        "6c2ba83995b2126e906cda3d136062b2ee6782aaa7fe230c9178e8343a2ce0bb",
         "74b57b55cadf1a0de355713ee6ce03364909f8e13691f1aef33038213b4699e1",
-        "7a61d8103229d746f51ccc42b93bb06c168073fc0de18fb77f24ad4e7671aa36",
-        "7d9639c9daf7e78dbd319ffdeedf080945e41852a15e8e25aa4f00244f5b4651",
-        "8bc44bd91dc91e54df4847675f6052535dc5b3566a7c75cb2e960567e4701a87",
         "95d9f0334f7e25ed6ef0ce328d05e90c850e2e520684bb2b381a78dcc875a058",
         "9c71a1264c88418eb37a39c32e7ee767ddb9bb9e1106d4ba948b11fbb25dc658",
         "a48057ab51ab3c7483e89d3e2d357121e7d59b9be7ef1d718006e6764f99028b",
+        "a6fae961d8e81d2f79f7c8a07cbd9bc16ab567ec9b76085736992944ce20ca51",
         "b284e3c058050dd86c6a0965cf4076ea09d832e21c33b701886850453c81a51c",
+        "b3d7d13a854e28ea64d16ec5790fd7ca705266b161ad58f0b2862fec3d1bb7b4",
         "b66fc6cf66f3f27bde280379a3d0ecb694c891dcf2a22fe30f904774ffe6714b",
-        "ceef54fd0c4d9777f4141dbc62e238e957b7ac690b3d8a544fd4d547bdcae351",
-        "cf6da181edf8cbbbc6a582f4e7db760e4cbaf91a6072d691dc6c0b454bc762fd",
+        "dd2f96d79320af0cc05744aab213479ed3934676440bc5e2e973b8cb2870f5dd",
         "f908676ac9c366cb4969e046db326d3dcffe6a5d9e61f106c073077a8abb8454"
       ],
       "missing_local_links": [],

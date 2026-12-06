@@ -149,7 +149,7 @@ specific math-library or dispatch cause remains unresolved.
 
 The compact receipt is
 `results/cavity_pinn_stratified/sampler_restore_forensics.json`, SHA256
-`834814f4aec9c6542de4e0096a46795bf40de103b5a5ca5d3c75d76a9c29af68`.
+`b064171ed7c17f61df3c201aa5ec05a30d77ea6fc8fd6ea39b92d3d5b372fe48`.
 The training engine, runner and original checkpoints remain unchanged. The
 repair does not loosen a numerical tolerance, resample points, refit a model,
 change an endpoint or alter a physical equation.

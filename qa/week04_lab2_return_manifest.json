@@ -137,7 +137,7 @@
   },
   "qa/week04_lab2_execution.json": {
     "bytes": 935,
-    "sha256": "a846db1df8737823b534375dd39757d8df4d1a2ee4fc87095be6a6019a6bb7b3"
+    "sha256": "2e0d75a6239af8e8c68d3ff40ade2a00abc735b7a342ca10f49544c94847c443"
   },
   "qa/week04_lab2_gradient_check.json": {
     "bytes": 257,
@@ -145,7 +145,7 @@
   },
   "qa/week04_lab2_unity_run.json": {
     "bytes": 803,
-    "sha256": "77c4fd74ea8d2d42a2c842379d05515656735b6285a4abe58318b2b93233e9a3"
+    "sha256": "e9c55b4c182533dbb20ff47d7733223fc6ca93b78ac337b34abf111bfc7cf99a"
   },
   "qa/week04_lab2_tests.txt": {
     "bytes": 98,

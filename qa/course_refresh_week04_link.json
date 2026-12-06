@@ -432,7 +432,7 @@
   "notebook_label_correction": {
     "path": "notebooks/week04/W4_Lab4_Stokes_to_Navier_Stokes.ipynb",
     "previous_sha256": "b6c95c20fe7c29d4c54197555484f334db16343842c93255736f55404fcf2604",
-    "sha256": "c7b2439cc8d38954fdd0829f68ed16ff3840eafd40aa157a28064ac99e8763b8",
+    "sha256": "546438fff4dfe7c020cac44e294bed1aa55562cae046d7de61fa11b979b28f23",
     "changed_markdown_cells": [
       "d611780e"
     ],

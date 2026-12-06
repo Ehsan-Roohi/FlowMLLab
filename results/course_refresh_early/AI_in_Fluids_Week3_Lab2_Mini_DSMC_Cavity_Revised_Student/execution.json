@@ -31,7 +31,7 @@
       "sha256": "a746b5fa372b733decfbb79eda6980f87f9f05feef4d4064257ef1e385d07485"
     }
   ],
-  "notebook_sha256": "9d0f844f0f96e88ffd15cf7a1ed6bcb7164d5b0e7bb74a8cbdcda9fd3c5d98c0",
+  "notebook_sha256": "8507364b484cbe0fe9d48c46d5cf0fb90fe617a827f88d9bae508eaaa1887673",
   "code_sha256": "011baca6dd6240633638e401b008d9268350c911093f9881444113871c087276",
   "claim": "Fresh default CPU Run All; no hosted Colab or optional GPU execution claimed.",
   "execution_notebook_sha256": "2faf5f2a31d14a6316374288344809044fd2ac2f08c91f63c8c5792fc179fe68",

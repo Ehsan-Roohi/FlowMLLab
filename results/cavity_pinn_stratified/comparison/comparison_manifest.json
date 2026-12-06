@@ -11,11 +11,11 @@
     },
     "variant_raw_manifest": {
       "path": "results/cavity_pinn_stratified/evaluation_manifest.json",
-      "sha256": "599ae30ad6a61c79ec967de8d604fd9063b602ed4d0a497b5c4622163637f435"
+      "sha256": "1d7285f775cfe4404d7c24b4aeaf6f9ee2ee31bdfa5e25bec6b3271c11a361d0"
     },
     "experiment_manifest": {
       "path": "results/cavity_pinn_stratified/experiment_manifest.json",
-      "sha256": "11a488e49db5a51501769faa86d31ab712e98035c084eaebdc6388d4f7da8678"
+      "sha256": "65fb005ab3bb25613f66ab0295e3511137562125d4fd0e8678a028fc9225969b"
     }
   },
   "outputs": {
@@ -43,19 +43,19 @@
   "evaluation_provenance": {
     "completed_pass_receipt": {
       "path": "results/cavity_pinn_stratified/completed_pass/projection_barrier.json",
-      "sha256": "5586634d0214128800954ea162e0f5e9c86e8d40738065922b7f0541f2493c6d"
+      "sha256": "e9d828b955cc77c24f09bdd6a27eb11079526221f9e07938053e5d7506be3d17"
     },
     "prior_failed_attempt": {
       "path": "results/cavity_pinn_stratified/prior_evaluation_attempt.json",
-      "sha256": "d232892f44b447b125baebde2a8632c8fc778b9473394747c372e364cb6507b7"
+      "sha256": "750a282ff72646c2e7b86c71a3ef758f3465ddc10b9d866a3754762ca1115086"
     },
     "checkpoint_forensics": {
       "path": "results/cavity_pinn_stratified/sampler_restore_forensics.json",
-      "sha256": "834814f4aec9c6542de4e0096a46795bf40de103b5a5ca5d3c75d76a9c29af68"
+      "sha256": "b064171ed7c17f61df3c201aa5ec05a30d77ea6fc8fd6ea39b92d3d5b372fe48"
     },
     "evaluation_wrapper_source": {
       "path": "qa/evaluate_cavity_pinn_stratified.py",
-      "sha256": "5625fdba3f85c40f338ec559f08247b14b700575243675a833498b571580fe8f"
+      "sha256": "40b3b3729c0edbb91f288c9c2269224e878ab9d332592c0a24ef110cdebe5562"
     }
   },
   "evaluation_chronology": {

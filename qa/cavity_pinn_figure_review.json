@@ -246,7 +246,7 @@
     },
     {
       "path": "notebooks/week13/W13_D5_Controlled_Optimizer_Study.ipynb",
-      "sha256": "52d99a41657948eb256f808a5b962f08a0557aa5a04dbc2aa96f94006b9801a3",
+      "sha256": "8ce86a537b980185fa5ddfb3c3c0e5f5334af422cadba48b3ecaa9361ce43447",
       "cells": 16,
       "execution": "Fresh sequential execution of every code cell in a clean Python namespace using actual completed results; no fitting; independent Jupyter execution remains a CI responsibility.",
       "errors": 0,
@@ -263,7 +263,7 @@
   "scientific_acceptance": "Presentation and provenance passed. Finite-budget Ghia, D5 and stratified outcomes retain their failed physical-accuracy criteria; no accuracy acceptance is inferred.",
   "d5": {
     "figure_manifest_path": "results/deep_cavity_ablation/lesson_figures/figure_manifest.json",
-    "figure_manifest_sha256": "b536b1485d69d4201c38b26309e31fd3eb40e2c0288a5a5e36aa36d0c2ab09ce",
+    "figure_manifest_sha256": "10bb8e134cc8c1c568726d74bc5865acfcd376671b7f16a20d4c9bb24c13dba8",
     "images": [
       {
         "path": "results/deep_cavity_ablation/lesson_figures/optimizer_objective_history.png",
@@ -532,7 +532,7 @@
   },
   "stratified": {
     "figure_manifest_path": "results/cavity_pinn_stratified/figures/figure_manifest.json",
-    "figure_manifest_sha256": "30df1cf90a8aaf23dd4c7ebb227fcb2cb1f5c3f6e43a3d0b1f1b6f0a0c62d168",
+    "figure_manifest_sha256": "12db4f1a79a9b61009e0cd050c4a3ac8bbdf322e54dc933ae1a67e944f67b932",
     "images": [
       {
         "path": "results/cavity_pinn_stratified/figures/re100_eps0.02_centerlines.png",
