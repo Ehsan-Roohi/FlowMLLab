@@ -3,7 +3,7 @@
   "utc": "2026-12-06T11:34:27.377204+00:00",
   "elapsed_run_all_seconds": 336.8829068199848,
   "host": "ceewater-cpu001",
-  "kernel": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/rerun-v7-20261205/venv/bin/python",
+  "kernel": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/rerun-v7-20261205/venv/bin/python",
   "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
   "cpu_only": true,
   "failure": null,
@@ -23,7 +23,7 @@
       "sha256": "26be79b55810dcf1ede80896a79917d266a8242a486f0144b0b76970ff6b4409"
     }
   ],
-  "notebook_sha256": "2f1d25eab4ad9ee53a9829a1f1cc7b5d2b7a4bfa217f7315c17cf529c633fd38",
+  "notebook_sha256": "61a7d565863e83288c894ab8cf277cddb554712799a5c234f85e2a0bfd4bbef7",
   "code_sha256": "89c5d511c0ccd7f7b2407cdd74e3787dc72a9b0148235a944aa2888825c77143",
   "claim": "Fresh default CPU Run All; no hosted Colab or optional GPU execution claimed."
 }

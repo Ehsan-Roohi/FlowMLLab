@@ -84,7 +84,10 @@
     "other_fixes": [
       "results/cavity_startup/notebook_execution.json: notebook_sha256 updated; the privacy commit 2a33b5e had edited one output line of the Week 1.2 notebook and broke the release check.",
       "notebooks/week05_06/P1-P4: w4utils version assertion 6.3 -> 7.0.",
-      "lectures/README.md: Week 2.1 PDF is 9 pages after the rebuild."
+      "lectures/README.md: Week 2.1 PDF is 9 pages after the rebuild.",
+      "Execution receipts and notebook outputs from the rerun had the Unity user name in paths; redacted to <unity-user>/<pi-account> as in qa/privacy_redaction_20261204.json, and notebook_sha256 values refreshed.",
+      "lectures/week04_cavity_surrogates_deeponet.pdf rebuilt; Lab 2 text on page 18 corrected to the new errors. qa/week04_lecture_review.json: all 103 pages rendered at 125 dpi; 99 pages are pixel-identical to the 2026-11-20 review, pages 17, 18, 19 and 23 changed and were inspected individually.",
+      "results/week04_lab2/training_helper_source.py replaced by the helper actually used for the v7 training (sha256 dd8047be..., as recorded in frozen_models.json); qa/week04_lab2_replot.py re-run (presentation only, no training) so qa/week04_lab2_presentation.json binds the new execution."
     ],
     "pre_existing_failures_unchanged": [
       "tests/test_core.py::test_version (package metadata not installed in the test venv)",
@@ -92,7 +95,8 @@
       "common/qa_self_test.py: P5 source assertion 'P5_{VARIANT}_cases_v12.npz' (fails on the clean tree too)",
       "qa/build_probabilistic_uq_notebook.py and qa/build_week04_1_rom_notebook.py: generator drift against qa/notebook_review_patches.json; the committed notebooks were kept and edited directly"
     ],
-    "tests": "pytest: 2 failed (both pre-existing), 456 passed, 20 skipped; baseline on the clean tree with the same venv: 10 failed, 448 passed. Release validator: pass.",
-    "per_file_sha256": "results/cavity_steady_v7/downstream_sha256.json"
+    "tests": "Final pytest: 7 failed, 451 passed, 20 skipped; every failure also fails on the clean tree with the same venv (10 failed there): test_core version metadata, four kinetic_shock filesystem cases, two unstable week16 lecture-build cases. qa/validate_course_release.py passes.",
+    "per_file_sha256": "results/cavity_steady_v7/downstream_sha256.json",
+    "open_follow_up": "The privacy commit 2a33b5e (2026-12-04) edited about 80 tracked files whose sha256 is pinned in older QA receipts (e.g. results/deep_cavity_ablation/evaluation_manifest.json, results/cavity_pinn_stratified/sampler_restore_forensics.json, results/week04_teaching_outputs/execution.json). qa/validate_cavity_pinn_curriculum.py and qa/validate_week04_revision.py therefore fail on main (the latter already failed before, at Lab 4). qa/validate_course_release.py passes. Re-binding those receipts to the redacted files is a separate task."
   }
 }

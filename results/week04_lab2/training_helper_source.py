@@ -353,6 +353,7 @@ def plot_field_comparison(data, index, predictions):
 
 def plot_profiles(data, index, predictions):
     import matplotlib.pyplot as plt
+    from matplotlib.ticker import MaxNLocator
     x, y = data["x"], data["y"]
     u, v = data["u"][index], data["v"][index]
     midx, midy = np.argmin(abs(x-.5)), np.argmin(abs(y-.5))
@@ -371,6 +372,8 @@ def plot_profiles(data, index, predictions):
     axes[1, 1].set(xlabel=r"$x/L$", ylabel=r"$(\widehat{v}-v_{CFD})/U_{lid}$")
     axes[1, 0].axvline(0, color=".6", lw=.7)
     axes[1, 1].axhline(0, color=".6", lw=.7)
+    axes[1, 0].xaxis.set_major_locator(MaxNLocator(nbins=5))
+    axes[1, 1].yaxis.set_major_locator(MaxNLocator(nbins=5))
     for ax in axes.ravel():
         ax.grid(alpha=.2)
     handles, labels = axes[0, 0].get_legend_handles_labels()
@@ -391,8 +394,10 @@ def plot_wall_diagnostics(data, index, predictions):
         axes[2].plot(y[2:-2], np.sqrt(np.mean(divergence[2:-2, 2:-2]**2, axis=1)), color=color, ls=ls)
     refdiv = np.gradient(u, x, axis=1, edge_order=2)+np.gradient(v, y, axis=0, edge_order=2)
     axes[2].plot(y[2:-2], np.sqrt(np.mean(refdiv[2:-2, 2:-2]**2, axis=1)), "k-", label="CFD")
-    axes[0].set(xlabel=r"$x/L$ along lid", ylabel=r"$(\widehat{u}-u_{CFD})/U_{lid}$")
-    axes[1].set(xlabel=r"$y/L$ along left wall", ylabel="Wall vector error / lid speed")
+    axes[0].set(xlabel=r"$x/L$ along lid", ylabel=r"$(\widehat{u}-u_{CFD})/U_{lid}$",
+                title=f"Lid; Re = {data['Re'][index]:g}")
+    axes[1].set(xlabel=r"$y/L$ along left wall", ylabel="Wall vector error / lid speed",
+                title=f"Left wall; Re = {data['Re'][index]:g}")
     axes[2].set(xlabel=r"$y/L$", ylabel=r"Row RMS of $\nabla\cdot\widehat{\mathbf{u}}$", title="Interior; two-cell rim excluded")
     for ax in axes:
         ax.grid(alpha=.2)
