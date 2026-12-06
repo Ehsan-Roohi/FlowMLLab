@@ -1,21 +1,21 @@
 {
-  "POD_DeepONet_ensemble_inference_ms": 1.0082739830031642,
-  "CFD_Re275_seconds": 5.344252357004734,
-  "speedup": 5300.396962625944,
+  "POD_DeepONet_ensemble_inference_ms": 2.383637554012239,
+  "CFD_Re275_seconds": 10.28332794085145,
+  "speedup": 4314.1323745055615,
   "CFD_steps": 23250,
   "CFD_final_residual": 8.947483085431851e-07,
   "training_seconds_by_seed_and_head": {
     "690": {
-      "velocity": 0.15913632699812297,
-      "pressure": 0.06337070500012487
+      "velocity": 0.08280778001062572,
+      "pressure": 0.1111961908172816
     },
     "691": {
-      "velocity": 0.0790102909959387,
-      "pressure": 0.04040548700140789
+      "velocity": 0.10198333906009793,
+      "pressure": 0.06117924605496228
     },
     "692": {
-      "velocity": 0.08077451199642383,
-      "pressure": 0.016121189000841696
+      "velocity": 0.11131081194616854,
+      "pressure": 0.02783045917749405
     }
   },
   "selected_heads": {
@@ -26,7 +26,7 @@
         32
       ],
       "input_transform": "linear",
-      "trunk_energy_fraction": 0.9998808241576681
+      "trunk_energy_fraction": 0.999899790095869
     },
     "pressure": {
       "rank": 3,
@@ -34,7 +34,7 @@
         8
       ],
       "input_transform": "log",
-      "trunk_energy_fraction": 0.999973107581658
+      "trunk_energy_fraction": 0.9999745946624726
     }
   },
   "development_Re": [

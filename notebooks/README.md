@@ -92,7 +92,7 @@ self-study notebooks separate.
   `Re=100` cavity field, and requires a complete AI-use disclosure and bounded
   claim.
 - `week02/`: supervised-learning foundations and a rarefied-flow surrogate.
-- `week02_1/`: the incremental probabilistic-UQ lecture/lab pair. It connects Gaussian observation models, exact Bayesian regression, POD–Gaussian-process fields, proper scores, validation scaling, and blind under-coverage between Weeks 2 and 3.
+- `week02_1/`: the incremental probabilistic-UQ lecture/lab pair. It connects Gaussian observation models, exact Bayesian regression, POD–Gaussian-process fields, proper scores, validation scaling, and a blind calibration-transfer failure between Weeks 2 and 3.
 - `week03/`: Maxwellian sampling/noise and a mini DSMC cavity.
 - `week04/`: CFD data production, scalar/field surrogates, a POD-DeepONet laboratory, the classical ROM lab, and a Stokes-to-Navier-Stokes correction lab (with a 51 x 51 addendum) using constant/diverse lid families, development-only selection, three-seed evidence, physical diagnostics, and explicit same-grid limitations.
 - `week05_06/`: the combined two-week guided-project pack (P0 to P6). Week 5 establishes the setup, baseline, controlled modification, and checkpoint; Week 6 completes the same selected track, physical validation, reproducibility package, and final report. The sparse-sensing companion lab uses the Week 7 cylinder wakes and can be taken after Week 7.

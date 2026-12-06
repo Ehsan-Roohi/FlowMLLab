@@ -1,9 +1,9 @@
 {
   "notebook": "notebooks/week05_06/P1_Re_Generalization.ipynb",
-  "utc": "2026-11-21T02:37:06.901796+00:00",
-  "elapsed_run_all_seconds": 468.6234333431348,
-  "host": "uri-cpu083",
-  "kernel": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/week04-lab2-qa-20261120/venv/bin/python",
+  "utc": "2026-12-06T11:24:58.001022+00:00",
+  "elapsed_run_all_seconds": 234.77130957698682,
+  "host": "ceewater-cpu001",
+  "kernel": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/rerun-v7-20261205/venv/bin/python",
   "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
   "cpu_only": true,
   "failure": null,
@@ -12,10 +12,10 @@
   "inline_figures": [
     {
       "path": "results/course_refresh_early/P1_Re_Generalization/cell_17_00.png",
-      "sha256": "b44c7b6d7b84fa29a797e81f012703c6e1bf74be01e6e19d4fa0c8b50bcaee9a"
+      "sha256": "44591c2d75b6a1042327a77ea4e9bb4003331ba73970f604badc353c231aa137"
     }
   ],
-  "notebook_sha256": "fd33e8e39a1896f5fe1c937a357e24045ac4122deac738cd091455310f72982d",
-  "code_sha256": "ecc3e6d19af0f924364f93f26c3d3c2b2799beb1c525d70d683d030f835462d7",
+  "notebook_sha256": "965ceb31a0457f34d62bafcea8b76aa5aa9942973cea35b0f06098f3c5533f92",
+  "code_sha256": "06e162ea0ea3554f7952809dee13c5598fbc06411aed4419e2ea9b54f44cf05a",
   "claim": "Fresh default CPU Run All; no hosted Colab or optional GPU execution claimed."
 }

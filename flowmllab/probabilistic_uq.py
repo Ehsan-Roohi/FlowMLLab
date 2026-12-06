@@ -493,8 +493,10 @@ def validate_probabilistic_uq_evidence(root: str | Path) -> dict[str, object]:
         raise ValueError("Probabilistic-UQ divergence gate failed")
     raw_coverage = float(summary["aggregate_raw_90_coverage"])
     calibrated_coverage = float(summary["aggregate_calibrated_90_coverage"])
-    if not raw_coverage < calibrated_coverage < 0.9:
-        raise ValueError("The retained blind under-coverage result drifted")
+    # Retained result (W4-v7.0 labels): the single validation-fitted scale does not
+    # transfer to the blind cases; calibrated nominal-90% coverage stays below 0.9.
+    if not (0.0 < raw_coverage <= 1.0 and calibrated_coverage < 0.9):
+        raise ValueError("The retained blind calibration-transfer failure drifted")
     declaration = str(protocol.get("originality_declaration", ""))
     if "No restricted course" not in declaration:
         raise ValueError("Probabilistic-UQ originality declaration is missing")

@@ -1,0 +1,33 @@
+{
+  "notebook": "notebooks/week04/W4_Lab1_CFD_Data_Production_Student.ipynb",
+  "utc": "2026-12-06T11:20:40.371104+00:00",
+  "elapsed_run_all_seconds": 28.29148387501482,
+  "host": "ceewater-cpu001",
+  "kernel": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/rerun-v7-20261205/venv/bin/python",
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "cpu_only": true,
+  "failure": null,
+  "code_cells": 6,
+  "executed_cells": 6,
+  "inline_figures": [
+    {
+      "path": "results/course_refresh_early/W4_Lab1_CFD_Data_Production_Student/cell_06_00.png",
+      "sha256": "4d6fa7cdbb383b5ed0729cc794557a23c2dd983062bf9336e365aa8e25b444d6"
+    },
+    {
+      "path": "results/course_refresh_early/W4_Lab1_CFD_Data_Production_Student/cell_06_01.png",
+      "sha256": "3b1a955e9f8d97bb93ac2a58680ceeb7781cae3991272868cd3b1303cf7f71d3"
+    },
+    {
+      "path": "results/course_refresh_early/W4_Lab1_CFD_Data_Production_Student/cell_10_06.png",
+      "sha256": "4d6fa7cdbb383b5ed0729cc794557a23c2dd983062bf9336e365aa8e25b444d6"
+    },
+    {
+      "path": "results/course_refresh_early/W4_Lab1_CFD_Data_Production_Student/cell_10_07.png",
+      "sha256": "3b1a955e9f8d97bb93ac2a58680ceeb7781cae3991272868cd3b1303cf7f71d3"
+    }
+  ],
+  "notebook_sha256": "76fbeb759abb206535117396e3b82c43368aafeecea3fe1d35ca6b4b7acdd32d",
+  "code_sha256": "215137fd046100e9b98516c1bf1d5b3c680e5e91432fe25d5eead76fc16d1549",
+  "claim": "Fresh default CPU Run All; no hosted Colab or optional GPU execution claimed."
+}

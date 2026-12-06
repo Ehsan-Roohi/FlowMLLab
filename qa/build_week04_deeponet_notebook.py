@@ -311,9 +311,9 @@ assert blind["relative_L2_p"].max() < 0.005
 
 | held-out \(Re\) | ensemble \(E_{uv}\) | ensemble \(E_p\) | divergence \(L_2\) |
 |---:|---:|---:|---:|
-| 175 | **0.4455%** | **0.2506%** | \(1.31\times10^{-15}\) |
-| 275 | **0.0727%** | **0.1245%** | \(1.33\times10^{-15}\) |
-| 375 | **0.0947%** | **0.1073%** | \(1.42\times10^{-15}\) |
+| 175 | **0.2173%** | **0.2156%** | \(1.35\times10^{-15}\) |
+| 275 | **0.0687%** | **0.1132%** | \(1.35\times10^{-15}\) |
+| 375 | **0.0597%** | **0.0416%** | \(1.38\times10^{-15}\) |
 
 This is not a best-seed table. The pointwise ensemble and the full seed range are both retained.
 """
@@ -351,10 +351,10 @@ display(pd.DataFrame([{
 
 | \(Re\) | CFD \(E_u\) | POD-DeepONet \(E_u\) | CFD \(E_v\) | POD-DeepONet \(E_v\) |
 |---:|---:|---:|---:|---:|
-| 100 | 0.008594 | 0.008666 | 0.024205 | 0.024363 |
-| 400 | 0.052393 | 0.052474 | 0.154259 | 0.154479 |
+| 100 | 0.003025 | 0.003000 | 0.021284 | 0.021127 |
+| 400 | 0.029299 | 0.029273 | 0.136233 | 0.136166 |
 
-The neural field preserves the benchmark fidelity of the educational CFD labels. In the recorded CPU run, three-field ensemble inference was about **1.0 ms** and the CFD solve about **5.3 s**, an amortized per-case advantage near **\(5.3\times10^3\times\)**. Report timing with hardware/software context and never include training cost in a per-query speedup without stating how many queries amortize it.
+The neural field preserves the benchmark fidelity of the educational CFD labels. In the recorded CPU run, three-field ensemble inference was about **2.4 ms** and the CFD solve about **10.3 s**, an amortized per-case advantage near **\(4.3\times10^3\times\)**. Report timing with hardware/software context and never include training cost in a per-query speedup without stating how many queries amortize it.
 """
     ),
     markdown(

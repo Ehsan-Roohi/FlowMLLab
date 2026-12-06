@@ -1,9 +1,9 @@
 {
   "notebook": "notebooks/week05_06/P3_POD_Study.ipynb",
-  "utc": "2026-11-21T02:43:14.354680+00:00",
-  "elapsed_run_all_seconds": 12.260024282615632,
-  "host": "uri-cpu083",
-  "kernel": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/week04-lab2-qa-20261120/venv/bin/python",
+  "utc": "2026-12-06T11:28:50.468614+00:00",
+  "elapsed_run_all_seconds": 10.329118983005174,
+  "host": "ceewater-cpu001",
+  "kernel": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/rerun-v7-20261205/venv/bin/python",
   "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
   "cpu_only": true,
   "failure": null,
@@ -12,18 +12,18 @@
   "inline_figures": [
     {
       "path": "results/course_refresh_early/P3_POD_Study/cell_08_00.png",
-      "sha256": "03a43cff940c7443289419d547f9dc1200a25a8afb781f6d84cc456a931b8bd0"
+      "sha256": "732fd20e22eab3c170a6bc235c53ad0df7f392560063bc08e1083de7294fa234"
     },
     {
       "path": "results/course_refresh_early/P3_POD_Study/cell_17_01.png",
-      "sha256": "e3c14546756e3a3ac6aec822e3e38d8e1a629a1af7372999deffa710eb3c1d21"
+      "sha256": "f5985f6cc893b6140dddd37215965dd7459bde151785a0fe10c7e9e0de0c9d5d"
     },
     {
       "path": "results/course_refresh_early/P3_POD_Study/cell_20_01.png",
-      "sha256": "7bbf0f8c446aca90f97d07784b227862ce6b4ba139bfb70a9ea5fab4b7658d06"
+      "sha256": "b6c7c8bbb74399de722411a9d448bfcd262aa4cdf37090199bd2fd740a839d2f"
     }
   ],
-  "notebook_sha256": "4479add632363557eedfeed40b22c28f38f8d9c73152a4e90c14ec74edc29ccc",
-  "code_sha256": "1a40be2477a4d69d3a867bcf3b0b9aab6ce78d15b50108cfe34ba57bf76fac2a",
+  "notebook_sha256": "8e2ff321566ce0c4e6ff100767def02d6a8533d3c4db382e1e2467cdc94a0c52",
+  "code_sha256": "96275ffd1e3895441b5e3107f529339d21d78e7b9e3b71f1520f42957e31142d",
   "claim": "Fresh default CPU Run All; no hosted Colab or optional GPU execution claimed."
 }

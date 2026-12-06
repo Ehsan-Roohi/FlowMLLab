@@ -89,7 +89,7 @@ CFD/DSMC result. [Run the lab](../notebooks/week02/AI_in_Fluids_Week2_Colab_Expa
 ![Probabilistic CFD prediction, uncertainty and blind calibration checks](../results/probabilistic_uq/probabilistic_uq_validation.png)
 
 Bayesian and POD–Gaussian-process predictions are checked with proper scores
-and blind coverage; the retained under-coverage is part of the lesson.
+and blind coverage; the retained failure of validation-only calibration to transfer is part of the lesson.
 [UQ evidence](../results/probabilistic_uq/README.md)
 
 ### Week 3 — Kinetic theory and DSMC

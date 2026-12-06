@@ -1,10 +1,10 @@
 {
   "notebook": "notebooks/week05_06/P0_Project_Setup.ipynb",
-  "utc": "2026-11-21T02:33:19.072892+00:00",
-  "elapsed_run_all_seconds": 198.794650799995,
-  "host": "ECS-200417",
-  "kernel": "<repo>\\tmp\\week01_4_runtime\\Scripts\\python.exe",
-  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "utc": "2026-12-06T11:21:03.203072+00:00",
+  "elapsed_run_all_seconds": 4.340793900017161,
+  "host": "ceewater-cpu001",
+  "kernel": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/rerun-v7-20261205/venv/bin/python",
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
   "cpu_only": true,
   "failure": null,
   "code_cells": 5,
@@ -12,12 +12,10 @@
   "inline_figures": [
     {
       "path": "results/course_refresh_early/P0_Project_Setup/cell_11_01.png",
-      "sha256": "8ed7c6b9e469a122d6188bd4f80396ee4ce428ebee675458767081668c3b8953"
+      "sha256": "7358cacf9eafa73d1a55c4f66c5d48404b0ded019c0bc4733700b4160eaa721f"
     }
   ],
-  "notebook_sha256": "2bc0a685f05cad4153a42f785a159bc6be76b855937eaa54b0036ecba66be559",
+  "notebook_sha256": "11fe760df4093de317bc40535f47fd48d026df4103778771d072f80b76704035",
   "code_sha256": "e11657f9766780845f2d98bc967a66887eafcb68f93f0d7243aaf40985fead48",
-  "claim": "Fresh default CPU Run All; no hosted Colab or optional GPU execution claimed.",
-  "execution_notebook_sha256": "de905322c4f3916265de2bc65c1996707e9f4dc57f824011befe1c5fbd35d2fb",
-  "serialization_note": "Post-execution LF-only JSON serialization; parsed cells, outputs, execution counts and metadata identical. No rerun claimed."
+  "claim": "Fresh default CPU Run All; no hosted Colab or optional GPU execution claimed."
 }

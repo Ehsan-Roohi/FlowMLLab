@@ -1,6 +1,6 @@
 {
   "source": "results/week04_lab2/native_test_predictions.npz",
-  "source_sha256": "99df10a6c3f59fc4b545fe4eecb57c17141aaf92b2a484ffda45e8aaf6f6cf44",
+  "source_sha256": "1c03c4fdd40f472562d8b2aebb1d4c41a351d259c6ef06593de95dbef168e6c6",
   "Re": 275,
   "native_grid": [
     65,
@@ -14,13 +14,13 @@
   ],
   "display": "Native data; common contour levels; full linear vector-error scale; no smoothing",
   "scalar_source": "results/week04_lab2/scalar_predictions.npz",
-  "scalar_source_sha256": "f2cd8f2df55d9f6f06fe0462c81649e4216fa841698bee9689ba3dcd845364dd",
+  "scalar_source_sha256": "2f5c9ab70d46f9c3062e1486ee4e68b709184909363013a3c1e30c877eb658b1",
   "figure_sha256": {
-    "lab2_re275_fields.png": "147ce76d7e3471ea8bb8cc48c16259e9bcb85cf15b158026a40fe5fb5c6611a6",
-    "lab2_re275_fields.pdf": "f59a57d50c2ff887f4ce4d11e4025b996d761e7ada7b6b273a9ce088e4f2c327",
-    "lab2_re275_profiles.png": "3be3e48e2329b106f3624606d1336787923e3d7a5fb6f4393692d81da0da242f",
-    "lab2_re275_profiles.pdf": "a4babea571c1d23d46ecad194d57d81d4e3179063d6a61371c52667e47a83369",
-    "lab2_scalar_trends.png": "69b6749bab2302d922b17df6ae4fcb80a4f56c339b69dd82c37506304fc48fbf",
-    "lab2_scalar_trends.pdf": "aadcb0c67d21c2252eace9bfe4af6649425ee0cef182ac71b1a00f45014979f7"
+    "lab2_re275_fields.pdf": "f83d011aa641b19a515245ee7d29f5651aad3972af537975f26f3ed1c65ff3bc",
+    "lab2_re275_fields.png": "d2dc150bf1fecce0242413ec600780b5573b82402f77741f4d649b60e93f2dbf",
+    "lab2_scalar_trends.pdf": "b81626d5026d4f2731d202168429be2e67215b63dd31c5cc05409000fc7e5e46",
+    "lab2_scalar_trends.png": "dd9e2c39328f2daa0e395d821158b91da39e5d41802c5d18023e86f23507a311",
+    "lab2_re275_profiles.pdf": "58763e543436293ab0f678f3e1bb871a80400267fdfa9a328cca7c5fa99dc09d",
+    "lab2_re275_profiles.png": "fa8bab3fd354b52f5154962b67b9e51ccb0ce081231122ff574132252f341239"
   }
 }

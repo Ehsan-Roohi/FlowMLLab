@@ -2,7 +2,7 @@
   "schema": 1,
   "executed_utc": "2026-11-21T22:39:21.682405+00:00",
   "notebook": "notebooks/week01_2/W1_2_Cavity_Startup_Movies.ipynb",
-  "notebook_sha256": "d64507ecd029bd83292bb9d0c48ef0215e075bde40798c7d914be2f2817a6b35",
+  "notebook_sha256": "77f03f5da2f8abb42c7beb8e1496c5851f44db9daaf34a6229901bb8766210d7",
   "cell_source_sha256": "dbeb0a7b6d47b0711986a61ec754930c26238ef06326e0f187c8e315d60fbdb7",
   "code_cells": 7,
   "executed_code_cells": 7,

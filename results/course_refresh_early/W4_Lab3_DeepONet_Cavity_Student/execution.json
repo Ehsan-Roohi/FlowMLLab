@@ -1,0 +1,65 @@
+{
+  "notebook": "notebooks/week04/W4_Lab3_DeepONet_Cavity_Student.ipynb",
+  "utc": "2026-12-06T11:20:58.516079+00:00",
+  "elapsed_run_all_seconds": 17.590655923995655,
+  "host": "ceewater-cpu001",
+  "kernel": "/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115/rerun-v7-20261205/venv/bin/python",
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "cpu_only": true,
+  "failure": null,
+  "code_cells": 10,
+  "executed_cells": 10,
+  "inline_figures": [
+    {
+      "path": "results/course_refresh_early/W4_Lab3_DeepONet_Cavity_Student/cell_09_00.png",
+      "sha256": "a757a4c9454341f18526e07b216f0a28398e5ed3acafb476be0fed1d327b0674"
+    },
+    {
+      "path": "results/course_refresh_early/W4_Lab3_DeepONet_Cavity_Student/cell_12_01.png",
+      "sha256": "8241a7acc937d34f6e269b7aa678cdeb71fdbaf5d4f96bb0c050b860610eea94"
+    },
+    {
+      "path": "results/course_refresh_early/W4_Lab3_DeepONet_Cavity_Student/cell_13_00.png",
+      "sha256": "e08adcc1db0912ac19da3867117afa98d0bc8026b81ab11336cb3aecddb88fc0"
+    },
+    {
+      "path": "results/course_refresh_early/W4_Lab3_DeepONet_Cavity_Student/cell_24_00.png",
+      "sha256": "bcdcb6e60c4467c479be4057b4f068fe9915d543a4cf83d69296c4366c464331"
+    },
+    {
+      "path": "results/course_refresh_early/W4_Lab3_DeepONet_Cavity_Student/cell_24_01.png",
+      "sha256": "592a1691b8e3caac047cbecfa929874bb924ea8ad25c8d842257a0c73fd9ae8c"
+    },
+    {
+      "path": "results/course_refresh_early/W4_Lab3_DeepONet_Cavity_Student/cell_24_02.png",
+      "sha256": "1117e7337658371303414fc2e389131f0341260ec66207d91a229c520d99df7c"
+    },
+    {
+      "path": "results/course_refresh_early/W4_Lab3_DeepONet_Cavity_Student/cell_24_03.png",
+      "sha256": "8af71b358900945d9274c2e89854e9960f75bec8d63eb3d89ed4b22186ab890b"
+    },
+    {
+      "path": "results/course_refresh_early/W4_Lab3_DeepONet_Cavity_Student/cell_24_04.png",
+      "sha256": "ff7afa31cc3f1f10761b39cc2bade95309c04d8bd4d83a811d5c45da7e8ba448"
+    },
+    {
+      "path": "results/course_refresh_early/W4_Lab3_DeepONet_Cavity_Student/cell_24_05.png",
+      "sha256": "587101a81d86396e97d14a749745eb24a2aa3090c0ab70989ab81d3bfbb3866c"
+    },
+    {
+      "path": "results/course_refresh_early/W4_Lab3_DeepONet_Cavity_Student/cell_24_06.png",
+      "sha256": "ea641d11ca881cbc2151dad3e79d01d028ce054ad5ae83f50e79a28748cc4f06"
+    },
+    {
+      "path": "results/course_refresh_early/W4_Lab3_DeepONet_Cavity_Student/cell_24_07.png",
+      "sha256": "084253e032ccede432da2da043f1aa4dd24a24b8a19804d6115fed7b2f9ae17b"
+    },
+    {
+      "path": "results/course_refresh_early/W4_Lab3_DeepONet_Cavity_Student/cell_24_08.png",
+      "sha256": "648827dc9b49e494acad05250d779bdd31c181ab9ee4072cceca88db29145951"
+    }
+  ],
+  "notebook_sha256": "98e571945f9fb422eaf07d6b5c81b5ce2b6c05fc77a86d6fbd74478eee0e15ab",
+  "code_sha256": "e10fd0d35fc281f220752e150e8425d4b996e814ecadb17e34fee876955f1c81",
+  "claim": "Fresh default CPU Run All; no hosted Colab or optional GPU execution claimed."
+}
