@@ -293,7 +293,7 @@ PART_A_READING = r'''### What the short run shows
 
 Read your printed numbers against these expectations (the retained execution had a training loss falling from
 about 17 to about 0.2, a held-out residual that did **not** fall with it, and an interior velocity error of
-roughly 50%; values can differ materially with the PyTorch build; use your current printed values):
+roughly 50%; a 2026-12-06 rerun on a Linux CPU against the W4-v7.0 reference gave a final loss of 0.35 and 61%; values can differ materially with the PyTorch build; use your current printed values):
 
 * **The walls are exact and continuity is exact** (`continuity_max` at machine precision). These are properties
   of the representation, not achievements of training. A PINN paper that reports them as accuracy has reported nothing.
@@ -426,7 +426,7 @@ preceded the four-case matrix and is a separate run from the `re100-d1` row abov
 the matrix run's is 3.34%). It retains the full PINN velocity fields, the pointwise PINN-minus-CFD velocity
 error and two CFD/PINN centreline comparisons. It is a near-matched test because the PINN uses a smooth lid and
 the CFD reference uses a classical lid. Frozen errors: 2.18% (u centreline), 4.42% (v centreline), 3.10%
-(interior velocity).
+(interior velocity), scored against the W4-v6 labels. Against the corrected W4-v7.0 labels, 2026-12-07 reruns of the same protocols give 0.52%, 0.89% and 1.37% for this qualification and a 1.56% interior error for the matrix `re100-d1` case.
 '''
 
 DECISION = r'''## Research decision and exercise

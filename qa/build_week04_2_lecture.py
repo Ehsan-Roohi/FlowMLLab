@@ -70,6 +70,7 @@ TABLES = {
         ['Vertical centerline u(0.5,y)', '2.18% relative L2', '10% / pass'],
         ['Horizontal centerline v(x,0.5)', '4.42% relative L2', '15% / pass'],
         ['Interior velocity vector', '3.10% relative L2; 8,192 audit points', '15% / pass'],
+        ['Against corrected W4-v7.0 labels', '2026-12-07 rerun, same protocol: 0.52%, 0.89%, 1.37%', 'all pass'],
         ['Hard velocity conditions', 'zero max error on 1,001 points per wall', 'reported separately'],
         ['Unmasked momentum residual', 'RMS 0.0378 and 0.0246', 'reported separately'],
     ]),

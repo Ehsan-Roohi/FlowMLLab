@@ -57,3 +57,26 @@ lecture PDF, audit notebook and overview figures from these immutable records.
 The repository front page and current notebook no longer display all eight
 per-case field/loss images. They select D/W=2.2 and Re=100, D/W=1 for teaching.
 These retained files remain here so the four-case audit stays reproducible.
+
+## W4-v7.0 rescoring (2026-12-07)
+
+The rows above were scored against the W4-v6 cavity labels. After the W4-v7.0
+label correction both square cases were rerun with the same protocol (16,384
+points, float64, 1,000 Adam + 3,000 SSBroyden2, pinned upstream source) on one
+V100 (Unity array `2810266`) and each final model was scored against both label
+sets (`rerun_v7_20261207/rescore_v6_v7.json`).
+
+| Re | D=H/L | labels | CFD u-centerline | CFD v-centerline | CFD vector field |
+| ---: | ---: | --- | ---: | ---: | ---: |
+| 100 | 1 | W4-v6 | 2.35% | 4.83% | 3.34% |
+| 100 | 1 | W4-v7.0 | 0.69% | 1.55% | 1.56% |
+| 400 | 1 | W4-v6 | 8.29% | 10.14% | 10.57% |
+| 400 | 1 | W4-v7.0 | 4.58% | 5.89% | 5.96% |
+
+Against W4-v6 the reruns reproduce the retained field errors to three
+significant figures, so the decrease is due to the corrected labels. All frozen
+gates pass. The rerun's independent momentum residuals differ from the retained
+A100 runs (Re=100: 0.076/0.072 versus 0.069/0.491 RMS), so the residual columns
+of the table above describe the retained models only. The D=2 rows have no CFD
+field and were not rerun. The 1,000-step SSBroyden2 endpoints are recorded in
+`audit_ssb1000.json` but are not selected.

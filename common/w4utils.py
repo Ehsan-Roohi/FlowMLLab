@@ -251,6 +251,15 @@ def recover_pressure(u,v,Re,x,y):
     then find the scalar pressure whose discrete edge gradients best match it.
     Because pressure is defined only up to an additive constant, the returned
     field is shifted to have zero spatial mean.
+
+    ``pressure_grad_rel_residual`` is the full-grid mismatch between grad p and
+    the momentum-implied gradient. It is about 0.5-0.65 for every converged
+    N=65 case because the one-sided wall stencils and the lid-corner
+    singularities make the implied gradient non-integrable there (about 80-90 %
+    of the mismatch lies on the boundary rows and columns). It is therefore not
+    a pressure-error estimate. Use ``pressure_interior_mismatch`` (four nodes
+    away from every wall), about 0.08 at N=65, and the Botella-Peyret check in
+    common/article_validation.py for pressure accuracy.
     """
     u=np.asarray(u,float); v=np.asarray(v,float); x=np.asarray(x,float); y=np.asarray(y,float)
     ny,nx=u.shape; dx=float(x[1]-x[0]); dy=float(y[1]-y[0])
@@ -351,6 +360,20 @@ def ghia_errors(result):
             float(np.linalg.norm((vi-ref["v"])[valid_v])/np.linalg.norm(ref["v"][valid_v])))
 
 
+def pressure_interior_mismatch(u,v,p,Re,x,y,crop=4):
+    """Relative mismatch of grad p with the momentum-implied gradient, ``crop`` nodes away from all walls.
+
+    Same definition as common/article_validation.py::_gradient_mismatch(crop=4).
+    """
+    u,v,p=(np.asarray(a,float) for a in (u,v,p)); x=np.asarray(x,float); y=np.asarray(y,float)
+    dx=float(x[1]-x[0]); dy=float(y[1]-y[0])
+    gx,gy=momentum_pressure_gradient(u,v,float(Re),dx,dy)
+    pgx=np.gradient(p,dx,axis=1,edge_order=2); pgy=np.gradient(p,dy,axis=0,edge_order=2)
+    sl=(slice(crop,-crop),slice(crop,-crop))
+    num=np.sqrt(np.mean((pgx[sl]-gx[sl])**2+(pgy[sl]-gy[sl])**2))
+    return float(num/(np.sqrt(np.mean(gx[sl]**2+gy[sl]**2))+1e-30))
+
+
 def physical_metrics(result):
     x,y,u,v,psi,p=result["x"],result["y"],result["u"],result["v"],result["psi"],result["p"]
     dx,dy=x[1]-x[0],y[1]-y[0]
@@ -361,11 +384,16 @@ def physical_metrics(result):
             "speed_max":float(np.max(np.hypot(u,v))),"ghia_Eu":eu,"ghia_Ev":ev,
             "pressure_min":float(p.min()),"pressure_max":float(p.max()),
             "pressure_range":float(p.max()-p.min()),"pressure_mean":float(p.mean()),
-            "pressure_grad_rel_residual":float(result["pressure_grad_rel_residual"])}
+            "pressure_grad_rel_residual":float(result["pressure_grad_rel_residual"]),
+            "pressure_interior_mismatch":pressure_interior_mismatch(u,v,p,result["Re"],x,y)}
 
 
-def quality_gate(result,steady_limit=1e-7,ghia_limit=.08,residual_limit=None):
+def quality_gate(result,steady_limit=1e-7,ghia_limit=.08,residual_limit=None,pressure_limit=.15):
     """v7 gate: steady residual ||d(omega)/dt||/||omega|| below steady_limit and Ghia errors below 8 %.
+
+    Pressure: the interior gradient mismatch (four nodes from the walls) must stay below
+    pressure_limit (0.077-0.083 for the N=65 family). The full-grid value
+    pressure_grad_rel_residual is reported only; see recover_pressure.
 
     The 8 % Ghia limit is set from the steady N=65 family (Re=400: E_u 2.9 %, E_v 5.9 %);
     the old 20 % limit accepted fields stopped at t~17 for Re=400. residual_limit, if given,
@@ -378,7 +406,8 @@ def quality_gate(result,steady_limit=1e-7,ghia_limit=.08,residual_limit=None):
             "steady_residual_below_limit":bool(steady<=steady_limit),
             "reasonable_speed":bool(m["speed_max"]<=1.25*result["U"]),
             "converged_flag":bool(result["converged"]),
-            "pressure_zero_mean":bool(abs(m["pressure_mean"])<1e-10)}
+            "pressure_zero_mean":bool(abs(m["pressure_mean"])<1e-10),
+            "pressure_interior_consistent":bool(m["pressure_interior_mismatch"]<pressure_limit)}
     if int(round(result["Re"])) in GHIA:
         checks["Ghia_Eu"]=bool(m["ghia_Eu"]<ghia_limit); checks["Ghia_Ev"]=bool(m["ghia_Ev"]<ghia_limit)
     return {"accepted":bool(all(checks.values())),"checks":checks,"metrics":m}

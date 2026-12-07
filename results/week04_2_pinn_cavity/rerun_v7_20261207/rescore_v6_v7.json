@@ -1,0 +1,55 @@
+{
+ "qualification1000": {
+  "kind": "w42",
+  "Re": 100.0,
+  "steps": {
+   "optimizer_steps": 1000
+  },
+  "upstream_sha256": "391a2174cb9f6e8863c14d7b350077e54209134de9f85a17719c398146f91458",
+  "gpu": "Tesla V100-PCIE-16GB",
+  "score": {
+   "v6": {
+    "reference": "<RUN_ROOT>/cavity_data_v6.npz",
+    "reference_case_index": 0,
+    "note": "PINN smooth lid versus classical-lid CFD: near-matched comparison.",
+    "metrics": {
+     "u_centerline_relative_l2": 0.020627317361364268,
+     "v_centerline_relative_l2": 0.041281364731800774,
+     "interior_velocity_relative_l2": 0.02942942640176755
+    },
+    "frozen_thresholds": {
+     "u_centerline_relative_l2": 0.1,
+     "v_centerline_relative_l2": 0.15,
+     "interior_velocity_relative_l2": 0.15
+    },
+    "passes": {
+     "u_centerline_relative_l2": true,
+     "v_centerline_relative_l2": true,
+     "interior_velocity_relative_l2": true
+    },
+    "all_pass": true
+   },
+   "v7": {
+    "reference": "<RUN_ROOT>/repo/data/cavity_data.npz",
+    "reference_case_index": 0,
+    "note": "PINN smooth lid versus classical-lid CFD: near-matched comparison.",
+    "metrics": {
+     "u_centerline_relative_l2": 0.0052475596376069375,
+     "v_centerline_relative_l2": 0.008930218799737991,
+     "interior_velocity_relative_l2": 0.013723260341626757
+    },
+    "frozen_thresholds": {
+     "u_centerline_relative_l2": 0.1,
+     "v_centerline_relative_l2": 0.15,
+     "interior_velocity_relative_l2": 0.15
+    },
+    "passes": {
+     "u_centerline_relative_l2": true,
+     "v_centerline_relative_l2": true,
+     "interior_velocity_relative_l2": true
+    },
+    "all_pass": true
+   }
+  }
+ }
+}

@@ -1052,12 +1052,15 @@ displayed discrepancy includes that boundary-condition difference.
 difference and CFD/PINN centreline profiles are kept as the compact square-case
 qualification. This selected near-matched run has 3.10% interior velocity
 relative L2; the separate frozen four-case matrix reports 3.343% for its
-`Re=100`, `D/W=1` checkpoint.
+`Re=100`, `D/W=1` checkpoint. Both values were scored against the W4-v6
+labels; against the corrected W4-v7.0 labels, 2026-12-07 reruns of the same
+protocols give 1.37% and 1.56%.
 
 ![Near-matched CFD validation of the Re=100, D/W=1 PINN](results/week04_2_pinn_cavity/qualified_validation.png)
 
 **Re = 100, square cavity D/W = 1**: near-matched CFD/PINN velocity and
-centreline comparisons, with the selected run's 3.10% interior relative L2.
+centreline comparisons, with the selected run's 3.10% interior relative L2 (W4-v6 labels; the
+figure shows that reference).
 
 ### Week 14 - RANS, inverse PINN and neural turbulence closures
 
