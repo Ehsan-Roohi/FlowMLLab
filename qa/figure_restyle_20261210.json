@@ -1,0 +1,165 @@
+{
+  "date": "2026-12-10",
+  "purpose": "Front-page redesign and figure restyle requested by the course author: shorter README with a hero figure and six highlights, full gallery moved to docs/RESULTS_GALLERY.md, release notes moved to docs/releases/, figures redrawn in one style (no in-figure titles, perceptual colormaps, no overlapping labels). Restyle only: no model was retrained and no solver was rerun; every plotted number is unchanged.",
+  "figures": {
+    "assets/flowmllab_blind_demo.gif": {
+      "old_sha256": "509211d8c74619fafdae5ca304dc8b8d6db7fafe59da577f05bbda89952c7c9c",
+      "new_sha256": "f48f43fc286a16a60ad710e3192f6570fc9aa7d4960bc044f91b7086816f7c85"
+    },
+    "assets/week02_synthetic_response.png": {
+      "old_sha256": "b075895f4d7a95c29fc7eea3a8383892d0facba1f6363310e34da7a9b7be4a49",
+      "new_sha256": "31a39bafc26eb20e9f3887d0b0e22a27ded0e316cd018b479b1dd005f1e2919e"
+    },
+    "docs/assets/showcase/week01-2-coupling-streamlines.png": {
+      "old_sha256": "ac003a400396608af1696652497ae6bc761d6dafd8bbf354e5b4133ffcd04a62",
+      "new_sha256": "2243531d31a29401747e2b5606051167f0bde3dc9c1a55f735f4820ab74beb47"
+    },
+    "docs/assets/showcase/week01-3-optimizer-comparison.png": {
+      "old_sha256": "74a7b741d362a1b9d4f88fca38d333b2803640817f687be86444f4d7ebdbda48",
+      "new_sha256": "77be377def93c4735faf19930d3673cb8d559020c055753d0a99f86f9d32249d"
+    },
+    "docs/assets/showcase/week01-cavity-streamlines.png": {
+      "old_sha256": "ea4273691dcdd39396610878c4a8fffc243088087d1bbaed0a7bc1e09ce2be07",
+      "new_sha256": "b21600ac8ea2eb6e2dd1b46ea10d0146b2050ca9e087bb3c36e70b7fb3966a04"
+    },
+    "docs/assets/transformer-contours/week17.png": {
+      "old_sha256": "22643723d111faac9089a572488384e71dd55ec13127bc45fd60ebc74d4f4484",
+      "new_sha256": "e644dd947db7794e008d082028c2c016009904c4ba4376400fefbcb2c65a3aad"
+    },
+    "docs/assets/transformer-contours/week18.png": {
+      "old_sha256": "e20ed56be66d7231d59595d077ab5e75b99b600e91b909c348b4a8c1bfa7c0a2",
+      "new_sha256": "74d254b96d9c466c7cabec7055b3f161ca196e7a865b124291f35680d42a3e13"
+    },
+    "docs/assets/transformer-contours/week19.png": {
+      "old_sha256": "0179eab6126cf57e6b1aa8dfbfd3f9b36d296648e037a638f1e86bc4be9f6342",
+      "new_sha256": "f629d807e1b15fad576f1f6edd9a20c90c54fb81c9cba3c07b8e60ae28ba732b"
+    },
+    "docs/assets/transformer-contours/week20.png": {
+      "old_sha256": "18eac0e353dd602c263f97e7d62f42053b070f16c369d19c111703b400e13da5",
+      "new_sha256": "495898c27c8609ba83e5d8cc95cef48cd9779da4954b7e5d25e91dcfc98f4f20"
+    },
+    "docs/assets/transformer-contours/week21.png": {
+      "old_sha256": "951c3234414c48a7b5894e37931b8e88b83af88211664a25efba50bb19cffd3c",
+      "new_sha256": "2f048036b435b7d540f18a02d33eade57b593676bdad007c633d2dc9efff0779"
+    },
+    "docs/assets/transformer-contours/week22.png": {
+      "old_sha256": "ba0d98f8d2890b287b327c90a628addcfc40d2f880a2d98e64624ecb59b772e2",
+      "new_sha256": "fd74687758ba5d65baa4ef7dda82e6c3f1640595f81ac5d5e1045f03443d5013"
+    },
+    "figures/Cavity_diverse_grid51_streamlines_vorticity.png": {
+      "old_sha256": "c2e1ad0daa9401396cdef91a1a8646237f60291b350472c11bff0d4159b5915e",
+      "new_sha256": "61693013eb0f287c518cc3819bdd450ff1e88b899359253b5b990cbbf5616528"
+    },
+    "figures/Cavity_diverse_streamlines_vorticity.png": {
+      "old_sha256": "974d03d3a9f9b4deda128bb8f378ccd193da873890ee488fdf476fdea53da2c0",
+      "new_sha256": "54653da634896fb229509ab23cc8dc49a38a8ff91bbd52f4cccc21a654f094ba"
+    },
+    "figures/Cavity_diverse_velocity_pressure.png": {
+      "old_sha256": "b7ab8baffbd63ccc74260693b8683f0c01f0714c7474192cb7a1c959abf3a2ed",
+      "new_sha256": "50b1acc54f483a8c5e42789bbc04d5da4b37dd712ad146ec915b2e070ecadce3"
+    },
+    "results/article_figures/fig08_pressure_recovery.pdf": {
+      "old_sha256": "3c3b7b9c3ade675c4069f4f0d3ff59912b967534721b37db7dd18d76ac21bb89",
+      "new_sha256": "79238f8762a4751e2a6a3382152b62f74a4d0c77999741c27cd367583274be91"
+    },
+    "results/article_figures/fig08_pressure_recovery.png": {
+      "old_sha256": "01e4a921b09e3707ed5fe68279300bf157d36a4b4ea41de5f5a1c81a63342149",
+      "new_sha256": "ee530015476b38e6535d019b2e9a9269d456558d238a267f648a6f6f2cf70439"
+    },
+    "results/article_figures/fig10a_mohammadzadeh_validation.pdf": {
+      "old_sha256": "e773e1611071e9102ebcd59bbaba753992774b0b49ae39f54166e71ab4c2ff54",
+      "new_sha256": "963afc84f116e1965f8047488d089efe6ab8fe4516fbc216ecba1592d88f257b"
+    },
+    "results/article_figures/fig10a_mohammadzadeh_validation.png": {
+      "old_sha256": "361fd33c0aad3129e72366aead656de9662d6a9ca87595ec35fe1dafd59af78d",
+      "new_sha256": "be231910e9abbbf200589d8def270082ad39ee0a14cf3e398783cc0f2688adb7"
+    },
+    "results/family_transolver/all_models_g049_Re100.png": {
+      "old_sha256": "94e0a5d137714f390306854fdd9436e6a75343d1892f5d3b31c8d998a07f58a3",
+      "new_sha256": "524b9b528edb350a97653e1edb487b7e302a8b9f74590f0ad6034800787f90a9"
+    },
+    "results/gas_dynamics_week8/week8_model_evidence.pdf": {
+      "old_sha256": "08e31a688d7d33058254ebb654fcbd2a1afbd1037c335b622d45dfb9d8bb0d1f",
+      "new_sha256": "5af22d83eeb1728a92f3a45c16e43edf080f11f9d0ee18df3dcba9f380f43840"
+    },
+    "results/gas_dynamics_week8/week8_model_evidence.png": {
+      "old_sha256": "9b75f81314c4841c4b5a0382c6544d8031569bb6d557eddfdd21ef708833df82",
+      "new_sha256": "15462177ab85958952a05fd7fe98b0213a48b85c0caa586361eca98388748f80"
+    },
+    "results/hypersonic_cylinder_week7_1/cylinder_homepage.png": {
+      "old_sha256": "bb482949be8e1bcc4edabde967a93cccd0aa10016062d6bdd571f2df771f0108",
+      "new_sha256": "d9e711663de4763f779716d4d08c5859b147bccce35de68404b1a67a1d6e119b"
+    },
+    "results/step_transolver/all_models_g011_Re100.png": {
+      "old_sha256": "4c4864edf2a7fe3f9a7d268922cb2e1c4f441a2424e03ec38354872e400a1dfd",
+      "new_sha256": "cdeb25e74ede482692ca646328d78145117daa538e7b74f504ac29a1b5accfd8"
+    },
+    "results/week01_1_scientific_software/week01_1_acceptance_summary.png": {
+      "old_sha256": "5afcc78f45157ea08ca2bc0eb92c4cfa034e8bb8232cf9418d79a4475ab4e307",
+      "new_sha256": "bac9277315d01d848a82cf44fd0948cb33f16f713572f31b1d19a8635ed7f365"
+    },
+    "results/week07_3_pretraining/label_efficiency.png": {
+      "old_sha256": "83b05f97dade4777f6e7363e209eeabbc8ce0c1c802ba57ed754fbdde4465a66",
+      "new_sha256": "917c133b35793bc11a0268f996280b659849fd47c9f9f22193cc4516386ebd3d"
+    },
+    "results/week07_4_diverse_pretraining/homepage_week07_4.png": {
+      "old_sha256": "82f4d0a588009d1d75278dbae828da3a3d2e8264509e74c4ae4cf02affe4eaec",
+      "new_sha256": "905ba0cf364a6763caa2c5af40b96741021543b2b4d5d3d032f8093e005fe90b"
+    },
+    "results/week11_cavitation/methods_Plunging3.png": {
+      "old_sha256": "7331e53d58e8396f23bc9cd394b5c5a377e69126c7422cb257fbc015d68f4f4b",
+      "new_sha256": "fe20f7a62361588bdf2505b7434441f1c0b0fc26fd4bcd3c62babc867da07473"
+    },
+    "results/week11_research/airfoil_2.pdf": {
+      "old_sha256": "925a07c8411482ef9146294bbbd8244fdde0287804a0f5fa28ffcfb0117b59ac",
+      "new_sha256": "4262bd5d12811ca6f6a3efc65f02445464036b353d19003fc79df47bce66da44"
+    },
+    "results/week11_research/airfoil_2.png": {
+      "old_sha256": "2b9d31f2178e3bb5761f07e8afae452aaf92f16e96e464ee81efe579b8222453",
+      "new_sha256": "97e7da534c1fcfdf4b444fc14508c528de466452b635b862adf53f1403f3315d"
+    },
+    "results/week12_research/cavity_qy_hero.pdf": {
+      "old_sha256": "e2eceb1aab3560e8fd503c810cd88907d61c8537f3d0f98621eab68fcf861ddf",
+      "new_sha256": "5770b7a14b6287939ff4d00211299fcfd69877a53cc903a90cb1e7eaa778198f"
+    },
+    "results/week12_research/cavity_qy_hero.png": {
+      "old_sha256": "c73015e59ae5d9ba6607d2240cf556f4215b212db4f73750a9e46385c74a18da",
+      "new_sha256": "c22916b242db9db82ab20065401dec5d684acb408990dfe2cee87ce9389ab5b5"
+    },
+    "docs/assets/showcase/week16-lowboom-pressure.png": {
+      "old_sha256": null,
+      "new_sha256": "bed6800da151d6f9871ff096853b0be730b9ab629c53b4afe4b3cbb3053d0fa1"
+    }
+  },
+  "plot_only_paths_added": [
+    "qa/plot_week01_1_acceptance_summary.py",
+    "qa/plot_week07_3_label_efficiency.py",
+    "qa/plot_week12_cavity_qy_hero.py",
+    "qa/build_week04_2_grid51.py --field-figure diverse",
+    "qa/build_week04_2_stokes_correction.py --field-figures diverse",
+    "qa/build_week11_cavitation_methods.py --replot-clean",
+    "qa/build_pretraining_homepage_figures.py --only week07_4"
+  ],
+  "special_cases": {
+    "results/week11_research/airfoil_2.png": "generator and source arrays are not in the repository; the title strip (rows 0-89) was cropped and the PDF crop box lowered; research_manifest.json and presentation_replot_manifest.json hashes updated by hand",
+    "results/week12_research/cavity_qy_hero.png": "new plot-only script from first_seed_fields.npz; colour limits +-0.2 (99.5th percentile), corner cells saturate",
+    "docs/assets/showcase/week01-3-optimizer-comparison.png": "histories exist only as a notebook output image; the image is cropped, not redrawn",
+    "docs/assets/showcase/week16-lowboom-pressure.png": "new front-page copy of results/week16_lowboom/reference/clean_cfd_fields.png with the title strip cropped; the receipt-pinned original is unchanged",
+    "docs/assets/transformer-contours/manifest.json": "regenerated by qa/plot_transformer_homepage.py on Linux/torch 2.5.1; array hashes changed with the torch build, plotted values agree to 1e-16"
+  },
+  "not_changed": {
+    "results/cavity_rom/cavity_rom_validation.png": "still has a bar chart; the Re=275 final states needed for the bottom row are not saved, so a redraw needs a ROM rerun",
+    "results/aescte_dsmc/week10_dsmc_reproduction_summary.png": "the plotted predictions are refitted on the fly and not saved",
+    "results/week15_capacity_study/figures/DoubleStep_All_Large_Models_Re100.png": "raw prediction arrays not available",
+    "results/week16_lowboom/reference/clean_cfd_fields.png": "needs raw SU2 fields from workflow artifacts; pinned by qa/course_refresh_week16_ci*.json",
+    "docs/assets/showcase/week07-cylinder-vorticity.png": "release npz not cached; figure was already clean",
+    "lecture-review-pinned figures (Week 4 high-Re and field-DeepONet comparisons, Week 14 profiles)": "bound by lecture/figure review receipts; removed from the front page, unchanged in the gallery"
+  },
+  "stale_embeds_not_rebuilt": [
+    "notebooks/week01/03_cavity_ghia.ipynb (fig08 output)",
+    "notebooks/week11/W11_Shock_Vortex_Identification.ipynb, notebooks/week12/W12_DSMC_Moment_Reconstruction.ipynb",
+    "lectures/week01_1_ai_assisted_scientific_software.pdf, lectures/week04_2_stokes_to_navier_stokes.pdf, lectures/week08_gas_dynamics_sciml.pdf, lectures/week12_dsmc_moment_reconstruction.pdf, Week 7.1 lecture",
+    "qa/course_refresh_middle.json (week07_3/07_4 hashes) — review receipt, not edited"
+  ],
+  "root_cleanup": "RELEASE_NOTES_v*.md and release_assets_v*_sha256.txt moved to docs/releases/ (index added); step_controls_20260908.py moved to qa/. Historical publish workflows that name the old paths are tag- or dispatch-triggered and were not edited."
+}

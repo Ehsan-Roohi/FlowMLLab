@@ -116,7 +116,7 @@
   "scope": "New forward passes on previously inspected development-test CFD. No tuning, human labels, hybrid, independent accuracy or new CFD.",
   "figure_sha256": {
     "airfoil_1.png": "afcd9a217522325f782b06954104f9f7253ec85bbebd8871499cb3c02ee62f18",
-    "airfoil_2.png": "2b9d31f2178e3bb5761f07e8afae452aaf92f16e96e464ee81efe579b8222453",
+    "airfoil_2.png": "97e7da534c1fcfdf4b444fc14508c528de466452b635b862adf53f1403f3315d",
     "airfoil_3.png": "75806a598727989eb5e9e95ba19d86b50070edbb751a422bae04c417a5717426",
     "cylinder_1.png": "071fc4825a080088b211c7200a6abd361beefb694d19f1ebeb778d793c10e112",
     "cylinder_2.png": "8668119649f7a8c0203892db6a68272568e0ab38f03856ed8105938ed9540b2f",

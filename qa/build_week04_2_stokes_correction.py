@@ -95,7 +95,16 @@ def make_figures() -> dict[str, Path]:
     return out
 
 
-def make_field_figures() -> None:
+HOUSE_STYLE = {"font.family": "DejaVu Sans", "font.size": 12, "axes.titlesize": 13,
+               "axes.labelsize": 13, "xtick.labelsize": 11, "ytick.labelsize": 11}
+
+
+def _round_ticks(bar, lower: float, upper: float, count: int = 5) -> None:
+    from matplotlib.ticker import MaxNLocator
+    bar.set_ticks([t for t in MaxNLocator(count).tick_values(lower, upper) if lower <= t <= upper])
+
+
+def make_field_figures(families: tuple[str, ...] = ("constant", "diverse")) -> None:
     """Render retained n=25 fields smoothly without changing the saved samples."""
     data = np.load(RESULTS / "velocity_pressure_fields.npz")
     cases = json.loads((ROOT / "results/cavity_diversity_pilot/manifest.json").read_text())["cases"]
@@ -112,43 +121,65 @@ def make_field_figures() -> None:
         return RegularGridInterpolator((sample_grid, sample_grid), field,
                                        method="linear")(display_points).reshape(xx.shape)
 
-    for family in ("constant", "diverse"):
+    for family in families:
         case = next(c for c in cases if c["family"] == family and c["split"] == "test")
         reference = {key: data[f"reference_{family}_{key}"][0] for key in ("u", "v", "p")}
         prediction = {key: data[f"{family}_{family}_{key}"][0] for key in ("u", "v", "p")}
         reference["speed"] = np.hypot(reference["u"], reference["v"])
         prediction["speed"] = np.hypot(prediction["u"], prediction["v"])
 
-        fig, axes = plt.subplots(4, 3, figsize=(13, 15.6), layout="constrained")
-        fig.suptitle(f"{family.title()} lid | first held-out case | Re = {case['Re']:.1f}\n"
-                     "Left: NS reference | center: Stokes + neural correction | right: error",
-                     fontsize=15)
+        from matplotlib.colors import TwoSlopeNorm
+        # Case and display notes for the caption: first held-out case of this family; colours are
+        # bilinear display interpolation only, all errors use the original 25 x 25 samples.
+        plt.rcParams.update(HOUSE_STYLE)
+        fig, axes = plt.subplots(4, 3, figsize=(11.2, 13.4), layout="constrained")
+        fig.get_layout_engine().set(w_pad=0.04, h_pad=0.04, wspace=0.07, hspace=0.03)
         for row, (key, label) in enumerate((
-            ("u", "u / U_ref"), ("v", "v / U_ref"),
-            ("speed", "Speed / U_ref"), ("p", "Recovered p / (rho U_ref^2)"),
+            ("u", r"$u/U_{\mathrm{ref}}$"), ("v", r"$v/U_{\mathrm{ref}}$"),
+            ("speed", r"$|\mathbf{u}|/U_{\mathrm{ref}}$"), ("p", r"$p/(\rho U_{\mathrm{ref}}^2)$"),
         )):
             ref, pred = reference[key], prediction[key]
             error = np.abs(pred - ref)  # Before display interpolation.
             lower = min(float(ref.min()), float(pred.min()))
             upper = max(float(ref.max()), float(pred.max()))
-            for col, (values, title) in enumerate(((ref, label), (pred, "Prediction"),
-                                                    (error, "Absolute error"))):
-                ax = axes[row, col]
-                im = ax.imshow(display_field(values), origin="lower", extent=(0, 1, 0, 1),
-                               cmap="magma" if col == 2 else "coolwarm",
-                               vmin=0 if col == 2 else lower,
-                               vmax=float(error.max()) if col == 2 else upper,
-                               interpolation="bilinear", aspect="equal")
-                ax.set(title=title, xlabel="x/L", ylabel="y/L")
-                fig.colorbar(im, ax=ax, fraction=0.046, pad=0.03)
-        fig.supxlabel("Display interpolation only; all model errors use the original 25 x 25 samples.",
-                      fontsize=9, color="#425466")
+            if key == "speed":
+                cmap, norm = "viridis", plt.Normalize(0.0, upper)
+            else:
+                bound = max(abs(lower), abs(upper))
+                cmap, norm = "RdBu_r", TwoSlopeNorm(0.0, -bound, bound)
+            for col, values in enumerate((ref, pred)):
+                im = axes[row, col].imshow(display_field(values), origin="lower", extent=(0, 1, 0, 1),
+                                           cmap=cmap, norm=norm, interpolation="bilinear",
+                                           aspect="equal")
+            bar = fig.colorbar(im, ax=axes[row, :2], shrink=0.92, pad=0.02, aspect=18)
+            bar.set_label(label)
+            _round_ticks(bar, norm.vmin, norm.vmax)
+            im = axes[row, 2].imshow(display_field(error), origin="lower", extent=(0, 1, 0, 1),
+                                     cmap="magma", vmin=0, vmax=float(error.max()),
+                                     interpolation="bilinear", aspect="equal")
+            bar = fig.colorbar(im, ax=axes[row, 2], shrink=0.92, pad=0.02, aspect=18)
+            bar.set_label("Absolute error")
+            _round_ticks(bar, 0.0, float(error.max()), 4)
+            bar.formatter.set_powerlimits((-2, 2))
+        for col, title in enumerate(("(a) NS reference", "(b) Stokes + correction", "(c) Absolute error")):
+            axes[0, col].set_title(title)
+        for ax in axes.flat:
+            ax.set(xticks=np.linspace(0, 1, 6), yticks=np.linspace(0, 1, 6))
+        for ax in axes[-1]:
+            ax.set_xlabel("$x/L$")
+        for ax in axes[:-1].flat:
+            ax.tick_params(labelbottom=False)
+        for ax in axes[:, 0]:
+            ax.set_ylabel("$y/L$")
+        for ax in axes[:, 1:].flat:
+            ax.tick_params(labelleft=False)
         out = figures_dir / f"Cavity_{family}_velocity_pressure.png"
-        fig.savefig(out, dpi=170)
+        fig.savefig(out, dpi=200)
         plt.close(fig)
+        plt.rcdefaults()
 
 
-def make_vortex_figures() -> None:
+def make_vortex_figures(families: tuple[str, ...] = ("constant", "diverse")) -> None:
     """Compare speed, streamlines and grid-derived vorticity on retained cases."""
     data = np.load(RESULTS / "expanded/expanded.npz")
     predictions = np.load(RESULTS / "expanded/predictions.npz")
@@ -183,7 +214,7 @@ def make_vortex_figures() -> None:
         return primary, secondary
 
     rows = []
-    for family in ("constant", "diverse"):
+    for family in families:
         ids = [i for i, case in enumerate(cases)
                if case["family"] == family and case["split"] == "test"]
         predicted = predictions[f"{family}_{family}_ensemble"]
@@ -221,19 +252,22 @@ def make_vortex_figures() -> None:
         mean_vorticity_error = np.mean([r["interior_vorticity_rel_l2"]
                                         for r in family_rows])
 
-        fig, axes = plt.subplots(2, 3, figsize=(14.4, 9.4), layout="constrained")
-        fig.suptitle(f"{family.title()} lid | first retained test case | Re = {cases[i]['Re']:.1f}\n"
-                     "Navier-Stokes reference vs Stokes-corrected prediction",
-                     fontsize=16)
+        # Caption numbers (formerly a footnote in the image): orange circle = primary vortex,
+        # pink triangle = lower-right recirculation; centers match primary_matches/6 and
+        # secondary_matches/6 grid nodes; mean interior vorticity error mean_vorticity_error.
+        print(f"{family}: Re={cases[i]['Re']:.1f}; centers match {primary_matches}/6 and "
+              f"{secondary_matches}/6; mean interior vorticity error {100 * mean_vorticity_error:.2f}%")
+        plt.rcParams.update(HOUSE_STYLE)
+        fig, axes = plt.subplots(2, 3, figsize=(12.6, 8.4), layout="constrained")
+        speed_max = max(float(speed_ref.max()), float(speed_pred.max()))
         for col, (psi, u, v, speed, label) in enumerate((
-            (ref, ur, vr, speed_ref, "Reference"),
-            (pred, up, vp, speed_pred, "Prediction"),
+            (ref, ur, vr, speed_ref, "NS reference"),
+            (pred, up, vp, speed_pred, "Stokes + correction"),
         )):
             ax = axes[0, col]
-            im = ax.imshow(display(speed), origin="lower", extent=(0, 1, 0, 1),
-                           cmap="viridis", vmin=0,
-                           vmax=max(float(speed_ref.max()), float(speed_pred.max())),
-                           interpolation="bilinear")
+            speed_map = ax.imshow(display(speed), origin="lower", extent=(0, 1, 0, 1),
+                                  cmap="viridis", vmin=0, vmax=speed_max,
+                                  interpolation="bilinear")
             ax.streamplot(grid, grid, u, v, density=1.25, color="white",
                           linewidth=0.65, arrowsize=0.65)
             primary, secondary = centers(psi)
@@ -241,42 +275,61 @@ def make_vortex_figures() -> None:
                        c="#FFB547", edgecolors="black", linewidths=0.8, zorder=5)
             ax.scatter(secondary[1] * h, secondary[0] * h, s=95, marker="^",
                        c="#F66DCC", edgecolors="black", linewidths=0.8, zorder=5)
-            ax.set(title=f"{label}: speed + streamlines")
-            fig.colorbar(im, ax=ax, fraction=0.046, pad=0.03)
+            ax.set(title=f"({'ab'[col]}) {label}: speed")
+        bar = fig.colorbar(speed_map, ax=axes[0, :2], shrink=0.9, pad=0.02)
+        bar.set_label(r"Speed $|\mathbf{u}|/U$")
+        _round_ticks(bar, 0.0, speed_max)
         ax = axes[0, 2]
-        im = ax.imshow(display(np.abs(speed_pred - speed_ref)), origin="lower",
+        speed_error = np.abs(speed_pred - speed_ref)
+        im = ax.imshow(display(speed_error), origin="lower",
                        extent=(0, 1, 0, 1), cmap="magma", vmin=0,
-                       interpolation="bilinear")
-        ax.set(title="Absolute speed error")
-        fig.colorbar(im, ax=ax, fraction=0.046, pad=0.03)
+                       vmax=float(speed_error.max()), interpolation="bilinear")
+        ax.set(title="(c) Absolute speed error")
+        bar = fig.colorbar(im, ax=ax, shrink=0.9, pad=0.02)
+        _round_ticks(bar, 0.0, float(speed_error.max()), 4)
 
         limit = max(float(np.abs(omega_ref).max()), float(np.abs(omega_pred).max()))
         omega_norm = SymLogNorm(linthresh=1, vmin=-limit, vmax=limit)
-        for col, (omega, label) in enumerate(((omega_ref, "Reference"),
-                                              (omega_pred, "Prediction"))):
+        for col, (omega, label) in enumerate(((omega_ref, "NS reference"),
+                                              (omega_pred, "Stokes + correction"))):
             ax = axes[1, col]
-            im = ax.imshow(display(omega, interior=True), origin="lower",
-                           extent=(h, 1-h, h, 1-h), cmap="RdBu_r", norm=omega_norm,
-                           interpolation="bilinear")
-            ax.set(title=f"{label}: interior vorticity")
-            fig.colorbar(im, ax=ax, fraction=0.046, pad=0.03)
+            omega_map = ax.imshow(display(omega, interior=True), origin="lower",
+                                  extent=(h, 1-h, h, 1-h), cmap="RdBu_r", norm=omega_norm,
+                                  interpolation="bilinear")
+            ax.set(title=f"({'de'[col]}) {label}: vorticity")
+        bar = fig.colorbar(omega_map, ax=axes[1, :2], shrink=0.9, pad=0.02)
+        ticks = [t for t in (-100, -10, -1, 0, 1, 10, 100) if abs(t) <= limit]
+        bar.set_ticks(ticks, labels=[f"{t:g}" for t in ticks])
+        bar.ax.minorticks_off()
+        bar.set_label(r"Vorticity $\omega L/U$ (symmetric log)")
         ax = axes[1, 2]
-        im = ax.imshow(display(np.abs(omega_pred - omega_ref), interior=True),
+        omega_error = np.abs(omega_pred - omega_ref)
+        im = ax.imshow(display(omega_error, interior=True),
                        origin="lower", extent=(h, 1-h, h, 1-h), cmap="magma",
-                       vmin=0, interpolation="bilinear")
-        ax.set(title="Absolute interior vorticity error")
-        fig.colorbar(im, ax=ax, fraction=0.046, pad=0.03)
-        for ax in axes.flat:
-            ax.set(xlim=(0, 1), ylim=(0, 1), xlabel="x/L", ylabel="y/L")
+                       vmin=0, vmax=float(omega_error.max()), interpolation="bilinear")
+        ax.set(title="(f) Absolute vorticity error")
+        bar = fig.colorbar(im, ax=ax, shrink=0.9, pad=0.02)
+        _round_ticks(bar, 0.0, float(omega_error.max()), 4)
+        for k, ax in enumerate(axes.flat):
+            # Vorticity exists on interior nodes only: show exactly that range (no white frame).
+            lo, hi = (0, 1) if k < 3 else (h, 1 - h)
+            ax.set(xticks=np.linspace(0, 1, 6), yticks=np.linspace(0, 1, 6))
+            ax.set_xlim(lo, hi); ax.set_ylim(lo, hi)
             ax.set_aspect("equal")
-        fig.supxlabel(
-            f"Orange circle: primary vortex; pink triangle: lower-right recirculation. "
-            f"Across 6 retained {family}-lid tests: centers match {primary_matches}/6 and "
-            f"{secondary_matches}/6 grid nodes; mean interior vorticity error "
-            f"{100 * mean_vorticity_error:.2f}%.", fontsize=10)
-        fig.savefig(ROOT / "figures" / f"Cavity_{family}_streamlines_vorticity.png", dpi=180)
+        for ax in axes[1]:
+            ax.set_xlabel("$x/L$")
+        for ax in axes[:, 0]:
+            ax.set_ylabel("$y/L$")
+        for ax in axes[0]:
+            ax.tick_params(labelbottom=False)
+        for ax in axes[:, 1:].flat:
+            ax.tick_params(labelleft=False)
+        fig.savefig(ROOT / "figures" / f"Cavity_{family}_streamlines_vorticity.png", dpi=200)
         plt.close(fig)
+        plt.rcdefaults()
 
+    if tuple(families) != ("constant", "diverse"):
+        return  # plot-only partial redraw: keep the retained comparison table untouched
     pd.DataFrame(rows).to_csv(RESULTS / "vortex_comparison.csv", index=False,
                               float_format="%.12g")
 
@@ -744,4 +797,11 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    if "--field-figures" in sys.argv:
+        # Plot-only: redraw the field figures of the named families from retained arrays,
+        # without retraining, re-executing the notebook or rebuilding the lecture PDF.
+        chosen = tuple(sys.argv[sys.argv.index("--field-figures") + 1].split(","))
+        make_field_figures(chosen)
+        make_vortex_figures(chosen)
+    else:
+        main()

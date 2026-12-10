@@ -34,9 +34,10 @@
     "cavity_qy.png": "bb0eba964236512a477f392480427e6e2beafa1d184a8513589e4f452dd813ed",
     "cavity_qy_audit.pdf": "b5a2c0412cc5f7608e51f5f026da3edf270ccef41a5674a08c9805f59a4798a6",
     "cavity_qy_audit.png": "b040411bc7debf145570daf0da8ae92feb96373e616995cafb07d1fa2e4263d8",
-    "cavity_qy_hero.pdf": "e2eceb1aab3560e8fd503c810cd88907d61c8537f3d0f98621eab68fcf861ddf",
-    "cavity_qy_hero.png": "c73015e59ae5d9ba6607d2240cf556f4215b212db4f73750a9e46385c74a18da",
+    "cavity_qy_hero.pdf": "5770b7a14b6287939ff4d00211299fcfd69877a53cc903a90cb1e7eaa778198f",
+    "cavity_qy_hero.png": "c22916b242db9db82ab20065401dec5d684acb408990dfe2cee87ce9389ab5b5",
     "first_seed_fields.npz": "a77d45e6698d2c4bb4a35c0461239e2cca6864ee3c667b648aa0c0365a817d0b",
     "metrics.csv": "8890e63dbe74e6cd1eb2ff59aa74f1cb2fa5631be25919ba81298e4868ed6763"
-  }
+  },
+  "hero_display": "cavity_qy_hero: redrawn by qa/plot_week12_cavity_qy_hero.py from first_seed_fields.npz; symmetric limits +/-0.2 (99.5th percentile of |qy|), corner cells saturate; no title or NRMSE text (see metrics.csv)."
 }

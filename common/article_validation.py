@@ -51,12 +51,13 @@ def _style() -> None:
     )
 
 
-def _save(fig: plt.Figure, output_dir: Path, stem: str) -> dict[str, Path]:
+def _save(fig: plt.Figure, output_dir: Path, stem: str, dpi: float | None = None) -> dict[str, Path]:
     output_dir.mkdir(parents=True, exist_ok=True)
     paths = {}
     for suffix in ("png", "pdf"):
         path = output_dir / f"{stem}.{suffix}"
-        fig.savefig(path, bbox_inches="tight", facecolor="white")
+        options = {"dpi": dpi} if dpi is not None and suffix == "png" else {}
+        fig.savefig(path, bbox_inches="tight", facecolor="white", **options)
         paths[suffix] = path
     plt.close(fig)
     return paths
@@ -164,7 +165,7 @@ def build_pressure_validation(
     sys.path.insert(0, str(root / "common"))
     import w4utils  # noqa: PLC0415
     sys.path.insert(0, str(root))
-    from matplotlib.colors import LinearSegmentedColormap, SymLogNorm
+    from matplotlib.colors import SymLogNorm
     from matplotlib.lines import Line2D
     import hashlib
     from PIL import Image as PILImage
@@ -188,49 +189,42 @@ def build_pressure_validation(
     global_mismatch = _gradient_mismatch(fine, 0, w4utils)
     interior_mismatch = _gradient_mismatch(fine, 4, w4utils)
 
-    # Cyan and yellow anchors avoid the muddy green-to-red blend. This map is
-    # local to this figure; earlier course figures keep their rendering rules.
-    rainbow = LinearSegmentedColormap.from_list(
-        "pressure_rgb_rainbow",
-        ["#173ed5", "#00bfff", "#00cf72", "#e6ef00", "#ffad00", "#e51f29"],
-        N=256,
-    )
+    # Perceptual sequential map (viridis) on the retained symmetric-log normalization.
     norm = SymLogNorm(linthresh=.01, linscale=1., base=10,
                       vmin=float(pf.min()), vmax=float(pf.max()))
     levels = np.unique(np.r_[norm.inverse(np.linspace(0., 1., 161)), 0.])
     levels[0], levels[-1] = float(pf.min()), float(pf.max())
     style = {
-        "font.family": "serif", "font.serif": ["Times New Roman", "Liberation Serif", "DejaVu Serif"],
-        "mathtext.fontset": "stix", "font.size": 14, "axes.labelsize": 16,
+        "font.family": "DejaVu Sans", "mathtext.fontset": "dejavusans",
+        "font.size": 13, "axes.labelsize": 14,
         "xtick.labelsize": 12, "ytick.labelsize": 12, "axes.linewidth": 1.0,
-        "xtick.direction": "out", "ytick.direction": "out", "savefig.dpi": 300,
+        "xtick.direction": "out", "ytick.direction": "out", "savefig.dpi": 200,
         "pdf.fonttype": 42, "ps.fonttype": 42,
     }
     with plt.rc_context(style):
-        fig = plt.figure(figsize=(13.6, 7.4))
-        grid = fig.add_gridspec(2, 2, width_ratios=(1.35, 1),
-                               left=.065, right=.98, bottom=.12, top=.91,
-                               wspace=.35, hspace=.40)
+        fig = plt.figure(figsize=(12.4, 6.6), layout="constrained")
+        fig.get_layout_engine().set(w_pad=0.05, h_pad=0.05, wspace=0.04, hspace=0.06)
+        grid = fig.add_gridspec(2, 2, width_ratios=(1.2, 1))
         field = fig.add_subplot(grid[:, 0])
         ax_vertical = fig.add_subplot(grid[0, 1])
         ax_horizontal = fig.add_subplot(grid[1, 1])
-        im = field.contourf(xf, yf, pf, levels=levels, cmap=rainbow, norm=norm)
+        im = field.contourf(xf, yf, pf, levels=levels, cmap="viridis", norm=norm)
         # Matching polygon edges suppress PDF-viewer hairline seams without
         # smoothing, resampling, or rasterizing the native pressure contours.
         im.set_edgecolor("face")
         im.set_linewidth(.5)
         field.streamplot(xf, yf, fine['u'], fine['v'], density=1.45,
-                         color="#161b22", linewidth=.60, arrowsize=.72,
+                         color="white", linewidth=.60, arrowsize=.72,
                          minlength=.025, zorder=4)
         field.set(xlabel=r"$x/L$", ylabel=r"$y/L$", aspect="equal",
                   xlim=(0, 1), ylim=(0, 1), xticks=np.linspace(0, 1, 6),
                   yticks=np.linspace(0, 1, 6))
         field.grid(False)
-        cbar = fig.colorbar(im, ax=field, orientation="horizontal", pad=.10,
-                            fraction=.045, shrink=.98, aspect=32)
-        cbar.set_ticks([float(pf.min()), -.01, 0., .01, .1, float(pf.max())])
-        cbar.set_ticklabels([f"{pf.min():.3f}", "-0.01", "0", "0.01", "0.1", f"{pf.max():.3f}"])
-        cbar.set_label(r"$p^*=(p-p_c)/(\rho U_{\mathrm{lid}}^2)$  (symmetric-log)", fontsize=14, labelpad=8)
+        cbar = fig.colorbar(im, ax=field, orientation="vertical", pad=.02,
+                            fraction=.05, shrink=.92, aspect=30)
+        cbar.set_ticks([-.1, -.01, 0., .01, .1, .5])
+        cbar.set_ticklabels(["-0.1", "-0.01", "0", "0.01", "0.1", "0.5"])
+        cbar.set_label(r"$p^*=(p-p_c)/(\rho U_{\mathrm{lid}}^2)$", fontsize=14)
         cbar.ax.minorticks_off()
         cbar.solids.set_edgecolor("face")
         cbar.solids.set_rasterized(False)
@@ -255,18 +249,17 @@ def build_pressure_validation(
                    Line2D([], [], **fine_style, label=r"CFD $129\times129$"),
                    Line2D([], [], color="#18202a", marker='o', mfc='white',
                           ls='none', ms=5.5, label="Botella-Peyret")]
-        fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(.779, .99),
-                   ncol=3, frameon=False, fontsize=11.2, handlelength=2.0,
-                   columnspacing=1.0, handletextpad=.5)
+        ax_horizontal.legend(handles=handles, loc="upper center", frameon=False, fontsize=12,
+                           handlelength=2.0)
         paths = _save(fig, output_dir, "fig08_pressure_recovery")
     with PILImage.open(paths['png']) as rendered:
-        rendered.convert('RGB').save(paths['png'], dpi=(300, 300))
+        rendered.convert('RGB').save(paths['png'], dpi=(200, 200))
     metrics = {"vertical_relative_l2_n65": evc, "vertical_relative_l2_n129": evf, "horizontal_relative_l2_n65": ehc, "horizontal_relative_l2_n129": ehf, "gradient_mismatch_interior": interior_mismatch, "gradient_mismatch_global": global_mismatch}
     (output_dir / "fig08_pressure_recovery_metrics.json").write_text(json.dumps(metrics, indent=2) + "\n")
     render = {
         "Re": 1000, "field_grid": [129, 129], "gauge": "p(0.5,0.5)=0",
         "pressure_definition": "p*=(p-p_c)/(rho U_lid^2)",
-        "color_map": "blue-cyan-green-yellow-orange-red", "png_mode": "RGB",
+        "color_map": "viridis", "png_mode": "RGB",
         "color_normalization": "SymLogNorm, base 10, linthresh 0.01, linscale 1",
         "color_limits": [float(pf.min()), float(pf.max())],
         "clipping": False, "field_smoothing": False, "regridding": False,
@@ -286,7 +279,7 @@ def build_dsmc_wall_pressure_validation(
     root: str | Path | None = None,
     output_dir: str | Path | None = None,
 ) -> dict:
-    """Validate the HS--NTC solver against Mohammadzadeh Fig. 3."""
+    """Validate the HS-NTC solver against Mohammadzadeh Fig. 3."""
     root = find_course_root(root)
     output_dir = Path(output_dir or root / "results" / "article_figures")
     validation = root / "results" / "dsmc_validation"
@@ -314,26 +307,28 @@ def build_dsmc_wall_pressure_validation(
     grid_change = float(np.linalg.norm(np.interp(xc, xf, yf) - coarse_mean) / np.linalg.norm(np.interp(xc, xf, yf)))
 
     _style()
-    fig, axes = plt.subplots(1, 2, figsize=(15.8, 6.5), gridspec_kw={"width_ratios": (1.22, 0.78)})
+    plt.rcParams.update({"axes.titlesize": 14, "axes.labelsize": 13, "xtick.labelsize": 12,
+                         "ytick.labelsize": 12, "legend.fontsize": 11.5})
+    fig, axes = plt.subplots(1, 2, figsize=(12.6, 5.4), gridspec_kw={"width_ratios": (1.2, 0.8)},
+                             layout="constrained")
     axes[0].fill_between(xc, coarse_mean - coarse_std, coarse_mean + coarse_std, color="#F59E0B", alpha=0.20, label=r"$40^2$: run-to-run $\pm1\sigma$")
     axes[0].plot(xc, coarse_mean, color="#B45309", ls="--", lw=2.3, label=r"our DSMC, $40^2$ (3-seed mean)")
     axes[0].plot(xf, yf, color="#1D4ED8", lw=2.8, label=r"our DSMC, $60^2$ (reported)")
     axes[0].scatter(xr, yr, s=47, color="black", edgecolor="white", linewidth=0.65, zorder=5, label="Mohammadzadeh et al. DSMC")
-    axes[0].set(title=r"(a) Direct solver validation: $Re=1.5$, $Kn=0.1$, $Ma=0.09$", xlabel=r"wall coordinate $s/L$", ylabel=r"$p/p_0$", xlim=(0, 4), ylim=(0.895, 1.125), xticks=[0, 1, 2, 3, 4], xticklabels=["A", "B", "C", "D", "A"])
-    axes[0].legend(loc="best", framealpha=0.97, fontsize=11.2)
+    axes[0].set(title="(a) Wall pressure", xlabel=r"wall coordinate $s/L$", ylabel=r"$p/p_0$", xlim=(0, 4), ylim=(0.895, 1.125), xticks=[0, 1, 2, 3, 4], xticklabels=["A", "B", "C", "D", "A"])
+    axes[0].legend(loc="lower right", framealpha=0.97, fontsize=11.5)
     axes[1].axhline(0.0, color="#334155", lw=1.2)
     axes[1].plot(xr, coarse_error, "^--", color="#B45309", ms=6.0, lw=1.8, label=r"$40^2$ mean")
     axes[1].plot(xr, fine_error, "s-", color="#1D4ED8", ms=5.4, lw=2.0, label=r"$60^2$")
-    axes[1].set(title="(b) Pointwise difference from published DSMC markers", xlabel=r"wall coordinate $s/L$", ylabel=r"$(p_{ours}-p_{published})/p_0$", xlim=(0, 4), ylim=(-0.021, 0.021), xticks=[0, 1, 2, 3, 4], xticklabels=["A", "B", "C", "D", "A"])
+    axes[1].set(title="(b) Difference from published DSMC", xlabel=r"wall coordinate $s/L$", ylabel=r"$(p_{ours}-p_{published})/p_0$", xlim=(0, 4), ylim=(-0.021, 0.021), xticks=[0, 1, 2, 3, 4], xticklabels=["A", "B", "C", "D", "A"])
     axes[1].legend(loc="lower right", framealpha=0.97)
-    axes[1].text(0.04, 0.96, rf"$60^2$ relative $L_2$: {100*relative_l2:.3f}%" "\n" rf"RMSE: {rmse:.4f} $p_0$" "\n" rf"max $|\Delta|$: {maximum:.4f} $p_0$" "\n" rf"$40^2\rightarrow60^2$ change: {100*grid_change:.3f}%" "\n" r"50 particles/cell; 6000 field samples", transform=axes[1].transAxes, ha="left", va="top", fontsize=12.2, bbox={"boxstyle": "round,pad=0.45", "facecolor": "white", "edgecolor": "#64748B", "alpha": 0.97})
+    # Summary numbers (relative L2, RMSE, max |difference|, 40^2->60^2 change) go in the caption
+    # via fig10a_mohammadzadeh_validation_metrics.json; no text box inside the axes.
     for axis in axes:
         axis.grid(alpha=0.24)
         for boundary in (1, 2, 3):
             axis.axvline(boundary, color="#94A3B8", ls=":", lw=1.0, zorder=0)
-    fig.subplots_adjust(left=0.07, right=0.985, bottom=0.13, top=0.84, wspace=0.22)
-    fig.suptitle("HS--NTC solver validation against Mohammadzadeh DSMC wall pressure", y=0.98, fontsize=18, fontweight="bold")
-    paths = _save(fig, output_dir, "fig10a_mohammadzadeh_validation")
+    paths = _save(fig, output_dir, "fig10a_mohammadzadeh_validation", dpi=200)
     metrics = {"relative_l2": relative_l2, "rmse_over_p0": rmse, "max_abs_over_p0": maximum, "grid_change_40_to_60": grid_change, "fine_run": "ref_n60_seed07", "coarse_runs": list(coarse_names)}
     (output_dir / "fig10a_mohammadzadeh_validation_metrics.json").write_text(json.dumps(metrics, indent=2) + "\n")
     return {"figure": paths, "metrics": metrics}

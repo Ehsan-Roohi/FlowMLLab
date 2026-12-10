@@ -1,0 +1,6 @@
+{
+  "source": "results/week16_lowboom/reference/clean_cfd_fields.png",
+  "source_sha256": "fcbafb5b5e2349873ec602fdfc1ccc0743ff5cdf97c6edcecc949f19167e57a4",
+  "operation": "raster crop of the two title lines (rows 0-73); no other pixel changed",
+  "output_sha256": "bed6800da151d6f9871ff096853b0be730b9ab629c53b4afe4b3cbb3053d0fa1"
+}

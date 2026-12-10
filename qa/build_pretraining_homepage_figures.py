@@ -1,5 +1,6 @@
 """Readable homepage figures from retained numerical records, without retraining."""
 from pathlib import Path
+import argparse
 import json
 
 import matplotlib
@@ -10,7 +11,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def main():
+def draw_week07():
     plt.rcParams.update({'font.size': 14, 'axes.titlesize': 17, 'axes.labelsize': 15,
                          'legend.fontsize': 12, 'xtick.labelsize': 13, 'ytick.labelsize': 13,
                          'axes.spines.top': False, 'axes.spines.right': False,
@@ -36,32 +37,50 @@ def main():
     fig.text(.07,.03,'Prediction accuracy does not establish grid-independent CFD accuracy.',fontsize=12,color=ink)
     fig.savefig(ROOT/'results/cylinder_phase/homepage_week07.png',dpi=180);plt.close(fig)
 
+
+def draw_week07_4():
+    """Week 7.4 homepage card: no heading, notes or panel slogans (house style);
+    the removed texts are listed in the restyle report for README captions."""
+    plt.rcParams.update({'font.family': 'DejaVu Sans', 'font.size': 12, 'axes.titlesize': 13,
+                         'axes.labelsize': 13, 'legend.fontsize': 12, 'xtick.labelsize': 12,
+                         'ytick.labelsize': 12, 'axes.spines.top': False, 'axes.spines.right': False,
+                         'savefig.facecolor': 'white'})
+    ink, red, blue, purple = '#17324D', '#C74440', '#2374AB', '#8258A5'
     folder=ROOT/'results/week07_4_diverse_pretraining'
     m=json.loads((folder/'metrics.json').read_text());ks=m['protocol']['ks']
     names=['pretrained_encoder','random_encoder','pod32']
     titles=['Pretrained encoder + ridge','Random encoder + ridge','POD-32 + ridge']
     colors=[red,purple,blue]
-    fig,axs=plt.subplots(2,1,figsize=(10,10.2),gridspec_kw={'height_ratios':[1.35,1]})
-    fig.subplots_adjust(left=.12,right=.96,top=.85,bottom=.14,hspace=.48)
-    fig.text(.07,.96,'WEEK 7.4  |  LEARNING FROM UNLABELLED WAKES',fontsize=18,weight='bold',color=ink)
-    fig.text(.07,.92,'Lift decoding on 4 Reynolds cases excluded from pretraining',fontsize=14)
+    fig,axs=plt.subplots(1,2,figsize=(12.6,5.0),layout='constrained',gridspec_kw={'width_ratios':[1,1.15]})
     for name,label,color in zip(names,titles,colors):
         c=[m['curves'][name][str(k)] for k in ks];y=np.array([v['mean'] for v in c])
         err=np.array([y-[v['min'] for v in c],[v['max'] for v in c]-y])
-        axs[0].errorbar(ks,y,yerr=err,label=label,color=color,marker='o',lw=2,capsize=3)
-    axs[0].set(xscale='log',yscale='log',ylabel='Lift NRMSE (%)',xlabel='Labelled frames per target trajectory (k)')
-    axs[0].set_xticks(ks,[str(k) for k in ks]);axs[0].set_yticks([5,10,20,50,100,200],['5','10','20','50','100','200'])
-    axs[0].legend(frameon=False,fontsize=11,loc='upper right');axs[0].grid(alpha=.2,which='both')
+        axs[0].errorbar(ks,y,yerr=err,label=label,color=color,marker='o',ms=6,lw=2,capsize=3,
+                        ls='--' if name=='pod32' else '-')
+    axs[0].set(xscale='log',yscale='log',ylabel='Lift NRMSE (%)',xlabel='Labelled frames per target trajectory, k')
+    axs[0].set_xticks(ks,[str(k) for k in ks]);axs[0].minorticks_off()
+    axs[0].set_yticks([5,10,20,50,100],['5','10','20','50','100']);axs[0].minorticks_off()
+    axs[0].grid(alpha=.2,which='major')
+    axs[0].set_title('(a) Error on 4 held-out Re cases',loc='left')
     e=m['example'];t=np.asarray(e['time'])
-    axs[1].plot(t,e['truth'],color=ink,lw=2.5,label='LBM lift')
+    axs[1].plot(t,e['truth'],color=ink,lw=2.6,label='LBM lift')
     for name,label,color in zip(names,titles,colors):
         axs[1].plot(t,e[name],color=color,lw=1.8,ls='--' if name=='pod32' else '-')
-    axs[1].set(title='Re115: instantaneous lift, 32 target labels',xlabel='Lattice timestep',ylabel='Lift coefficient')
-    axs[1].legend(frameon=False,loc='upper right');axs[1].grid(alpha=.2)
-    fig.text(.07,.075,'Top: mean and range across 4 cases, after averaging 3 label draws.',fontsize=12,color=ink)
-    fig.text(.07,.048,'Source labels for probe selection are additional to k. One encoder seed.',fontsize=12,color=ink)
-    fig.text(.07,.021,'Fixed-rank POD baseline; coarse LBM data; instantaneous decoding, not forecasting.',fontsize=11,color=ink)
-    fig.savefig(folder/'homepage_week07_4.png',dpi=180);plt.close(fig)
+    axs[1].set(xlabel='Lattice time step',ylabel='Lift coefficient')
+    axs[1].set_title('(b) Re = 115, k = 32',loc='left')
+    axs[1].grid(alpha=.2)
+    handles=axs[0].get_legend_handles_labels()[0]+axs[1].get_legend_handles_labels()[0]
+    labels=titles+['LBM lift']
+    fig.legend(handles,labels,loc='outside upper center',ncol=4,frameon=False)
+    fig.savefig(folder/'homepage_week07_4.png',dpi=200);plt.close(fig)
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--only',choices=['week07','week07_4'],help='draw one card only')
+    args=parser.parse_args()
+    if args.only in (None,'week07'):draw_week07()
+    if args.only in (None,'week07_4'):draw_week07_4()
 
 
 if __name__ == '__main__':

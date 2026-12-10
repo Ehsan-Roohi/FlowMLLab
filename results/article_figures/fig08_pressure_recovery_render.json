@@ -6,7 +6,7 @@
   ],
   "gauge": "p(0.5,0.5)=0",
   "pressure_definition": "p*=(p-p_c)/(rho U_lid^2)",
-  "color_map": "blue-cyan-green-yellow-orange-red",
+  "color_map": "viridis",
   "png_mode": "RGB",
   "color_normalization": "SymLogNorm, base 10, linthresh 0.01, linscale 1",
   "color_limits": [
@@ -25,7 +25,7 @@
     "botella_pressure_reference.csv": "6da54b6a65db7acededadae767922e97dc9e8d3dfe83ab782392be871443ef4e"
   },
   "outputs_sha256": {
-    "fig08_pressure_recovery.png": "01e4a921b09e3707ed5fe68279300bf157d36a4b4ea41de5f5a1c81a63342149",
-    "fig08_pressure_recovery.pdf": "3c3b7b9c3ade675c4069f4f0d3ff59912b967534721b37db7dd18d76ac21bb89"
+    "fig08_pressure_recovery.png": "ee530015476b38e6535d019b2e9a9269d456558d238a267f648a6f6f2cf70439",
+    "fig08_pressure_recovery.pdf": "79238f8762a4751e2a6a3382152b62f74a4d0c77999741c27cd367583274be91"
   }
 }

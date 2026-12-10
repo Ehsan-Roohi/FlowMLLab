@@ -45,6 +45,87 @@ def center_metrics(ref: np.ndarray, pred: np.ndarray) -> dict:
                 corner_pred_psi=float(pred[corner_pred]))
 
 
+def plot_field_figure(family: str, data, cases: list, ids: list, pred: np.ndarray) -> None:
+    """Plot-only: speed/streamlines and vorticity of the first retained test case."""
+    from matplotlib.ticker import MaxNLocator
+    i = ids[0]; psi_ref = data["psi"][i]; psi_pred = pred[0]
+    lid = data["lid"][i]; n = psi_ref.shape[-1]; h = 1 / (n - 1)
+    ur, vr = [z[0] for z in fields(psi_ref[None], lid[None])]
+    up, vp = [z[0] for z in fields(psi_pred[None], lid[None])]
+    speed_ref, speed_pred = np.hypot(ur, vr), np.hypot(up, vp)
+    lap = lambda p: -(p[1:-1, 2:] + p[1:-1, :-2] + p[2:, 1:-1]
+                      + p[:-2, 1:-1] - 4*p[1:-1, 1:-1]) / h**2
+    om_ref, om_pred = lap(psi_ref), lap(psi_pred)
+    limit = max(np.abs(om_ref).max(), np.abs(om_pred).max())
+    xx = np.linspace(0, 1, n)
+    style = {"font.family": "DejaVu Sans", "font.size": 12, "axes.titlesize": 13,
+             "axes.labelsize": 13, "xtick.labelsize": 11, "ytick.labelsize": 11}
+    with plt.rc_context(style):
+        fig, axes = plt.subplots(2, 3, figsize=(12.6, 8.4), layout="constrained")
+        speed_max = max(speed_ref.max(), speed_pred.max())
+        speed_levels = np.linspace(0, speed_max, 65)
+        omega_norm = SymLogNorm(linthresh=1, vmin=-limit, vmax=limit)
+        omega_levels = omega_norm.inverse(np.linspace(0, 1, 129))
+        for col, (speed, psi, title) in enumerate(((speed_ref, psi_ref, "NS reference"),
+                                                   (speed_pred, psi_pred, "Corrected prediction"))):
+            ax = axes[0, col]
+            speed_map = ax.contourf(xx, xx, speed, levels=speed_levels, cmap="viridis")
+            ax.contour(xx, xx, psi, levels=24, colors="white", linewidths=.55,
+                       linestyles="solid")
+            centers = center_metrics(psi, psi)
+            ax.scatter(*centers["primary_ref_xy"], c="#FFB547", edgecolor="black", s=65, zorder=4)
+            ax.scatter(*centers["corner_ref_xy"], c="#F66DCC", edgecolor="black", s=70,
+                       marker="^", zorder=4)
+            ax.set_title(f"({'ab'[col]}) {title}: speed")
+            ax = axes[1, col]
+            omega_map = ax.contourf(xx[1:-1], xx[1:-1], lap(psi), levels=omega_levels,
+                                    cmap="RdBu_r", norm=omega_norm)
+            ax.set_title(f"({'de'[col]}) {title}: vorticity")
+        bar = fig.colorbar(speed_map, ax=axes[0, :2], shrink=0.9, pad=0.02)
+        bar.set_ticks([t for t in MaxNLocator(5).tick_values(0, speed_max) if t <= speed_max])
+        bar.set_label(r"Speed $|\mathbf{u}|/U$")
+        bar = fig.colorbar(omega_map, ax=axes[1, :2], shrink=0.9, pad=0.02)
+        bar.set_ticks([t for t in (-100, -10, -1, 0, 1, 10, 100) if abs(t) <= limit])
+        bar.set_ticklabels([f"{t:g}" for t in (-100, -10, -1, 0, 1, 10, 100) if abs(t) <= limit])
+        bar.set_label(r"Vorticity $\omega L/U$ (symmetric log)")
+        speed_error = np.abs(speed_pred - speed_ref)
+        om_error = np.abs(om_pred - om_ref)
+        im = axes[0, 2].contourf(xx, xx, speed_error, levels=64, cmap="magma")
+        axes[0, 2].set_title("(c) Absolute speed error")
+        bar = fig.colorbar(im, ax=axes[0, 2], shrink=0.9, pad=0.02)
+        bar.set_ticks([t for t in MaxNLocator(4).tick_values(0, speed_error.max())
+                       if t <= speed_error.max()])
+        im = axes[1, 2].contourf(xx[1:-1], xx[1:-1], om_error, levels=64, cmap="magma")
+        axes[1, 2].set_title("(f) Absolute vorticity error")
+        bar = fig.colorbar(im, ax=axes[1, 2], shrink=0.9, pad=0.02)
+        bar.set_ticks([t for t in MaxNLocator(4).tick_values(0, om_error.max())
+                       if t <= om_error.max()])
+        for k, ax in enumerate(axes.flat):
+            # Vorticity is defined on interior nodes only: show exactly that range.
+            lo, hi = (0, 1) if k < 3 else (h, 1 - h)
+            ax.set(aspect="equal", xticks=np.linspace(0, 1, 6), yticks=np.linspace(0, 1, 6))
+            ax.set_xlim(lo, hi); ax.set_ylim(lo, hi)
+        for ax in axes[1]:
+            ax.set_xlabel("$x/L$")
+        for ax in axes[:, 0]:
+            ax.set_ylabel("$y/L$")
+        for ax in axes[0]:
+            ax.tick_params(labelbottom=False)
+        for ax in axes[:, 1:].flat:
+            ax.tick_params(labelleft=False)
+        fig.savefig(F / f"Cavity_{family}_grid51_streamlines_vorticity.png", dpi=200)
+        plt.close(fig)
+
+
+def field_figure_only(family: str) -> None:
+    """Redraw one field figure from the retained grid-51 dataset and predictions."""
+    data = np.load(R / "dataset.npz")
+    cases = json.loads((R / "cases.json").read_text())
+    ids = [i for i, c in enumerate(cases) if c["family"] == family and c["split"] == "test"]
+    pred = np.load(R / f"prediction_{family}_{family}.npz")["psi"]
+    plot_field_figure(family, data, cases, ids, pred)
+
+
 def figures() -> tuple[pd.DataFrame, pd.DataFrame]:
     F.mkdir(exist_ok=True)
     data = np.load(R / "dataset.npz")
@@ -85,42 +166,7 @@ def figures() -> tuple[pd.DataFrame, pd.DataFrame]:
             row["corner_distance"] = float(np.linalg.norm(np.subtract(
                 values["corner_ref_xy"], values["corner_pred_xy"])))
             vortex_rows.append(row)
-        i = ids[0]; psi_ref = data["psi"][i]; psi_pred = pred[0]
-        lid = data["lid"][i]; n = psi_ref.shape[-1]; h = 1 / (n - 1)
-        ur, vr = [z[0] for z in fields(psi_ref[None], lid[None])]
-        up, vp = [z[0] for z in fields(psi_pred[None], lid[None])]
-        speed_ref, speed_pred = np.hypot(ur, vr), np.hypot(up, vp)
-        lap = lambda p: -(p[1:-1, 2:] + p[1:-1, :-2] + p[2:, 1:-1]
-                          + p[:-2, 1:-1] - 4*p[1:-1, 1:-1]) / h**2
-        om_ref, om_pred = lap(psi_ref), lap(psi_pred)
-        limit = max(np.abs(om_ref).max(), np.abs(om_pred).max())
-        xx = np.linspace(0, 1, n)
-        fig, axes = plt.subplots(2, 3, figsize=(13, 8.6), layout="constrained")
-        fig.suptitle(f"{family.title()} lid, Re={cases[i]['Re']:.1f}, numerical grid 51 x 51")
-        for col, (speed, psi, title) in enumerate(((speed_ref, psi_ref, "NS reference"),
-                                                   (speed_pred, psi_pred, "Corrected prediction"))):
-            ax = axes[0, col]
-            im = ax.contourf(xx, xx, speed, levels=40, cmap="viridis")
-            ax.contour(xx, xx, psi, levels=24, colors="white", linewidths=.55)
-            centers = center_metrics(psi, psi)
-            ax.scatter(*centers["primary_ref_xy"], c="#FFB547", edgecolor="black", s=65)
-            ax.scatter(*centers["corner_ref_xy"], c="#F66DCC", edgecolor="black", s=70, marker="^")
-            ax.set_title(title + " | speed, streamlines", fontsize=11)
-            fig.colorbar(im, ax=ax)
-            ax = axes[1, col]
-            im = ax.contourf(xx[1:-1], xx[1:-1], lap(psi), levels=45,
-                             cmap="RdBu_r", norm=SymLogNorm(linthresh=1, vmin=-limit, vmax=limit))
-            ax.set_title(title + " | vorticity", fontsize=11)
-            fig.colorbar(im, ax=ax)
-        im = axes[0, 2].contourf(xx, xx, np.abs(speed_pred-speed_ref), levels=35, cmap="magma")
-        axes[0, 2].set_title("Absolute speed error"); fig.colorbar(im, ax=axes[0, 2])
-        im = axes[1, 2].contourf(xx[1:-1], xx[1:-1], np.abs(om_pred-om_ref),
-                                 levels=35, cmap="magma")
-        axes[1, 2].set_title("Absolute vorticity error"); fig.colorbar(im, ax=axes[1, 2])
-        for ax in axes.flat:
-            ax.set(xlabel="x/L", ylabel="y/L", aspect="equal", xlim=(0, 1), ylim=(0, 1))
-        fig.savefig(F / f"Cavity_{family}_grid51_streamlines_vorticity.png", dpi=170)
-        plt.close(fig)
+        plot_field_figure(family, data, cases, ids, pred)
     vortex = pd.DataFrame(vortex_rows)
     vortex.to_csv(R / "vortex_metrics.csv", index=False)
 
@@ -284,7 +330,11 @@ def pdf(compare: pd.DataFrame, shifts: pd.DataFrame) -> None:
 
 
 if __name__ == "__main__":
-    if "--notebook-only" in sys.argv:
+    if "--field-figure" in sys.argv:
+        # Plot-only: redraw one family's field figure from retained arrays (no solve, no training,
+        # no notebook or lecture PDF rebuild).
+        field_figure_only(sys.argv[sys.argv.index("--field-figure") + 1])
+    elif "--notebook-only" in sys.argv:
         # Rebuild the notebook from the retained CSV evidence without re-plotting or re-solving.
         comp = pd.read_csv(R / "grid_comparison.csv")
         diff = pd.read_csv(R / "grid_shift.csv")

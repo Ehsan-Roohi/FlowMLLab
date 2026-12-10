@@ -135,25 +135,32 @@ def build_evidence_overview() -> None:
         raise FileNotFoundError("Execute the Week 8 Lab 2 classroom fit with FLOWMLLAB_COURSE_REFRESH_EXPORT=1 before rebuilding this figure.")
     with np.load(source, allow_pickle=False) as data:
         q={k:data[k].copy() for k in data.files}
-    fig,axes=plt.subplots(2,2,figsize=(11.8,7.4),sharex="col")
-    for j,branch_id in enumerate((0,1)):
-        ids=np.flatnonzero(q["branch"]==branch_id)
-        ids=ids[np.argsort(q["input_ratio"][ids])]
-        x=q["input_ratio"][ids];truth=q["reference"][ids]
-        for key,label,color,style in (("single","single MLP",RED,"--"),("experts","branch expert",BLUE,"-.")):
-            pred=q[key][ids]
-            axes[0,j].plot(x,pred,style,color=color,lw=1.8,label=label)
-            axes[1,j].plot(x,pred-truth,style,color=color,lw=1.8,label=label)
-        axes[0,j].plot(x,truth,"k.",ms=4,label="exact Rayleigh")
-        axes[0,j].set(title=("Subsonic branch" if j==0 else "Supersonic branch"),ylabel="Mach number")
-        axes[1,j].axhline(0,color="0.5",lw=.8)
-        axes[1,j].set(xlabel=r"$T_0/T_0^*$",ylabel="predicted - exact Mach")
-        for ax in axes[:,j]:ax.grid(alpha=.2)
-    fig.legend(*axes[0,0].get_legend_handles_labels(),loc="upper center",bbox_to_anchor=(.5,1.01),ncol=3,frameon=False)
-    fig.tight_layout(rect=(0,0,1,.94))
-    fig.savefig(RESULTS / "week8_model_evidence.png",dpi=200,bbox_inches="tight")
-    fig.savefig(RESULTS / "week8_model_evidence.pdf",bbox_inches="tight")
-    plt.close(fig)
+    from matplotlib.ticker import MaxNLocator, MultipleLocator
+    with plt.rc_context({"font.family":"DejaVu Sans","font.size":12,"axes.labelsize":13,
+                         "xtick.labelsize":12,"ytick.labelsize":12,"legend.fontsize":12,
+                         "axes.titlesize":13,"axes.spines.top":False,"axes.spines.right":False}):
+        fig,axes=plt.subplots(2,2,figsize=(11.8,7.0),sharex="col",layout="constrained")
+        for j,branch_id in enumerate((0,1)):
+            ids=np.flatnonzero(q["branch"]==branch_id)
+            ids=ids[np.argsort(q["input_ratio"][ids])]
+            x=q["input_ratio"][ids];truth=q["reference"][ids]
+            for key,label,color,style in (("single","Single MLP",RED,"--"),("experts","Branch experts",BLUE,"-.")):
+                pred=q[key][ids]
+                axes[0,j].plot(x,pred,style,color=color,lw=2,label=label)
+                axes[1,j].plot(x,pred-truth,style,color=color,lw=2,label=label)
+            axes[0,j].plot(x,truth,"k.",ms=5,label="Exact Rayleigh")
+            axes[0,j].set_title(f"({'ab'[j]}) "+("Subsonic branch" if j==0 else "Supersonic branch"),loc="left")
+            axes[1,j].set_title(f"({'cd'[j]}) Error",loc="left")
+            axes[1,j].axhline(0,color="0.5",lw=.8)
+            axes[1,j].set_xlabel(r"$T_0/T_0^*$")
+            axes[1,j].xaxis.set_major_locator(MultipleLocator(.2 if j==0 else .1))
+            for ax in axes[:,j]:
+                ax.grid(alpha=.2);ax.yaxis.set_major_locator(MaxNLocator(nbins=6,steps=[1,2,2.5,5,10]))
+        axes[0,0].set_ylabel("Mach number");axes[1,0].set_ylabel("Predicted − exact Mach")
+        fig.legend(*axes[0,0].get_legend_handles_labels(),loc="outside upper center",ncol=3,frameon=False)
+        fig.savefig(RESULTS / "week8_model_evidence.png",dpi=200)
+        fig.savefig(RESULTS / "week8_model_evidence.pdf")
+        plt.close(fig)
 
 
 def main() -> None:

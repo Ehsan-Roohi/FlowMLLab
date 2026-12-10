@@ -11,8 +11,9 @@
     },
     "airfoil_2": {
       "source_array_sha256": "5ff5393f6b9700c8ce56cfc23893832dd3476c455817c4276002c8f1aaedb948",
-      "png_sha256": "2b9d31f2178e3bb5761f07e8afae452aaf92f16e96e464ee81efe579b8222453",
-      "pdf_sha256": "925a07c8411482ef9146294bbbd8244fdde0287804a0f5fa28ffcfb0117b59ac"
+      "png_sha256": "97e7da534c1fcfdf4b444fc14508c528de466452b635b862adf53f1403f3315d",
+      "pdf_sha256": "4262bd5d12811ca6f6a3efc65f02445464036b353d19003fc79df47bce66da44",
+      "title_crop": "Suptitle strip cropped for the front page (2026-12-10); pixels and data otherwise unchanged."
     },
     "airfoil_3": {
       "source_array_sha256": "3edb5d2eae877128bb721cdd1ed0973984bb56c6e48dc07974c23a08a8f3451c",
