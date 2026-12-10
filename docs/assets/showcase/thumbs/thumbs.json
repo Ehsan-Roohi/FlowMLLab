@@ -1,0 +1,22 @@
+{
+  "week01.png": {
+    "source": "docs/assets/showcase/week01-cavity-streamlines.png",
+    "source_sha256": "b21600ac8ea2eb6e2dd1b46ea10d0146b2050ca9e087bb3c36e70b7fb3966a04",
+    "operation": "scaled to fit and centred on a white 1800x1060 canvas"
+  },
+  "week07_2.png": {
+    "source": "results/week07_2_state_estimation/state_estimation_fields.png",
+    "source_sha256": "9c2a0e6e4505119634a079b2c192c693322f77c07b2daa64bb3ee5c2a5a5da28",
+    "operation": "scaled to fit and centred on a white 1800x1060 canvas"
+  },
+  "week12.png": {
+    "source": "results/week12_research/cavity_qy_hero.png",
+    "source_sha256": "c22916b242db9db82ab20065401dec5d684acb408990dfe2cee87ce9389ab5b5",
+    "operation": "scaled to fit and centred on a white 1800x1060 canvas"
+  },
+  "week16.png": {
+    "source": "docs/assets/showcase/week16-lowboom-pressure.png",
+    "source_sha256": "bed6800da151d6f9871ff096853b0be730b9ab629c53b4afe4b3cbb3053d0fa1",
+    "operation": "scaled to fit and centred on a white 1800x1060 canvas"
+  }
+}

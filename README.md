@@ -35,11 +35,18 @@ Each lab compares a numerical or neural prediction with a physical reference. Cl
 <table>
 <tr>
 <td width="50%" valign="top">
-<a href="weeks/week01/README.md"><img src="docs/assets/showcase/week01-cavity-streamlines.png" width="100%" alt="Lid-driven cavity at Re = 400: streamlines from the course's Navier–Stokes solver and both centreline velocities against Ghia et al."></a><br>
+<a href="weeks/week01/README.md"><img src="docs/assets/showcase/thumbs/week01.png" width="100%" alt="Lid-driven cavity at Re = 400: streamlines from the course's Navier–Stokes solver and both centreline velocities against Ghia et al."></a><br>
 <b>Week 1 · CFD and validation</b><br>
 <sub>Lid-driven cavity at Re = 400: streamlines from the course's Navier–Stokes solver and both centreline velocities against Ghia et al.</sub>
 </td>
 <td width="50%" valign="top">
+<a href="weeks/week07_2/README.md"><img src="docs/assets/showcase/thumbs/week07_2.png" width="100%" alt="Re = 110 wake reconstructed from 32 noisy sensors by a rank-8 POD model with a Kalman filter."></a><br>
+<b>Week 7.2 · Sparse sensing</b><br>
+<sub>Re = 110 wake reconstructed from 32 noisy sensors by a rank-8 POD model with a Kalman filter.</sub>
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top">
 <a href="weeks/week07/README.md"><img src="docs/assets/showcase/week07-cylinder-vorticity.png" width="100%" alt="Cylinder wake at Re = 105: lattice-Boltzmann reference, one-step CNN prediction and signed vorticity error."></a><br>
 <b>Week 7 · Neural surrogates</b><br>
 <sub>Cylinder wake at Re = 105: lattice-Boltzmann reference, one-step CNN prediction and signed vorticity error.</sub>
@@ -47,23 +54,18 @@ Each lab compares a numerical or neural prediction with a physical reference. Cl
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="weeks/week07_2/README.md"><img src="results/week07_2_state_estimation/state_estimation_fields.png" width="100%" alt="Re = 110 wake reconstructed from 32 noisy sensors by a rank-8 POD model with a Kalman filter."></a><br>
-<b>Week 7.2 · Sparse sensing</b><br>
-<sub>Re = 110 wake reconstructed from 32 noisy sensors by a rank-8 POD model with a Kalman filter.</sub>
-</td>
-<td width="50%" valign="top">
-<a href="weeks/week12/README.md"><img src="results/week12_research/cavity_qy_hero.png" width="100%" alt="DSMC cavity at Kn = 0.085: noisy heat flux, its reconstruction and an independent reference."></a><br>
+<a href="weeks/week12/README.md"><img src="docs/assets/showcase/thumbs/week12.png" width="100%" alt="DSMC cavity at Kn = 0.085: noisy heat flux, its reconstruction and an independent reference."></a><br>
 <b>Week 12 · Rarefied gas</b><br>
 <sub>DSMC cavity at Kn = 0.085: noisy heat flux, its reconstruction and an independent reference.</sub>
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
-<a href="weeks/week16/README.md"><img src="docs/assets/showcase/week16-lowboom-pressure.png" width="100%" alt="Mach 1.8 Euler pressure fields (SU2) of the baseline and optimized bodies of equal volume: 20.7% lower peak pressure."></a><br>
+<a href="weeks/week16/README.md"><img src="docs/assets/showcase/thumbs/week16.png" width="100%" alt="Mach 1.8 Euler pressure fields (SU2) of the baseline and optimized bodies of equal volume: 20.7% lower peak pressure."></a><br>
 <b>Week 16 · Shape optimization</b><br>
 <sub>Mach 1.8 Euler pressure fields (SU2) of the baseline and optimized bodies of equal volume: 20.7% lower peak pressure.</sub>
 </td>
-<td width="50%" valign="top">
+</tr>
+<tr>
+<td colspan="2" valign="top">
 <a href="weeks/week22/README.md"><img src="docs/assets/transformer-contours/week22.png" width="100%" alt="Re = 105 wake predicted by a model pretrained at Re = 90, against scratch training and a POD-MLP, with 84 target labels."></a><br>
 <b>Week 22 · Transformers</b><br>
 <sub>Re = 105 wake predicted by a model pretrained at Re = 90, against scratch training and a POD-MLP, with 84 target labels.</sub>
