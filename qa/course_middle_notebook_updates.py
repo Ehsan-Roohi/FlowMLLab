@@ -316,6 +316,9 @@ the coupled solver again.
 5. **Acceptance.** In the retained restart table, list the requested residual
    tolerance, achieved residual and wall-shear error separately. State which
    cases pass every gate, rather than classifying them by the prettiest curve.
+   Also give the ratio of achieved residual to requested tolerance: two runs can
+   both fail a gate while differing by orders of magnitude in how far they are from
+   it, and a run that stopped at its iteration limit has not converged.
 
 Submit physical profiles and signed errors, cost and error tables, one
 conditioning calculation, and a conclusion distinguishing coefficient

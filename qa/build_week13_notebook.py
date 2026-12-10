@@ -113,9 +113,13 @@ def cavity_residual(points):
     ry=u*gv[:,0:1]+v*gv[:,1:2]/D_CPU+gp[:,1:2]/D_CPU-lap(gv)/RE_CPU
     return rx,ry,gu[:,0:1]+gv[:,1:2]/D_CPU
 
-# 4. Collocation points (training) and an independent held-out set (never used by the optimizer)
-train_xy=torch.rand(192,2,dtype=dtype)
-heldout_xy=torch.rand(384,2,dtype=dtype)
+# 4. Collocation points (training) and an independent held-out set (never used by the optimizer).
+#    Both sets come from their own random generators, not from the stream used to initialize the network,
+#    so changing the network (width, depth, seed) leaves the points unchanged.
+points_rng=torch.Generator().manual_seed(2026)
+heldout_rng=torch.Generator().manual_seed(2027)
+train_xy=torch.rand(192,2,dtype=dtype,generator=points_rng)
+heldout_xy=torch.rand(384,2,dtype=dtype,generator=heldout_rng)
 def corner_mask(points):
     x,e=points[:,0:1],points[:,1:2]
     return (1-torch.exp(-(x*x+(1-e)**2)/.0001))*(1-torch.exp(-((1-x)**2+(1-e)**2)/.0001))
@@ -138,7 +142,7 @@ cpu_history=[]; best_loss=float('inf'); best_state=None
 RESAMPLE_ADAM_EVERY=0  # Optional experiment: e.g. 100; never resample inside L-BFGS.
 for step in range(ADAM_STEPS):
     if RESAMPLE_ADAM_EVERY and step and step%RESAMPLE_ADAM_EVERY==0:
-        train_xy=torch.rand(192,2,dtype=dtype);mask=corner_mask(train_xy)
+        train_xy=torch.rand(192,2,dtype=dtype,generator=points_rng);mask=corner_mask(train_xy)
         # Losses on different point sets cannot select a global best iterate.
         best_loss=float('inf');best_state=None
     optimizer.zero_grad()
@@ -291,13 +295,17 @@ position of the primary vortex (the streamfunction minimum) for both. The refere
 
 PART_A_READING = r'''### What the short run shows
 
-Read your printed numbers against these expectations (the retained execution had a training loss falling from
-about 17 to about 0.2, a held-out residual that did **not** fall with it, and an interior velocity error of
-roughly 50%; a 2026-12-06 rerun on a Linux CPU against the W4-v7.0 reference gave a final loss of 0.35 and 61%; values can differ materially with the PyTorch build; use your current printed values):
+Read your printed numbers against these expectations. With the separate point generators, a 2026-12-10 run on a
+Linux CPU against the W4-v7.0 reference gave a training loss falling from about 16 to 1.5, a held-out residual that
+rose from 4.6 after Adam to 16 after L-BFGS, an interior velocity error of 58% and a primary vortex at
+(0.625, 0.828) against (0.609, 0.734) in the CFD field. Earlier versions of this cell drew the points from the
+network's random stream and gave final losses of 0.2 to 0.35 and errors of 50 to 61%. Values differ with the point
+set and the PyTorch build; use your current printed values:
 
 * **The walls are exact and continuity is exact** (`continuity_max` at machine precision). These are properties
   of the representation, not achievements of training. A PINN paper that reports them as accuracy has reported nothing.
-* **The training loss fell by almost two orders of magnitude**, and L-BFGS reduced it further than Adam did. On its
+* **The training loss fell by one to two orders of magnitude**, depending on the point set, and L-BFGS reduced it
+  further than Adam did. On its
   own this is what a "successful" PINN training curve looks like.
 * **The held-out residual did not follow.** With only 192 fixed collocation points, the optimizer can reduce the
   residual *at those points* without reducing it *between* them; the quasi-Newton stage, which fits the collocation
@@ -445,6 +453,11 @@ Answer before proposing any new run:
 **Exercise (Part A).** Change one thing in the training cell (collocation points 192 to 1024; resampling the
 points every Adam step; L-BFGS iterations 300 to 1500; width 20 to 40) and report all three checks again.
 State which check moved, by how much, and what that says about the change. Do not report the training loss alone.
+The training and held-out points have their own generators, so changing the width or the L-BFGS budget leaves
+both point sets unchanged; when you change the number of points, keep the held-out set fixed. Run the baseline and
+each variant with at least three network seeds (`torch.manual_seed`) and report the spread: one seed cannot show
+that a change caused an improvement. If a change improves some checks, say which ones; do not summarize it as
+"no change helped" or "the change helped".
 
 The next paper-quality experiment must compare primitive/FOSLS and streamfunction representations at matched
 physics, capacity and residual-evaluation budget, with several preregistered seeds. Failed seeds remain in the

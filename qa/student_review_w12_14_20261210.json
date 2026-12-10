@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-10",
+  "source": "Review of a MIE 690A student submission for Weeks 12-14 (received 2026-12-04; kept privately, not in this repository; the student is not named here)",
+  "changes": {
+    "notebooks/week13/W13_Rectangular_Cavity_PINN_Research.ipynb + qa/build_week13_notebook.py": [
+      "Part A training and held-out points now come from their own torch.Generator objects (seeds 2026 and 2027) instead of the global stream used to initialise the network. Before, changing the width or seed also changed both point sets, so the one-change exercise could not isolate the change.",
+      "Exercise (Part A): asks for at least three network seeds per variant, a fixed held-out set, and no all-or-nothing summary when only some checks improve.",
+      "Part A reading: numbers updated to a CPU run with the new point sets (Unity job 2988988): training loss 15.53 -> 8.126 (best Adam) -> 1.468 (L-BFGS); held-out residual RMS 4.642 after Adam, 16.34 after L-BFGS; continuity 5.3e-15; interior velocity error 57.9 % against W4-v7.0; vortex (0.625, 0.828) vs CFD (0.609, 0.734). The qualitative statements still hold; 'almost two orders of magnitude' became 'one to two'."
+    ],
+    "notebooks/week14/W14_pyCALC_RANS_PINN_NN.ipynb + qa/course_middle_notebook_updates.py": [
+      "Exercise 5 asks for the ratio of achieved residual to requested tolerance and states that a run stopped at its iteration limit has not converged."
+    ]
+  },
+  "not_changed": {
+    "week12": "Course text already states the support-threshold limitation and asks for the strongest-baseline comparison; the narrow-layer study is the student's next assignment (due 2026-12-17), so no results from it are added.",
+    "week14_results": "results/week14_validation/README.md already reports the unmet residual gates, the balance-script mismatch and the inverse-PINN final loss."
+  }
+}
