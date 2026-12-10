@@ -11,7 +11,7 @@ for pattern in ('flowmllab/**/*.py','course/lessons/*.json','data/modal_labs/*',
                 'notebooks/week1[789]/*','notebooks/week2[012]/*','instructor/week*/*.ipynb',
                 'qa/*transformer*','tests/test_transformer*.py','docs/TRANSFORMER*.md',
                 'docs/assets/transformer-contours/*','weeks/week1[789]/*','weeks/week2[012]/*',
-                'RELEASE_NOTES_v*.md'):
+                'docs/releases/RELEASE_NOTES_v*.md'):
     # Interrupted writes and editor temporaries are not retained evidence.
     paths.update(p for p in root.glob(pattern) if p.is_file()
                  and not any(part.startswith('.') for part in p.relative_to(root).parts))

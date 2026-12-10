@@ -1,0 +1,33 @@
+# Release notes
+
+Notes for each tagged FlowMLLab release, newest first. The `release_assets_*_sha256.txt` files list the checksums of the archived release assets.
+
+- [v1.15.0](RELEASE_NOTES_v1.15.0.md)
+- [v1.14.1](RELEASE_NOTES_v1.14.1.md)
+- [v1.14.0](RELEASE_NOTES_v1.14.0.md)
+- [v1.13.0](RELEASE_NOTES_v1.13.0.md)
+- [v1.12.1](RELEASE_NOTES_v1.12.1.md)
+- [v1.12.0](RELEASE_NOTES_v1.12.0.md)
+- [v1.11.0](RELEASE_NOTES_v1.11.0.md)
+- [v1.10.0](RELEASE_NOTES_v1.10.0.md)
+- [v1.9.1](RELEASE_NOTES_v1.9.1.md)
+- [v1.9.0](RELEASE_NOTES_v1.9.0.md)
+- [v1.8.4](RELEASE_NOTES_v1.8.4.md)
+- [v1.8.3](RELEASE_NOTES_v1.8.3.md)
+- [v1.8.2](RELEASE_NOTES_v1.8.2.md)
+- [v1.8.1](RELEASE_NOTES_v1.8.1.md)
+- [v1.8.0](RELEASE_NOTES_v1.8.0.md)
+- [v1.7.0](RELEASE_NOTES_v1.7.0.md)
+- [v1.6.1](RELEASE_NOTES_v1.6.1.md)
+- [v1.6.0](RELEASE_NOTES_v1.6.0.md)
+- [v1.5.1](RELEASE_NOTES_v1.5.1.md)
+- [v1.4.1](RELEASE_NOTES_v1.4.1.md)
+- [v1.4.0](RELEASE_NOTES_v1.4.0.md)
+- [v1.3.0](RELEASE_NOTES_v1.3.0.md)
+- [v1.2.0](RELEASE_NOTES_v1.2.0.md)
+- [v1.1.0](RELEASE_NOTES_v1.1.0.md)
+- [v1.0.2](RELEASE_NOTES_v1.0.2.md)
+- [v1.0.1](RELEASE_NOTES_v1.0.1.md)
+- [v1.0.0](RELEASE_NOTES_v1.0.0.md)
+
+Checksums: [release_assets_v1.8.0_sha256.txt](release_assets_v1.8.0_sha256.txt) · [release_assets_v1.8.1_sha256.txt](release_assets_v1.8.1_sha256.txt) · [release_assets_v1.8.3_sha256.txt](release_assets_v1.8.3_sha256.txt)

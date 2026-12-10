@@ -58,7 +58,7 @@ rather than duplicated in Git history.
 
 To reproduce the full post-audit notebook, download
 `FlowMLLab_Week15_PostAudit_LR_Sweep.zip` from that record, verify its SHA-256
-against [`release_assets_v1.8.0_sha256.txt`](../../release_assets_v1.8.0_sha256.txt),
+against [`release_assets_v1.8.0_sha256.txt`](../../docs/releases/release_assets_v1.8.0_sha256.txt),
 and unzip it beside the checkout. Alternatively set
 `FLOWMLLAB_WEEK15_LR_DIR` to the extracted directory. The verification notebook
 does not import or retrain the PyTorch models; `python -m pip install -e ".[test]"`
