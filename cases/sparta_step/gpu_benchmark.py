@@ -336,7 +336,7 @@ def submit(root, base, ref, gpu='a40', new_run=False, partition='gpu-preempt', h
                 partition=partition, checkpoint_policy='warm particles + completed arms; full sampling windows',
                 max_allocations=8, allocations=[], guards={})
     pilot.write_json(out/'manifest.json', meta)
-    cmd = ['sbatch', '--parsable', '--account=' + os.environ['SBATCH_ACCOUNT'], f'--partition={partition}',
+    cmd = ['sbatch', '--parsable', *(['--account=' + os.environ['SBATCH_ACCOUNT']] if os.environ.get('SBATCH_ACCOUNT') else []), f'--partition={partition}',
         '--nodes=1', '--ntasks=16', '--cpus-per-task=1', '--gpus=1', f'--constraint={gpu}',
         '--mem=48G', '--time=04:00:00', '--job-name=step-gpu-bench', '--export=ALL',
         '--requeue', '--open-mode=append',

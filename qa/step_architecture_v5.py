@@ -573,7 +573,7 @@ def submit(args):
             'exec '+shlex.join([str(python), '-I', '-u', str(runner), 'run', str(out/'config.json')]), ''])
         batch = out / 'job.sbatch'
         batch.write_text(script)
-        raw = command(['sbatch', '--parsable', '--account=' + os.environ['SBATCH_ACCOUNT'], '--partition=gpu',
+        raw = command(['sbatch', '--parsable', *(['--account=' + os.environ['SBATCH_ACCOUNT']] if os.environ.get('SBATCH_ACCOUNT') else []), '--partition=gpu',
                        '--gpus=1', '--constraint=a40', '--cpus-per-task=4', '--mem=24G', '--time=02:00:00',
                        '--job-name=step-arch-v5', '--chdir='+str(out), '--output='+str(out/'slurm-%j.out'),
                        '--error='+str(out/'slurm-%j.err'), str(batch)])
