@@ -50,7 +50,7 @@
  "results/article_figures/fig02_cavity_benchmark_metrics.json": "ce3736091a24d48081abed05d5df99c57b0da46769689c3b28db624fd9dcf0a1",
  "results/cavity_rom/blind_metrics.csv": "fccb56e59319dacd5143dc486d327c06f72d8cb0dd41a5d20ff2c007ac987239",
  "results/cavity_rom/cavity_rom_model.npz": "0152d2df355937df6a05b213cfa13f665357036e5aa850f429b07d7e041b3691",
- "results/cavity_rom/cavity_rom_validation.png": "bb5739126ec921cefc09ba9dcab23f8a4b4b99c5c34764597f2d682dd74faeaf",
+ "results/cavity_rom/cavity_rom_validation.png": "0371b5ffae37bcebd056085439e023ddd6fc06696af16eebe60aa1ac92482d2b",
  "results/cavity_rom/fom_validation.csv": "e08f1af100d9227cf0b7cbd9a5ebd129bc6b6d8698da3b6b78d65f9ca40f955c",
  "results/cavity_rom/selection.csv": "4675a0dccbaae158fbdd83e9e38b8496fca529974c609274e978d2733856b41a",
  "results/cavity_rom/timing.json": "3fe2b64633e5d66911b2245d53702ed80c792c93b66ac2bc885326f794a22714",

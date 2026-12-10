@@ -358,72 +358,112 @@ def build_rom_evidence() -> tuple[pd.DataFrame, pd.DataFrame, dict, dict]:
     }
 
 
+STATES_FILE = RESULTS / "blind_re275_final_states.npz"
+METHODS = ("FOM", "POD-Galerkin", "POD-DEIM")
+
+
+def save_final_states(retained: dict) -> None:
+    """Store the Re=275 final states that the figure's field panels need."""
+    np.savez_compressed(
+        STATES_FILE,
+        N=np.int64(N),
+        **{name.replace("-", "_"): np.asarray(retained[name]["states"][-1]) for name in METHODS},
+    )
+
+
+def load_final_states() -> dict:
+    data = np.load(STATES_FILE)
+    assert int(data["N"]) == N
+    return {name: {"states": [data[name.replace("-", "_")]]} for name in METHODS}
+
+
 def make_figure(
     selection: pd.DataFrame,
     blind: pd.DataFrame,
     timing: dict,
     retained: dict,
 ) -> None:
-    fig, axes = plt.subplots(2, 3, figsize=(14.2, 8.2))
+    colors = {"FOM": "0.25", "POD-Galerkin": "#0072B2", "POD-DEIM": "#D55E00"}
+    plt.rcParams.update({"font.size": 11, "axes.labelsize": 12, "legend.fontsize": 10})
+    fig, axes = plt.subplots(2, 3, figsize=(13.0, 8.0), layout="constrained")
+
     axis = axes[0, 0]
-    axis.plot(
-        selection["rank"],
-        100.0 * selection["POD_Galerkin_max_time_relative_L2_uv"],
-        "o-",
-        label="POD-Galerkin",
-    )
-    axis.plot(
-        selection["rank"],
-        100.0 * selection["POD_DEIM_max_time_relative_L2_uv"],
-        "s-",
-        label="POD-DEIM",
-    )
-    axis.axhline(100.0 * ERROR_GATE, color="black", linestyle="--", label="1% gate")
-    axis.set(xlabel="POD rank = DEIM dimension", ylabel="validation max-time $E_{uv}$ (%)", title="Leakage-free selection at Re=300")
+    for method, marker in (("POD-Galerkin", "o"), ("POD-DEIM", "s")):
+        key = "POD_Galerkin" if method == "POD-Galerkin" else "POD_DEIM"
+        axis.plot(selection["rank"], 100.0 * selection[f"{key}_max_time_relative_L2_uv"],
+                  marker + "-", color=colors[method], label=method)
+    axis.axhline(100.0 * ERROR_GATE, color="black", linestyle="--", lw=1.0, label="1% gate")
+    axis.set(xlabel="POD rank = DEIM dimension", ylabel=r"Max-time $E_{uv}$ (%)",
+             title="(a) Rank selection, Re = 300", xticks=CANDIDATE_RANKS)
     axis.grid(alpha=0.25)
-    axis.legend(fontsize=8)
+    axis.legend(frameon=False)
 
     axis = axes[0, 1]
     for method, marker in (("POD-Galerkin", "o"), ("POD-DEIM", "s")):
         subset = blind[blind["method"] == method]
-        axis.plot(subset["Re"], 100.0 * subset["max_time_relative_L2_uv"], marker + "-", label=method)
-    axis.axhline(100.0 * ERROR_GATE, color="black", linestyle="--")
-    axis.set(xlabel="blind Reynolds number", ylabel="max-time $E_{uv}$ (%)", title="Blind trajectories")
+        axis.plot(subset["Re"], 100.0 * subset["max_time_relative_L2_uv"], marker + "-",
+                  color=colors[method], label=method)
+    axis.axhline(100.0 * ERROR_GATE, color="black", linestyle="--", lw=1.0)
+    axis.set(xlabel="Blind Reynolds number", ylabel=r"Max-time $E_{uv}$ (%)",
+             title="(b) Blind trajectories", xticks=BLIND_RE, ylim=(0.0, 1.1))
     axis.grid(alpha=0.25)
-    axis.legend(fontsize=8)
+    axis.legend(frameon=False, loc="lower right")
 
     axis = axes[0, 2]
-    labels = ["FOM", "POD-Galerkin", "POD-DEIM"]
-    values = [
-        timing["FOM_query_seconds"],
-        timing["POD_Galerkin_query_seconds"],
-        timing["POD_DEIM_query_seconds"],
-    ]
-    axis.bar(labels, values, color=["0.35", "#4472C4", "#ED7D31"])
-    axis.set_yscale("log")
-    axis.set(ylabel="median query time (s)", title="Online cost at Re=275")
-    axis.tick_params(axis="x", rotation=18)
-    axis.grid(axis="y", alpha=0.25)
+    seconds = [timing["FOM_query_seconds"], timing["POD_Galerkin_query_seconds"],
+               timing["POD_DEIM_query_seconds"]]
+    rows = np.arange(len(METHODS))[::-1]
+    for row, method, value in zip(rows, METHODS, seconds):
+        axis.plot([value], [row], "o", ms=10, color=colors[method])
+    axis.set_xscale("log")
+    axis.set_xlim(0.03, 2.0)
+    axis.set_yticks(rows, METHODS)
+    axis.set_ylim(-0.6, len(METHODS) - 0.4)
+    axis.set(xlabel="Median query time (s)", title="(c) Online cost, Re = 275")
+    axis.grid(axis="x", which="both", alpha=0.25)
 
     fom_fields = cavity_rom.state_to_fields(retained["FOM"]["states"][-1], N)
     speed = np.hypot(fom_fields["u"], fom_fields["v"])
     x = np.linspace(0.0, 1.0, N)
-    levels = np.linspace(0.0, float(speed.max()), 18)
-    contour = axes[1, 0].contourf(x, x, speed, levels=levels, cmap="viridis")
-    axes[1, 0].streamplot(x, x, fom_fields["u"], fom_fields["v"], color="white", density=0.8, linewidth=0.45)
-    axes[1, 0].set(title="FOM speed, blind Re=275", xlabel="x/L", ylabel="y/L", aspect="equal")
-    fig.colorbar(contour, ax=axes[1, 0], fraction=0.046)
+    contour = axes[1, 0].contourf(x, x, speed, levels=np.linspace(0.0, 1.0, 21), cmap="viridis",
+                                  extend="max")
+    axes[1, 0].streamplot(x, x, fom_fields["u"], fom_fields["v"], color="white", density=0.8,
+                          linewidth=0.5, arrowsize=0.7)
+    axes[1, 0].set(title="(d) FOM speed, blind Re = 275", xlabel="x/L", ylabel="y/L", aspect="equal")
+    fig.colorbar(contour, ax=axes[1, 0], shrink=0.85, ticks=np.linspace(0.0, 1.0, 6),
+                 label=r"$|\mathbf{u}|/U$")
 
-    for axis, method in zip(axes[1, 1:], ("POD-Galerkin", "POD-DEIM")):
+    errors = {}
+    for method in ("POD-Galerkin", "POD-DEIM"):
         fields = cavity_rom.state_to_fields(retained[method]["states"][-1], N)
-        error = np.hypot(fields["u"] - fom_fields["u"], fields["v"] - fom_fields["v"])
-        contour = axis.contourf(x, x, error, levels=18, cmap="magma")
-        axis.set(title=f"{method} vector error", xlabel="x/L", ylabel="y/L", aspect="equal")
-        fig.colorbar(contour, ax=axis, fraction=0.046)
-    fig.suptitle("FlowMLLab Week 4.1: classical and hyper-reduced ROM validation", fontsize=14)
-    fig.tight_layout()
-    fig.savefig(RESULTS / "cavity_rom_validation.png", dpi=180, bbox_inches="tight")
+        errors[method] = np.hypot(fields["u"] - fom_fields["u"], fields["v"] - fom_fields["v"])
+    top = 1.0e3 * max(float(e.max()) for e in errors.values())
+    from matplotlib.ticker import MaxNLocator
+    levels = MaxNLocator(nbins=12).tick_values(0.0, top)
+    for axis, method, letter in zip(axes[1, 1:], ("POD-Galerkin", "POD-DEIM"), "ef"):
+        contour = axis.contourf(x, x, 1.0e3 * errors[method], levels=levels, cmap="magma")
+        axis.set(title=f"({letter}) {method} vector error", xlabel="x/L", aspect="equal")
+    fig.colorbar(contour, ax=list(axes[1, 1:]), shrink=0.85, ticks=levels[::2],
+                 label=r"$|\Delta\mathbf{u}|/U$  ($\times 10^{-3}$)")
+    fig.savefig(RESULTS / "cavity_rom_validation.png", dpi=200)
     plt.close(fig)
+
+
+def check_saved_states(blind_new: pd.DataFrame) -> None:
+    """The recomputed blind metrics must equal the retained CSV before states are saved."""
+    retained = pd.read_csv(RESULTS / "blind_metrics.csv")
+    columns = [c for c in retained.columns if c != "method"]
+    new = blind_new[retained.columns].reset_index(drop=True)
+    assert list(new["method"]) == list(retained["method"])
+    np.testing.assert_allclose(new[columns].to_numpy(float), retained[columns].to_numpy(float),
+                               rtol=1e-8, atol=1e-14)
+
+
+def plot_only() -> None:
+    selection = pd.read_csv(RESULTS / "selection.csv")
+    blind = pd.read_csv(RESULTS / "blind_metrics.csv")
+    timing = json.loads((RESULTS / "timing.json").read_text(encoding="utf-8"))
+    make_figure(selection, blind, timing, load_final_states())
 
 
 def main() -> None:
@@ -463,10 +503,21 @@ def main() -> None:
         json.dumps(bundle["summary"], indent=2), encoding="utf-8"
     )
     cavity_rom.save_deim_model(RESULTS / "cavity_rom_model.npz", bundle["model"])
+    save_final_states(bundle["retained"])
     make_figure(selection, blind, timing, bundle["retained"])
     print("CAVITY_ROM_VALIDATION_PASS")
     print(json.dumps(bundle["summary"], indent=2))
 
 
 if __name__ == "__main__":
-    main()
+    if "--plot-only" in sys.argv:
+        plot_only()
+    elif "--save-states-only" in sys.argv:
+        # Recompute the deterministic trajectories, check them against the retained
+        # metrics and store the Re=275 final states; timing and CSV records are untouched.
+        _, blind_new, _, bundle_new = build_rom_evidence()
+        check_saved_states(blind_new)
+        save_final_states(bundle_new["retained"])
+        plot_only()
+    else:
+        main()
