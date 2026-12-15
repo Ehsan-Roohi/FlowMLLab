@@ -1,0 +1,154 @@
+{
+  "criterion": "mean over seeds of the Re=100 validation score (limit cycle + onset vorticity L2)",
+  "selected": "pino_l0.003",
+  "selected_lambda": 0.003,
+  "groups": {
+    "fno": {
+      "lam": 0.0,
+      "seeds": 3,
+      "mean": 0.14753190303842226,
+      "min": 0.11553343012928963,
+      "max": 0.19071363657712936,
+      "runs": {
+        "fno_s0": {
+          "best_score": 0.19071363657712936,
+          "best_iteration": 22000
+        },
+        "fno_s1": {
+          "best_score": 0.1363486424088478,
+          "best_iteration": 18000
+        },
+        "fno_s2": {
+          "best_score": 0.11553343012928963,
+          "best_iteration": 20000
+        }
+      }
+    },
+    "pino_l0.001": {
+      "lam": 0.001,
+      "seeds": 3,
+      "mean": 0.09668172399202983,
+      "min": 0.0917177926748991,
+      "max": 0.10389254614710808,
+      "runs": {
+        "pino_l0.001_s0": {
+          "best_score": 0.0944348331540823,
+          "best_iteration": 22000
+        },
+        "pino_l0.001_s1": {
+          "best_score": 0.10389254614710808,
+          "best_iteration": 18000
+        },
+        "pino_l0.001_s2": {
+          "best_score": 0.0917177926748991,
+          "best_iteration": 22000
+        }
+      }
+    },
+    "pino_l0.003": {
+      "lam": 0.003,
+      "seeds": 3,
+      "mean": 0.07288498307267825,
+      "min": 0.06525380164384842,
+      "max": 0.08249477110803127,
+      "runs": {
+        "pino_l0.003_s0": {
+          "best_score": 0.06525380164384842,
+          "best_iteration": 14000
+        },
+        "pino_l0.003_s1": {
+          "best_score": 0.08249477110803127,
+          "best_iteration": 26000
+        },
+        "pino_l0.003_s2": {
+          "best_score": 0.07090637646615505,
+          "best_iteration": 20000
+        }
+      }
+    },
+    "pino_l0.01": {
+      "lam": 0.01,
+      "seeds": 3,
+      "mean": 0.0895462694267432,
+      "min": 0.0684157982468605,
+      "max": 0.11054814793169498,
+      "runs": {
+        "pino_l0.01_s0": {
+          "best_score": 0.08967486210167408,
+          "best_iteration": 20000
+        },
+        "pino_l0.01_s1": {
+          "best_score": 0.0684157982468605,
+          "best_iteration": 22000
+        },
+        "pino_l0.01_s2": {
+          "best_score": 0.11054814793169498,
+          "best_iteration": 26000
+        }
+      }
+    },
+    "pino_l0.05": {
+      "lam": 0.05,
+      "seeds": 3,
+      "mean": 0.10507657006382942,
+      "min": 0.09611774608492851,
+      "max": 0.11661021411418915,
+      "runs": {
+        "pino_l0.05_s0": {
+          "best_score": 0.11661021411418915,
+          "best_iteration": 22000
+        },
+        "pino_l0.05_s1": {
+          "best_score": 0.1025017499923706,
+          "best_iteration": 24000
+        },
+        "pino_l0.05_s2": {
+          "best_score": 0.09611774608492851,
+          "best_iteration": 28000
+        }
+      }
+    },
+    "pino_l0.2": {
+      "lam": 0.2,
+      "seeds": 3,
+      "mean": 0.11497727905710538,
+      "min": 0.10586153715848923,
+      "max": 0.1239481158554554,
+      "runs": {
+        "pino_l0.2_s0": {
+          "best_score": 0.1239481158554554,
+          "best_iteration": 18000
+        },
+        "pino_l0.2_s1": {
+          "best_score": 0.11512218415737152,
+          "best_iteration": 24000
+        },
+        "pino_l0.2_s2": {
+          "best_score": 0.10586153715848923,
+          "best_iteration": 28000
+        }
+      }
+    },
+    "pino_l1": {
+      "lam": 1.0,
+      "seeds": 3,
+      "mean": 0.24657720451553664,
+      "min": 0.19714824855327606,
+      "max": 0.34079796075820923,
+      "runs": {
+        "pino_l1_s0": {
+          "best_score": 0.2017854042351246,
+          "best_iteration": 24000
+        },
+        "pino_l1_s1": {
+          "best_score": 0.19714824855327606,
+          "best_iteration": 14000
+        },
+        "pino_l1_s2": {
+          "best_score": 0.34079796075820923,
+          "best_iteration": 20000
+        }
+      }
+    }
+  }
+}

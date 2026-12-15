@@ -16,6 +16,7 @@ All three panels show the same retained Re = 105 frame at tU∞/D = 77.29. The C
 | --- | --- | --- |
 | Lattice-Boltzmann cylinder wakes | [Open notebook](../../notebooks/week07/W7_Lattice_Boltzmann_Cylinder_Student.ipynb) | [Open in Colab](https://colab.research.google.com/github/Ehsan-Roohi/FlowMLLab/blob/main/notebooks/week07/W7_Lattice_Boltzmann_Cylinder_Student.ipynb) |
 | Modal forecasting | [Open notebook](../../notebooks/week07/W7_Lab2_Modal_Forecasting.ipynb) | [Open in Colab](https://colab.research.google.com/github/Ehsan-Roohi/FlowMLLab/blob/main/notebooks/week07/W7_Lab2_Modal_Forecasting.ipynb) |
+| FNO and physics-informed FNO (PINO) | [Open notebook](../../notebooks/week07/W7_Lab3_PINO_Cylinder.ipynb) | [Open in Colab](https://colab.research.google.com/github/Ehsan-Roohi/FlowMLLab/blob/main/notebooks/week07/W7_Lab3_PINO_Cylinder.ipynb) |
 
 ## What you will work on
 
@@ -51,6 +52,26 @@ The [Re100 D40 dataset](../../results/cylinder_d40/README.md) provides force his
 final fields and a three-grid comparison. A separate
 [frozen-model Re115 evaluation](../../results/cylinder_re115_evaluation/README.md)
 reports 3.17% global vorticity error, with sampling and pressure limitations.
+
+### Physics-informed neural operator
+
+Following Artemyev's autoregressive PINO preprint
+([Zenodo, 2026, doi:10.5281/zenodo.24987469](https://doi.org/10.5281/zenodo.24987469)), a Fourier neural operator
+is rolled out autonomously and trained on the same LBM cases. It is trained either on data alone (FNO) or with a
+discrete Navier–Stokes residual that is *matched* to the residual of the reference state (PINO). The labels have a
+residual floor of their own, about 6 % in x-momentum, so the residual is matched rather than driven to zero.
+
+All results are means over three seeds:
+
+- **Interpolation, limit cycle.** At the unseen Re = 95 and 105, over the same 277 frames, the PINO's vorticity
+  error is 4.9 % and 5.1 %, against 6.9 % and 7.5 % for the FNO and 4.28 % and 4.63 % for the decoder.
+- **Interpolation, onset.** From a nearly steady wake through the onset of shedding, it is about 9–10 %, against
+  about 21 % for the FNO. The decoder cannot be run for onset.
+- **Extrapolation (Re = 150, 160).** The gain shrinks, and at Re = 160 it lies within the seed spread.
+
+[Model evidence and limits](../../results/cylinder_pino/README.md)
+· [Error versus forecast time](../../results/cylinder_pino/pino_limit_cycle_errors.png)
+· [Onset probe](../../results/cylinder_pino/pino_onset_probe.png)
 
 ---
 

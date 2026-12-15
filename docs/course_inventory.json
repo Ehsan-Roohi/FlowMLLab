@@ -11,7 +11,7 @@
   "counts": {
     "active_lecture_pdfs": 39,
     "lecture_pages": 807,
-    "student_notebooks": 66,
+    "student_notebooks": 67,
     "historical_student_companions": 1,
     "optional_notebooks": 1,
     "optional_pdfs": 1
@@ -305,6 +305,10 @@
     },
     {
       "path": "notebooks/week07/W7_Lab2_Modal_Forecasting.ipynb",
+      "role": "student"
+    },
+    {
+      "path": "notebooks/week07/W7_Lab3_PINO_Cylinder.ipynb",
       "role": "student"
     },
     {

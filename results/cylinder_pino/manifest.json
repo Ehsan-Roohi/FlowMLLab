@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "description": "FlowMLLab D2Q9 TRT cylinder, every 5th LBM step from start-up",
+  "split_contract": {
+    "development": [
+      60,
+      80,
+      90,
+      110,
+      120,
+      140
+    ],
+    "validation": [
+      100
+    ],
+    "interpolation_test": [
+      95,
+      105
+    ],
+    "extrapolation_test": [
+      150,
+      160
+    ]
+  },
+  "settings": {
+    "nx": 240,
+    "ny": 96,
+    "diameter": 12.0,
+    "center": [
+      60.0,
+      47.5
+    ],
+    "inflow_velocity": 0.05,
+    "steps": 22000,
+    "history_stride": 4,
+    "snapshot_start": 0,
+    "snapshot_stride": 5,
+    "perturbation": 0.01,
+    "seed": 690,
+    "collision_model": "trt",
+    "cylinder_boundary": "bouzidi"
+  },
+  "cases": [
+    {
+      "reynolds": 60,
+      "split": "development",
+      "file": "cylinder_dense_re060.npz",
+      "bytes": 1216652788,
+      "sha256": "dbdeb4595ace2503e8db9efb0b52da6703c7f75a5ccc5562605f96eb2699f238",
+      "snapshots": 4400,
+      "strouhal": null,
+      "elapsed_seconds": 151.43146886501927
+    },
+    {
+      "reynolds": 80,
+      "split": "development",
+      "file": "cylinder_dense_re080.npz",
+      "bytes": 1216652804,
+      "sha256": "a7a03e74d6b0cd512045fb40071d16978ffe7435db9fe0c4b905155819ab7a59",
+      "snapshots": 4400,
+      "strouhal": null,
+      "elapsed_seconds": 163.59254118200624
+    },
+    {
+      "reynolds": 90,
+      "split": "development",
+      "file": "cylinder_dense_re090.npz",
+      "bytes": 1216652792,
+      "sha256": "fdbcafa8c64982fcc0c9f22edbc7b7fe73b606252e8070f995ecc75880e95136",
+      "snapshots": 4400,
+      "strouhal": 0.17672153132110754,
+      "elapsed_seconds": 164.48451618099352
+    },
+    {
+      "reynolds": 95,
+      "split": "interpolation_test",
+      "file": "cylinder_dense_re095.npz",
+      "bytes": 1216652876,
+      "sha256": "09e9455bdfba4498548337eeba681d11b8c7c6b3f85908a3bda638ab08de39f6",
+      "snapshots": 4400,
+      "strouhal": 0.17942809209737237,
+      "elapsed_seconds": 144.7082886470016
+    },
+    {
+      "reynolds": 100,
+      "split": "validation",
+      "file": "cylinder_dense_re100.npz",
+      "bytes": 1216652800,
+      "sha256": "7fc73ea9364f5cec15bb2907b6ee7fc7e2fc2924bd1395c835897586e5fa29e5",
+      "snapshots": 4400,
+      "strouhal": 0.18181314259001635,
+      "elapsed_seconds": 142.3047236870043
+    },
+    {
+      "reynolds": 105,
+      "split": "interpolation_test",
+      "file": "cylinder_dense_re105.npz",
+      "bytes": 1216652884,
+      "sha256": "89dcb0397bdf5f436624a7c756482431298da5af034100257db45427b7022b6c",
+      "snapshots": 4400,
+      "strouhal": 0.18388670656123726,
+      "elapsed_seconds": 166.1684782290249
+    },
+    {
+      "reynolds": 110,
+      "split": "development",
+      "file": "cylinder_dense_re110.npz",
+      "bytes": 1216652856,
+      "sha256": "4cd98dd1371658021d6ff21e14f7ab0036a4a85ddd49ead943e8346dd902c9da",
+      "snapshots": 4400,
+      "strouhal": 0.1856558194376204,
+      "elapsed_seconds": 157.22350886801723
+    },
+    {
+      "reynolds": 120,
+      "split": "development",
+      "file": "cylinder_dense_re120.npz",
+      "bytes": 1216652804,
+      "sha256": "19e3a8b6343d4b51d7eaac1e2cdbd275fd0395a8cf5c7b397975f5f666a1525a",
+      "snapshots": 4400,
+      "strouhal": 0.189047947763594,
+      "elapsed_seconds": 162.2713767410023
+    },
+    {
+      "reynolds": 140,
+      "split": "development",
+      "file": "cylinder_dense_re140.npz",
+      "bytes": 1216652856,
+      "sha256": "cc5e0f7bf42f67c4a762e2f8eef9d3a1da6363677b14c7c9c00ae1592868aaf7",
+      "snapshots": 4400,
+      "strouhal": 0.1955216687190974,
+      "elapsed_seconds": 156.64477314497344
+    },
+    {
+      "reynolds": 150,
+      "split": "extrapolation_test",
+      "file": "cylinder_dense_re150.npz",
+      "bytes": 1216652832,
+      "sha256": "b7850aa823e6fe9cb82a744cdc83e01f2456456ee25050975b5502e2120d8070",
+      "snapshots": 4400,
+      "strouhal": 0.1983919594365547,
+      "elapsed_seconds": 155.6814050329849
+    },
+    {
+      "reynolds": 160,
+      "split": "extrapolation_test",
+      "file": "cylinder_dense_re160.npz",
+      "bytes": 1216652844,
+      "sha256": "e71deb1e0ef91f02eb92c6ca89949cacb17b50f18701c970d0e72ba32f7d2c48",
+      "snapshots": 4400,
+      "strouhal": 0.20097085488649408,
+      "elapsed_seconds": 141.34262538299663
+    }
+  ]
+}
