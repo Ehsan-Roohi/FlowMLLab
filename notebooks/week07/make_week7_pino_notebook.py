@@ -85,7 +85,9 @@ from flowmllab.cylinder_pino import (
     BDF, FNO2d, FNOConfig, Normalizer, SpectralConv2d, bdf_dt, ns_residual,
     parameter_count, residual_mask, rollout, static_channels,
 )
+%matplotlib inline
 plt.rcParams.update({"figure.facecolor": "white", "axes.facecolor": "white", "font.size": 11})
+pd.set_option("display.float_format", lambda x: f"{x:.4g}")   # the diverging CNN reaches 1e16 %
 EVIDENCE = REPO_ROOT / "results/cylinder_pino"
 DATA = REPO_ROOT / "data/cylinder_cfd"
 DATA.mkdir(parents=True, exist_ok=True)
