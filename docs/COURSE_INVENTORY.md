@@ -8,7 +8,7 @@ Course version **v1.13.0**. These counts describe the current checkout; they do 
 | --- | ---: |
 | Active lecture PDFs | 37 |
 | Pages in those PDFs | 597 |
-| Student notebooks, including historical companion | 60 |
+| Student notebooks, including historical companion | 61 |
 | Historical student audit companion (included above) | 1 |
 | Optional self-study notebooks (separate) | 1 |
 | Optional self-study PDFs (separate) | 1 |
@@ -97,6 +97,7 @@ The historical Week 15 audit remains available for provenance; use the complete 
 | [P6_FP_Cavity_Closure.ipynb](../notebooks/week05_06/P6_FP_Cavity_Closure.ipynb) | student |
 | [W5_Lab2_Sparse_Sensing_Dynamics.ipynb](../notebooks/week05_06/W5_Lab2_Sparse_Sensing_Dynamics.ipynb) | student |
 | [W7_Lab2_Modal_Forecasting.ipynb](../notebooks/week07/W7_Lab2_Modal_Forecasting.ipynb) | student |
+| [W7_Lab3_PINO_Cylinder.ipynb](../notebooks/week07/W7_Lab3_PINO_Cylinder.ipynb) | student |
 | [W7_Lattice_Boltzmann_Cylinder_Student.ipynb](../notebooks/week07/W7_Lattice_Boltzmann_Cylinder_Student.ipynb) | student |
 | [W7_1_Hypersonic_Rarefied_Cylinder_DeepONet.ipynb](../notebooks/week07_1/W7_1_Hypersonic_Rarefied_Cylinder_DeepONet.ipynb) | student |
 | [W7_2_Cylinder_Wake_State_Estimation.ipynb](../notebooks/week07_2/W7_2_Cylinder_Wake_State_Estimation.ipynb) | student |

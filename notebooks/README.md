@@ -50,6 +50,7 @@ self-study notebooks separate.
 | Week 5 companion | Sparse sensing and dynamics (cylinder wake) | [Open in Colab](https://colab.research.google.com/github/Ehsan-Roohi/FlowMLLab/blob/main/notebooks/week05_06/W5_Lab2_Sparse_Sensing_Dynamics.ipynb) |
 | Week 7 | Lattice-Boltzmann cylinder wakes | [Open in Colab](https://colab.research.google.com/github/Ehsan-Roohi/FlowMLLab/blob/main/notebooks/week07/W7_Lattice_Boltzmann_Cylinder_Student.ipynb) |
 | Week 7 companion | Modal forecasting | [Open in Colab](https://colab.research.google.com/github/Ehsan-Roohi/FlowMLLab/blob/main/notebooks/week07/W7_Lab2_Modal_Forecasting.ipynb) |
+| Week 7 companion | Autoregressive FNO and physics-informed FNO (PINO) | [Open in Colab](https://colab.research.google.com/github/Ehsan-Roohi/FlowMLLab/blob/main/notebooks/week07/W7_Lab3_PINO_Cylinder.ipynb) |
 | Week 7.1 | Rarefied hypersonic-cylinder operator learning | [Open in Colab](https://colab.research.google.com/github/Ehsan-Roohi/FlowMLLab/blob/main/notebooks/week07_1/W7_1_Hypersonic_Rarefied_Cylinder_DeepONet.ipynb) |
 | Week 7.2 | Sparse-sensor cylinder-wake state estimation | [Open in Colab](https://colab.research.google.com/github/Ehsan-Roohi/FlowMLLab/blob/main/notebooks/week07_2/W7_2_Cylinder_Wake_State_Estimation.ipynb) |
 | Week 7.3 | Self-supervised pretraining and label efficiency (cylinder wake) | [Open in Colab](https://colab.research.google.com/github/Ehsan-Roohi/FlowMLLab/blob/main/notebooks/week07_3/W7_3_Masked_Pretraining_Label_Efficiency.ipynb) |
