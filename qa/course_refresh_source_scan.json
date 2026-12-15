@@ -1,0 +1,320 @@
+{
+  "utc": "2026-11-21T04:37:29.481629+00:00",
+  "status": "pass",
+  "scope": "All65 student/optional notebooks, seven instructor editions and six canonical lesson JSON files; parsed cell text, not image base64; saved-error outputs checked.",
+  "files": [
+    {
+      "path": "instructor/optional_geometry_time_bridge/Geometry_Time_Bridge_Solutions.ipynb",
+      "sha256": "a48941b56c9297fdbcb6682e55f355ab559594947ba28aea62de242ce8ced9eb"
+    },
+    {
+      "path": "instructor/week17/W17_Solutions.ipynb",
+      "sha256": "16f3dd46170dd1c581a7641a1ee9c70e2a424dbedfe078f4992d0d701d1cfd99"
+    },
+    {
+      "path": "instructor/week18/W18_Solutions.ipynb",
+      "sha256": "638426cd7328106e000dabb40e18caaf4873328082fbbc72ff364afe0f617fb5"
+    },
+    {
+      "path": "instructor/week19/W19_Solutions.ipynb",
+      "sha256": "4d2e3188c5bcb4b139e78e209e09a7957635d085ddc1fa36983a7a77fc286bae"
+    },
+    {
+      "path": "instructor/week20/W20_Solutions.ipynb",
+      "sha256": "d84bf53aa68bc4be4e7cec7847fb9f1f400188d9f195657793aca7db57eb6c60"
+    },
+    {
+      "path": "instructor/week21/W21_Solutions.ipynb",
+      "sha256": "20c2e7274004fabcf5b24b1ce78aaf9b6c66b76628ba98d6a0cbab757512bfd5"
+    },
+    {
+      "path": "instructor/week22/W22_Solutions.ipynb",
+      "sha256": "a0b12d07f52c478f20ea353bc6df2ec73ed8c60f56e95880097ed3c8e552fb1b"
+    },
+    {
+      "path": "notebooks/optional_geometry_time_bridge/Geometry_Time_Operator_Bridge.ipynb",
+      "sha256": "bfbd72c1e5c250b4761121c7b4b98d03e06d06adc94cd1e3eb46757cdd7a1711"
+    },
+    {
+      "path": "notebooks/week01/01_python_for_cfd_ai_fluids.ipynb",
+      "sha256": "e6bc248aba4dc94dd87054d6fc00f4fdfa3d7a593d8c8b11cd28c0554bdc00fa"
+    },
+    {
+      "path": "notebooks/week01/02_tensorflow_for_ai_fluids.ipynb",
+      "sha256": "17cde01527a9c836d903da222064e11ee5e64251bc3da3e498e56b0fc333604d"
+    },
+    {
+      "path": "notebooks/week01/03_cavity_ghia.ipynb",
+      "sha256": "dfdbe1f10b64632a059f0debf3ee70c61310c6ae523a3180aa1e19b98139d035"
+    },
+    {
+      "path": "notebooks/week01_1/W1_1_AI_Assisted_Scientific_Software.ipynb",
+      "sha256": "f0a380511bad7c826b4af15bfcba49c213b7ea627b1919b0a5c8b6f723381fcb"
+    },
+    {
+      "path": "notebooks/week01_2/W1_2_Cavity_Pressure_Velocity.ipynb",
+      "sha256": "d4bd771bc423ba4932bd2d8c04153de191e0664e4a89762bcee5f604780f726e"
+    },
+    {
+      "path": "notebooks/week01_3/W1_3_Keras_Optimizers.ipynb",
+      "sha256": "c770a31c3f96a515aba3894bc1c828444ef6424b0cfbfec4d2377dad8fc28280"
+    },
+    {
+      "path": "notebooks/week01_4/W1_4_Spectral_DG_CPU.ipynb",
+      "sha256": "154489422b41cee514026b0afa3f1461e289eb7848109864c8a8e75c4f76d855"
+    },
+    {
+      "path": "notebooks/week02/AI_in_Fluids_Week2_Colab_Expanded.ipynb",
+      "sha256": "e3a3f53ad19e768a8100a8e3710561ac662d3227e631afc29f3b655e41b3b04e"
+    },
+    {
+      "path": "notebooks/week02_1/Probabilistic_UQ_CFD.ipynb",
+      "sha256": "2a96b4bad5739d85fd668bb58f5bca41b54f790e64a81902d44de935c8c37e3e"
+    },
+    {
+      "path": "notebooks/week03/AI_in_Fluids_Week3_Lab1_Maxwellian_Noise_ML_Student.ipynb",
+      "sha256": "7ca723042cc6ae2d9a82af7d63431291a081abc77ebadd600e71d4d58841d557"
+    },
+    {
+      "path": "notebooks/week03/AI_in_Fluids_Week3_Lab2_Mini_DSMC_Cavity_Revised_Student.ipynb",
+      "sha256": "8507364b484cbe0fe9d48c46d5cf0fb90fe617a827f88d9bae508eaaa1887673"
+    },
+    {
+      "path": "notebooks/week04/W4_1_Classical_ROM_Cavity.ipynb",
+      "sha256": "690fcf36e358f4b8c17b5bef0b3c1742dfb66cb1138416c3981d9f96436b2ac1"
+    },
+    {
+      "path": "notebooks/week04/W4_Lab1_CFD_Data_Production_Student.ipynb",
+      "sha256": "d279c61e58499578e6f9954229045b60960b28e330bab1cd47fbc27d02578eaa"
+    },
+    {
+      "path": "notebooks/week04/W4_Lab2_Scalar_and_Field_Surrogates_Student.ipynb",
+      "sha256": "86320acb04b6b70a265f5670353a40ae40ff58aad231807353dc9aae2eb63014"
+    },
+    {
+      "path": "notebooks/week04/W4_Lab3_DeepONet_Cavity_Student.ipynb",
+      "sha256": "a9eb34f3a9e0350dc4973f07431a3be1c009771bdda2bbb47b59ab3b6bf6f055"
+    },
+    {
+      "path": "notebooks/week04/W4_Lab4_Grid51_Validation.ipynb",
+      "sha256": "cde298950a54abe08fec79fc2aefef0fa1f410658f7827bba22592eec5e72f31"
+    },
+    {
+      "path": "notebooks/week04/W4_Lab4_Stokes_to_Navier_Stokes.ipynb",
+      "sha256": "546438fff4dfe7c020cac44e294bed1aa55562cae046d7de61fa11b979b28f23"
+    },
+    {
+      "path": "notebooks/week04/W4_Lab5_All_Re_Ghia_Validation.ipynb",
+      "sha256": "dd4b43bcf6f43ebcc048e97fed8f09482e6a48cd032fe98fe8c2a42ad54d8c11"
+    },
+    {
+      "path": "notebooks/week04/W4_Lab6_Ghia_Profile_Optimizer_Depth.ipynb",
+      "sha256": "38b3e28e4c1f5a087141c57f04de6e525d26f93d1bf7c5158b3a1c2a8009e456"
+    },
+    {
+      "path": "notebooks/week04/W4_Lab7_High_Re_CFD_Ghia.ipynb",
+      "sha256": "2fcbfb8f422808b653544808e930c11a5ce77bb7966f08ad542a31c9c5edd905"
+    },
+    {
+      "path": "notebooks/week04/W4_Lab8_High_Re_Field_DeepONet.ipynb",
+      "sha256": "1a32bcb01712a7f5f8ef3a7b0193ba66e25d6fd06f10af7cb51d3689706f583d"
+    },
+    {
+      "path": "notebooks/week04/W4_Lab9_Label_Free_Ghia_PINN_Audit.ipynb",
+      "sha256": "6aecebff38a3e35004ff784fad1b3225a5ba7e46c26c7f9629a291d8572e3a78"
+    },
+    {
+      "path": "notebooks/week05_06/P0_Project_Setup.ipynb",
+      "sha256": "5665e29e0cc5c330892d705a451dbf5c25f2c459d12aa68619d8473f5636f241"
+    },
+    {
+      "path": "notebooks/week05_06/P1_Re_Generalization.ipynb",
+      "sha256": "641ba5bb836fc0b174b21a4c5904ae126e8ba33d5d02df6357e4a45179534510"
+    },
+    {
+      "path": "notebooks/week05_06/P2_Physics_Guided_DNN.ipynb",
+      "sha256": "a0481be2f1a077a40424a69dee5b942a5c17a38dab33f097c5bd5fdb16dd5b14"
+    },
+    {
+      "path": "notebooks/week05_06/P3_POD_Study.ipynb",
+      "sha256": "28857d8efe8f80637c37b77edd013eb156a5a078bd6d70dd777ccc5539b3a124"
+    },
+    {
+      "path": "notebooks/week05_06/P4_Uncertainty_Study.ipynb",
+      "sha256": "1574c8ef60a4a7304e3410907b81a9ebb3b72ea4e6a357ec202c625c3d425e84"
+    },
+    {
+      "path": "notebooks/week05_06/P5_Rarefied_Cavity.ipynb",
+      "sha256": "3c455a1d98e001bf359953ce8c79c970ac998ef183c7bd9ad49be946cec9425a"
+    },
+    {
+      "path": "notebooks/week05_06/P6_FP_Cavity_Closure.ipynb",
+      "sha256": "884ecee06a1584db3082f4fcf47ece22513a90b6178a4db2932c639a6218844a"
+    },
+    {
+      "path": "notebooks/week05_06/W5_Lab2_Sparse_Sensing_Dynamics.ipynb",
+      "sha256": "cbe39278f9a943bd3ae813fae36d03da0175091377697f98226528cbbb80b1ea"
+    },
+    {
+      "path": "notebooks/week07/W7_Lab2_Modal_Forecasting.ipynb",
+      "sha256": "81951541d41e03760a9939b146eed13c968b7106f03bd093f99cc6ae060ebed5"
+    },
+    {
+      "path": "notebooks/week07/W7_Lattice_Boltzmann_Cylinder_Student.ipynb",
+      "sha256": "ace3fa3dabeb91c852cc3abb8043e8e62aea087d5addc1b181a9c43fb8a775d3"
+    },
+    {
+      "path": "notebooks/week07_1/W7_1_Hypersonic_Rarefied_Cylinder_DeepONet.ipynb",
+      "sha256": "65a70870e037319321b13e34e51a12880e4e72b57eb46a4250542235d4687eb3"
+    },
+    {
+      "path": "notebooks/week07_2/W7_2_Cylinder_Wake_State_Estimation.ipynb",
+      "sha256": "796d0f1bcc9a2a07aecee496204e4698e9e0b5ba3a033fe1bc2834e89f2b7fd3"
+    },
+    {
+      "path": "notebooks/week07_3/W7_3_Masked_Pretraining_Label_Efficiency.ipynb",
+      "sha256": "459165278888b6788ceaee304f49f1833f3c56a5851a2bf506ee998fdc53d460"
+    },
+    {
+      "path": "notebooks/week07_4/W7_4_Diverse_Wake_Pretraining.ipynb",
+      "sha256": "3ef0c2fc6a02a6e50b7993ad728a3ae3fe84c5bf38a43dfbf861195d42b8c6c5"
+    },
+    {
+      "path": "notebooks/week08/W8_Lab1_Exact_Gas_Dynamics_Student.ipynb",
+      "sha256": "10b1ee83f83da747aa09e9357b85b4aaf8dec55e0934f16867edfb1ddea97eba"
+    },
+    {
+      "path": "notebooks/week08/W8_Lab2_Gas_Dynamics_SciML_Evidence_Student.ipynb",
+      "sha256": "e577e528fcaa8afb342f45c905618e6674bd31c63515c2d7ee6dcdbeee23c4fb"
+    },
+    {
+      "path": "notebooks/week09/W9_Lab1_Microstep_Zonal_DeepONet_Student.ipynb",
+      "sha256": "61385ac842262bf07487b7384b84db1b8c96ec33d6ffc97ec1732077afa41fff"
+    },
+    {
+      "path": "notebooks/week09/W9_Lab2_Shock_Aligned_Nozzle_DeepONet_Student.ipynb",
+      "sha256": "ad453fe06374f5bb9e9ed972408361cd1c9d3c808773805e57e8ff2560e400db"
+    },
+    {
+      "path": "notebooks/week09/W9_Lab3_Nozzle_Data_Alignment_Audit.ipynb",
+      "sha256": "69d5dafa80812b8fe29acb75de99f61bb5b524c27e2ded18a8d4f0fc3c6f3dca"
+    },
+    {
+      "path": "notebooks/week10/W10_DSMC_Data_Driven_Surrogates_Student.ipynb",
+      "sha256": "f7b03bbd877cbe8e5c681319e12ce0a835cbe8fb76d9fdf612274ddf050409ca"
+    },
+    {
+      "path": "notebooks/week10_1/W10_1_Collision_Map_Surrogate_Audit.ipynb",
+      "sha256": "12cf6c667830eaf841c4d9a864932eb3be9c926aaf5b34338c674a37bf80c1ac"
+    },
+    {
+      "path": "notebooks/week10_2/W10_2_BGK_Shakhov_Shock_PINN_DVM.ipynb",
+      "sha256": "68b2446c532fc37cec12ca90f385454c17bdbc7e657c24be1ed9a8aa57fd3604"
+    },
+    {
+      "path": "notebooks/week11/W11_Cavitation_Cloud_Detection.ipynb",
+      "sha256": "f2998e04dbc7e9b9684e02089730330b007df1fcdebcb0fdcfd09fdd8a598c96"
+    },
+    {
+      "path": "notebooks/week11/W11_Lab2_Reconstruction_and_Identification.ipynb",
+      "sha256": "ba56709517cc7ae760fe581d619d8a4b3dc2f2509f677397eb402b6d8a99ac0f"
+    },
+    {
+      "path": "notebooks/week11/W11_Shock_Vortex_Identification.ipynb",
+      "sha256": "b9c0d84a685714d88142d09c4436212d8ae2eb7f08530049d484482cf671ba36"
+    },
+    {
+      "path": "notebooks/week12/W12_DSMC_Moment_Reconstruction.ipynb",
+      "sha256": "cefe445a18aeebea7aba1593cf2554c96264d37eaed7d38146ae4d25a656b760"
+    },
+    {
+      "path": "notebooks/week13/W13_D5_Controlled_Optimizer_Study.ipynb",
+      "sha256": "8ce86a537b980185fa5ddfb3c3c0e5f5334af422cadba48b3ecaa9361ce43447"
+    },
+    {
+      "path": "notebooks/week13/W13_Deep_Cavity_D5_Regional_Accuracy.ipynb",
+      "sha256": "c72fab0e4104d322b9b3976018794988349ace58c98f03399e7debb19535731c"
+    },
+    {
+      "path": "notebooks/week13/W13_Rectangular_Cavity_PINN_Research.ipynb",
+      "sha256": "cab16d379a1a4b487e53214cecfee87ed8232679a3a3f36ca9955f9860a73de0"
+    },
+    {
+      "path": "notebooks/week14/W14_pyCALC_RANS_PINN_NN.ipynb",
+      "sha256": "78bbe17546ca239d216bd224d416a7a2549befde388d7b49890d4d2bdbf18949"
+    },
+    {
+      "path": "notebooks/week15/W15_Complete_Geometry_Generalization.ipynb",
+      "sha256": "931965ad7c7ac0f7e55d3d4e67051999505217a3a44cf67421653e7b329cf120"
+    },
+    {
+      "path": "notebooks/week15/W15_Geometry_Operators_Step_Audit.ipynb",
+      "sha256": "db51b538adf0bcb85adab823fd56e67c876a341185d05000c63c3983937b8ac5"
+    },
+    {
+      "path": "notebooks/week15/W15_Larger_Networks_Analysis.ipynb",
+      "sha256": "25437ae7c95e0e46862593ee4364e77eafa20bc1662f4a611855484c4270eaaa"
+    },
+    {
+      "path": "notebooks/week15/W15_Original_Transolver_Double_Step.ipynb",
+      "sha256": "087b1fce71af2e31884e0fdd95940b159df78de850b0ae919953e33094f4ef76"
+    },
+    {
+      "path": "notebooks/week15/W15_Original_Transolver_Step.ipynb",
+      "sha256": "6612ac3cae894634d6f7b981712539faf88f044e45e86d2b230f79ae0ac9d157"
+    },
+    {
+      "path": "notebooks/week16/W16_Supersonic_Shape_Optimization.ipynb",
+      "sha256": "b2bf067e20f4e1bdd6b2d66618df02ba00f88c63c1f380a3b6bc7f96d8bee405"
+    },
+    {
+      "path": "notebooks/week17/W17_CFD_Transformer.ipynb",
+      "sha256": "c172e4c6354a438c26aa43f708088cb7d57f620b2588cfa98b165ddc2a1c7d02"
+    },
+    {
+      "path": "notebooks/week18/W18_CFD_Transformer.ipynb",
+      "sha256": "a20956fb7dc1b85c52cd622ff39d4941b231ed6b71eb09e739a75e336861c296"
+    },
+    {
+      "path": "notebooks/week19/W19_CFD_Transformer.ipynb",
+      "sha256": "2aaf8be94d1afc9eeea260455a62709270d5436b71e9a6353647f734ca5208de"
+    },
+    {
+      "path": "notebooks/week20/W20_CFD_Transformer.ipynb",
+      "sha256": "360533a8fe763170eb43aff7a4d2cc65194693a8594e37339b99be2dc51de026"
+    },
+    {
+      "path": "notebooks/week21/W21_CFD_Transformer.ipynb",
+      "sha256": "a7999c6686cbf1ed7224e2f72c757840b0e228e03be6c46f9ecbd07f42f2a0d7"
+    },
+    {
+      "path": "notebooks/week22/W22_CFD_Transformer.ipynb",
+      "sha256": "2efee16326feb62690cb42dacc5c9a6ca6d753192d4eab1c3856fbb8790c92cb"
+    },
+    {
+      "path": "course/lessons/week17.json",
+      "sha256": "6d97c238312fd40b1e052a01051e9185758ee16fe397db4a46140a0a7a7d6c8a"
+    },
+    {
+      "path": "course/lessons/week18.json",
+      "sha256": "a5db1b2d45319057feb3b1802ac582620432487419118efb8615429d015fa842"
+    },
+    {
+      "path": "course/lessons/week19.json",
+      "sha256": "a56fea6b61ccfc2530fb0c0b50bb98a551c839b58da30c80b75219e5dcac4188"
+    },
+    {
+      "path": "course/lessons/week20.json",
+      "sha256": "5e8a70264e9fbc35f4a38243a688b63e7b63572626481106e1dfde25ae1bd587"
+    },
+    {
+      "path": "course/lessons/week21.json",
+      "sha256": "d619983526b0392de3f79990fcd438940647cc2a011f2fbb080c59f79ea23436"
+    },
+    {
+      "path": "course/lessons/week22.json",
+      "sha256": "7e15332ab12b92cf32914b3764caad0317d3ff774872a3a44f371d777a510f2a"
+    }
+  ],
+  "findings": []
+}

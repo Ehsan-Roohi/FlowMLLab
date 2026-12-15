@@ -361,12 +361,12 @@ async function main() {
   {
     const slide = newSlide(presentation);
     addHeader(slide, "The mean improved; coverage did not", 13);
-    addText(slide, "Validation-only scaling increased blind 90% coverage, but did not approach the nominal target.", { left: 54, top: 154, width: 1120, height: 90 }, 31, { bold: true });
-    metricPanel(slide, 54, "0.333%", "Mean POD–GP relative L₂ error", C.accentStrong);
-    metricPanel(slide, 465, "0.414%", "Mean interpolation relative L₂ error", C.accent);
-    metricPanel(slide, 876, "65.2%", "Calibrated coverage at nominal 90%", C.warn);
+    addText(slide, "Validation-only scaling lowered blind 90% coverage: the scale fitted at Re = 300 did not transfer.", { left: 54, top: 154, width: 1120, height: 90 }, 31, { bold: true });
+    metricPanel(slide, 54, "0.221%", "Mean POD–GP relative L₂ error", C.accentStrong);
+    metricPanel(slide, 465, "0.381%", "Mean interpolation relative L₂ error", C.accent);
+    metricPanel(slide, 876, "77.0%", "Calibrated coverage at nominal 90%", C.warn);
     addRect(slide, { left: 876, top: 598, width: 350, height: 8 }, C.warn);
-    setNotes(slide, "Retain the failure. The calibrated aggregate coverage is 65.2%, up from 61.5%, but far below 90%. Spatial nodes are correlated, so these values are descriptive rather than finite-sample coverage guarantees.", [
+    setNotes(slide, "Retain the failure. The calibrated aggregate coverage is 77.0%, down from 90.0% raw; raw coverage is uneven (78% at Re = 175, 99% at Re = 375). Spatial nodes are correlated, so these values are descriptive rather than finite-sample coverage guarantees.", [
       "https://github.com/Ehsan-Roohi/FlowMLLab/blob/main/results/probabilistic_uq/summary.json",
       "https://github.com/Ehsan-Roohi/FlowMLLab/blob/main/results/probabilistic_uq/calibration.csv",
     ]);
@@ -377,7 +377,7 @@ async function main() {
     const slide = newSlide(presentation);
     addKicker(slide, "Week 2.1 • exit checklist", 52, 48, 520);
     addText(slide, "Make the uncertainty claim\nas auditable as the mean", { left: 52, top: 156, width: 990, height: 160 }, 62, { bold: true });
-    addText(slide, "□ State what is random\n□ Keep physical cases intact\n□ Freeze calibration before blind testing\n□ Report accuracy, coverage, and width\n□ Preserve under-coverage as evidence", { left: 54, top: 360, width: 730, height: 230 }, 29);
+    addText(slide, "□ State what is random\n□ Keep physical cases intact\n□ Freeze calibration before blind testing\n□ Report accuracy, coverage, and width\n□ Preserve coverage failures as evidence", { left: 54, top: 360, width: 730, height: 230 }, 29);
     addRect(slide, { left: 840, top: 338, width: 370, height: 292 }, C.paleBlue);
     addText(slide, "Exit prompt", { left: 876, top: 374, width: 294, height: 38 }, 22, { bold: true, color: C.accentStrong });
     addText(slide, "What new data would separate epistemic uncertainty from CFD model discrepancy?", { left: 876, top: 438, width: 294, height: 160 }, 24, { bold: true });

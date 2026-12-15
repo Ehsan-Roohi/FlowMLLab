@@ -46,6 +46,13 @@ velocity vector. Its claim is therefore limited to a qualified Re=100,
 near-matched-reference result. Selected audit and figure evidence is retained in
 `results/week04_2_pinn_cavity`; the 229 MB restart checkpoint stays on Unity.
 
+These gates were evaluated against the W4-v6 cavity labels. After the W4-v7.0
+label correction the same protocol (seed 12345, 16,384 points, 1,000 steps) was
+rerun on 2026-12-07 (Unity job `2812156`, V100) and scored against both label
+sets: 2.06%, 4.13% and 2.94% against W4-v6 and 0.52%, 0.89% and 1.37% against
+W4-v7.0; all frozen gates pass. The record is in
+`results/week04_2_pinn_cavity/rerun_v7_20261207`.
+
 The base interpreter is Unity's existing PyTorch 2.5.1+cu124 environment. The two
 otherwise-missing imports are installed into a project-local target directory
 from `qa/requirements-week42-unity.txt`; the shared environment is not modified.

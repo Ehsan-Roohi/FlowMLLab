@@ -413,9 +413,11 @@ CELLS = [
         ## 8. Retained evidence and the useful failure
 
         The public evidence was generated once with the frozen protocol by
-        `qa/run_probabilistic_uq_validation.py`. Validation scaling improves the
-        interval width on `Re=300`, but its nominal 90% coverage does not fully
-        transfer to the three blind fields. That negative result is retained:
+        `qa/run_probabilistic_uq_validation.py`. The scale factor fitted on
+        `Re=300` (0.69) narrows the raw intervals, and that adjustment does not
+        transfer to the three blind fields: aggregate nominal-90% coverage falls from
+        90.0% (raw) to 77.0% (calibrated), and raw coverage already ranges from 78% at
+        `Re=175` to 99% at `Re=375`. That negative result is retained:
         one held-out field and one global scale cannot certify a shifted,
         spatially correlated flow family.
         """,

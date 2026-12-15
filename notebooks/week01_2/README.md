@@ -1,21 +1,35 @@
-# Week 1.2: pressure-velocity coupling in a Re=100 cavity
+# Week 1.2: pressure-velocity coupling from Re=100 to 1000
 
 [Open in Colab](https://colab.research.google.com/github/Ehsan-Roohi/FlowMLLab/blob/main/notebooks/week01_2/W1_2_Cavity_Pressure_Velocity.ipynb) | [Lecture](../../lectures/week01_2_pressure_velocity.pdf) | [Executed comparison](../../results/week01_2_pressure_velocity/README.md)
 
 An extension after Week 1 (and optionally Week 1.1), connecting finite-volume conservation to pressure correction. The baseline case is Re=100; separate retained experiments compare Re=400 and 1000.
 
-[Worked student study: convergence versus mesh accuracy](../../docs/reviews/student_cavity_20261026.md)
-includes a 12-case student report table, selected fresh Python checks,
-physical velocity profiles, and exercises on pressure-solve work and numerical
-diffusion. Submitted measurements and fresh author-side runs are labeled
-separately. The notebook's refinement-study section displays the comparison without running
-new CFD. Two additional reading notes explain momentum-coefficient normalization
-and old-time data in PIMPLE.
+The notebook and lecture show speed, signed vorticity and zero-mean
+pressure contours with computed velocity streamlines. Each quantity uses one
+color scale across the retained Reynolds numbers. Figures 24–25 add pressure
+comparisons at Re=400 and 1000 on the same spacing as the Re=100 pressure panel;
+all earlier exercises, tables and comparisons remain available.
+[Field definitions and rendering checks](../../results/week01_2_visuals/README.md).
+
+The final worked exercise separates equation convergence, mesh accuracy and
+solver cost using retained, hash-checked fields. Tables 6a–6c compare SIMPLE,
+PISO and PIMPLE on 32 and 64 cells at Re=400 and 1000, show grid-refinement
+ratios, and contrast central and upwind convection at fixed spacing.
+The saved table outputs can be read without rerunning CFD. Historical source
+measurements remain in the provenance archive; they are not substituted for
+verified course results.
+
+The [reading-based CPU exercises](../../results/week01_2_literature/README.md)
+add a fixed-operator LU/GMRES pressure comparison (Table L) and a Re=100
+startup study at the same physical end time (Table T2). Students change one
+control, inspect physical profiles and conservation, and report reference
+sensitivity before comparing cost. The four readings are linked in the
+notebook and lecture. Fresh runs are optional and generate their own profiles.
 
 [Expanded comparison and teaching supplement](COMPARISON_AND_TEACHING.md)
 adds three algorithm flowcharts, a primary-source literature review, a measured
 15-configuration one-step coupling experiment, and a staged higher-Re and
-transient-accuracy plan. The lecture contains 62 pages. A smaller nonlinear
+transient experiments. The lecture follows the same staged sequence. A smaller nonlinear
 step defect is distinguished explicitly from a smaller physical time error.
 
 The illustrated lesson locates stored and interpolated velocities on separate
@@ -71,8 +85,9 @@ three times within one physical time step. Old-time velocities are fixed
 across those outer loops. One outer loop is exactly the implemented PISO limit.
 
 The recorded FV schemes use central face convection and central diffusion.
-First-order upwind is an optional teaching control, not part of the retained
-comparison. PISO/PIMPLE use backward Euler (first-order time accuracy), dt=0.05,
+First-order upwind is a separate retained control in the higher-Re experiment,
+not part of the original central-scheme baseline. PISO/PIMPLE use backward Euler
+(first-order time accuracy), dt=0.05 in the baseline,
 and march until the same steady FV momentum/continuity tolerances pass.
 Sparse LU via SciPy solves linear systems; no multigrid or packaged CFD solver.
 
@@ -95,18 +110,19 @@ Agreement among the three FV methods establishes their common discrete steady
 limit; it does not independently validate continuum accuracy. Ghia validates
 velocity profiles, not pressure. Two grids establish a refinement trend, not
 asymptotic order. PIMPLE's possible benefit at larger time steps is not claimed
-by a steady run. The next study should refine dt for startup or an oscillating
-lid, then compare methods at matched temporal error. A transient reference
-pressure recovery must include acceleration terms.
+by a steady run. Table T2 separately refines dt for startup and tests the
+numerical comparator's sensitivity. A smooth oscillating-lid extension would
+also need phase/amplitude checks. A transient reference pressure recovery
+must include acceleration terms.
 
-The retained FV errors against Ghia increase slightly from 32 to 64 cells,
+At Re=100, the retained FV errors against Ghia increase slightly from 32 to 64 cells,
 while the FD reference errors decrease. This nonmonotone FV trend is reported
 explicitly. A further mesh study and another velocity reference are needed
 before claiming asymptotic accuracy; its cause has not been established.
 
 ## Run and reproduce
 
-Run all notebook cells to view the eight executed comparisons. In the fresh-run
+Run all notebook cells to view the retained Re=100 baseline and the Re=400/1000 refinement comparisons. In the fresh-run
 cell, set `RUN_NEW=True`, leave `METHOD="all"` and `CELLS=32` to recompute
 SIMPLE, PISO and PIMPLE at Re=100. Individual method selection is also supported.
 The results use real Python computations, with no embedded encoded source.
@@ -216,8 +232,9 @@ python qa/run_week01_2_formulations.py --cells 128 --methods streamfunction-vort
 python qa/report_week01_2_formulations.py
 ```
 
-Verify archives and execute the retained-results notebook with
-`python qa/validate_week01_2_formulations.py` after the runs finish.
+Verify the current refinement archives with
+`python qa/refresh_week01_2_refinement.py`, rebuild the lecture, then run
+`python qa/validate_week01_2_figure_guide.py` to save the complete retained-results notebook outputs.
 
 ## Equations and algorithm guide
 
@@ -239,14 +256,16 @@ Editable source: [LaTeX lecture](../../lectures/source/week01_2_pressure_velocit
 
 ## Figures and companion explanations
 
-The lecture has 20 numbered figures with captions; the notebook uses the same identifiers and adds 13 S-numbered supplements. Stored velocities, interpolated momentum-face values and north-face transport are shown separately at full width. Physical fields and centerline curves are redrawn from hash-checked archived arrays; recorded runtimes are unchanged. The end of the lecture and notebook links free SIMPLE/PISO YouTube lectures and CFD Direct readings for pressure correction and PIMPLE.
+The lecture has 23 numbered figures with captions; the notebook uses the same identifiers and adds 13 S-numbered supplements. Stored velocities, interpolated momentum-face values and north-face transport are shown separately at full width. Physical fields and centerline curves are redrawn from hash-checked archived arrays; recorded runtimes are unchanged. The end of the lecture and notebook links free SIMPLE/PISO YouTube lectures and CFD Direct readings for pressure correction and PIMPLE.
 
 To reproduce the figures and their notebook guide:
 
 ```bash
 python qa/refresh_week01_2_figures.py
+python qa/refresh_week01_2_refinement.py
+python qa/refresh_week01_2_literature.py
+python qa/integrate_week01_2_literature.py
 python qa/integrate_week01_2_figure_guide.py
-python qa/sync_week01_2_teaching.py
 python qa/build_week01_2_lecture.py
 python qa/validate_week01_2_figure_guide.py
 ```
@@ -254,3 +273,29 @@ python qa/validate_week01_2_figure_guide.py
 The figure validator executes the inexpensive interpolation examples and retained-result tables. Fresh CFD solves remain opt-in.
 
 The teaching sequence starts with the cavity physics, then defines control volumes and contrasts finite volume with finite differences before integration. Momentum notation proceeds from one scalar row and its known source to vectors and operators. Pressure correction, relaxation and residual checks precede SIMPLE; the PISO and PIMPLE sections define their changing fields and fixed data before the loop equations. Video links are blue in the lecture PDF.
+
+## Physical-time movie companion
+
+Open [W1_2_Cavity_Startup_Movies.ipynb](W1_2_Cavity_Startup_Movies.ipynb) after
+the pressure-correction lesson. It adds a small fresh CPU solve, native-field
+checks, matched-time movies and concrete sensitivity exercises. The existing
+pressure-velocity notebook and its exercises remain the prerequisite.
+
+The seven retained Reynolds numbers are 100, 400, 1000, 3200, 5000, 7500 and
+10000. Every trajectory starts from rest with an impulsively started unit-speed
+lid and stationary other walls. Saved pressure comes from the transient MAC
+solve and has zero area mean; a steady pressure-recovery equation is not used.
+Black curves are instantaneous streamlines, not particle paths. Read the
+[run and sensitivity record](../../results/cavity_startup/README.md) before
+interpreting secondary cells or comparing these fields with steady benchmarks.
+
+## Stationarity and resolution companion
+
+[W1_2_Cavity_Stationarity_and_Resolution.ipynb](W1_2_Cavity_Stationarity_and_Resolution.ipynb)
+loads the closed campaign on CPU: all seven long baselines, three separate
+tighter-coupling confirmations and 16 matched-time numerical controls. Students
+inspect native speed/streamlines, signed pressure and vorticity, audit every
+window gate, and compare physical profiles before making an accuracy claim.
+Five specific investigations and submission requirements close the notebook.
+Run all reads stored data and generates figures; it starts no long CFD solve.
+[Complete results and limitations](../../results/cavity_settling/README.md).

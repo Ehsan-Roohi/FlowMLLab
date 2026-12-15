@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "course_version": "1.13.0",
+  "course_version": "1.15.0",
   "scope": "Current working-tree assets for numbered Weeks 1–22, including incremental and preparatory material. This is not a new published release or proof of execution.",
   "rules": {
     "active_lecture_pdfs": "lectures/week*.pdf only; exclude lectures/versions, lectures/source figure PDFs and separately listed optional supplements.",
@@ -9,9 +9,9 @@
     "historical_baseline": "At review base c9562b8: 34 active PDFs / 444 pages; 51 student notebooks including one historical companion. Current counts below are regenerated and may change."
   },
   "counts": {
-    "active_lecture_pdfs": 37,
-    "lecture_pages": 597,
-    "student_notebooks": 61,
+    "active_lecture_pdfs": 39,
+    "lecture_pages": 807,
+    "student_notebooks": 67,
     "historical_student_companions": 1,
     "optional_notebooks": 1,
     "optional_pdfs": 1
@@ -27,11 +27,15 @@
     },
     {
       "path": "lectures/week01_2_pressure_velocity.pdf",
-      "pages": 64
+      "pages": 85
     },
     {
       "path": "lectures/week01_3_keras_optimizers.pdf",
       "pages": 18
+    },
+    {
+      "path": "lectures/week01_4_spectral_dg.pdf",
+      "pages": 25
     },
     {
       "path": "lectures/week01_numerical_foundations.pdf",
@@ -43,11 +47,11 @@
     },
     {
       "path": "lectures/week02_supervised_learning_rarefaction.pdf",
-      "pages": 24
+      "pages": 26
     },
     {
       "path": "lectures/week03_kinetic_dsmc.pdf",
-      "pages": 37
+      "pages": 47
     },
     {
       "path": "lectures/week04_2_grid51_validation.pdf",
@@ -63,7 +67,7 @@
     },
     {
       "path": "lectures/week04_cavity_surrogates_deeponet.pdf",
-      "pages": 34
+      "pages": 103
     },
     {
       "path": "lectures/week05_06_project_guide.pdf",
@@ -71,7 +75,7 @@
     },
     {
       "path": "lectures/week05_modal_sensing.pdf",
-      "pages": 5
+      "pages": 10
     },
     {
       "path": "lectures/week07_1_hypersonic_rarefied_cylinder.pdf",
@@ -79,15 +83,15 @@
     },
     {
       "path": "lectures/week07_2_cylinder_state_estimation.pdf",
-      "pages": 5
-    },
-    {
-      "path": "lectures/week07_3_masked_pretraining.pdf",
       "pages": 7
     },
     {
+      "path": "lectures/week07_3_masked_pretraining.pdf",
+      "pages": 9
+    },
+    {
       "path": "lectures/week07_4_diverse_wake_pretraining.pdf",
-      "pages": 5
+      "pages": 7
     },
     {
       "path": "lectures/week07_cylinder_lbm_neural_surrogate.pdf",
@@ -95,7 +99,7 @@
     },
     {
       "path": "lectures/week07_modal_forecasting.pdf",
-      "pages": 5
+      "pages": 7
     },
     {
       "path": "lectures/week08_gas_dynamics_sciml.pdf",
@@ -103,7 +107,7 @@
     },
     {
       "path": "lectures/week09_3_nozzle_data_alignment.pdf",
-      "pages": 3
+      "pages": 5
     },
     {
       "path": "lectures/week09_rarefied_deeponet_case_studies.pdf",
@@ -111,7 +115,11 @@
     },
     {
       "path": "lectures/week10_1_collision_map_audit.pdf",
-      "pages": 1
+      "pages": 6
+    },
+    {
+      "path": "lectures/week10_2_bgk_shakhov_shock_pinn_dvm.pdf",
+      "pages": 27
     },
     {
       "path": "lectures/week10_dsmc_data_driven_surrogates.pdf",
@@ -127,43 +135,43 @@
     },
     {
       "path": "lectures/week13_rectangular_cavity_pinn.pdf",
-      "pages": 18
-    },
-    {
-      "path": "lectures/week14_rans_pinn_nn.pdf",
-      "pages": 7
-    },
-    {
-      "path": "lectures/week15_geometry_generalization.pdf",
       "pages": 36
     },
     {
+      "path": "lectures/week14_rans_pinn_nn.pdf",
+      "pages": 11
+    },
+    {
+      "path": "lectures/week15_geometry_generalization.pdf",
+      "pages": 40
+    },
+    {
       "path": "lectures/week16_supersonic_shape_optimization.pdf",
-      "pages": 22
+      "pages": 24
     },
     {
       "path": "lectures/week17_cfd_transformer.pdf",
-      "pages": 5
+      "pages": 6
     },
     {
       "path": "lectures/week18_cfd_transformer.pdf",
-      "pages": 5
+      "pages": 6
     },
     {
       "path": "lectures/week19_cfd_transformer.pdf",
-      "pages": 5
+      "pages": 6
     },
     {
       "path": "lectures/week20_cfd_transformer.pdf",
-      "pages": 5
+      "pages": 7
     },
     {
       "path": "lectures/week21_cfd_transformer.pdf",
-      "pages": 5
+      "pages": 6
     },
     {
       "path": "lectures/week22_cfd_transformer.pdf",
-      "pages": 5
+      "pages": 7
     }
   ],
   "student_notebooks": [
@@ -188,7 +196,19 @@
       "role": "student"
     },
     {
+      "path": "notebooks/week01_2/W1_2_Cavity_Startup_Movies.ipynb",
+      "role": "student"
+    },
+    {
+      "path": "notebooks/week01_2/W1_2_Cavity_Stationarity_and_Resolution.ipynb",
+      "role": "student"
+    },
+    {
       "path": "notebooks/week01_3/W1_3_Keras_Optimizers.ipynb",
+      "role": "student"
+    },
+    {
+      "path": "notebooks/week01_4/W1_4_Spectral_DG_CPU.ipynb",
       "role": "student"
     },
     {
@@ -245,6 +265,10 @@
     },
     {
       "path": "notebooks/week04/W4_Lab8_High_Re_Field_DeepONet.ipynb",
+      "role": "student"
+    },
+    {
+      "path": "notebooks/week04/W4_Lab9_Label_Free_Ghia_PINN_Audit.ipynb",
       "role": "student"
     },
     {
@@ -336,6 +360,10 @@
       "role": "student"
     },
     {
+      "path": "notebooks/week10_2/W10_2_BGK_Shakhov_Shock_PINN_DVM.ipynb",
+      "role": "student"
+    },
+    {
       "path": "notebooks/week11/W11_Cavitation_Cloud_Detection.ipynb",
       "role": "student"
     },
@@ -349,6 +377,10 @@
     },
     {
       "path": "notebooks/week12/W12_DSMC_Moment_Reconstruction.ipynb",
+      "role": "student"
+    },
+    {
+      "path": "notebooks/week13/W13_D5_Controlled_Optimizer_Study.ipynb",
       "role": "student"
     },
     {
@@ -447,19 +479,41 @@
       "compute_estimate": "Not measured for this revision; inspect the setup before a full solve.",
       "estimate_status": "Planning estimate carried from course guides, or explicitly unmeasured; not a timing measurement of this revision.",
       "execution_status": "Colab link is an entry point, not a guarantee of a fresh hosted Run All.",
-      "keywords": ""
+      "keywords": "SIMPLE PISO PIMPLE MAC finite volume cavity startup movies streamlines pressure vorticity physical time mesh sensitivity",
+      "followups": [
+        {
+          "title": "Cavity startup movies: physical time and numerical sensitivity",
+          "page": "notebooks/week01_2/W1_2_Cavity_Startup_Movies.ipynb"
+        },
+        {
+          "title": "Continue with spectral and DG methods on CPU",
+          "page": "weeks/week01_4/README.md"
+        }
+      ]
     },
     {
       "id": "1.3",
       "title": "Optimizers for Scientific Machine Learning with TensorFlow and Keras",
       "page": "weeks/week01_3/README.md",
       "setup": "notebooks/week01_3/README.md",
-      "prerequisites": "Week 1 TensorFlow/Keras Notebook 02, especially dense networks, gradients and train/validation/test roles.",
+      "prerequisites": "Week 1 Notebook 02 TensorFlow/Keras and Week 2 scaling, train/validation/test splits and baselines; then the matched optimizer experiments.",
       "mode": "CPU teaching lab with generated analytic data.",
       "compute_estimate": "See the notebook run settings and timings.",
       "estimate_status": "Use the notebook run timings for this revision.",
       "execution_status": "Runs locally on CPU with TensorFlow and SciPy. The Colab link is an entry point.",
       "keywords": "Keras TensorFlow normalization Adam momentum L-BFGS SOAP self-scaled Broyden validation PINN"
+    },
+    {
+      "id": "1.4",
+      "title": "Spectral and discontinuous Galerkin methods on CPU",
+      "page": "weeks/week01_4/README.md",
+      "setup": "notebooks/week01_4/README.md",
+      "prerequisites": "Week 1 cavity foundations and Week 1.2 pressure-velocity coupling; Week 1.3 optimizers is not required.",
+      "mode": "Standalone CPU notebook with transparent NumPy/SciPy algorithms; no external CFD dependency.",
+      "compute_estimate": "Default scalar experiments plus six actual Re=100/400 cavity solves and plots take a few minutes in the retained local CPU run; study and refinement take longer.",
+      "estimate_status": "Measured locally; consult qa/week01_4_execution.json. Not a hardware-independent runtime guarantee.",
+      "execution_status": "Fresh local Restart/Run All includes actual cavity CFD and Ghia comparisons; nine numerical tests passed. Hosted Colab execution not claimed.",
+      "keywords": "spectral Chebyshev cavity Navier Stokes Ghia pressure vorticity Newton discontinuous Galerkin DG Poisson SSPRK3 finite volume h p CFL conservation"
     },
     {
       "id": "2",
@@ -478,7 +532,7 @@
       "title": "Probabilistic uncertainty",
       "page": "weeks/week02_1/README.md",
       "setup": "notebooks/week02_1/README.md",
-      "prerequisites": "Week 2 scaling, regression and development/evaluation splits; elementary probability.",
+      "prerequisites": "Week 2 scaling, regression and development/evaluation splits; elementary probability. Take scalar sections first; POD–GP fields require Week 4 POD.",
       "mode": "CPU teaching exercises and retained evidence; full regeneration is separate.",
       "compute_estimate": "Under 1 min for retained-evidence path.",
       "estimate_status": "Planning estimate carried from course guides, or explicitly unmeasured; not a timing measurement of this revision.",
@@ -501,13 +555,19 @@
       "id": "4",
       "title": "Cavity surrogates and DeepONet",
       "page": "weeks/week04/README.md",
-      "setup": "START_HERE.md",
-      "prerequisites": "Weeks 1–2: validated CFD labels, regression, scaling and case-wise splits.",
-      "mode": "CPU teaching exercises and retained evidence; full regeneration is separate.",
+      "setup": "notebooks/week04/README.md",
+      "prerequisites": "Week 1 cavity validation and Week 2 supervised learning. Labs 1–3 precede high-Re Labs 5/7/8; advanced Lab 9 follows Week 13 Part A PINNs.",
+      "mode": "Nine mapped labs: fresh CPU CFD/learning exercises and explicitly separated retained research evidence.",
       "compute_estimate": "20–90 min per lab; training settings matter.",
       "estimate_status": "Planning estimate carried from course guides, or explicitly unmeasured; not a timing measurement of this revision.",
       "execution_status": "Colab link is an entry point, not a guarantee of a fresh hosted Run All.",
-      "keywords": "POD DeepONet operator learning"
+      "keywords": "POD DeepONet coordinate networks RBF U-Net FNO Ghia validation vortices optimizer field errors",
+      "followups": [
+        {
+          "page": "notebooks/week04/W4_Lab9_Label_Free_Ghia_PINN_Audit.ipynb",
+          "title": "Label-free Ghia PINN audit: failed cases and physical checks"
+        }
+      ]
     },
     {
       "id": "4.1",
@@ -598,7 +658,7 @@
       "title": "Self-supervised pretraining and label efficiency",
       "page": "weeks/week07_3/README.md",
       "setup": "notebooks/week07_3/README.md",
-      "prerequisites": "Week 7 wakes; Week 4 POD and Week 2 optimization/splits; basic PyTorch.",
+      "prerequisites": "Week 7 wake dynamics, Week 7.2 sparse sensing and the patches/Q-K-V attention primer in this unit guide; full Weeks 17–22 are later extensions.",
       "mode": "CPU teaching exercises and retained evidence; full regeneration is separate.",
       "compute_estimate": "About 10 min on two cores; QUICK about 3 min.",
       "estimate_status": "Planning estimate carried from course guides, or explicitly unmeasured; not a timing measurement of this revision.",
@@ -660,10 +720,22 @@
       "setup": "notebooks/week10_1/README.md",
       "prerequisites": "Week 3 molecular collisions; numerical quadrature and Week 2 regression.",
       "mode": "CPU teaching exercises and retained evidence; full regeneration is separate.",
-      "compute_estimate": "Under 5 min CPU teaching path.",
+      "compute_estimate": "Plan for roughly 20–30 min on CPU; hardware-dependent.",
       "estimate_status": "Planning estimate carried from course guides, or explicitly unmeasured; not a timing measurement of this revision.",
       "execution_status": "Colab link is an entry point, not a guarantee of a fresh hosted Run All.",
       "keywords": "collision scattering Lennard Jones quadrature"
+    },
+    {
+      "id": "10.2",
+      "title": "One-dimensional kinetic shocks: BGK, Shakhov, PINNs and DVM",
+      "page": "weeks/week10_2/README.md",
+      "setup": "notebooks/week10_2/README.md",
+      "prerequisites": "Weeks 2, 3, 8 and 10: data roles, Maxwellians and moments, shock jumps and profile validation. The PINN introduction is self-contained.",
+      "mode": "Fresh CPU moments, random-start BGK PINN training and independent DVM, plus retained research audits.",
+      "compute_estimate": "One bounded training run by default; the seven-model sweep is optional. See the measured execution receipt.",
+      "estimate_status": "Planning allowance; the current measured kernel execution is recorded separately in results/week10_2_kinetic_shock/execution.json.",
+      "execution_status": "All code cells executed in a fresh local CPU kernel. Colab bootstrap is supplied; a hosted Colab Run All has not been claimed.",
+      "keywords": "BGK Shakhov kinetic shock PINN DVM heat flux stress higher moments conservation quadrature SSBroyden"
     },
     {
       "id": "11",
@@ -699,7 +771,13 @@
       "compute_estimate": "About 3 min compact CPU lab; A100 research runs excluded.",
       "estimate_status": "Planning estimate carried from course guides, or explicitly unmeasured; not a timing measurement of this revision.",
       "execution_status": "Colab link is an entry point, not a guarantee of a fresh hosted Run All.",
-      "keywords": "PINN streamfunction cavity"
+      "keywords": "PINN streamfunction cavity",
+      "followups": [
+        {
+          "page": "notebooks/week13/W13_D5_Controlled_Optimizer_Study.ipynb",
+          "title": "Matched D/W=5 optimizer study and attributed research source"
+        }
+      ]
     },
     {
       "id": "14",
@@ -718,11 +796,11 @@
       "title": "Geometry-aware neural operators",
       "page": "weeks/week15/README.md",
       "setup": "notebooks/week15/README.md",
-      "prerequisites": "Weeks 4 and 9 operators, geometry splits and physical validation; follow archive setup.",
-      "mode": "CPU retained-evidence verification; no model fitting in the main classroom path.",
-      "compute_estimate": "About 5 min retained-field verification after archive download.",
+      "prerequisites": "Week 4 field surrogates and POD; training/validation/test splits. Start with the CPU lesson before the optional full research archive.",
+      "mode": "Train a compact geometry-conditioned POD operator on CPU; compare exact manufactured fields and inspect retained CFD research evidence.",
+      "compute_estimate": "Bounded classroom fit; hardware-dependent. Full research archive and training campaign are separate.",
       "estimate_status": "Planning estimate carried from course guides, or explicitly unmeasured; not a timing measurement of this revision.",
-      "execution_status": "Local checkout plus documented evidence archive; no hosted Run All claim.",
+      "execution_status": "Checkout/bootstrap supports the CPU lesson and bundled research figures; the full research audit needs its documented external archive. Hosted Colab acceptance is not yet claimed.",
       "keywords": "FNO DeepONet geometry SDF neural operators"
     },
     {
@@ -828,7 +906,7 @@
         "lecture_source": true,
         "lecture_pdf": true
       },
-      "lecture_pages": 6
+      "lecture_pages": 8
     }
   ]
 }

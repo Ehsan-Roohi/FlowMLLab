@@ -32,9 +32,9 @@ def cavity():
     mid_x = int(np.argmin(np.abs(x - 0.5)))
     mid_y = int(np.argmin(np.abs(y - 0.5)))
 
-    fig = plt.figure(figsize=(11.3, 6.6))
-    grid = fig.add_gridspec(2, 2, width_ratios=(1.12, 1), left=0.075, right=0.975,
-                           bottom=0.105, top=0.86, wspace=0.30, hspace=0.51)
+    fig = plt.figure(figsize=(11.3, 6.4), layout="constrained")
+    fig.get_layout_engine().set(w_pad=0.06, h_pad=0.06, wspace=0.06, hspace=0.08)
+    grid = fig.add_gridspec(2, 2, width_ratios=(1.12, 1))
     field_ax = fig.add_subplot(grid[:, 0])
     u_ax = fig.add_subplot(grid[0, 1])
     v_ax = fig.add_subplot(grid[1, 1])
@@ -65,9 +65,9 @@ def cavity():
              ylabel=r"$v/U_{lid}$ at $y/L=0.5$", xlim=(-0.02, 1.02))
     for ax in (u_ax, v_ax):
         ax.grid(alpha=0.23)
-    fig.legend(handles=[cfd, ghia, anomalous], loc="upper center", ncol=3,
-               frameon=False, bbox_to_anchor=(0.5, 0.977), fontsize=11)
-    fig.savefig(OUTPUT / "week01-cavity-streamlines.png", dpi=180)
+    fig.legend(handles=[cfd, ghia, anomalous], loc="outside upper center", ncol=3,
+               frameon=False, fontsize=12)
+    fig.savefig(OUTPUT / "week01-cavity-streamlines.png", dpi=200)
     plt.close(fig)
 
 
@@ -76,9 +76,10 @@ def coupling():
     labels = ("Streamfunction–vorticity", "SIMPLE", "PISO", "PIMPLE")
     levels = np.r_[-np.r_[0.101, 0.097, np.linspace(0.09, 0.004, 17), 0.0015],
                    0.7e-6, 1.5e-6, 2.2e-6, 4e-6, 7e-6, 11e-6, 14e-6]
-    fig, axes = plt.subplots(1, 4, figsize=(11.3, 3.25), sharex=True, sharey=True,
+    fig, axes = plt.subplots(2, 2, figsize=(9.4, 9.4), sharex=True, sharey=True,
                              layout="constrained")
-    for ax, method, label in zip(axes, methods, labels):
+    labels = [f"({tag}) {label}" for tag, label in zip("abcd", labels)]
+    for ax, method, label in zip(axes.flat, methods, labels):
         path = ROOT / f"results/week01_2_pressure_velocity/{method}-re100-n64.npz"
         with np.load(path, allow_pickle=False) as field:
             psi = field["psi"]
@@ -87,10 +88,14 @@ def coupling():
             x_nodes = np.linspace(0, 1, psi.shape[1])
             ax.contour(x_nodes, y_nodes, psi, levels=levels,
                        colors="black", linewidths=0.62, linestyles="solid")
-        ax.set(aspect="equal", xlim=(0, 1), ylim=(0, 1), xlabel="$x/L$", title=label,
-               xticks=[0, 0.5, 1], yticks=[0, 0.5, 1])
-    axes[0].set_ylabel("$y/L$")
-    fig.savefig(OUTPUT / "week01-2-coupling-streamlines.png", dpi=185)
+        ax.set(aspect="equal", xlim=(0, 1), ylim=(0, 1), title=label,
+               xticks=np.linspace(0, 1, 6), yticks=np.linspace(0, 1, 6))
+        ax.tick_params(labelsize=11)
+    for ax in axes[1, :]:
+        ax.set_xlabel("$x/L$")
+    for ax in axes[:, 0]:
+        ax.set_ylabel("$y/L$")
+    fig.savefig(OUTPUT / "week01-2-coupling-streamlines.png", dpi=220)
     plt.close(fig)
 
 
@@ -175,7 +180,26 @@ def optimizers():
     table = next(i for i, output in enumerate(outputs)
                  if "".join(output.get("data", {}).get("text/markdown", [])).startswith("**Localized**"))
     encoded = "".join(outputs[table + 1]["data"]["image/png"])
-    (OUTPUT / "week01-3-optimizer-comparison.png").write_bytes(base64.b64decode(encoded, validate=True))
+    # The training histories are not saved outside this notebook output image, so the figure is
+    # only re-cropped: drop the notebook-level case title and close the gap under the legend.
+    import io
+    from PIL import Image
+    image = Image.open(io.BytesIO(base64.b64decode(encoded, validate=True))).convert("RGB")
+    pixels = np.asarray(image)
+    ink = (pixels < 235).any(axis=2).any(axis=1)
+    edges = np.flatnonzero(np.diff(np.r_[0, ink.astype(int), 0]))
+    segments = list(zip(edges[::2], edges[1::2]))  # [start, stop) rows containing ink
+    segments = segments[1:]  # first ink band is the case title ("Localized")
+    rows, gap = [], 18
+    for i, (start, stop) in enumerate(segments):
+        if i:
+            previous = segments[i - 1][1]
+            blank = start - previous
+            rows.extend(range(previous, previous + min(blank, gap if blank > 40 else blank)))
+        rows.extend(range(start, stop))
+    top_pad = np.full((gap, pixels.shape[1], 3), 255, dtype=pixels.dtype)
+    cropped = np.concatenate([top_pad, pixels[rows], top_pad])
+    Image.fromarray(cropped).save(OUTPUT / "week01-3-optimizer-comparison.png", optimize=True)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,25 @@
+{
+  "notebook": "notebooks/week05_06/P5_Rarefied_Cavity.ipynb",
+  "utc": "2026-12-06T11:36:29.670322+00:00",
+  "elapsed_run_all_seconds": 122.2526386299869,
+  "host": "ceewater-cpu001",
+  "kernel": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/rerun-v7-20261205/venv/bin/python",
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "cpu_only": true,
+  "failure": null,
+  "code_cells": 8,
+  "executed_cells": 8,
+  "inline_figures": [
+    {
+      "path": "results/course_refresh_early/P5_Rarefied_Cavity/cell_20_00.png",
+      "sha256": "9e934e33176cdc2f3895b7237eacb2d928f1a6af291f7abdf01d278c657fa745"
+    },
+    {
+      "path": "results/course_refresh_early/P5_Rarefied_Cavity/cell_20_01.png",
+      "sha256": "1a7139056901e95850410322615ee8601db2ccfb76bb1c24f4bad592552c91ba"
+    }
+  ],
+  "notebook_sha256": "3fe883e23d0f2f080f04a8b71cfcb236641dbe3a61d9672e4c6e044d8e669b73",
+  "code_sha256": "3a570065c48be7117a86eee86f93c4bbbb8f7cd3bfa70dfde6f9624acf81b809",
+  "claim": "Fresh default CPU Run All; no hosted Colab or optional GPU execution claimed."
+}

@@ -36,112 +36,38 @@ CASE_MAP = {
 }
 
 
-def build_grid(N: int):
-    x = np.linspace(0.0, 1.0, N)
-    y = np.linspace(0.0, 1.0, N)
-    X, Y = np.meshgrid(x, y)
-    return x, y, X, Y, x[1] - x[0], y[1] - y[0]
+# The CFD kernel is the single maintained Week-4 solver in common/w4utils.py
+# (exact DST Poisson solve, steady-state stopping rule). Until v6 this file kept
+# an older copy with 60 Jacobi sweeps per step whose fields stopped 4-8 % short
+# of steady state; it now delegates so that Lab 1 and the shipped dataset agree.
+if str(_REPOSITORY / "common") not in sys.path:
+    sys.path.insert(0, str(_REPOSITORY / "common"))
+import w4utils as _w4  # noqa: E402
+
+build_grid = _w4.build_grid
+apply_vorticity_bc = _w4.apply_vorticity_bc
+compute_velocity = _w4.compute_velocity
+advance_vorticity = _w4.advance_vorticity
 
 
-def apply_vorticity_bc(psi, omega, U, dx, dy):
-    omega[0, 1:-1] = -2.0 * psi[1, 1:-1] / dy**2
-    omega[-1, 1:-1] = -2.0 * psi[-2, 1:-1] / dy**2 - 2.0 * U / dy
-    omega[1:-1, 0] = -2.0 * psi[1:-1, 1] / dx**2
-    omega[1:-1, -1] = -2.0 * psi[1:-1, -2] / dx**2
-    omega[0, 0] = .5 * (omega[0, 1] + omega[1, 0])
-    omega[0, -1] = .5 * (omega[0, -2] + omega[1, -1])
-    omega[-1, 0] = .5 * (omega[-1, 1] + omega[-2, 0])
-    omega[-1, -1] = .5 * (omega[-1, -2] + omega[-2, -1])
-    return omega
+def solve_poisson(psi, omega, dx, dy, iterations=None):
+    """Exact streamfunction Poisson solve (DST); ``iterations`` is ignored."""
+    return _w4.solve_poisson_dst(omega, dx, dy)
 
 
-def solve_poisson(psi, omega, dx, dy, iterations=60):
-    dx2, dy2 = dx**2, dy**2
-    denom = 2.0 * (dx2 + dy2)
-    for _ in range(iterations):
-        old = psi.copy()
-        psi[1:-1, 1:-1] = (
-            (old[1:-1, 2:] + old[1:-1, :-2]) * dy2
-            + (old[2:, 1:-1] + old[:-2, 1:-1]) * dx2
-            + omega[1:-1, 1:-1] * dx2 * dy2
-        ) / denom
-        psi[[0, -1], :] = 0.0
-        psi[:, [0, -1]] = 0.0
-    return psi
+def run_cavity(Re=100, N=65, dt=1e-3, max_steps=1_000_000, poisson_iters=None,
+               U=1.0, check_every=250, min_steps=5000, steady_tol=1e-7,
+               consecutive_required=3, verbose=True, tol=None):
+    """Run the shared Week-4 solver until the vorticity field is steady.
 
-
-def compute_velocity(psi, U, dx, dy):
-    u = np.zeros_like(psi)
-    v = np.zeros_like(psi)
-    u[1:-1, 1:-1] = (psi[2:, 1:-1] - psi[:-2, 1:-1]) / (2.0 * dy)
-    v[1:-1, 1:-1] = -(psi[1:-1, 2:] - psi[1:-1, :-2]) / (2.0 * dx)
-    u[-1, :] = U
-    u[:, [0, -1]] = 0.0
-    v[[0, -1], :] = 0.0
-    v[:, [0, -1]] = 0.0
-    return u, v
-
-
-def advance_vorticity(omega, u, v, Re, dt, dx, dy):
-    old = omega.copy()
-    dwdx = (old[1:-1, 2:] - old[1:-1, :-2]) / (2.0 * dx)
-    dwdy = (old[2:, 1:-1] - old[:-2, 1:-1]) / (2.0 * dy)
-    lap = (
-        (old[1:-1, 2:] - 2.0 * old[1:-1, 1:-1] + old[1:-1, :-2]) / dx**2
-        + (old[2:, 1:-1] - 2.0 * old[1:-1, 1:-1] + old[:-2, 1:-1]) / dy**2
-    )
-    conv = u[1:-1, 1:-1] * dwdx + v[1:-1, 1:-1] * dwdy
-    omega[1:-1, 1:-1] = old[1:-1, 1:-1] + dt * (-conv + lap / Re)
-    return omega, old
-
-
-def run_cavity(Re=100, N=65, dt=1e-3, max_steps=20000, poisson_iters=60,
-               U=1.0, check_every=250, min_steps=5000, tol=2e-6,
-               consecutive_required=3, verbose=True):
-    """Run the Week-1 solver with early stopping, safety checks, and metadata."""
-    if Re <= 0 or N < 17 or dt <= 0:
-        raise ValueError("Require Re>0, N>=17, and dt>0.")
-    x, y, X, Y, dx, dy = build_grid(N)
-    diffusion_limit = Re * min(dx, dy)**2 / 4.0
-    if dt > .8 * diffusion_limit:
-        warnings.warn(f"dt={dt:g} is close to/above the explicit diffusion limit {diffusion_limit:g}.")
-    psi = np.zeros((N, N), dtype=float)
-    omega = np.zeros_like(psi)
-    omega = apply_vorticity_bc(psi, omega, U, dx, dy)
-    history_steps, history_residual = [], []
-    passed = 0
-    converged = False
-    final_step = max_steps
-    for step in range(1, max_steps + 1):
-        psi = solve_poisson(psi, omega, dx, dy, iterations=poisson_iters)
-        omega = apply_vorticity_bc(psi, omega, U, dx, dy)
-        u, v = compute_velocity(psi, U, dx, dy)
-        omega, old = advance_vorticity(omega, u, v, Re, dt, dx, dy)
-        omega = apply_vorticity_bc(psi, omega, U, dx, dy)
-        if not np.isfinite(omega).all():
-            raise FloatingPointError("Non-finite vorticity: reduce dt and inspect the run.")
-        if step % check_every == 0:
-            residual = np.linalg.norm(omega - old) / (np.linalg.norm(omega) + 1e-30)
-            history_steps.append(step)
-            history_residual.append(residual)
-            if verbose:
-                print(f"step {step:7d} | residual {residual:.3e}")
-            passed = passed + 1 if (step >= min_steps and residual < tol) else 0
-            if passed >= consecutive_required:
-                converged, final_step = True, step
-                break
-    psi = solve_poisson(psi, omega, dx, dy, iterations=2 * poisson_iters)
-    omega = apply_vorticity_bc(psi, omega, U, dx, dy)
-    u, v = compute_velocity(psi, U, dx, dy)
-    return {
-        "x": x, "y": y, "X": X, "Y": Y, "psi": psi, "omega": omega,
-        "u": u, "v": v, "Re": float(Re), "N": int(N), "dt": float(dt),
-        "U": float(U), "steps": int(final_step), "converged": bool(converged),
-        "residual_steps": np.asarray(history_steps),
-        "residual_values": np.asarray(history_residual),
-        "final_residual": float(history_residual[-1]) if history_residual else np.nan,
-        "poisson_iters": int(poisson_iters),
-    }
+    ``poisson_iters`` is accepted for old notebooks and ignored (the Poisson
+    equation is solved exactly). ``tol`` is the legacy per-step criterion; leave
+    it unset to use the steady residual ``||d omega/dt||/||omega|| < steady_tol``.
+    """
+    return _w4.run_cavity(Re=Re, N=N, dt=dt, max_steps=max_steps, U=U,
+                          check_every=check_every, min_steps=min_steps,
+                          steady_tol=steady_tol, consecutive_required=consecutive_required,
+                          verbose=verbose, tol=tol)
 
 
 def centerline_profiles(result):
@@ -181,11 +107,15 @@ def physical_metrics(result):
     }
 
 
-def quality_gate(result, residual_limit=1e-5, ghia_limit=0.20):
+def quality_gate(result, steady_limit=1e-7, ghia_limit=0.08, residual_limit=None):
+    """Steady residual ||d(omega)/dt||/||omega|| <= steady_limit and Ghia errors < 8 % (see common/w4utils.py)."""
+    if residual_limit is not None:
+        steady_limit = float(residual_limit) / float(result["dt"])
     m = physical_metrics(result)
+    steady = result.get("final_steady_residual", float(result["final_residual"]) / float(result["dt"]))
     checks = {
         "finite_fields": bool(all(np.isfinite(result[k]).all() for k in ("u", "v", "psi", "omega"))),
-        "residual_below_limit": bool(result["final_residual"] < residual_limit),
+        "steady_residual_below_limit": bool(steady <= steady_limit),
         "reasonable_speed": bool(m["speed_max"] <= 1.25 * result["U"]),
     }
     if int(round(result["Re"])) in GHIA:

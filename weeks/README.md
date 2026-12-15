@@ -1,5 +1,7 @@
 # Explore FlowMLLab by week
 
+**Recommended progression:** [Foundations → field models → advanced studies](../START_HERE.md#learning-order-and-optional-branches). The numbered index preserves notebook addresses; optional branches have explicit prerequisites.
+
 [← Course home](../README.md)
 
 Each page brings the topic image, lecture, notebooks and learning guide together. Weeks 5 and 6 have separate pages and share a project pack.
@@ -10,6 +12,7 @@ Each page brings the topic image, lecture, notebooks and learning guide together
 | [Week 1.1](week01_1/README.md) | AI-assisted scientific software |
 | [Week 1.2](week01_2/README.md) | Pressure-velocity coupling: SIMPLE, PISO and PIMPLE |
 | [Week 1.3](week01_3/README.md) | Optimizers for Scientific Machine Learning with TensorFlow and Keras |
+| [Week 1.4](week01_4/README.md) | Spectral and discontinuous Galerkin methods on CPU |
 | [Week 2](week02/README.md) | Supervised learning and rarefaction |
 | [Week 2.1](week02_1/README.md) | Probabilistic uncertainty |
 | [Week 3](week03/README.md) | Kinetic theory and DSMC |
@@ -27,6 +30,7 @@ Each page brings the topic image, lecture, notebooks and learning guide together
 | [Week 9](week09/README.md) | Rarefied micro-step and micro-nozzle |
 | [Week 10](week10/README.md) | DSMC cavity and molecular shocks |
 | [Week 10.1](week10_1/README.md) | Ab initio collision DeepONet |
+| [Week 10.2](week10_2/README.md) | One-dimensional kinetic shocks: BGK, Shakhov, PINNs and DVM |
 | [Week 11](week11/README.md) | Shock and vortex identification |
 | [Week 12](week12/README.md) | DSMC moment reconstruction |
 | [Week 13](week13/README.md) | Rectangular-cavity PINN research audit |

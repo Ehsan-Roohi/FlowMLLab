@@ -1,7 +1,7 @@
 {
   "figures": {
     "methods_Plunging3.png": {
-      "sha256": "7331e53d58e8396f23bc9cd394b5c5a377e69126c7422cb257fbc015d68f4f4b",
+      "sha256": "fe20f7a62361588bdf2505b7434441f1c0b0fc26fd4bcd3c62babc867da07473",
       "key": "Plunging3_003",
       "time": 1.579999999999937,
       "seed": 11,
@@ -11,6 +11,47 @@
         "pressure_patch": 0,
         "pressure_unet": 951,
         "pressure_topology": 863
+      },
+      "clean_replot": {
+        "source": "archived seed-11 binary predictions in data/week11_cavitation_methods (no inference)",
+        "builder": "qa/build_week11_cavitation_methods.py --replot-clean",
+        "view": {
+          "xlim": [
+            -0.019382691457867623,
+            0.1959326308965683
+          ],
+          "ylim": [
+            -0.06326739045961989,
+            0.09189235354281221
+          ]
+        },
+        "metrics": {
+          "alpha_topology": {
+            "fluid_only_dice": 0.9751693002257337,
+            "solid_false_vapor_pixels": 0
+          },
+          "pressure_threshold": {
+            "fluid_only_dice": 0.9254457050243112,
+            "solid_false_vapor_pixels": 0
+          },
+          "pressure_patch": {
+            "fluid_only_dice": 0.9359073359073359,
+            "solid_false_vapor_pixels": 0
+          },
+          "pressure_unet": {
+            "fluid_only_dice": 0.8954607977991746,
+            "solid_false_vapor_pixels": 951
+          },
+          "pressure_topology": {
+            "fluid_only_dice": 0.8839103869653768,
+            "solid_false_vapor_pixels": 863
+          }
+        },
+        "removed_text": [
+          "Hydrofoil vapor-cloud detection | Plunging3, t = 1.5800 s",
+          "Same field and time | frozen original models | pressure-model seed 11",
+          "per-panel Dice lines and false-vapour-in-solid annotation boxes"
+        ]
       }
     },
     "methods_Oscillation3.png": {

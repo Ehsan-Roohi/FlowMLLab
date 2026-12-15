@@ -13,8 +13,8 @@ def sha(path):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('root',type=Path);a=p.parse_args();r=a.root.resolve()
-    assert r.name=='solver-benchmark-v1' and r.parent.name=='roohie_umass_edu-flowml-ghia-highre-20261115'
-    q=subprocess.run(['squeue','-u','roohie_umass_edu','-h','-o','%i|%Z'],text=True,capture_output=True,check=True,timeout=20).stdout
+    assert r.name=='solver-benchmark-v1' and r.parent.name.endswith('-flowml-ghia-highre-20261115')
+    q=subprocess.run(['squeue','-u',os.environ['USER'],'-h','-o','%i|%Z'],text=True,capture_output=True,check=True,timeout=20).stdout
     assert not any(str(r) in line for line in q.splitlines()),'A benchmark allocation remains live'
     assert not list(r.glob('**/writer.lock')),'A writer lock remains'
     for phase,n in [('pilot',128),('pilot_strong',128),('production',256),('production',512)]:

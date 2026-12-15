@@ -2,7 +2,7 @@
 import hashlib,io,json,os,time
 from pathlib import Path
 import numpy as np
-root=Path('/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115')
+root=Path(f"/scratch3/workspace/{os.environ.get('USER', '<unity-user>')}-flowml-ghia-highre-20261115")
 source=root/'results/n512/checkpoint.npz'
 out=root/'captured_roots';out.mkdir(exist_ok=True)
 wanted={6000,6500,9000};last_mtime=None

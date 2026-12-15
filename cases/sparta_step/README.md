@@ -122,7 +122,7 @@ not edit existing Conda environments or existing FlowMLLab checkouts. It creates
 a unique directory under:
 
 ```
-/scratch4/workspace/roohie_umass_edu-mfc-a40-cv/flowmllab-sparta-step/runs/
+/scratch4/workspace/<unity-user>-mfc-a40-cv/flowmllab-sparta-step/runs/
 ```
 
 The defaults deliberately reproduce the successful prior Unity SPARTA workflow:
@@ -142,14 +142,14 @@ most recent run folder or a vanished `squeue` entry. Module loads stay inside
 batch jobs. Conda and module MPI are not mixed. A writable job-local TMPDIR is
 used; neither HOME nor a GPU/GRES setting is repurposed.
 
-The account is `pi_roohie_umass_edu`. Optional submission overrides are supported
+The account is `<pi-account>`. Optional submission overrides are supported
 after the SHA: `--module openmpi/5.0.3 --ranks 16 --account ACCOUNT`.
 Set `FLOW_SPARTA_BASE` to select a different scratch base.
 
 Status, without changing shell options:
 
 ```bash
-(B=/scratch4/workspace/roohie_umass_edu-mfc-a40-cv/flowmllab-sparta-step; O=$(cat "$B/LATEST_SPARTA_STEP_PILOT") && python3 -I "$O/code/pilot.py" status --out "$O") || echo SPARTA_STATUS_FAILED
+(B=/scratch4/workspace/<unity-user>-mfc-a40-cv/flowmllab-sparta-step; O=$(cat "$B/LATEST_SPARTA_STEP_PILOT") && python3 -I "$O/code/pilot.py" status --out "$O") || echo SPARTA_STATUS_FAILED
 ```
 
 ## Output contract

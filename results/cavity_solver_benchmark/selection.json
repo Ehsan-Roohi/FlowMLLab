@@ -33,7 +33,7 @@
     "flowmllab/cavity_krylov.py": "9ab6905069f7b8d35a9e70034ace07f114394b13cb10ea9c7d05ba574a5ca5b0",
     "qa/benchmark_cavity_solvers.py": "968ffb51a925b254b2d6b009bbe1f548aa626194ecce10cb65e667b72178c85a",
     "qa/run_cavity_solver_matrix.py": "8cf8590b7c750ae317805e78d10bde865c5468e9fadb424bd156c823d1e56ec5",
-    "qa/cavity_solver_benchmark_unity.sbatch": "7d590b1fc509b866a4ebc05982c6b8383959d10f7a53b4bea12cc547db6ef481",
+    "qa/cavity_solver_benchmark_unity.sbatch": "3f8d6d45fb04b01ecd5ee7e64d60b573521c42d3381d61347f4447a10e50f3a3",
     "tests/test_cavity_krylov.py": "c0402d11229bd3bc0f5385baeb61e8bdfc545e0496305bc6cb87abb9702f3f2f"
   }
 }

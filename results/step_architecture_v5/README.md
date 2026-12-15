@@ -120,7 +120,7 @@ architecture experiment must declare its context and validation rules first.
 - Original `report.json` SHA256:
   `d317067866d809a2f80ee540ec9384aab103c2277ec678cb3d669aef9cadab61`.
 - Executed runner SHA256:
-  `62d179fe42cc1831f17408ed3980eb4fbe0c80177b7ecf46715d49e3110070ef`;
+  `2449d730cc9a84977bbc571c12ccb8a32da5beb58d45facecfa9a68db47221e6`;
   this matches `qa/step_architecture_v5.py` in Unity checkout `6f463ac`.
 - Pinned helper commit: `2e9199bfa6efafd60c506374029c30aa3b4e009e`.
 - Learning archive SHA256:

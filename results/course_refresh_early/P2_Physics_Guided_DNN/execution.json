@@ -1,0 +1,29 @@
+{
+  "notebook": "notebooks/week05_06/P2_Physics_Guided_DNN.ipynb",
+  "utc": "2026-12-06T11:28:40.084921+00:00",
+  "elapsed_run_all_seconds": 222.04919869400328,
+  "host": "ceewater-cpu001",
+  "kernel": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/rerun-v7-20261205/venv/bin/python",
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "cpu_only": true,
+  "failure": null,
+  "code_cells": 7,
+  "executed_cells": 7,
+  "inline_figures": [
+    {
+      "path": "results/course_refresh_early/P2_Physics_Guided_DNN/cell_08_00.png",
+      "sha256": "85386147adf4c21350972d578d7e506ef22dd2a5e103705f073dc5fd4c13f613"
+    },
+    {
+      "path": "results/course_refresh_early/P2_Physics_Guided_DNN/cell_16_03.png",
+      "sha256": "70f3d1ba130bdfdd5b948a5bbcfee0799dd2532c74a66056f1b8ad72c2f6ed32"
+    },
+    {
+      "path": "results/course_refresh_early/P2_Physics_Guided_DNN/cell_19_01.png",
+      "sha256": "bdb21b2f8f6ae0d8bc52f6cba841ea1a4052510ed851d5bdcd3705f9272168b8"
+    }
+  ],
+  "notebook_sha256": "3344ff758b4fe7b81dba9de40f71bf0909991510dcc64a786562afa360b5c169",
+  "code_sha256": "97fbac32aa3c7bd493c07a8e0dbbb94414d0ae95e5e5da999ff5c12e86d7e95e",
+  "claim": "Fresh default CPU Run All; no hosted Colab or optional GPU execution claimed."
+}

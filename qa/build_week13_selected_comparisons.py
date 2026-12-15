@@ -93,7 +93,8 @@ print({'velocity_relative_L2_percent':100*comparison['velocity_relative_L2'],
 PINN-minus-CFD velocity error and two CFD/PINN centreline comparisons. It is a
 near-matched test because the PINN uses a smooth lid and the CFD reference uses
 a classical lid. The frozen errors are 2.18% for u centreline, 4.42% for v
-centreline and 3.10% for the interior velocity field.'''),
+centreline and 3.10% for the interior velocity field (W4-v6 labels; a
+2026-12-07 rerun against the corrected W4-v7.0 labels gives 0.52%, 0.89% and 1.37%).'''),
         nbformat.v4.new_code_cell("display(Image(filename=str(ROOT/'results/week04_2_pinn_cavity/qualified_validation.png')))" )]
     # Replace the old four-image gallery; keep its numerical audit table.
     start=next(i for i,c in enumerate(n.cells) if c.cell_type=='markdown' and

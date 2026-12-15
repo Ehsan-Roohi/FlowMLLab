@@ -1,0 +1,106 @@
+{
+ "re100-d1": {
+  "kind": "w13",
+  "Re": 100.0,
+  "steps": {
+   "adam": 1000,
+   "ssbroyden2": 3000
+  },
+  "upstream_sha256": "391a2174cb9f6e8863c14d7b350077e54209134de9f85a17719c398146f91458",
+  "gpu": "Tesla V100-PCIE-16GB",
+  "score": {
+   "v6": {
+    "reference_case_index": 0,
+    "metrics": {
+     "u_centerline_relative_l2": 0.023539717904482896,
+     "v_centerline_relative_l2": 0.0482625349393752,
+     "interior_velocity_relative_l2": 0.03342030502804065
+    },
+    "frozen_thresholds": {
+     "u_centerline_relative_l2": 0.1,
+     "v_centerline_relative_l2": 0.15,
+     "interior_velocity_relative_l2": 0.15
+    },
+    "passes": {
+     "u_centerline_relative_l2": true,
+     "v_centerline_relative_l2": true,
+     "interior_velocity_relative_l2": true
+    },
+    "all_pass": true,
+    "note": "Smooth-lid PINN versus classical-lid CFD; near-matched comparison."
+   },
+   "v7": {
+    "reference_case_index": 0,
+    "metrics": {
+     "u_centerline_relative_l2": 0.006923560940933933,
+     "v_centerline_relative_l2": 0.015506268630387844,
+     "interior_velocity_relative_l2": 0.015580999417778706
+    },
+    "frozen_thresholds": {
+     "u_centerline_relative_l2": 0.1,
+     "v_centerline_relative_l2": 0.15,
+     "interior_velocity_relative_l2": 0.15
+    },
+    "passes": {
+     "u_centerline_relative_l2": true,
+     "v_centerline_relative_l2": true,
+     "interior_velocity_relative_l2": true
+    },
+    "all_pass": true,
+    "note": "Smooth-lid PINN versus classical-lid CFD; near-matched comparison."
+   }
+  }
+ },
+ "re400-d1": {
+  "kind": "w13",
+  "Re": 400.0,
+  "steps": {
+   "adam": 1000,
+   "ssbroyden2": 3000
+  },
+  "upstream_sha256": "391a2174cb9f6e8863c14d7b350077e54209134de9f85a17719c398146f91458",
+  "gpu": "Tesla V100-PCIE-16GB",
+  "score": {
+   "v6": {
+    "reference_case_index": 10,
+    "metrics": {
+     "u_centerline_relative_l2": 0.08285599645969167,
+     "v_centerline_relative_l2": 0.10136408474290248,
+     "interior_velocity_relative_l2": 0.10573366444240183
+    },
+    "frozen_thresholds": {
+     "u_centerline_relative_l2": 0.1,
+     "v_centerline_relative_l2": 0.15,
+     "interior_velocity_relative_l2": 0.15
+    },
+    "passes": {
+     "u_centerline_relative_l2": true,
+     "v_centerline_relative_l2": true,
+     "interior_velocity_relative_l2": true
+    },
+    "all_pass": true,
+    "note": "Smooth-lid PINN versus classical-lid CFD; near-matched comparison."
+   },
+   "v7": {
+    "reference_case_index": 10,
+    "metrics": {
+     "u_centerline_relative_l2": 0.045844674300927146,
+     "v_centerline_relative_l2": 0.058928325191277164,
+     "interior_velocity_relative_l2": 0.05960465368062353
+    },
+    "frozen_thresholds": {
+     "u_centerline_relative_l2": 0.1,
+     "v_centerline_relative_l2": 0.15,
+     "interior_velocity_relative_l2": 0.15
+    },
+    "passes": {
+     "u_centerline_relative_l2": true,
+     "v_centerline_relative_l2": true,
+     "interior_velocity_relative_l2": true
+    },
+    "all_pass": true,
+    "note": "Smooth-lid PINN versus classical-lid CFD; near-matched comparison."
+   }
+  }
+ }
+}

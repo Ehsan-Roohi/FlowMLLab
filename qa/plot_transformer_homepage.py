@@ -1,7 +1,8 @@
 """Render homepage CFD contours from frozen predictions, without fitting models.
 
 The six instructional figures in results/ remain untouched. Display interpolation
-is Matplotlib contour-level interpolation on the native 32x78 retained grid.
+is Matplotlib Gouraud shading on the native 32x78 retained grid (no regridding).
+Card titles, subtitles and notes are kept in the manifest for captions, not drawn.
 """
 from pathlib import Path
 import argparse
@@ -14,6 +15,7 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.colors import Normalize
 from matplotlib.cm import ScalarMappable
+from matplotlib.ticker import FormatStrFormatter, MaxNLocator
 import numpy as np
 import torch
 
@@ -33,6 +35,8 @@ def snapshot_error(pred, truth):
 
 
 def render(out, cases, week, title, subtitle, panels, shape, quantity, footer, sensor_ids=None):
+    """Draw one homepage card. Title, subtitle and footer are not drawn; they are kept
+    in the manifest so that README captions can quote them."""
     rows, cols = shape
     case = cases[panels[0]['re']]
     fields = [p['field'] for p in panels if not p.get('error', False)]
@@ -40,65 +44,76 @@ def render(out, cases, week, title, subtitle, panels, shape, quantity, footer, s
     field_limit = max(float(np.max(np.abs(a))) for a in fields)
     error_limit = max(float(np.max(a)) for a in errors)
     assert field_limit > 0 and error_limit > 0
-    field_levels = np.linspace(-field_limit, field_limit, 81)
-    error_levels = np.linspace(0, error_limit, 61)
-    plt.rcParams.update({'font.family':'DejaVu Sans', 'font.size':11,
+    plt.rcParams.update({'font.family':'DejaVu Sans', 'font.size':12,
                          'axes.edgecolor':'#526579', 'axes.linewidth':.65,
-                         'xtick.color':'#526579', 'ytick.color':'#526579',
-                         'axes.labelcolor':'#334155', 'text.color':'#14283e',
+                         'xtick.color':'#334155', 'ytick.color':'#334155',
+                         'axes.labelcolor':'#1f2d3d', 'text.color':'#14283e',
                          'savefig.facecolor':'white'})
-    fig = plt.figure(figsize=(13.2, 3.7 if rows==1 else 6.4), facecolor='white')
-    fig.text(.065, .965, f'FLOWMLLAB  /  WEEK {week}', fontsize=10.5,
-             fontweight='bold', color='#247d93', va='top')
-    fig.text(.065, .9, title, fontsize=21, fontweight='bold', va='top')
-    fig.text(.065, .828, subtitle, fontsize=10.5, color='#526579', va='top')
-    grid = fig.add_gridspec(rows, cols, left=.065, right=.965,
-                           bottom=.215 if rows==1 else .155,
-                           top=.71 if rows==1 else .735, wspace=.16,
-                           hspace=.56 if rows==2 else .1)
+    x, y = case['x'], case['y']
+    x0, x1, y0, y1 = float(x[0]), float(x[-1]), float(y[0]), float(y[-1])
+    panel_w = 4.25
+    panel_h = panel_w*(y1-y0)/(x1-x0)
+    empty = len(panels) < rows*cols  # a free last cell holds both colour bars
+    fig = plt.figure(figsize=(cols*panel_w+.75, rows*(panel_h+.45)+(.35 if empty else .9)),
+                     facecolor='white', layout='constrained')
+    fig.get_layout_engine().set(w_pad=.06, h_pad=.1, wspace=.04, hspace=.04)
+    span = {2:6, 3:2}[cols]
+    grid = (fig.add_gridspec(rows, span*cols) if empty else
+            fig.add_gridspec(rows+1, span*cols, height_ratios=[1]*rows+[.09]))
+    field_norm = Normalize(-field_limit, field_limit)
+    error_norm = Normalize(0, error_limit)
+    xticks = np.arange(np.ceil(x0/2)*2, x1+1e-9, 2)
     recorded = []
     for i, p in enumerate(panels):
-        ax = fig.add_subplot(grid[i//cols, i%cols])
+        ax = fig.add_subplot(grid[i//cols, span*(i%cols):span*(i%cols)+span])
         a = np.asarray(p['field'], dtype=np.float64)
-        assert a.shape==(len(case['y']),len(case['x'])) and np.isfinite(a).all()
+        assert a.shape==(len(y),len(x)) and np.isfinite(a).all()
         if p.get('error', False):
             assert np.min(a)>=0
-            ax.contourf(case['x'],case['y'],a,levels=error_levels,cmap='inferno',antialiased=False)
+            ax.pcolormesh(x,y,a,shading='gouraud',cmap='inferno',norm=error_norm)
         else:
-            ax.contourf(case['x'],case['y'],a,levels=field_levels,cmap='RdBu_r',antialiased=False)
+            ax.pcolormesh(x,y,a,shading='gouraud',cmap='RdBu_r',norm=field_norm)
         if p.get('sensors') is not None:
             ids = sensor_ids[np.asarray(p['sensors'])]
             iy, ix = np.unravel_index(ids,a.shape)
-            ax.scatter(case['x'][ix],case['y'][iy],s=13,facecolors='white',
-                       edgecolors='#13283d',linewidths=.7,zorder=4)
+            ax.scatter(x[ix],y[iy],s=22,facecolors='white',
+                       edgecolors='#13283d',linewidths=.8,zorder=4)
         ax.set_aspect('equal',adjustable='box')
-        ax.set_xlim(float(case['x'][0]),float(case['x'][-1]))
-        ax.set_ylim(float(case['y'][0]),float(case['y'][-1]))
-        ax.set_xticks([2,6,10,13]);ax.set_yticks([-2,0,2])
-        ax.tick_params(labelsize=9,length=3,pad=2)
-        ax.set_xlabel('x / D',fontsize=9.5,labelpad=2)
-        if i%cols==0:ax.set_ylabel('y / D',fontsize=9.5,labelpad=2)
-        ax.set_title(f'({chr(97+i)}) {p["title"]}',loc='left',fontsize=11.5,pad=7)
+        ax.set_xlim(x0,x1); ax.set_ylim(y0,y1)
+        ax.set_xticks(xticks); ax.set_yticks([-2,0,2])
+        ax.tick_params(labelsize=11,length=3,pad=2)
+        if i//cols==rows-1 or i+cols>=len(panels): ax.set_xlabel('x / D',fontsize=12,labelpad=1)
+        else: ax.tick_params(labelbottom=False)
+        if i%cols==0: ax.set_ylabel('y / D',fontsize=12,labelpad=1)
+        else: ax.tick_params(labelleft=False)
+        short = p['title'].split(' | L2')[0].replace(' | ', ', ')
+        ax.set_title(f'({chr(97+i)}) {short}',loc='left',fontsize=12.5,pad=4)
         recorded.append({k:v for k,v in p.items() if k not in ('field','sensors')})
+        recorded[-1]['display_label'] = f'({chr(97+i)}) {short}'
         recorded[-1]['array_sha256']=hashlib.sha256(a.astype('<f8').tobytes()).hexdigest()
         if p.get('sensors') is not None:
             recorded[-1]['sensor_indices']=sensor_ids[np.asarray(p['sensors'])].tolist()
-    cb_y=.125 if rows==1 else .083
-    for left,limit,cmap,label in [(.19,field_limit,'RdBu_r',quantity),(.64,error_limit,'inferno','Absolute error ('+quantity+')')]:
-        axis=fig.add_axes([left,cb_y,.23,.018])
-        cb=fig.colorbar(ScalarMappable(norm=Normalize(-limit,limit) if cmap=='RdBu_r' else Normalize(0,limit),cmap=cmap),cax=axis,orientation='horizontal')
-        cb.ax.tick_params(labelsize=8,length=2,pad=1)
-        cb.set_label(label,fontsize=9,labelpad=2)
-    fig.text(.065,.016,footer,fontsize=8.4,color='#526579',va='bottom')
+    slots = {2:(slice(1,5),slice(7,11)), 3:(slice(1,3),slice(4,6))}[cols]
+    if empty:
+        host = fig.add_subplot(grid[rows-1, span*(len(panels)%cols):]); host.axis('off')
+    for n,(slot,norm,cmap,label) in enumerate([(slots[0],field_norm,'RdBu_r',quantity),(slots[1],error_norm,'inferno','Absolute error, '+quantity)]):
+        cax = host.inset_axes([.08,.72-.5*n,.84,.1]) if empty else fig.add_subplot(grid[rows,slot])
+        cb = fig.colorbar(ScalarMappable(norm=norm,cmap=cmap),cax=cax,orientation='horizontal')
+        cb.locator = MaxNLocator(nbins=4, steps=[1,2,5,10], symmetric=(cmap=='RdBu_r'))
+        cb.formatter = FormatStrFormatter('%g')
+        cb.update_ticks()
+        cb.ax.tick_params(labelsize=11,length=3,pad=2)
+        cb.set_label(label,fontsize=12,labelpad=3)
     path=out/f'week{week}.png'
-    fig.savefig(path,dpi=200,metadata={'Description':title+'; native-grid CFD contours; frozen prediction evidence'})
+    fig.savefig(path,dpi=200,bbox_inches='tight',pad_inches=.06,metadata={'Description':title+'; native-grid CFD fields; frozen prediction evidence'})
     plt.close(fig)
-    return {'week':week,'title':title,'file':path.name,'sha256':lab.digest(path),
+    return {'week':week,'title':title,'caption_subtitle':subtitle,'caption_note':footer,
+            'file':path.name,'sha256':lab.digest(path),
             'shared_field_range':[-field_limit,field_limit],
             'shared_absolute_error_range':[0,error_limit],
-            'grid_shape':[len(case['y']),len(case['x'])],
-            'x_over_D':[float(case['x'][0]),float(case['x'][-1])],
-            'y_over_D':[float(case['y'][0]),float(case['y'][-1])],
+            'grid_shape':[len(y),len(x)],
+            'x_over_D':[x0,x1],
+            'y_over_D':[y0,y1],
             'panels':recorded}
 
 
@@ -142,7 +157,7 @@ def main():
         [panel('CFD reference + 16 sensors',truth,105,SENSOR_FRAME,sensors=all_ids,source='data/modal_labs/re105.npz:v'),
          panel(label('SensorSet',all_pred,truth),all_pred,105,SENSOR_FRAME,prediction_key='sensors__Sensor-set-17-all'),
          panel('Reconstruction error',abs(all_pred-truth),105,SENSOR_FRAME,error=True)],
-        (1,3),'v / U',footer,sensor_ids))
+        (2,2),'v / U',footer,sensor_ids))
     panels=[]
     for frame in FORECAST_FRAMES:
         truth_f=cases[110]['omega'][frame].astype(np.float64)
@@ -205,11 +220,11 @@ def main():
               'transfer_re':105,'transfer_blocks':8,'transfer_frame':245,'neural_seed':17},
               'operations':['Reconstruct saved low-rank prediction storage','Read retained CFD arrays',
                             'Project one truth snapshot into its saved training basis for a labeled diagnostic',
-                            'Compute instantaneous field-relative-L2 and absolute error','Native-grid contour display'],
+                            'Compute instantaneous field-relative-L2 and absolute error','Native-grid Gouraud-shaded display'],
               'fitting_performed':False,'checkpoint_inference_performed':False,
               'snapshot_metric':'float64 ||prediction - CFD||_2 / ||CFD||_2 over all native-grid cells in the displayed frame; labels rounded to one decimal percent',
               'original_inputs_and_instructional_figures_unchanged':True,
-              'display':'81 shared signed field levels and 61 shared absolute-error levels per figure. No field regridding or smoothing; contour level crossings interpolate only for display. Equal x/D and y/D aspect.',
+              'display':'Gouraud shading of the native-grid values with one shared signed field range and one shared absolute-error range per figure. No field regridding or smoothing of the data; colour is interpolated between grid nodes only for display. Equal x/D and y/D aspect. Card title, subtitle and note are stored as title, caption_subtitle and caption_note; panel labels omit the snapshot L2 values, which remain in each panel title field.',
               'scope':'Previously inspected coarse LBM wake ROI; no new blind evaluation, grid-independence claim, full-domain CFD or language-model-generated CFD claim.',
               'reconstructed_prediction_keys':sorted(predkeys),'figures':records}
     lab.json_write(out/'manifest.json',manifest)

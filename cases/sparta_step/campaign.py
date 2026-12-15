@@ -371,7 +371,7 @@ def validation_gate(out):
     return 0
 
 
-def submit(root, base, ref, account='pi_roohie_umass_edu', module='openmpi/5.0.3',
+def submit(root, base, ref, account=os.environ.get('SBATCH_ACCOUNT', ''), module='openmpi/5.0.3',
            new_campaign=False, min_free_gib=500):
     if not re.fullmatch('[0-9a-f]{40}',ref): raise ValueError('A full commit SHA is required')
     root,base=Path(root).resolve(),Path(base).resolve()
@@ -552,7 +552,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__); sub=p.add_subparsers(dest='action',required=True)
     sub.add_parser('plan')
     s=sub.add_parser('submit');s.add_argument('--root',default=str(Path(__file__).parent));s.add_argument('--base',default=BASE)
-    s.add_argument('--ref',required=True);s.add_argument('--account',default='pi_roohie_umass_edu');s.add_argument('--module',default='openmpi/5.0.3')
+    s.add_argument('--ref',required=True);s.add_argument('--account',default=os.environ.get('SBATCH_ACCOUNT', ''));s.add_argument('--module',default='openmpi/5.0.3')
     s.add_argument('--new-campaign',action='store_true');s.add_argument('--min-free-gib',type=float,default=500)
     for name in ['status','gate','collect','pack','resume']:
         q=sub.add_parser(name);q.add_argument('--out',required=True)

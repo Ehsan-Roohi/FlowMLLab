@@ -1,4 +1,4 @@
-"""Week 4 cavity-project utilities (v6.3).
+"""Week 4 cavity-project utilities (v7.0).
 
 Each student generates the full Reynolds-number family. The primary
 streamfunction-vorticity solver produces velocity, streamfunction, and
@@ -17,7 +17,7 @@ from pathlib import Path
 
 import numpy as np
 
-W4_UTILS_VERSION = "6.3"
+W4_UTILS_VERSION = "7.0"
 from scipy.fft import dstn, idstn
 from scipy.sparse import coo_matrix
 from scipy.sparse.linalg import lsqr
@@ -38,7 +38,7 @@ CASES = (
     {"Re": 400, "split": "train"},
 )
 CASE_MAP = {i + 1: dict(case) for i, case in enumerate(CASES)}
-PACKAGE_VERSION = "W4-v6.3"
+PACKAGE_VERSION = "W4-v7.0"
 
 
 def require_file(name: str | Path) -> Path:
@@ -251,6 +251,15 @@ def recover_pressure(u,v,Re,x,y):
     then find the scalar pressure whose discrete edge gradients best match it.
     Because pressure is defined only up to an additive constant, the returned
     field is shifted to have zero spatial mean.
+
+    ``pressure_grad_rel_residual`` is the full-grid mismatch between grad p and
+    the momentum-implied gradient. It is about 0.5-0.65 for every converged
+    N=65 case because the one-sided wall stencils and the lid-corner
+    singularities make the implied gradient non-integrable there (about 80-90 %
+    of the mismatch lies on the boundary rows and columns). It is therefore not
+    a pressure-error estimate. Use ``pressure_interior_mismatch`` (four nodes
+    away from every wall), about 0.08 at N=65, and the Botella-Peyret check in
+    common/article_validation.py for pressure accuracy.
     """
     u=np.asarray(u,float); v=np.asarray(v,float); x=np.asarray(x,float); y=np.asarray(y,float)
     ny,nx=u.shape; dx=float(x[1]-x[0]); dy=float(y[1]-y[0])
@@ -271,10 +280,23 @@ def recover_pressure(u,v,Re,x,y):
     return p,{"pressure_grad_rel_residual":rel,"pressure_lsqr_iterations":int(sol[2])}
 
 
-def run_cavity(Re=100,N=65,dt=1e-3,max_steps=24000,U=1.0,
-               check_every=250,min_steps=5000,tol=5e-6,
-               consecutive_required=3,verbose=True):
+def run_cavity(Re=100,N=65,dt=1e-3,max_steps=1_000_000,U=1.0,
+               check_every=250,min_steps=5000,steady_tol=1e-7,
+               consecutive_required=3,verbose=True,tol=None):
+    """March the vorticity equation in pseudo-time until the field is steady.
+
+    Stopping rule (v7): the relative steady residual
+    ``||omega^{n+1}-omega^n|| / (dt*||omega||)``, i.e. ``||d(omega)/dt||/||omega||``,
+    must stay below ``steady_tol`` (default 1e-7 per unit time) for
+    ``consecutive_required`` checks. Up to v6.3 the per-step change
+    ``||omega^{n+1}-omega^n||/||omega||`` was compared with 5e-6, which with
+    dt=1e-3 only bounds the rate at 5e-3 and stopped Re=400 at t~17, long
+    before the field is steady (t~120-140). ``tol`` (per-step) is kept for old
+    calls and is converted to a rate.
+    """
     if Re<=0 or N<17 or dt<=0: raise ValueError("Require Re>0, N>=17, and dt>0.")
+    if tol is not None:  # legacy per-step criterion
+        steady_tol=float(tol)/dt
     x,y,X,Y,dx,dy=build_grid(N)
     diffusion_limit=Re*min(dx,dy)**2/4.
     if dt>.8*diffusion_limit:
@@ -292,8 +314,10 @@ def run_cavity(Re=100,N=65,dt=1e-3,max_steps=24000,U=1.0,
         if step%check_every==0:
             residual=np.linalg.norm(omega-old)/(np.linalg.norm(omega)+1e-30)
             history_steps.append(step); history_residual.append(residual)
-            if verbose: print(f"Re={Re:>4g} | step {step:6d} | residual {residual:.3e}")
-            passed=passed+1 if (step>=min_steps and residual<tol) else 0
+            rate=residual/dt
+            if verbose and step%(20*check_every)==0:
+                print(f"Re={Re:>4g} | step {step:7d} | t={step*dt:7.2f} | steady residual {rate:.3e}")
+            passed=passed+1 if (step>=min_steps and rate<steady_tol) else 0
             if passed>=consecutive_required:
                 converged=True; final_step=step; break
     psi=solve_poisson_dst(omega,dx,dy)
@@ -305,6 +329,8 @@ def run_cavity(Re=100,N=65,dt=1e-3,max_steps=24000,U=1.0,
             "converged":bool(converged),"residual_steps":np.asarray(history_steps),
             "residual_values":np.asarray(history_residual),
             "final_residual":float(history_residual[-1]) if history_residual else np.nan,
+            "final_steady_residual":float(history_residual[-1]/dt) if history_residual else np.nan,
+            "steady_tol":float(steady_tol),"t_final":float(final_step*dt),
             "solver":"streamfunction-vorticity + DST Poisson; pressure recovered from momentum",
             **pinfo}
 
@@ -334,6 +360,20 @@ def ghia_errors(result):
             float(np.linalg.norm((vi-ref["v"])[valid_v])/np.linalg.norm(ref["v"][valid_v])))
 
 
+def pressure_interior_mismatch(u,v,p,Re,x,y,crop=4):
+    """Relative mismatch of grad p with the momentum-implied gradient, ``crop`` nodes away from all walls.
+
+    Same definition as common/article_validation.py::_gradient_mismatch(crop=4).
+    """
+    u,v,p=(np.asarray(a,float) for a in (u,v,p)); x=np.asarray(x,float); y=np.asarray(y,float)
+    dx=float(x[1]-x[0]); dy=float(y[1]-y[0])
+    gx,gy=momentum_pressure_gradient(u,v,float(Re),dx,dy)
+    pgx=np.gradient(p,dx,axis=1,edge_order=2); pgy=np.gradient(p,dy,axis=0,edge_order=2)
+    sl=(slice(crop,-crop),slice(crop,-crop))
+    num=np.sqrt(np.mean((pgx[sl]-gx[sl])**2+(pgy[sl]-gy[sl])**2))
+    return float(num/(np.sqrt(np.mean(gx[sl]**2+gy[sl]**2))+1e-30))
+
+
 def physical_metrics(result):
     x,y,u,v,psi,p=result["x"],result["y"],result["u"],result["v"],result["psi"],result["p"]
     dx,dy=x[1]-x[0],y[1]-y[0]
@@ -344,16 +384,30 @@ def physical_metrics(result):
             "speed_max":float(np.max(np.hypot(u,v))),"ghia_Eu":eu,"ghia_Ev":ev,
             "pressure_min":float(p.min()),"pressure_max":float(p.max()),
             "pressure_range":float(p.max()-p.min()),"pressure_mean":float(p.mean()),
-            "pressure_grad_rel_residual":float(result["pressure_grad_rel_residual"])}
+            "pressure_grad_rel_residual":float(result["pressure_grad_rel_residual"]),
+            "pressure_interior_mismatch":pressure_interior_mismatch(u,v,p,result["Re"],x,y)}
 
 
-def quality_gate(result,residual_limit=1e-5,ghia_limit=.20):
+def quality_gate(result,steady_limit=1e-7,ghia_limit=.08,residual_limit=None,pressure_limit=.15):
+    """v7 gate: steady residual ||d(omega)/dt||/||omega|| below steady_limit and Ghia errors below 8 %.
+
+    Pressure: the interior gradient mismatch (four nodes from the walls) must stay below
+    pressure_limit (0.077-0.083 for the N=65 family). The full-grid value
+    pressure_grad_rel_residual is reported only; see recover_pressure.
+
+    The 8 % Ghia limit is set from the steady N=65 family (Re=400: E_u 2.9 %, E_v 5.9 %);
+    the old 20 % limit accepted fields stopped at t~17 for Re=400. residual_limit, if given,
+    is the legacy per-step limit and is converted to a rate with dt.
+    """
+    if residual_limit is not None: steady_limit=float(residual_limit)/float(result["dt"])
     m=physical_metrics(result)
+    steady=result.get("final_steady_residual",float(result["final_residual"])/float(result["dt"]))
     checks={"finite_fields":bool(all(np.isfinite(result[k]).all() for k in ("u","v","p","psi","omega"))),
-            "residual_below_limit":bool(result["final_residual"]<residual_limit),
+            "steady_residual_below_limit":bool(steady<=steady_limit),
             "reasonable_speed":bool(m["speed_max"]<=1.25*result["U"]),
             "converged_flag":bool(result["converged"]),
-            "pressure_zero_mean":bool(abs(m["pressure_mean"])<1e-10)}
+            "pressure_zero_mean":bool(abs(m["pressure_mean"])<1e-10),
+            "pressure_interior_consistent":bool(m["pressure_interior_mismatch"]<pressure_limit)}
     if int(round(result["Re"])) in GHIA:
         checks["Ghia_Eu"]=bool(m["ghia_Eu"]<ghia_limit); checks["Ghia_Ev"]=bool(m["ghia_Ev"]<ghia_limit)
     return {"accepted":bool(all(checks.values())),"checks":checks,"metrics":m}

@@ -45,7 +45,7 @@ motivated continuation; it is not presented as a valid CFD solution.
 Live CPU calculation: Unity array 1767993, one independent task per mesh; temporal array 1768145 depends on completion of its 256-cell task,
 partitions cpu,cpu-preempt, no artificial array concurrency limit.
 Workspace allocated with ws_allocate: `flowml-ghia-highre-20261115`.
-Actual returned path: `/scratch3/workspace/roohie_umass_edu-flowml-ghia-highre-20261115`.
+Actual returned path: `/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115`.
 Expiry checked: 2026-12-15 14:04:59. Only one current, atomically verified complete
 continuation checkpoint per mesh is kept. Successful target fields and source
 hashes are preserved. No unrelated jobs or workspaces are modified.

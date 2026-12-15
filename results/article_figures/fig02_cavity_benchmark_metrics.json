@@ -1,5 +1,7 @@
 {
   "Re": 400,
-  "u_centerline_relative_l2": 0.0523926030520869,
-  "v_centerline_relative_l2": 0.1542589220863266
+  "u_centerline_relative_l2": 0.02929916180317773,
+  "v_centerline_relative_l2": 0.05856653484440448,
+  "v_centerline_relative_l2_including_anomalous_point": 0.13623299213778756,
+  "excluded_Ghia_v_x_over_L": 0.9063
 }

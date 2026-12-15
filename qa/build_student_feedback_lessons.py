@@ -365,7 +365,7 @@ def main():
                 add(target,f'audit-{i}-text',f'### Audit {k+1}: '+descriptions[name][k]+'\n\nState which inputs and reference define this comparison. A failed check is a result to investigate, not permission to select new settings on the test cases.',append=True)
                 add(target,f'audit-{i}',source,'code',append=True)
                 provenance.append({'notebook':target.relative_to(ROOT).as_posix(),'submitted_cell_index':i,'source_sha256':hashlib.sha256(source.encode()).hexdigest()})
-        (ROOT/'qa/student_feedback_cell_sources.json').write_text(json.dumps({'source':'Aryan Mohta submission, 20 October 2026; accepted code adapted and reviewed','cells':provenance,'excluded':'Network re-downloads, inconsistent DeepONet result prose and unverified causal conclusions. Submitted outputs are never imported.'},indent=2)+'\n',encoding='utf-8')
+        (ROOT/'qa/student_feedback_cell_sources.json').write_text(json.dumps({'source':'Student submission, 20 October 2026; accepted code adapted and reviewed','cells':provenance,'excluded':'Network re-downloads, inconsistent DeepONet result prose and unverified causal conclusions. Submitted outputs are never imported.'},indent=2)+'\n',encoding='utf-8')
     patchfile.write_text(json.dumps(patches,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     for key in patches:
         if any(p.get('id','').startswith('oct20-') for p in patches[key]):

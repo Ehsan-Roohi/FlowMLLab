@@ -1,62 +1,146 @@
 [
   {
-    "notebook": "notebooks/week17/W17_CFD_Transformer.ipynb",
-    "seconds": 23.411493699997663,
-    "code_cells": 13
-  },
-  {
-    "notebook": "instructor/week17/W17_Solutions.ipynb",
-    "seconds": 27.264640599954873,
-    "code_cells": 13
-  },
-  {
-    "notebook": "notebooks/week18/W18_CFD_Transformer.ipynb",
-    "seconds": 22.00161619996652,
-    "code_cells": 13
-  },
-  {
-    "notebook": "instructor/week18/W18_Solutions.ipynb",
-    "seconds": 19.708992599975318,
-    "code_cells": 13
-  },
-  {
-    "notebook": "notebooks/week19/W19_CFD_Transformer.ipynb",
-    "seconds": 22.69734509999398,
-    "code_cells": 13
-  },
-  {
-    "notebook": "instructor/week19/W19_Solutions.ipynb",
-    "seconds": 23.609829999972135,
-    "code_cells": 13
-  },
-  {
-    "notebook": "notebooks/week20/W20_CFD_Transformer.ipynb",
-    "seconds": 21.297289500012994,
-    "code_cells": 13
-  },
-  {
-    "notebook": "instructor/week20/W20_Solutions.ipynb",
-    "seconds": 20.861068799975328,
-    "code_cells": 13
-  },
-  {
     "notebook": "notebooks/week21/W21_CFD_Transformer.ipynb",
-    "seconds": 17.60244029999012,
-    "code_cells": 13
-  },
-  {
-    "notebook": "instructor/week21/W21_Solutions.ipynb",
-    "seconds": 20.098960499977693,
-    "code_cells": 13
+    "method": "fresh Jupyter kernel",
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "executable": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/pinn-venv/bin/python",
+    "seconds": 12.377381570171565,
+    "code_sha256": "67d8bf215c5d1c3c0c94b1c55ccdcffa52a7ea37ee29a98b8eac373694e5f032",
+    "notebook_sha256": "a7999c6686cbf1ed7224e2f72c757840b0e228e03be6c46f9ecbd07f42f2a0d7",
+    "code_cells": 14,
+    "image_outputs": 8,
+    "status": "passed"
   },
   {
     "notebook": "notebooks/week22/W22_CFD_Transformer.ipynb",
-    "seconds": 69.89609979995294,
-    "code_cells": 13
+    "method": "fresh Jupyter kernel",
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "executable": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/pinn-venv/bin/python",
+    "seconds": 11.828770313877612,
+    "code_sha256": "49d20d9ad81a334d52364cf098f75a131c1952603bb2f5a0504dc793d5ea48cc",
+    "notebook_sha256": "2efee16326feb62690cb42dacc5c9a6ca6d753192d4eab1c3856fbb8790c92cb",
+    "code_cells": 14,
+    "image_outputs": 7,
+    "status": "passed"
+  },
+  {
+    "notebook": "instructor/week17/W17_Solutions.ipynb",
+    "method": "fresh Jupyter kernel",
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "executable": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/pinn-venv/bin/python",
+    "seconds": 8.581673632375896,
+    "code_sha256": "598f5226524e99204f21f94f02974c7aa665d79081c1d28d3055adc305d5f57d",
+    "notebook_sha256": "16f3dd46170dd1c581a7641a1ee9c70e2a424dbedfe078f4992d0d701d1cfd99",
+    "code_cells": 15,
+    "image_outputs": 4,
+    "status": "passed"
+  },
+  {
+    "notebook": "instructor/week18/W18_Solutions.ipynb",
+    "method": "fresh Jupyter kernel",
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "executable": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/pinn-venv/bin/python",
+    "seconds": 9.597340390086174,
+    "code_sha256": "eb1224cfce252fa2a6740f105b51e6cfcf090fe807c0552126b40de3c3e48700",
+    "notebook_sha256": "638426cd7328106e000dabb40e18caaf4873328082fbbc72ff364afe0f617fb5",
+    "code_cells": 14,
+    "image_outputs": 2,
+    "status": "passed"
+  },
+  {
+    "notebook": "instructor/week19/W19_Solutions.ipynb",
+    "method": "fresh Jupyter kernel",
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "executable": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/pinn-venv/bin/python",
+    "seconds": 9.944418914150447,
+    "code_sha256": "eeb7107c48d2a135be7a7f59966e537a5925ae83491441a64accd33545c37f83",
+    "notebook_sha256": "4d2e3188c5bcb4b139e78e209e09a7957635d085ddc1fa36983a7a77fc286bae",
+    "code_cells": 14,
+    "image_outputs": 5,
+    "status": "passed"
+  },
+  {
+    "notebook": "instructor/week20/W20_Solutions.ipynb",
+    "method": "fresh Jupyter kernel",
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "executable": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/pinn-venv/bin/python",
+    "seconds": 14.371098540723324,
+    "code_sha256": "032f21b0773a462e8997fbe21075c2e13a194db9ae5c5cd25b86f22dd381f983",
+    "notebook_sha256": "d84bf53aa68bc4be4e7cec7847fb9f1f400188d9f195657793aca7db57eb6c60",
+    "code_cells": 15,
+    "image_outputs": 8,
+    "status": "passed"
+  },
+  {
+    "notebook": "instructor/week21/W21_Solutions.ipynb",
+    "method": "fresh Jupyter kernel",
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "executable": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/pinn-venv/bin/python",
+    "seconds": 14.798868536017835,
+    "code_sha256": "b999c58ad5dcc20290800ae2204480472240cb959304a65d17f24d4c30a6f8dc",
+    "notebook_sha256": "20c2e7274004fabcf5b24b1ce78aaf9b6c66b76628ba98d6a0cbab757512bfd5",
+    "code_cells": 14,
+    "image_outputs": 8,
+    "status": "passed"
   },
   {
     "notebook": "instructor/week22/W22_Solutions.ipynb",
-    "seconds": 168.9229619000107,
-    "code_cells": 13
+    "method": "fresh Jupyter kernel",
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "executable": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/pinn-venv/bin/python",
+    "seconds": 13.193293377291411,
+    "code_sha256": "6a5ad17a3860f3c3f5d6bfc82f77c5f98e6953036e5fbfe844d6a295735eee65",
+    "notebook_sha256": "a0b12d07f52c478f20ea353bc6df2ec73ed8c60f56e95880097ed3c8e552fb1b",
+    "code_cells": 14,
+    "image_outputs": 7,
+    "status": "passed"
+  },
+  {
+    "notebook": "notebooks/week17/W17_CFD_Transformer.ipynb",
+    "method": "fresh Jupyter kernel",
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "executable": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/pinn-venv/bin/python",
+    "seconds": 9.35709703201428,
+    "code_sha256": "9af6cd2986992a49a89bdb2937501c57080938558f44c11106036648fb01aaff",
+    "notebook_sha256": "c172e4c6354a438c26aa43f708088cb7d57f620b2588cfa98b165ddc2a1c7d02",
+    "code_cells": 15,
+    "image_outputs": 4,
+    "status": "passed"
+  },
+  {
+    "notebook": "notebooks/week18/W18_CFD_Transformer.ipynb",
+    "method": "fresh Jupyter kernel",
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "executable": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/pinn-venv/bin/python",
+    "seconds": 22.312575404008385,
+    "code_sha256": "fd64ab324f8ee5cfae202849bf471784d92368b2d2000971b81ba8dca440efc3",
+    "notebook_sha256": "a20956fb7dc1b85c52cd622ff39d4941b231ed6b71eb09e739a75e336861c296",
+    "code_cells": 14,
+    "image_outputs": 2,
+    "status": "passed"
+  },
+  {
+    "notebook": "notebooks/week19/W19_CFD_Transformer.ipynb",
+    "method": "fresh Jupyter kernel",
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "executable": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/pinn-venv/bin/python",
+    "seconds": 10.169465807033703,
+    "code_sha256": "9507d28ade33acef7a16089f14c2d85f8759b3cd6ca77dbf1cae6c0c8a144303",
+    "notebook_sha256": "2aaf8be94d1afc9eeea260455a62709270d5436b71e9a6353647f734ca5208de",
+    "code_cells": 14,
+    "image_outputs": 5,
+    "status": "passed"
+  },
+  {
+    "notebook": "notebooks/week20/W20_CFD_Transformer.ipynb",
+    "method": "fresh Jupyter kernel",
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "executable": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/pinn-venv/bin/python",
+    "seconds": 14.74490143591538,
+    "code_sha256": "63a1bbda3534f4be478e029001eecabc8fd60cfd5407f170dd9e174577152388",
+    "notebook_sha256": "360533a8fe763170eb43aff7a4d2cc65194693a8594e37339b99be2dc51de026",
+    "code_cells": 15,
+    "image_outputs": 8,
+    "status": "passed"
   }
 ]

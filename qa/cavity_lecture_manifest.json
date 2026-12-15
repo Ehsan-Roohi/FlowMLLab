@@ -6,21 +6,22 @@
     "sha256": "feb9e0a788949fc62fd3a429afcc3fe06521966220364b9041668c962f751b82"
   },
   "week01_2_pressure_velocity": {
-    "base_pages_preserved": 62,
+    "base_pages_preserved": 72,
     "new_pages": 2,
-    "total_pages": 64,
-    "sha256": "9ce5c72b7cb6f1369c6e3a8d3e6a0c846b21ecaa333b377cc5b278a5a2b484ff"
+    "total_pages": 85,
+    "sha256": "49f53787428078483c52b13faca1b590f25f96be9095b298acadc0d9d1c8c08d",
+    "startup_appendix_pages": 11
   },
   "week04_cavity_surrogates_deeponet": {
-    "base_pages_preserved": 11,
-    "new_pages": 23,
-    "total_pages": 34,
-    "sha256": "0f77544fce9c4850c2e8851a58af023219437f65dce7fd02ae52f7d794200974"
+    "base_pages_preserved": 49,
+    "new_pages": 54,
+    "total_pages": 103,
+    "sha256": "994c0aa0789e55cf611a1042708636eeaddf3dac897b11ace05decb1c745e726"
   },
   "week13_rectangular_cavity_pinn": {
     "base_pages_preserved": 12,
-    "new_pages": 6,
-    "total_pages": 18,
-    "sha256": "ff7cb94d428049c42e4f08a801f590abe09cb8b1fd60622df8468f3ec338349e"
+    "new_pages": 24,
+    "total_pages": 36,
+    "sha256": "ac372bedd03fd51185de39b279f0659445aa107ad5e3f5f59c836ef3a4e429ad"
   }
 }

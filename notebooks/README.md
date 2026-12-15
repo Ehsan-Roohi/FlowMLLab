@@ -1,13 +1,16 @@
 # Notebook guide
 
+**Recommended progression:** [Foundations → field models → advanced studies](../START_HERE.md#learning-order-and-optional-branches). The numbered index preserves notebook addresses; optional branches have explicit prerequisites.
+
 **Browse by week:** [Open the weekly pages](../weeks/README.md) for each topic’s image, lecture, notebooks and guide.
 
 Most notebooks below open directly from GitHub in Google Colab and bootstrap
 their documented dependencies. Exceptions are labelled explicitly: P6 needs
 CUDA, Week 14 uses a separate environment whose hosted Run All remains
-unverified, and Week 15 runs from a local clone plus its linked Zenodo evidence
-archive. Weeks 17–22 use their documented CPU local/ZIP setup; their
-interactive Colab acceptance is still open. Read each module's setup page before launching it.
+unverified. Week 15 starts with a bounded CPU operator-training lesson and
+bundled research figures; its external evidence archive is needed only for the
+full research investigation. Weeks 17–22 provide CPU checkout/bootstrap routes;
+interactive hosted-Colab acceptance is still open. Read each module's setup page before launching it.
 
 ## Notebook entry points, in course order
 
@@ -25,7 +28,10 @@ self-study notebooks separate.
 | Week 1 | Cavity CFD and Ghia validation | [Open in Colab](https://colab.research.google.com/github/Ehsan-Roohi/FlowMLLab/blob/main/notebooks/week01/03_cavity_ghia.ipynb) |
 | Week 1.1 | AI-assisted scientific software and executable acceptance gates | [Open in Colab](https://colab.research.google.com/github/Ehsan-Roohi/FlowMLLab/blob/main/notebooks/week01_1/W1_1_AI_Assisted_Scientific_Software.ipynb) |
 | Week 1.2 | Cavity pressure-velocity coupling: SIMPLE, PISO and PIMPLE (Re=100) | [Open in Colab](https://colab.research.google.com/github/Ehsan-Roohi/FlowMLLab/blob/main/notebooks/week01_2/W1_2_Cavity_Pressure_Velocity.ipynb) |
+| Week 1.2 | Cavity startup: streamline, vorticity and pressure movies with numerical sensitivity (CPU) | [Open in Colab](https://colab.research.google.com/github/Ehsan-Roohi/FlowMLLab/blob/main/notebooks/week01_2/W1_2_Cavity_Startup_Movies.ipynb) |
+| Week 1.2 | Final cavity results: full-window stationarity, all seven outcomes and 16 matched numerical controls (CPU) | [Open in Colab](https://colab.research.google.com/github/Ehsan-Roohi/FlowMLLab/blob/main/notebooks/week01_2/W1_2_Cavity_Stationarity_and_Resolution.ipynb) |
 | Week 1.3 | Optimizers for Scientific Machine Learning with TensorFlow and Keras (CPU) | [Open in Colab](https://colab.research.google.com/github/Ehsan-Roohi/FlowMLLab/blob/main/notebooks/week01_3/W1_3_Keras_Optimizers.ipynb) |
+| Week 1.4 | Spectral cavity CFD, Ghia comparisons and DG transport after Week 1.2 (CPU) | [Open in Colab](https://colab.research.google.com/github/Ehsan-Roohi/FlowMLLab/blob/main/notebooks/week01_4/W1_4_Spectral_DG_CPU.ipynb) · [Setup](week01_4/README.md) |
 | Week 2 | Supervised learning and rarefaction | [Open in Colab](https://colab.research.google.com/github/Ehsan-Roohi/FlowMLLab/blob/main/notebooks/week02/AI_in_Fluids_Week2_Colab_Expanded.ipynb) |
 | Week 2.1 | Probabilistic UQ for CFD surrogates | [Open in Colab](https://colab.research.google.com/github/Ehsan-Roohi/FlowMLLab/blob/main/notebooks/week02_1/Probabilistic_UQ_CFD.ipynb) |
 | Week 3 | Maxwellian noise and ML | [Open in Colab](https://colab.research.google.com/github/Ehsan-Roohi/FlowMLLab/blob/main/notebooks/week03/AI_in_Fluids_Week3_Lab1_Maxwellian_Noise_ML_Student.ipynb) |
@@ -40,6 +46,7 @@ self-study notebooks separate.
 | Week 4 | Lab 6: profile surrogates, optimizers and depth | [Open in Colab](https://colab.research.google.com/github/Ehsan-Roohi/FlowMLLab/blob/main/notebooks/week04/W4_Lab6_Ghia_Profile_Optimizer_Depth.ipynb) |
 | Week 4 | Lab 7: high-Re CFD, Ghia and mesh/time sensitivity | [Open in Colab](https://colab.research.google.com/github/Ehsan-Roohi/FlowMLLab/blob/main/notebooks/week04/W4_Lab7_High_Re_CFD_Ghia.ipynb) |
 | Week 4 | Lab 8: full-field POD-DeepONet and whole-Re tests | [Open in Colab](https://colab.research.google.com/github/Ehsan-Roohi/FlowMLLab/blob/main/notebooks/week04/W4_Lab8_High_Re_Field_DeepONet.ipynb) |
+| Week 4 | Lab 9: data-free Ghia PINNs, sampling and physical audits | [Open in Colab](https://colab.research.google.com/github/Ehsan-Roohi/FlowMLLab/blob/main/notebooks/week04/W4_Lab9_Label_Free_Ghia_PINN_Audit.ipynb) |
 | Weeks 5 to 6 | P0 setup and data audit | [Open in Colab](https://colab.research.google.com/github/Ehsan-Roohi/FlowMLLab/blob/main/notebooks/week05_06/P0_Project_Setup.ipynb) |
 | Weeks 5 to 6 | P1 Reynolds-number generalization | [Open in Colab](https://colab.research.google.com/github/Ehsan-Roohi/FlowMLLab/blob/main/notebooks/week05_06/P1_Re_Generalization.ipynb) |
 | Weeks 5 to 6 | P2 physics-guided DNN/PINN objectives | [Open in Colab](https://colab.research.google.com/github/Ehsan-Roohi/FlowMLLab/blob/main/notebooks/week05_06/P2_Physics_Guided_DNN.ipynb) |
@@ -62,16 +69,19 @@ self-study notebooks separate.
 | Week 9 | Lab 3: moving-throat nozzle data-alignment audit | [Open in Colab](https://colab.research.google.com/github/Ehsan-Roohi/FlowMLLab/blob/main/notebooks/week09/W9_Lab3_Nozzle_Data_Alignment_Audit.ipynb) |
 | Week 10 | DSMC cavity and mono/diatomic shock reproduction | [Open in Colab](https://colab.research.google.com/github/Ehsan-Roohi/FlowMLLab/blob/main/notebooks/week10/W10_DSMC_Data_Driven_Surrogates_Student.ipynb) |
 | Week 10.1 | Classical collision map and surrogate audit | [Open in Colab](https://colab.research.google.com/github/Ehsan-Roohi/FlowMLLab/blob/main/notebooks/week10_1/W10_1_Collision_Map_Surrogate_Audit.ipynb) |
+| Week 10.2 | Kinetic shocks: train a CPU BGK PINN from scratch, vary depth/optimizer/loss weights, and compare with independent DVM | [Open in Colab](https://colab.research.google.com/github/Ehsan-Roohi/FlowMLLab/blob/main/notebooks/week10_2/W10_2_BGK_Shakhov_Shock_PINN_DVM.ipynb) |
 | Week 11 | Shock and vortex identification | [Open in Colab](https://colab.research.google.com/github/Ehsan-Roohi/FlowMLLab/blob/main/notebooks/week11/W11_Shock_Vortex_Identification.ipynb) |
 | Week 11 | Lab 2: reconstruction followed by identification | [Open in Colab](https://colab.research.google.com/github/Ehsan-Roohi/FlowMLLab/blob/main/notebooks/week11/W11_Lab2_Reconstruction_and_Identification.ipynb) |
 | Week 11 | Hydrofoil vapor-cloud detection | [Open in Colab](https://colab.research.google.com/github/Ehsan-Roohi/FlowMLLab/blob/main/notebooks/week11/W11_Cavitation_Cloud_Detection.ipynb) |
 | Week 12 | Noisy DSMC moment reconstruction | [Open in Colab](https://colab.research.google.com/github/Ehsan-Roohi/FlowMLLab/blob/main/notebooks/week12/W12_DSMC_Moment_Reconstruction.ipynb) |
 | Week 13 | Rectangular-cavity PINNs | [Open in Colab](https://colab.research.google.com/github/Ehsan-Roohi/FlowMLLab/blob/main/notebooks/week13/W13_Rectangular_Cavity_PINN_Research.ipynb) |
 | Week 13 | D/W=5 regional accuracy with author CFD/PINN fields | [Open in Colab](https://colab.research.google.com/github/Ehsan-Roohi/FlowMLLab/blob/main/notebooks/week13/W13_Deep_Cavity_D5_Regional_Accuracy.ipynb) |
+| Week 13 | D/W=5 controlled optimizer comparison | [Open in Colab](https://colab.research.google.com/github/Ehsan-Roohi/FlowMLLab/blob/main/notebooks/week13/W13_D5_Controlled_Optimizer_Study.ipynb) |
 | Week 14 | RANS, inverse PINN and neural closures (local checkout) | [Notebook](week14/W14_pyCALC_RANS_PINN_NN.ipynb) and [setup](week14/README.md) |
-| Week 15 | Geometry-aware neural operators (local checkout) | [Complete post-audit notebook](week15/W15_Complete_Geometry_Generalization.ipynb), [historical audit notebook](week15/W15_Geometry_Operators_Step_Audit.ipynb), and [OpenFOAM/evidence guide](week15/README.md) |
+| Week 15 | CPU operator training and geometry-aware research evidence | [Open in Colab](https://colab.research.google.com/github/Ehsan-Roohi/FlowMLLab/blob/main/notebooks/week15/W15_Complete_Geometry_Generalization.ipynb) · [Read the complete lab](week15/W15_Complete_Geometry_Generalization.ipynb) · [Setup and research archive](week15/README.md) · [Historical audit](week15/W15_Geometry_Operators_Step_Audit.ipynb) |
 | Week 15 | Original Transolver: central-obstacle channel (local checkout) | [Notebook](week15/W15_Original_Transolver_Step.ipynb) |
 | Week 15 | Original Transolver: double-step channel (local checkout) | [Notebook](week15/W15_Original_Transolver_Double_Step.ipynb) |
+| Week 15 | Larger networks and held-out geometry analysis (local checkout) | [Notebook](week15/W15_Larger_Networks_Analysis.ipynb) |
 | Week 16 | Supersonic shape optimization with Gmsh/SU2 evidence | [Executed notebook](week16/W16_Supersonic_Shape_Optimization.ipynb) · [Assignment and guide](week16/README.md) |
 
 ## Weekly laboratories
@@ -83,7 +93,7 @@ self-study notebooks separate.
   `Re=100` cavity field, and requires a complete AI-use disclosure and bounded
   claim.
 - `week02/`: supervised-learning foundations and a rarefied-flow surrogate.
-- `week02_1/`: the incremental probabilistic-UQ lecture/lab pair. It connects Gaussian observation models, exact Bayesian regression, POD–Gaussian-process fields, proper scores, validation scaling, and blind under-coverage between Weeks 2 and 3.
+- `week02_1/`: the incremental probabilistic-UQ lecture/lab pair. It connects Gaussian observation models, exact Bayesian regression, POD–Gaussian-process fields, proper scores, validation scaling, and a blind calibration-transfer failure between Weeks 2 and 3.
 - `week03/`: Maxwellian sampling/noise and a mini DSMC cavity.
 - `week04/`: CFD data production, scalar/field surrogates, a POD-DeepONet laboratory, the classical ROM lab, and a Stokes-to-Navier-Stokes correction lab (with a 51 x 51 addendum) using constant/diverse lid families, development-only selection, three-seed evidence, physical diagnostics, and explicit same-grid limitations.
 - `week05_06/`: the combined two-week guided-project pack (P0 to P6). Week 5 establishes the setup, baseline, controlled modification, and checkpoint; Week 6 completes the same selected track, physical validation, reproducibility package, and final report. The sparse-sensing companion lab uses the Week 7 cylinder wakes and can be taken after Week 7.
@@ -99,9 +109,10 @@ self-study notebooks separate.
 - `week12/`: additive-moment algebra, prior-plus-observation reconstruction on a synthetic analog, a fresh Noise2Noise-style fit on real DSMC cavity observations, and an audit of the archived research reconstruction.
 - `week13/`: streamfunction PINNs for square and deep cavities: a small CPU training exercise, the retained Re=1000, D/W=2.2 field beside Nektar++ CFD, and the four-case A100 residual audit.
 - `week14/`: Davidson-based RANS closure module (separate environment; see its README).
-- `week15/`: geometry-aware operator audit on 130 OpenFOAM step-flow fields,
-  historical and equal-budget neural-operator comparisons, a validation-only
-  learning-rate sweep, and a retrospective double-step test (see its README for data).
+- `week15/`: train a compact geometry-conditioned POD operator on exact manufactured
+  fields using CPU, then inspect the geometry-aware operator audit on 130 OpenFOAM
+  step-flow fields, historical and equal-budget comparisons, validation-only
+  learning-rate selection and a retrospective double-step test.
 
 The Week-9 evidence contract is intentionally asymmetric. Lab 1 uses real
 micro-step DSMC fields under a specific author publication permission, and its

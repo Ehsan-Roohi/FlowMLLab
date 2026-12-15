@@ -1,0 +1,101 @@
+{
+  "status": "pass",
+  "notebooks": [
+    {
+      "notebook": "notebooks/week04/W4_1_Classical_ROM_Cavity.ipynb",
+      "sha256": "690fcf36e358f4b8c17b5bef0b3c1742dfb66cb1138416c3981d9f96436b2ac1",
+      "code_cells": 11,
+      "figures": 4,
+      "elapsed_seconds": 36.37716580000051,
+      "execution_scope": "Fresh local CPU Run All; retained evidence explicitly distinguished from new solves/fits; no hosted Colab execution claimed"
+    },
+    {
+      "notebook": "notebooks/week04/W4_Lab1_CFD_Data_Production_Student.ipynb",
+      "sha256": "db7eb285dad9a38c8927170689621b4775a7bc9ad2890066154b89209a22b4be",
+      "code_cells": 6,
+      "figures": 4,
+      "elapsed_seconds": 28.29148387501482,
+      "execution_scope": "Fresh CPU Run All on Unity with the W4-v7.0 cavity labels (qa/course_refresh_early_execute.py; receipt results/course_refresh_early/W4_Lab1_CFD_Data_Production_Student/execution.json)."
+    },
+    {
+      "notebook": "notebooks/week04/W4_Lab2_Scalar_and_Field_Surrogates_Student.ipynb",
+      "sha256": "5154b3529cc3de2eddf97ef0ed0e2ddcbc1f169ab060d6d48589d9c36adeeaaf",
+      "code_cells": 13,
+      "figures": 13,
+      "elapsed_seconds": 137.19097827002406,
+      "execution_scope": "Fresh complete CPU execution on the recorded host; hosted Colab execution not claimed. Only six saved PNG/PDF plots and their inline images were regenerated from frozen native arrays. Run All timing is unchanged."
+    },
+    {
+      "notebook": "notebooks/week04/W4_Lab3_DeepONet_Cavity_Student.ipynb",
+      "sha256": "f94c31cb46eb25256f699811a924ccdbf71735098babc8ee5556a7a0e44e2d4d",
+      "code_cells": 10,
+      "figures": 12,
+      "elapsed_seconds": 17.590655923995655,
+      "execution_scope": "Fresh CPU Run All on Unity with the W4-v7.0 cavity labels (qa/course_refresh_early_execute.py; receipt results/course_refresh_early/W4_Lab3_DeepONet_Cavity_Student/execution.json)."
+    },
+    {
+      "notebook": "notebooks/week04/W4_Lab4_Grid51_Validation.ipynb",
+      "sha256": "cde298950a54abe08fec79fc2aefef0fa1f410658f7827bba22592eec5e72f31",
+      "code_cells": 3,
+      "figures": 3,
+      "elapsed_seconds": 48.47338379999928,
+      "execution_scope": "Fresh local CPU Run All; retained evidence explicitly distinguished from new solves/fits; no hosted Colab execution claimed"
+    },
+    {
+      "notebook": "notebooks/week04/W4_Lab4_Stokes_to_Navier_Stokes.ipynb",
+      "sha256": "546438fff4dfe7c020cac44e294bed1aa55562cae046d7de61fa11b979b28f23",
+      "code_cells": 15,
+      "figures": 24,
+      "elapsed_seconds": 1638.1110112999995,
+      "execution_scope": "Fresh local CPU Run All; retained evidence explicitly distinguished from new solves/fits; no hosted Colab execution claimed"
+    },
+    {
+      "notebook": "notebooks/week04/W4_Lab5_All_Re_Ghia_Validation.ipynb",
+      "sha256": "dd4b43bcf6f43ebcc048e97fed8f09482e6a48cd032fe98fe8c2a42ad54d8c11",
+      "code_cells": 7,
+      "figures": 10,
+      "elapsed_seconds": 57.0213963999995,
+      "execution_scope": "nbclient with a real Jupyter kernel"
+    },
+    {
+      "notebook": "notebooks/week04/W4_Lab6_Ghia_Profile_Optimizer_Depth.ipynb",
+      "sha256": "38b3e28e4c1f5a087141c57f04de6e525d26f93d1bf7c5158b3a1c2a8009e456",
+      "code_cells": 4,
+      "figures": 7,
+      "elapsed_seconds": 32.73434629999974,
+      "execution_scope": "Fresh local CPU Run All; retained evidence explicitly distinguished from new solves/fits; no hosted Colab execution claimed"
+    },
+    {
+      "notebook": "notebooks/week04/W4_Lab7_High_Re_CFD_Ghia.ipynb",
+      "sha256": "2fcbfb8f422808b653544808e930c11a5ce77bb7966f08ad542a31c9c5edd905",
+      "code_cells": 10,
+      "figures": 7,
+      "elapsed_seconds": 794.6704514000012,
+      "execution_scope": "Fresh local CPU Run All; retained evidence explicitly distinguished from new solves/fits; no hosted Colab execution claimed"
+    },
+    {
+      "notebook": "notebooks/week04/W4_Lab8_High_Re_Field_DeepONet.ipynb",
+      "sha256": "1a32bcb01712a7f5f8ef3a7b0193ba66e25d6fd06f10af7cb51d3689706f583d",
+      "code_cells": 9,
+      "figures": 10,
+      "elapsed_seconds": 694.7422219,
+      "execution_scope": "Fresh local CPU Run All; retained evidence explicitly distinguished from new solves/fits; no hosted Colab execution claimed"
+    },
+    {
+      "notebook": "notebooks/week04/W4_Lab9_Label_Free_Ghia_PINN_Audit.ipynb",
+      "sha256": "6aecebff38a3e35004ff784fad1b3225a5ba7e46c26c7f9629a291d8572e3a78",
+      "code_cells": 8,
+      "figures": 30,
+      "elapsed_seconds": 655.2139134999961,
+      "execution_scope": "Fresh local CPU Run All; retained evidence explicitly distinguished from new solves/fits; no hosted Colab execution claimed"
+    }
+  ],
+  "notebook_count": 11,
+  "total_inline_figures": 124,
+  "lecture_pages": 103,
+  "lecture_sha256": "994c0aa0789e55cf611a1042708636eeaddf3dac897b11ace05decb1c745e726",
+  "retained_evidence_pages": 54,
+  "corner_study_source_hashes_verified": 16,
+  "hosted_colab_execution_claimed": false,
+  "scope": "Complete CPU notebook executions on the hosts recorded in their receipts; retained research evidence is distinct from new fitting/CFD. Visual review is recorded separately."
+}

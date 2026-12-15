@@ -33,12 +33,12 @@
     "method": "masked contourf",
     "levels": 161,
     "spatial_smoothing": false,
-    "dpi": 300,
+    "dpi": 200,
     "pixels": [
-      4500,
-      2460
+      2400,
+      1560
     ]
   },
   "note": "Full-grid single-case scores; compact classroom metrics remain unchanged.",
-  "figure_sha256": "bb482949be8e1bcc4edabde967a93cccd0aa10016062d6bdd571f2df771f0108"
+  "figure_sha256": "d9e711663de4763f779716d4d08c5859b147bccce35de68404b1a67a1d6e119b"
 }

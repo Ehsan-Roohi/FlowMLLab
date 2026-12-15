@@ -99,10 +99,11 @@ def site_modules(inv: dict) -> str:
     cards=[]
     for m in inv['modules']:
         route=REPO+m['page'];setup=REPO+m['setup']
+        followup_links=''.join(f'<p><a href="{esc(REPO+x["page"], quote=True)}">{esc(x["title"])}</a></p>' for x in m.get('followups', []))
         cards.append(f'''<article class="module" data-search="{esc((m['id']+' '+m['title']+' '+m['mode']+' '+m['prerequisites']+' '+m.get('keywords','')).lower(), quote=True)}">
 <h3><span class="eyebrow">Week {esc(m['id'])}</span><a href="{route}">{esc(m['title'])}</a></h3>
 <p class="mode">{esc(m['mode'])}</p>
-<details><summary>Prerequisites, time and setup</summary><p><strong>Before this unit:</strong> {esc(m['prerequisites'])}</p><p><strong>Compute planning estimate:</strong> {esc(m['compute_estimate'])} Not a timing measurement of this revision; study and discussion take longer.</p><p>{esc(m['execution_status'])}</p><p><a href="{setup}">Read the setup guide</a></p></details></article>''')
+<details><summary>Prerequisites, time and setup</summary><p><strong>Before this unit:</strong> {esc(m['prerequisites'])}</p><p><strong>Compute planning estimate:</strong> {esc(m['compute_estimate'])} Not a timing measurement of this revision; study and discussion take longer.</p><p>{esc(m['execution_status'])}</p><p><a href="{setup}">Read the setup guide</a></p></details>{followup_links}</article>''')
     return '\n'.join(cards)
 
 
@@ -162,6 +163,11 @@ def link_errors(files: dict[Path,str]) -> list[str]:
         for url in urls:
             u=urlparse(html.unescape(url));path=unquote(u.path)
             if not path or u.scheme in ('mailto','data'):continue
+            # These exact paths are generated, then checked by build_site/check_site.
+            if relative == 'docs/index.html' and not u.scheme and path in {
+                'build.json', 'assets/cavity/manifest.json',
+                'assets/cavity/re7500-speed-cfd.png', 'assets/cavity/re7500-profiles.csv',
+            }:continue
             if u.scheme or u.netloc:
                 prefixes=['/Ehsan-Roohi/FlowMLLab/blob/main/','/Ehsan-Roohi/FlowMLLab/tree/main/'] if u.netloc=='github.com' else ['/github/Ehsan-Roohi/FlowMLLab/blob/main/'] if u.netloc=='colab.research.google.com' else []
                 prefix=next((p for p in prefixes if path.startswith(p)),None)
@@ -191,7 +197,7 @@ def main() -> int:
         print('\n'.join(errors),file=sys.stderr);return 1
     stale=[p for p,body in out.items() if not p.exists() or p.read_text(encoding='utf-8')!=body]
     if args.write:
-        for path in stale:path.write_text(out[path],encoding='utf-8')
+        for path in stale:path.write_text(out[path],encoding='utf-8',newline='\n')
         print(f'Updated {len(stale)} generated files/blocks.')
     elif stale:
         print('Stale generated files: '+', '.join(str(p.relative_to(ROOT)) for p in stale),file=sys.stderr)

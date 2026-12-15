@@ -8,11 +8,11 @@
     275,
     375
   ],
-  "maximum_blind_velocity_error": 0.006338191825871811,
-  "maximum_blind_final_vorticity_error": 0.0055823535205248714,
-  "maximum_blind_divergence_l2": 1.4303127396935946e-16,
+  "maximum_blind_velocity_error": 0.006338191825871951,
+  "maximum_blind_final_vorticity_error": 0.0055823535205247275,
+  "maximum_blind_divergence_l2": 1.2446313796549263e-16,
   "maximum_blind_wall_rms_error": 0.0,
-  "POD_Galerkin_speedup": 0.9299234753893787,
-  "POD_DEIM_speedup": 9.241426812113115,
-  "break_even_query_count": 7.841897570463188
+  "POD_Galerkin_speedup": 0.9026577091418813,
+  "POD_DEIM_speedup": 9.929264430006645,
+  "break_even_query_count": 8.946181657742862
 }

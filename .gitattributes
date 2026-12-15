@@ -40,7 +40,91 @@ data/nozzle_bird_pr/*.dat -text -whitespace
 data/week13_deep_cavity/audit.json -text
 data/week13_deep_cavity/loss_continuation.dat -text
 
+# Preserve retained Transolver CSV bytes, including their original CRLF endings.
+results/step_transolver/comparison.csv -text
+results/step_transolver/seed_17/case_metrics.csv -text
+results/step_transolver/seed_29/case_metrics.csv -text
+results/step_transolver/seed_43/case_metrics.csv -text
+
 # Frozen cavity evidence is identified by raw SHA256; preserve its original bytes.
 results/cavity_highre_ghia/** -text -whitespace
 results/cavity_field_deeponet/** -text -whitespace
 results/cavity_solver_benchmark/** -text -whitespace
+results/cavity_pinn_campaign/** -text -whitespace
+results/deep_cavity_ablation/** -text -whitespace
+data/week13_d5/author_source/*.py -text -whitespace
+
+# Exact training/scoring source hashes bind the retained experiment artifacts.
+flowmllab/deep_cavity_training.py -text -whitespace
+qa/run_deep_cavity_ablation.py -text -whitespace
+qa/evaluate_deep_cavity_ablation.py -text -whitespace
+results/cavity_pinn_stratified/** -text -whitespace
+flowmllab/cavity_pinn_campaign.py -text -whitespace
+flowmllab/cavity_pinn_stratified.py -text -whitespace
+qa/run_cavity_pinn_stratified.py -text -whitespace
+qa/bridge_cavity_pinn_stratified.py -text -whitespace
+qa/compare_cavity_pinn_stratified.py -text -whitespace
+qa/plot_cavity_pinn_campaign.py -text -whitespace
+qa/build_cavity_pinn_campaign_lesson.py -text -whitespace
+qa/prepare_cavity_pinn_lecture_extension.py -text -whitespace
+qa/validate_cavity_pinn_studies.py -text -whitespace
+qa/plot_cavity_pinn_stratified.py -text -whitespace
+notebooks/week04/W4_Lab9_Label_Free_Ghia_PINN_Audit.ipynb -text -whitespace
+notebooks/week13/W13_D5_Controlled_Optimizer_Study.ipynb -text -whitespace
+qa/cavity_pinn_figure_review.json -text -whitespace
+qa/cavity_pinn_lecture_review.json -text -whitespace
+qa/cavity_pinn_lecture_prior_pages.json -text -whitespace
+qa/cavity_pinn_lecture_cleanup.json -text -whitespace
+qa/evaluate_cavity_pinn_stratified.py -text -whitespace
+
+qa/evaluate_cavity_pinn_campaign.py -text -whitespace
+qa/run_cavity_pinn_campaign.py -text -whitespace
+qa/validate_cavity_pinn_curriculum.py -text -whitespace
+qa/cavity_pinn_studies_validation.json -text -whitespace
+qa/cavity_pinn_curriculum_validation.json -text -whitespace
+lectures/source/cavity_expansion.json -text -whitespace
+
+# Pinned kinetic-shock data and the reviewed notebook carry raw SHA256 identities.
+data/week10_2_kinetic_shock/** -text -whitespace
+notebooks/week10_2/W10_2_BGK_Shakhov_Shock_PINN_DVM.ipynb -text -whitespace
+flowmllab/kinetic_pinn.py -text
+flowmllab/kinetic_dvm.py -text
+qa/run_week10_2_pinn.py -text
+# Preserve hash-bound Windows records, including their original CRLF bytes.
+results/week10_2_kinetic_shock/pinn_*.json -text -whitespace
+results/week10_2_kinetic_shock/pinn_*.csv -text -whitespace
+
+# Executed teaching artifacts retain their reviewed raw-byte identities.
+# These are narrow exceptions to LF normalization, not a change to source style.
+notebooks/week04/*.ipynb -text -whitespace
+notebooks/week01_4/*.ipynb -text -whitespace
+results/week04_*/** -text -whitespace
+results/week01_4_spectral_dg/** -text -whitespace
+flowmllab/cavity_lab2.py -text -whitespace
+flowmllab/cavity_corner_audit.py -text -whitespace
+flowmllab/week04_teaching_plots.py -text -whitespace
+flowmllab/high_order.py -text -whitespace
+flowmllab/high_order_cavity.py -text -whitespace
+lectures/source/week04_lab_guide.py -text -whitespace
+qa/week04_*.py -text -whitespace
+qa/week04_*.json -text -whitespace
+qa/week04_*.txt -text -whitespace
+qa/week04_*.sh -text -whitespace
+qa/build_week04_lab*.py -text -whitespace
+qa/week01_4_*.py -text -whitespace
+qa/week01_4_*.json -text -whitespace
+qa/build_week01_4_*.py -text -whitespace
+qa/execute_week01_4.py -text -whitespace
+qa/validate_week01_4.py -text -whitespace
+
+# Portable Unix audit runner and exact compact runtime receipts.
+qa/course_refresh_early_unity.sh text eol=lf
+results/course_refresh_early/unity/environment.txt text eol=lf
+results/course_refresh_early/unity/focused_tests.out text eol=lf
+
+# Physical-time trajectories and movie receipts retain their raw SHA256 identities.
+results/cavity_startup/** -text -whitespace
+results/cavity_settling/** -text -whitespace
+notebooks/week01_2/W1_2_Cavity_Stationarity_and_Resolution.ipynb -text -whitespace
+*.mp4 binary
+*.tar.gz binary

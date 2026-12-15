@@ -1,0 +1,12 @@
+{
+  "executed_utc": "2026-11-22T10:30:37.546022+00:00",
+  "notebook": "notebooks/week01_2/W1_2_Cavity_Stationarity_and_Resolution.ipynb",
+  "cell_source_sha256": "d26c3d9980ef0c0be24dc984cd933a9635b107dc90c1d210546f80b97193ca2e",
+  "notebook_sha256": "9268d67278ae863f6c15b7e11648826658796259f531193d336724d1e21236ff",
+  "code_cells": 11,
+  "figure_outputs": 8,
+  "error_outputs": 0,
+  "runtime_seconds": 45.43888309999602,
+  "python": "3.12.14",
+  "mode": "Fresh CPU kernel; saved-data loading and plotting; no CFD solves"
+}

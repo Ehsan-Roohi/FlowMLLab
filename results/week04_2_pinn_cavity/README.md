@@ -54,3 +54,22 @@ cannot alter the training evidence.
 `render-audit.json` records the successful render-only Slurm job and exact
 SHA-256 digests and pixel dimensions of both publication figures. The render
 job loaded the accepted checkpoint and did not perform an optimizer step.
+
+## W4-v7.0 rescoring (2026-12-07)
+
+The gates above were evaluated against the W4-v6 cavity labels, and the figure
+shows that reference. After the W4-v7.0 label correction the identical protocol
+(seed 12345, 16,384 points, 1,000 SSBroyden2 steps, pinned upstream source) was
+rerun on a V100 (Unity job `2812156`) and scored against both label sets
+(`rerun_v7_20261207/`):
+
+| Quantity | W4-v6 labels | W4-v7.0 labels | Frozen gate |
+|---|---:|---:|---:|
+| vertical-centerline `u(0.5,y)` | 2.06% | 0.52% | 10% |
+| horizontal-centerline `v(x,0.5)` | 4.13% | 0.89% | 15% |
+| interior velocity vector | 2.94% | 1.37% | 15% |
+
+The rerun is an independent realisation (different GPU and software stack), and
+against W4-v6 it lies close to the retained 2.18%, 4.42% and 3.10%. All gates
+pass against both label sets. `rerun_v7_20261207/qualified_validation.png` is the
+rerun's figure drawn against the W4-v7.0 reference.

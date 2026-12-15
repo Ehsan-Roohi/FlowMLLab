@@ -14,6 +14,7 @@ import zipfile
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from PIL import Image
 from matplotlib.ticker import MaxNLocator
 import numpy as np
 
@@ -59,13 +60,18 @@ def main():
     error = np.abs(prediction - truth)
     errors = relative_l2(truth[common_valid], prediction[common_valid])
 
-    plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 13,
-                         "axes.spines.top": False, "axes.spines.right": False})
-    fig, axes = plt.subplots(2, 3, figsize=(15, 8.2), layout="constrained")
-    labels = ["Local Mach", "Temperature · source TOV", "Pressure · source P"]
+    plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 12, "axes.titlesize": 13,
+                         "axes.labelsize": 13, "xtick.labelsize": 11, "ytick.labelsize": 11})
+    # One row per variable: (left) Mach-8.5 DSMC field, (right) absolute error of the
+    # Mach-8/9 interpolation baseline. Caption notes: gray = masked solid/sentinel region;
+    # no spatial smoothing; relative L2 errors are in cylinder_homepage_provenance.json.
+    fig, axes = plt.subplots(3, 2, figsize=(12, 7.8), layout="constrained", sharex=True, sharey=True)
+    labels = ["Local Mach number", "Temperature (source TOV)", "Pressure (source P)"]
+    tags = "abcdef"
+    short = ["Mach number", "temperature", "pressure"]
     for j, label in enumerate(labels):
         for i, values in enumerate((truth[:, :, j], error[:, :, j])):
-            ax = axes[i, j]
+            ax = axes[j, i]
             mask = valid[1] if i == 0 else common_valid
             field = np.ma.array(values, mask=~mask)
             lo, hi = float(field.min()), float(field.max())
@@ -74,20 +80,20 @@ def main():
             artist = ax.contourf(x, y, field, levels=levels,
                                  cmap="viridis" if i == 0 else "magma",
                                  corner_mask=True, antialiased=False)
-            cb = fig.colorbar(artist, ax=ax, shrink=.82, pad=.025)
-            cb.locator = MaxNLocator(5)
-            cb.update_ticks()
-            ax.set(aspect="equal", xlabel="x (source coordinates)",
-                   ylabel="y (source coordinates)")
-            ax.set_title(label if i == 0 else
-                         f"Absolute interpolation error\nRelative L2: {100*errors[j]:.3f}%")
-    fig.suptitle("Rarefied cylinder | freestream Mach 8.5\nOriginal 400 × 400 DSMC fields",
-                 fontsize=20, fontweight="bold")
-    fig.supxlabel("Gray: masked solid/sentinel region. Interpolation uses Mach 8 and 9; no spatial smoothing.",
-                  fontsize=12)
+            cb = fig.colorbar(artist, ax=ax, shrink=.95, pad=.02, aspect=14)
+            cb.set_ticks([t for t in MaxNLocator(4).tick_values(lo, hi) if lo <= t <= hi])
+            ax.set_aspect("equal")
+            ax.set_title(f"({tags[2 * j + i]}) {label}" if i == 0 else
+                         f"({tags[2 * j + i]}) Interpolation error, {short[j]}")
+    for ax in axes[-1]:
+        ax.set_xlabel("$x$ (source units)")
+    for ax in axes[:, 0]:
+        ax.set_ylabel("$y$ (source units)")
     output = root / "results/hypersonic_cylinder_week7_1"
     image_path = output / "cylinder_homepage.png"
-    fig.savefig(image_path, dpi=300, facecolor="white")
+    fig.savefig(image_path, dpi=200, facecolor="white")
+    with Image.open(image_path) as rendered:
+        pixels = list(rendered.size)
     plt.close(fig)
     metadata = {
         "source_archive_sha256": archive_hash, "source_entries": entries,
@@ -96,7 +102,7 @@ def main():
         "full_grid_baseline_relative_l2": dict(zip(
             ["local_mach", "source_TOV", "source_P"], errors.tolist())),
         "rendering": {"method": "masked contourf", "levels": 161,
-                      "spatial_smoothing": False, "dpi": 300, "pixels": [4500, 2460]},
+                      "spatial_smoothing": False, "dpi": 200, "pixels": pixels},
         "note": "Full-grid single-case scores; compact classroom metrics remain unchanged.",
         "figure_sha256": hashlib.sha256(image_path.read_bytes()).hexdigest(),
     }

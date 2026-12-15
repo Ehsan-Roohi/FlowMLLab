@@ -1,0 +1,76 @@
+{
+  "baseline_commit": "b6ee10ff4726bd5110f18b72660d553ccbc9c48d",
+  "lecture_pages": 74,
+  "original_notebook_cells_preserved": 87,
+  "original_cells_retained_in_order": true,
+  "original_exercise_text_preserved": true,
+  "added_pressure_markdown_cells": 2,
+  "old_pdf_pages_identical_pixels_except_footer": 67,
+  "restyled_existing_pdf_pages": [
+    50,
+    51,
+    52,
+    57,
+    58
+  ],
+  "new_pressure_pages": [
+    69,
+    70
+  ],
+  "all_13_changed_field_images_manually_inspected": true,
+  "rendered_pdf_pages_manually_inspected": [
+    50,
+    51,
+    52,
+    57,
+    58,
+    69,
+    70,
+    71,
+    73,
+    74
+  ],
+  "manual_review": "Full individual figures and pages inspected at readable resolution; no clipped axes, colorbar labels or overlapping captions found. Original references and seven-Re appendix retained.",
+  "executed_notebook_cells": 17,
+  "scientific_calls_and_solver_sources_preserved": true,
+  "optional_run_plotting_smoke_check": "Retained Re=400 four-method arrays; three fields rendered and text bounds checked; no new solve.",
+  "verified_native_field_archives": 26,
+  "native_arrays_unchanged": true,
+  "png_rgb_mode_and_300_dpi_verified": true,
+  "tex_overflow_missing_characters_or_undefined_references": false,
+  "pdf_sha256": "949f5857f74c038d27fe831231f51c3a61999f039897ae377628a0fd1b51de54",
+  "notebook_sha256": "d4bd771bc423ba4932bd2d8c04153de191e0664e4a89762bcee5f604780f726e",
+  "hosted_colab_executed": false,
+  "fresh_cfd_runs": 0,
+  "editorial_verification": {
+    "baseline_commit": "d5bbe4c1142df6a4ed3bc9ac4070bf271936ef86",
+    "lecture_pages": 74,
+    "changed_pdf_pages": [
+      50,
+      51,
+      52,
+      69,
+      70
+    ],
+    "pixel_identical_pdf_pages": 69,
+    "figure_assets_unchanged": 38,
+    "all_text_inside_page": true,
+    "tex_overflow_or_missing_symbols": false,
+    "pdf_sha256": "949f5857f74c038d27fe831231f51c3a61999f039897ae377628a0fd1b51de54",
+    "notebook_sha256": "d4bd771bc423ba4932bd2d8c04153de191e0664e4a89762bcee5f604780f726e",
+    "manually_reviewed_pdf_pages": [
+      50,
+      51,
+      52,
+      69,
+      70
+    ],
+    "notebook_code_and_outputs_preserved": {
+      "notebooks/week01/03_cavity_ghia.ipynb": 16,
+      "notebooks/week01_2/W1_2_Cavity_Pressure_Velocity.ipynb": 17,
+      "notebooks/week04/W4_Lab8_High_Re_Field_DeepONet.ipynb": 9
+    },
+    "scope": "Caption wording and native HTML equation display only; no solver, data, figure or exercise changes.",
+    "execution_provenance": "Previously verified code and saved outputs are unchanged from the baseline commit; no fresh numerical execution was needed for this editorial pass."
+  }
+}

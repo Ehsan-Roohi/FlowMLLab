@@ -49,5 +49,19 @@
         "environment-lock.txt": "ab94ed8e3b583834e74b46bab08214c05bf2ba7f9a75c90679b3b15fdad2dddb"
       }
     }
+  },
+  "rerun_v7_20261207": {
+    "purpose": "W4-v7.0 rescoring of the square cases; retained cases above are unchanged",
+    "slurm_array": "2810266",
+    "gpu": "Tesla V100-PCIE-16GB",
+    "files": {
+      "re100-d1/audit.json": "15920c02cf044536fd2614b7b2280d8479da03c738dd68a30511172e2bf9e9d7",
+      "re100-d1/audit_ssb1000.json": "8099e737f15005baddd11c32ee7a1479bc5deca9b982033e573741541e98728e",
+      "re100-d1/environment-lock.txt": "247229facd0db4d769adf776434e146e955a78c71df5030b9f8e98d55c272969",
+      "re400-d1/audit.json": "c8d0b0e47cb1074c63e31e085e7d4fd39ec3bd7155cabb5d2ccb221bd55118a5",
+      "re400-d1/audit_ssb1000.json": "ec59426189d8a1fa69705308446cb1b4203cc606f1607c6ea8d657b0b93ee9eb",
+      "re400-d1/environment-lock.txt": "247229facd0db4d769adf776434e146e955a78c71df5030b9f8e98d55c272969",
+      "rescore_v6_v7.json": "86990ba8001152b833d5c5f8cba43b4a8b3ff8019bc53b93c91c7d3ffa2a75b7"
+    }
   }
 }

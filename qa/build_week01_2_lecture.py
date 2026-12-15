@@ -2,12 +2,19 @@
 Requires licensed Times New Roman and Tectonic on PATH or TECTONIC_BIN.
 """
 from pathlib import Path
-import os,shutil,subprocess
+import os,shutil,subprocess,sys
 ROOT=Path(__file__).resolve().parents[1]
-LECTURE_PAGES=62
+BASE_LECTURE_PAGES=72
+BASE_WITH_GHIA_PAGES=74
 
 def build():
     from pypdf import PdfReader
+    sys.path.insert(0,str(ROOT))
+    if os.name=='nt':
+        os.environ.setdefault('FLOWMLLAB_TNR_DIR',str(Path(os.environ.get('WINDIR','C:/Windows'))/'Fonts'))
+    from qa.build_cavity_expansion_lectures import build as append_extensions
+    from lecture_typography import font_paths
+    font_paths()  # Validate the separately authored appendix's fonts first.
     executable=os.environ.get('TECTONIC_BIN') or shutil.which('tectonic')
     if not executable:
         local=ROOT/'tmp/tex_runtime/tectonic.exe'
@@ -21,8 +28,25 @@ def build():
     subprocess.run([executable,'--keep-logs','--outdir',str(out),str(ROOT/'lectures/source/week01_2_pressure_velocity.tex')],cwd=ROOT,env=env,check=True)
     target=out/'week01_2_pressure_velocity.pdf'
     pages=len(PdfReader(target).pages)
-    if pages!=LECTURE_PAGES:raise RuntimeError(f'Expected {LECTURE_PAGES} pages, found {pages}; inspect layout before publishing.')
-    shutil.copy2(target,ROOT/'lectures'/target.name)
-    return pages
+    if pages!=BASE_LECTURE_PAGES:raise RuntimeError(f'Expected {BASE_LECTURE_PAGES} base pages, found {pages}; inspect layout before publishing.')
+    published=ROOT/'lectures'/target.name
+    protected=(published, ROOT/'qa/cavity_lecture_manifest.json', ROOT/'qa/cavity_startup_lecture.json')
+    previous={p:p.read_bytes() if p.exists() else None for p in protected}
+    # The existing two-page seven-Re extension is authored separately. Rebuild
+    # it after the base lecture rather than silently dropping it on recompiles.
+    try:
+        shutil.copy2(target,published)
+        append_extensions(targets={'week01_2_pressure_velocity'})
+        final_pages=len(PdfReader(published).pages)
+        if final_pages!=BASE_WITH_GHIA_PAGES:raise RuntimeError(f'Expected {BASE_WITH_GHIA_PAGES} preserved pages before startup, found {final_pages}')
+        from qa.append_cavity_startup_lecture import build as append_startup
+        final_pages=append_startup()['total_pages']
+    except Exception:
+        for path, payload in previous.items():
+            if payload is None:
+                if path.exists():path.unlink()
+            else:path.write_bytes(payload)
+        raise
+    return final_pages
 
 if __name__=='__main__':print('Lecture pages:',build())

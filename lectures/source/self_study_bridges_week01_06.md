@@ -79,7 +79,7 @@ accuracy and coverage; widening all intervals is not a complete solution.
 
 **Exit task:** calculate the posterior by hand, then identify observation,
 parameter, truncation and discrepancy contributions before running the field
-example. Preserve its original under-coverage rather than tuning on test.
+example. Preserve its coverage failure rather than tuning on test.
 
 ---
 

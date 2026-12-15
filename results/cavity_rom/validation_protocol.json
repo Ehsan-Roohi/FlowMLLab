@@ -32,6 +32,6 @@
     16
   ],
   "selection_rule": "minimum rank with POD-Galerkin and POD-DEIM max-time relative L2 velocity error below 1%",
-  "core_dataset_sha256": "09b96b744ee4d18126d8dcc92feb60e128774a1b4d41bb3d8c90a63ccfbabc36",
+  "core_dataset_sha256": "53b29a394602db6c4c974f9141f58c1dcdc2d0962a55d5460b72d563a0210213",
   "copyright_note": "implemented independently for FlowMLLab; no mini-rom source code copied"
 }

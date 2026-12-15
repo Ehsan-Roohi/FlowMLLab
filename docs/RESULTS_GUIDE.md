@@ -153,9 +153,9 @@ the exact DSMC export still needs repair.
 | Week-7.1 trained 3x96 tanh MLP on the same cases | Local Mach **1.53%**; temperature **2.70%**; pressure **2.50%**; training errors **1.26% / 2.21% / 1.82%**. Strong interpolation still wins; [revised metrics](../results/hypersonic_cylinder_week7_1/mlp_metrics.json). |
 | Retained `Re=105` one-step cylinder vorticity error versus educational LBM labels | **0.815%** relative $L_2$; cubic baseline **1.053%** |
 | Mean cylinder-wake profile error versus educational LBM labels at `2D,4D,6D,8D` | **0.804%** relative $L_2$ |
-| Three-seed velocity error on retained cavity cases | **0.0727%–0.4455%** relative $L_2$ |
-| Direct zero-mean pressure prediction | **0.1073%–0.2506%** relative $L_2$ |
-| Repeated three-field evaluation versus a fresh recorded CPU CFD solve | **approximately $5.3\times10^3\times$ faster** |
+| Three-seed velocity error on retained cavity cases | **0.0597%–0.2173%** relative $L_2$ |
+| Direct zero-mean pressure prediction | **0.0416%–0.2156%** relative $L_2$ |
+| Repeated three-field evaluation versus a fresh recorded CPU CFD solve | **approximately $4.3\times10^3\times$ faster** |
 | Week-8 branch-aware gas-dynamics inverse benchmarks | Five blind relative-$L_2$ errors below **0.35%**, with **100%** physical coverage |
 | Matched-budget five-input shock-tube audit | Regular grid: **4.885%**; same-4096-state scattered RBF: **0.949%**; bounded MLP: **0.177%** relative $L_2$ |
 | Prescribed 100,000-state shock-tube workload | **16.53x faster** than one bracketed Brent root per state; **0.0915%** relative $L_2$ |
@@ -224,7 +224,7 @@ Start with [START_HERE.md](../START_HERE.md). It gives the installation check, r
 | `results/hypersonic_cylinder_week7_1/` | Frozen 20-case DSMC data contract, strong Mach-field interpolation evidence, deliberately limited CPU operator benchmark, coverage audit, and error localization |
 | `results/gas_dynamics_week8/` | Checksummed evidence snapshot, exact-physics maps, matched baselines, edge holdouts, high-dimensional scaling, timing, and source provenance |
 | `results/mahdavi_deeponet/` | Compact CC BY 4.0 full-field/centerline derivatives of 15 public nozzle DSMC snapshots, fresh FlowMLLab predictions, step evidence, source hashes, POD audit, licenses, and manifests |
-| `results/probabilistic_uq/` | Frozen complete-case POD–GP protocol, interpolation baseline, proper scores, blind coverage, and retained under-coverage result |
+| `results/probabilistic_uq/` | Frozen complete-case POD–GP protocol, interpolation baseline, proper scores, blind coverage, and retained calibration-transfer failure |
 | `results/week01_1_scientific_software/` | Frozen diagnostic thresholds, exact cavity-data digest, seven gate outcomes, accept/reject JSON, and the course figure |
 | `advanced/fp_closure/` | Bounded educational workflow for exact and learned Fokker–Planck closure testing |
 | `references/` | Annotated reading guide and BibTeX database |
@@ -500,9 +500,9 @@ article tables without retraining.
 
 ## POD-DeepONet validation result
 
-Run `python common/run_pod_deeponet_validation.py` to reproduce the CPU study. The multi-output model uses separately scaled POD trunks so pressure cannot distort the divergence-free velocity basis. The development-only rule selects a rank-3 velocity trunk with a `(32,32)` tanh branch and a rank-3 pressure trunk with an 8-neuron branch acting on `log(Re)`. At `Re = 175, 275, 375`, three-seed ensemble velocity errors are **0.4455%**, **0.0727%**, and **0.0947%**, while direct zero-mean pressure errors are **0.2506%**, **0.1245%**, and **0.1073%**. Wall error is exactly zero and discrete divergence remains at round-off.
+Run `python common/run_pod_deeponet_validation.py` to reproduce the CPU study. The multi-output model uses separately scaled POD trunks so pressure cannot distort the divergence-free velocity basis. The development-only rule selects a rank-3 velocity trunk with a `(32,32)` tanh branch and a rank-3 pressure trunk with an 8-neuron branch acting on `log(Re)`. At `Re = 175, 275, 375`, three-seed ensemble velocity errors are **0.2173%**, **0.0687%**, and **0.0597%**, while direct zero-mean pressure errors are **0.2156%**, **0.1132%**, and **0.0416%**. Wall error is exactly zero and discrete divergence remains at round-off.
 
-This result does **not** claim that the network improves the Ghia benchmark or independently validates the pressure-recovery method used to create the labels. At `Re = 100` and `400`, POD-DeepONet preserves the centerline fidelity of the educational CFD solver. Its demonstrated advantage is amortized three-field evaluation after training: approximately 1.0 ms for the three-seed ensemble versus approximately 5.3 s for a fresh CPU CFD solve in the recorded run. Exact machine-readable values, protocol, seeds, fields, and the comparison figure are in `results/pod_deeponet/`.
+This result does **not** claim that the network improves the Ghia benchmark or independently validates the pressure-recovery method used to create the labels. At `Re = 100` and `400`, POD-DeepONet preserves the centerline fidelity of the educational CFD solver. Its demonstrated advantage is amortized three-field evaluation after training: approximately 2.4 ms for the three-seed ensemble versus approximately 10.3 s for a fresh CPU CFD solve in the recorded run. Exact machine-readable values, protocol, seeds, fields, and the comparison figure are in `results/pod_deeponet/`.
 
 <p align="center">
   <a href="../results/pod_deeponet/pod_deeponet_ghia_validation.png">

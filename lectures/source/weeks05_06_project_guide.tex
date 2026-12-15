@@ -556,7 +556,7 @@ Choose checks that directly test the project claim.
 \end{itemize}
 
 \subsection{Reference-data accuracy and scope}
-The supplied continuum fields are the fixed Week-4 teaching reference, not an exact Navier--Stokes benchmark. Against the Ghia et al. centerline data, the stored $Re=100$ case has approximately $E_u=0.9\%$ and $E_v=2.4\%$; the $Re=400$ case has approximately $E_u=5.2\%$ and $E_v=15.4\%$. These cases pass the Week-4 quality gate, but conclusions must be described as agreement with the \emph{Week-4 reference solver}. A smoother surrogate cannot be assumed to be more physically accurate than its labels.
+The supplied continuum fields are the fixed Week-4 teaching reference, not an exact Navier--Stokes benchmark. Against the Ghia et al. centerline data, the stored $Re=100$ case has approximately $E_u=0.3\%$ and $E_v=2.1\%$; the $Re=400$ case has approximately $E_u=2.9\%$ and $E_v=13.6\%$ ($5.9\%$ when the Ghia sample at $x=0.9063$ is excluded). These cases pass the Week-4 quality gate, but conclusions must be described as agreement with the \emph{Week-4 reference solver}. A smoother surrogate cannot be assumed to be more physically accurate than its labels.
 
 \subsection{A controlled experiment}
 A controlled comparison changes one primary factor while holding the following fixed whenever possible: physical cases, blind split, model architecture, optimizer, seed policy, point stride, stopping rule, normalization, and metric definitions. If several factors change together, the project must acknowledge the confounding and avoid assigning the result to one cause.

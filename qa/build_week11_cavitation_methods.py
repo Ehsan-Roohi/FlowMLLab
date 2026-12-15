@@ -150,6 +150,105 @@ def replay():
     print(f'Alpha/pressure comparison: {len(frames)} shared frames, 3 pressure seeds, {checked} archived array checks passed.',flush=True)
 
 
+def clean_methods_figure(frame, output):
+    """Front-page version of methods_figure: no suptitle, one-line panel labels, no
+    annotation boxes, cropped to the cavity/foil region. Dice and solid false-vapor
+    counts go to methods_figure_provenance.json (clean_replot) for captions."""
+    import matplotlib.pyplot as plt
+    from matplotlib.lines import Line2D
+    from matplotlib.patches import Patch
+    from matplotlib.colors import ListedColormap
+    import matplotlib.patheffects as pe
+    halo = [pe.Stroke(linewidth=4.4, foreground='white'), pe.Normal()]
+    total_color = '#00843d'
+    x,y,wall = frame['x'],frame['y'],frame['wall']
+    dx,dy = x[1]-x[0],y[1]-y[0]
+    extent = [x[0]-dx/2,x[-1]+dx/2,y[0]-dy/2,y[-1]+dy/2]
+    names = ['alpha_topology','pressure_threshold',*METHODS]
+    region = wall|(frame['alpha']>=.2)|(frame['reference']==1)|(frame['reference']==2)
+    for name in names:
+        region |= method_mask(name,output[name])
+    yy,xx = np.nonzero(region)
+    pad = .02
+    xlim = (max(extent[0],float(x[xx].min())-pad),min(extent[1],float(x[xx].max())+pad))
+    ylim = (max(extent[2],float(y[yy].min())-pad),min(extent[3],float(y[yy].max())+pad))
+    panels = [('(a) CFD reference',None),('(b) Alpha-input U-Net','alpha_topology'),
+              ('(c) Pressure threshold','pressure_threshold'),('(d) Pressure 3x3 model','pressure_patch'),
+              ('(e) Pressure U-Net','pressure_unet'),('(f) Pressure topology U-Net','pressure_topology')]
+    valid = (frame['reference'] != 255)&~wall
+    width = 4.3
+    height = width*(ylim[1]-ylim[0])/(xlim[1]-xlim[0])
+    with plt.rc_context({'font.family':'DejaVu Sans','font.size':12,'axes.titlesize':12.5,
+                         'axes.labelsize':12,'xtick.labelsize':11,'ytick.labelsize':11,'legend.fontsize':12}):
+        fig,axes = plt.subplots(2,3,figsize=(3*width+1.6,2*height+1.25),layout='constrained',
+                                sharex=True,sharey=True)
+        record = {}
+        for ax,(title,name) in zip(axes.flat,panels):
+            im = ax.imshow(frame['alpha'],origin='lower',extent=extent,cmap='Blues',vmin=0,vmax=1,
+                           interpolation='bilinear')
+            ax.imshow(np.ma.masked_where(~wall,wall),origin='lower',extent=extent,
+                      cmap=ListedColormap(['#c9d1d9']),vmin=0,vmax=1,interpolation='nearest')
+            ax.contour(x,y,wall,levels=[.5],colors='#243746',linewidths=.9)
+            if name is None or name in ('alpha_topology','pressure_topology'):
+                labels = frame['reference'] if name is None else output[name]
+                for cls,color in [(1,'#dc8d00'),(2,'#c32983')]:
+                    if (labels==cls).any():
+                        ax.contour(x,y,labels==cls,levels=[.5],colors=color,linewidths=2.2).set_path_effects(halo)
+            else:
+                mask = method_mask(name,output[name])
+                if mask.any():
+                    ax.contour(x,y,mask,levels=[.5],colors=total_color,linewidths=2.2).set_path_effects(halo)
+            if name:
+                score = binary_score(method_mask(name,output[name]),frame['alpha']>=.2,valid)['dice']
+                record[name] = dict(fluid_only_dice=score,
+                                    solid_false_vapor_pixels=int((method_mask(name,output[name])&wall).sum()))
+            ax.set_title(title,loc='left')
+            ax.set_xlim(*xlim);ax.set_ylim(*ylim);ax.set_aspect('equal')
+            ax.xaxis.set_major_locator(plt.MaxNLocator(5));ax.yaxis.set_major_locator(plt.MaxNLocator(4))
+            ax.grid(False)
+        for ax in axes[1]:ax.set_xlabel('x [m]')
+        for ax in axes[:,0]:ax.set_ylabel('y [m]')
+        cb = fig.colorbar(im,ax=axes,shrink=.8,pad=.01,label='CFD vapour fraction')
+        cb.set_ticks([0,.25,.5,.75,1])
+        fig.legend(handles=[Line2D([0],[0],color='#dc8d00',lw=2.4,label='Attached'),
+                            Line2D([0],[0],color='#c32983',lw=2.4,label='Disconnected cloud'),
+                            Line2D([0],[0],color=total_color,lw=2.4,label='Total cavity (no topology output)'),
+                            Patch(facecolor='#c9d1d9',edgecolor='#243746',label='Hydrofoil (solid)')],
+                   loc='outside lower center',ncol=4,frameon=False)
+    return fig, record, dict(xlim=list(xlim),ylim=list(ylim))
+
+
+def replot_clean(cases=('Plunging3',)):
+    """Redraw methods_<case>.png from the archived seed-11 binary predictions stored in
+    the comparison data (no inference). Only the named cases are redrawn."""
+    import matplotlib.pyplot as plt
+    manifest,frames = load_comparison(DATA)
+    provenance = json.loads((OUT/'methods_figure_provenance.json').read_text())
+    for case in cases:
+        ids = [i for i,f in enumerate(frames) if f['case']==case]
+        i = max(ids,key=lambda j:int(((frames[j]['alpha']>=.20)&(frames[j]['reference']!=255)&~frames[j]['wall']).sum()))
+        frame = frames[i]
+        output = {'alpha_topology':frame['expected_alpha_topology'],
+                  'pressure_threshold':frame['pressure_deficit'] < 0}
+        for method in METHODS:
+            output[method] = frame[f'expected_{method}_11']
+        fig,record,view = clean_methods_figure(frame,output)
+        filename = f'methods_{case}.png'
+        fig.savefig(OUT/filename,dpi=200)
+        plt.close(fig)
+        entry = provenance['figures'][filename]
+        assert entry['key']==frame['key'] and entry['seed']==11
+        assert {k:v['solid_false_vapor_pixels'] for k,v in record.items()}==entry['solid_false_positive_pixels']
+        entry['sha256'] = digest(OUT/filename)
+        entry['clean_replot'] = dict(source='archived seed-11 binary predictions in data/week11_cavitation_methods (no inference)',
+            builder='qa/build_week11_cavitation_methods.py --replot-clean',view=view,metrics=record,
+            removed_text=[f'Hydrofoil vapor-cloud detection | {case}, t = {float(frame["time"]):.4f} s',
+                          'Same field and time | frozen original models | pressure-model seed 11',
+                          'per-panel Dice lines and false-vapour-in-solid annotation boxes'])
+    write_json(OUT/'methods_figure_provenance.json',provenance)
+    print('Clean replot:',', '.join(cases),flush=True)
+
+
 def notebook_cells():
     import nbformat as nbf
     import textwrap
@@ -250,7 +349,12 @@ def notebook_cells():
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--research-root',type=Path)
+    ap.add_argument('--replot-clean',nargs='*',metavar='CASE',
+                    help='only redraw methods_<CASE>.png (default Plunging3) from archived predictions')
     args = ap.parse_args()
+    if args.replot_clean is not None:
+        replot_clean(tuple(args.replot_clean) or ('Plunging3',))
+        raise SystemExit
     if args.research_root:
         export(args.research_root)
     replay()

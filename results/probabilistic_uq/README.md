@@ -24,3 +24,9 @@ Pointwise coverage across a CFD grid is descriptive: neighboring residuals are
 correlated and do not form independent calibration samples. The retained scale
 factor is not a certification guarantee under Reynolds extrapolation, geometry
 change, solver discrepancy, or experimental measurement noise.
+
+With the W4-v7.0 steady cavity labels the validation scale factor is 0.69,
+so calibration narrows the intervals: aggregate blind nominal-90% coverage is
+90.0% raw and 77.0% calibrated (per case raw 78/93/99%, calibrated 60/85/87%
+at `Re=175/275/375`). The retained result is that a single validation-fitted
+scale does not transfer to the blind cases.

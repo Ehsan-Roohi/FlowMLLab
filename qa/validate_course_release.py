@@ -16,10 +16,29 @@ import pandas as pd
 
 
 ROOT = Path(__file__).resolve().parents[1]
-EXPECTED_DATA_SHA256 = "09b96b744ee4d18126d8dcc92feb60e128774a1b4d41bb3d8c90a63ccfbabc36"
+# Direct script/CLI execution must find repository-local QA helpers without PYTHONPATH.
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+EXPECTED_DATA_SHA256 = "53b29a394602db6c4c974f9141f58c1dcdc2d0962a55d5460b72d563a0210213"
 
 
 REQUIRED = [
+    "flowmllab/kinetic_shock.py",
+    "flowmllab/kinetic_pinn.py",
+    "flowmllab/kinetic_dvm.py",
+    "qa/week10_2_pinn_lesson.py",
+    "qa/run_week10_2_pinn.py",
+    "results/week10_2_kinetic_shock/pinn_cpu_report.json",
+    "results/week10_2_kinetic_shock/pinn_training_protocol.json",
+    "results/week10_2_kinetic_shock/pinn_cpu_metrics.csv",
+    "results/week10_2_kinetic_shock/pinn_cpu_profiles.npz",
+    "results/week10_2_kinetic_shock/pinn_cpu_states.npz",
+    "data/week10_2_kinetic_shock/manifest.json",
+    "data/week10_2_kinetic_shock/README.md",
+    "notebooks/week10_2/W10_2_BGK_Shakhov_Shock_PINN_DVM.ipynb",
+    "lectures/week10_2_bgk_shakhov_shock_pinn_dvm.pdf",
+    "lectures/source/week10_2_bgk_shakhov_shock_pinn_dvm.json",
+    "results/week10_2_kinetic_shock/execution.json",
     "notebooks/week15/W15_Geometry_Operators_Step_Audit.ipynb",
     "lectures/week15_geometry_generalization.pdf",
     "results/step_operator_audit/source/dataset.npz",
@@ -395,20 +414,15 @@ def validate_week16_bootstrap(cells: list[dict], label: str) -> None:
     """Week 16 ships its own sparse Colab bootstrap instead of the V1 marker."""
     setup = next(("".join(c.get("source", [])) for c in cells
                   if c.get("cell_type") == "code"), "")
-    # Validate the actual release contract instead of demanding an unrelated marker.
-    for fragment in (
-        'importlib.util.find_spec("google.colab")',
-        'if ROOT is None',
-        'Path("/content/FlowMLLab_week16")',
-        '"git","clone","--depth","1","--filter=blob:none","--sparse"',
-        'https://github.com/Ehsan-Roohi/FlowMLLab.git',
-        '"sparse-checkout","set"',
-        '"results/week16_lowboom","notebooks/week16","qa/week16"',
-        'check=True',
-        'ROOT = target',
-        'raise RuntimeError("Open this notebook from a clone of FlowMLLab.")',
-    ):
-        assert fragment in setup, f"missing Week 16 bootstrap contract {fragment!r}: {label}"
+    from qa.late_course_support import bootstrap_source
+    expected = '# Late-course checkout setup\n' + bootstrap_source(
+        'results/week16_lowboom',
+        ['flowmllab', 'qa/week16', 'notebooks/week16', 'results/week16_lowboom'], 'ROOT')
+    assert setup.startswith(expected), f"noncanonical guarded Week 16 setup: {label}"
+    for fragment in ("verify_identity(", "campaign['dataset_sha256']",
+                     "model_audit['checkpoint_sha256']"):
+        assert fragment in setup, f"missing Week 16 identity check {fragment!r}: {label}"
+
 
 
 def validate_transformer_notebook(notebook: dict, week: int, label: str) -> None:
@@ -419,11 +433,12 @@ def validate_transformer_notebook(notebook: dict, week: int, label: str) -> None
     code = ["".join(c.get("source", [])) for c in cells if c.get("cell_type") == "code"]
     markdown = ["".join(c.get("source", [])) for c in cells if c.get("cell_type") == "markdown"]
     assert code and "RUN_EXERCISES=False" in code, f"student exercise default missing: {label}"
+    from qa.late_course_support import bootstrap_source, TRANSFORMER_PATHS
+    expected_setup = bootstrap_source('flowmllab/transformer_course.py', TRANSFORMER_PATHS)
+    assert code[0].startswith(expected_setup), f"noncanonical guarded course setup: {label}"
     for fragment in (
-        "Path.cwd()", "Path.cwd().parents", "p/'flowmllab/transformer_course.py'",
-        "if ROOT is None:", "raise RuntimeError(", "docs/TRANSFORMER_COURSE.md",
-        "sys.path.insert(0,str(ROOT))", "lab.load_data(ROOT)",
-        "tempfile.TemporaryDirectory(", "RUN_OUTPUT=Path(workspace.name)",
+        "lab.load_data(ROOT)", 'ROOT/"student_runs/transformer_labs"',
+        "tempfile.TemporaryDirectory(", "dir=_student_parent", "RUN_OUTPUT=Path(workspace.name)",
         "task_status={i:None for i in range(1,5)}",
     ):
         assert fragment in code[0], f"missing portable setup contract {fragment!r}: {label}"
@@ -452,6 +467,205 @@ def validate_transformer_notebook(notebook: dict, week: int, label: str) -> None
     assert "qa/colab_transformer_bootstrap.py" in guide.read_text(encoding="utf-8"), label
 
 
+def validate_week01_4_ghia_source(source_bytes: bytes, execution_sha256: str,
+                                embedded_reference: dict | None = None) -> dict[str, object]:
+    """Verify the retained execution fingerprint across LF/CRLF checkouts only.
+
+    The notebook records the original execution bytes, not a newline-neutral
+    digest. Accept either complete newline representation of the same content;
+    do not strip whitespace, reformat numbers, or normalize anything else.
+    """
+    import csv
+    import io
+
+    canonical_lf = source_bytes.replace(b'\r\n', b'\n')
+    assert b'\r' not in canonical_lf, 'Ghia CSV must use LF or CRLF line endings'
+    representations = {'LF': canonical_lf, 'CRLF': canonical_lf.replace(b'\n', b'\r\n')}
+    assert source_bytes in representations.values(), 'Mixed Ghia CSV line endings are not accepted'
+    fingerprints = {ending: hashlib.sha256(payload).hexdigest()
+                    for ending, payload in representations.items()}
+    assert execution_sha256 in fingerprints.values(), 'Ghia CSV content differs from the execution fingerprint'
+    if embedded_reference is not None:
+        rows = list(csv.DictReader(io.StringIO(canonical_lf.decode('utf-8'))))
+        expected = {}
+        for reynolds in (100, 400):
+            samples = expected[reynolds] = {}
+            for component, coordinate in (('u', 'y'), ('v', 'x')):
+                selected = [row for row in rows if int(row['Re']) == reynolds
+                            and row['component'] == component]
+                assert len(selected) == 17, (reynolds, component)
+                samples[coordinate] = [float(row['coordinate']) for row in selected]
+                samples[component] = [float(row['value']) for row in selected]
+                samples[component + '_flagged'] = [row['flagged'].lower() == 'true' for row in selected]
+        assert embedded_reference == expected, 'Embedded Ghia samples differ from the source CSV'
+    return {
+        'execution_byte_sha256': execution_sha256,
+        'source_content_lf_sha256': fingerprints['LF'],
+        'checkout_byte_sha256': hashlib.sha256(source_bytes).hexdigest(),
+        'execution_line_ending': next(ending for ending, digest_value in fingerprints.items()
+                                      if digest_value == execution_sha256),
+        'checkout_line_ending': next(ending for ending, payload in representations.items()
+                                     if payload == source_bytes),
+        'accepted_source_representations': ['LF', 'CRLF'],
+        'embedded_samples_verified': embedded_reference is not None,
+    }
+
+
+def validate_week01_4_standalone(notebook: dict, label: str) -> dict[str, object]:
+    """Narrow no-bootstrap contract for the embedded CPU spectral/DG lesson."""
+    assert label == 'notebooks/week01_4/W1_4_Spectral_DG_CPU.ipynb', label
+    metadata = notebook.get('metadata', {}).get('flowmllab', {})
+    modules = ['flowmllab/high_order.py', 'flowmllab/high_order_cavity.py']
+    assert metadata.get('unit') == '1.4' and metadata.get('standalone') is True, label
+    assert metadata.get('algorithm_source') == modules, label
+    cells = notebook['cells']
+    code = [c for c in cells if c.get('cell_type') == 'code']
+    code_source = '\n'.join(''.join(c.get('source', [])) for c in code)
+    markdown = '\n'.join(''.join(c.get('source', [])) for c in cells if c.get('cell_type') == 'markdown')
+    assert 'needs no repository clone or downloaded fields' in markdown, label
+    expected = {}
+    for module in modules:
+        tree = ast.parse((ROOT / module).read_text(encoding='utf-8'))
+        expected.update({node.name: ast.dump(node, include_attributes=False)
+                         for node in tree.body if isinstance(node, ast.FunctionDef)})
+    tree = ast.parse(code_source)
+    actual = {node.name: ast.dump(node, include_attributes=False)
+              for node in tree.body if isinstance(node, ast.FunctionDef)}
+    assert len(expected) == 18 and all(actual.get(name) == value for name, value in expected.items()), (
+        f'Embedded Week 1.4 algorithms differ from tested source: {label}'
+    )
+    # No clone, network client, external field reader or runtime shell is needed.
+    allowed_imports = {'IPython', 'json', 'matplotlib', 'numpy', 'os', 'pandas',
+                       'pathlib', 'platform', 'scipy', 'sys', 'time'}
+    forbidden_calls = {'read_csv', 'read_table', 'read_json', 'load', 'loadtxt', 'genfromtxt',
+                       'read_text', 'read_bytes', 'urlopen', 'urlretrieve', 'system', 'popen',
+                       'run', 'Popen', 'check_call', 'check_output', 'open', '__import__',
+                       'eval', 'exec', 'get_ipython'}
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            assert all(alias.name.split('.')[0] in allowed_imports for alias in node.names), label
+        elif isinstance(node, ast.ImportFrom):
+            assert node.level == 0 and node.module and node.module.split('.')[0] in allowed_imports, label
+        elif isinstance(node, ast.Call):
+            name = node.func.attr if isinstance(node.func, ast.Attribute) else node.func.id if isinstance(node.func, ast.Name) else None
+            if name == '__import__':
+                # Existing display cells import IPython literally to render Markdown.
+                assert len(node.args) == 1 and not node.keywords and isinstance(node.args[0], ast.Constant) and node.args[0].value == 'IPython', label
+            else:
+                assert name not in forbidden_calls, f'External-input/runtime-shell call {name!r}: {label}'
+    assignments = {target.id: node.value for node in tree.body if isinstance(node, ast.Assign)
+                   for target in node.targets if isinstance(target, ast.Name)}
+    reference = ast.literal_eval(assignments['GHIA_REFERENCE'])
+    assert set(reference) == {100, 400}, label
+    assert all(len(reference[re][component]) == 17 for re in reference for component in ('x', 'y', 'u', 'v')), label
+    ghia_source = validate_week01_4_ghia_source(
+        (ROOT / 'references/ghia/published_samples.csv').read_bytes(),
+        ast.literal_eval(assignments['GHIA_SOURCE_SHA256']), reference)
+    assert [c.get('execution_count') for c in code] == list(range(1, len(code) + 1)), label
+    assert sum('image/png' in output.get('data', {}) for c in code for output in c.get('outputs', [])) == 11, label
+    assert not any(output.get('output_type') == 'error' for c in code for output in c.get('outputs', [])), label
+    assert all(c.get('id') for c in cells), label
+    return {'embedded_tested_functions': len(expected), 'external_field_reads': False,
+            'repository_bootstrap_required': False, 'article_marker_required': False,
+            'ghia_source': ghia_source}
+
+
+def validate_cavity_startup_notebook(notebook, relative):
+    """Admit the separate CPU physical-time lesson using its own evidence contract."""
+    from qa.build_cavity_startup import load_cases
+    source='\n'.join(''.join(c.get('source',[])) for c in notebook['cells'])
+    code=[c for c in notebook['cells'] if c.get('cell_type')=='code']
+    metadata=notebook.get('metadata',{}).get('flowmllab',{})
+    assert metadata.get('lesson')=='week01_2_startup_companion',relative
+    assert metadata.get('requires_gpu') is False,relative
+    for fragment in ('FLOWMLLAB_CAVITY_STARTUP_BOOTSTRAP_V1','https://github.com/Ehsan-Roohi/FlowMLLab.git',
+                     'flowmllab.cavity_startup','simulate_startup(config','load_cases(',
+                     'case_summary(', 'presentation.json','sensitivity.json','RUN_FRESH = True',
+                     'finite-time','zero area mean','instantaneous'):
+        assert fragment in source,(relative,fragment)
+    assert code and all(c.get('execution_count') is not None for c in code),relative
+    assert not any(o.get('output_type')=='error' for c in code for o in c.get('outputs',[])),relative
+    assert sum('image/png' in o.get('data',{}) for c in code for o in c.get('outputs',[]))>=3,relative
+    folder=ROOT/'results/cavity_startup'
+    execution=json.loads((folder/'notebook_execution.json').read_text())
+    assert execution['notebook']==relative
+    assert hashlib.sha256((ROOT/relative).read_bytes()).hexdigest()==execution['notebook_sha256']
+    cell_source=[{'cell_type':c['cell_type'],'source':''.join(c.get('source',[]))} for c in notebook['cells']]
+    assert hashlib.sha256(json.dumps(cell_source,sort_keys=True).encode()).hexdigest()==execution['cell_source_sha256']
+    assert execution['code_cells']==execution['executed_code_cells']==len(code)
+    assert execution['error_outputs']==0 and execution['figure_outputs']>=5 and execution['video_players']==3
+    assert hashlib.sha256((folder/'media/movies.json').read_bytes()).hexdigest()==execution['movie_manifest_sha256']
+    for filename, expected in execution['source_sha256'].items():
+        assert hashlib.sha256((ROOT/filename).read_bytes()).hexdigest()==expected,filename
+    choice=json.loads((folder/'presentation.json').read_text())
+    assert execution['presentation']==choice
+    path=(folder/choice['trajectory_directory']).resolve()
+    assert path.is_relative_to(folder.resolve()),relative
+    cases=load_cases(path,[100,400,1000,3200,5000,7500,10000])
+    assert all(len(c['times'])==101 and c['times'][-1]==10 for c in cases)
+    manifest=json.loads((folder/'simulation_source_manifest.json').read_text())
+    assert hashlib.sha256((folder/'simulation_source.tar.gz').read_bytes()).hexdigest()==manifest['archive_sha256']
+    for reynolds in (100,400,1000,3200,5000,7500,10000):
+        receipt=json.loads((path/f're{reynolds}.json').read_text())
+        assert all(manifest[name]==value for name,value in receipt['source_sha256'].items())
+    movies=json.loads((folder/'media/movies.json').read_text())
+    assert set(movies['fields'])=={'speed','omega','p'}
+    for entry in movies['fields'].values():
+        assert Path(entry['movie']).name==entry['movie']
+        assert hashlib.sha256((folder/'media'/entry['movie']).read_bytes()).hexdigest()==entry['movie_sha256']
+        assert np.array_equal(entry['displayed_physical_times'],cases[0]['times'])
+    # Recompute the reported sensitivity from hash-admitted native trajectories.
+    # Stored JSON alone cannot establish that the teaching numbers remain valid.
+    from flowmllab.cavity_startup import compare_trajectories
+    comparisons=json.loads((folder/'sensitivity.json').read_text())['comparisons']
+    pairs={}
+    for reynolds in (1000,7500):
+        base=load_cases(folder/'base',[reynolds])[0]
+        for variant in ('mesh32','dt_half','correctors'):
+            other=load_cases(folder/variant,[reynolds])[0]
+            pairs[f'Re{reynolds}_{variant}']=(other,base) if variant=='mesh32' else (base,other)
+    for fine in cases:
+        reynolds=int(fine['config']['reynolds'])
+        coarse=load_cases(folder/('dt_half' if reynolds in (1000,7500) else 'matched64'),[reynolds])[0]
+        for setting in ('dt','convection','method','outer_correctors','pressure_correctors'):
+            assert coarse['config'][setting]==fine['config'][setting]
+        pairs[f'Re{reynolds}_grid64_128']=(coarse,fine)
+    assert set(pairs)==set(comparisons) and len(pairs)==13
+    for label,(candidate,reference) in pairs.items():
+        actual=compare_trajectories(candidate,reference); stored=comparisons[label]
+        assert actual['candidate']==stored['candidate'] and actual['reference']==stored['reference'],label
+        assert len(actual['frames'])==len(stored['frames'])==101,label
+        for a,b in zip(actual['frames'],stored['frames']):
+            assert set(a)==set(b),label
+            for key,value in a.items():
+                if value is None:assert b[key] is None,(label,key)
+                else:np.testing.assert_allclose(value,b[key],rtol=1e-10,atol=1e-12,err_msg=label+' '+key)
+    report=json.loads((ROOT/'qa/cavity_startup_lecture.json').read_text())
+    assert report['base_pages_preserved']==report['original_pages_rendered_identically']==74
+    assert len(report['preserved_render_sha256'])==74
+    assert hashlib.sha256((ROOT/'lectures/week01_2_pressure_velocity.pdf').read_bytes()).hexdigest()==report['sha256']
+
+
+def validate_cavity_settling_notebook(notebook, relative):
+    """Check the saved-data companion's sparse setup and actual execution."""
+    code = [cell for cell in notebook['cells'] if cell['cell_type'] == 'code']
+    setup = ''.join(code[0]['source'])
+    for fragment in ('https://github.com/Ehsan-Roohi/FlowMLLab.git',
+                     'sparse-checkout', 'results/cavity_settling',
+                     'Path.cwd().parents', 'subprocess.run', 'check=True',
+                     'sys.path.insert'):
+        assert fragment in setup, (relative, fragment)
+    assert all(cell.get('execution_count') is not None for cell in code), relative
+    outputs = [output for cell in code for output in cell.get('outputs', [])]
+    assert not any(output.get('output_type') == 'error' for output in outputs), relative
+    receipt = json.loads((ROOT/'results/cavity_settling/notebook_execution.json').read_text())
+    assert len(code) == receipt['code_cells'] == 11, relative
+    assert sum('image/png' in output.get('data', {}) for output in outputs) == receipt['figure_outputs'] == 8, relative
+    assert hashlib.sha256((ROOT/relative).read_bytes()).hexdigest() == receipt['notebook_sha256'], relative
+    cell_source = [{'cell_type':cell['cell_type'], 'source':''.join(cell['source'])} for cell in notebook['cells']]
+    assert hashlib.sha256(json.dumps(cell_source, sort_keys=True).encode()).hexdigest() == receipt['cell_source_sha256'], relative
+
+
 def validate_notebooks() -> tuple[int, int]:
     count = 0
     code_cells = 0
@@ -471,6 +685,12 @@ def validate_notebooks() -> tuple[int, int]:
             validate_transformer_notebook(notebook, transformer_week, relative)
         week16_lab = relative == 'notebooks/week16/W16_Supersonic_Shape_Optimization.ipynb'
         week01_2_lab = relative == 'notebooks/week01_2/W1_2_Cavity_Pressure_Velocity.ipynb'
+        startup_lab = relative == 'notebooks/week01_2/W1_2_Cavity_Startup_Movies.ipynb'
+        if startup_lab:
+            validate_cavity_startup_notebook(notebook,relative)
+        settling_lab = relative == 'notebooks/week01_2/W1_2_Cavity_Stationarity_and_Resolution.ipynb'
+        if settling_lab:
+            validate_cavity_settling_notebook(notebook, relative)
         if week01_2_lab:
             assert 'flowmllab/pressure_velocity.py' in full_source and 'https://github.com/Ehsan-Roohi/FlowMLLab.git' in full_source, path
             assert 'subprocess.run' in full_source and 'pip' in full_source, path
@@ -503,6 +723,33 @@ def validate_notebooks() -> tuple[int, int]:
             if 'Lab7_' in relative: assert 'high.load_cases' in full_source and 'No Ghia values enter' in full_source
             if 'Lab8_' in relative: assert 'RUN_NEW_CPU_EXPERIMENT = False' in full_source and 'frozen_selection.json' in full_source
             if 'D5_' in relative: assert 'load_bundle' in full_source and 'does not retrain' in full_source
+        kinetic_shock_lab = relative == 'notebooks/week10_2/W10_2_BGK_Shakhov_Shock_PINN_DVM.ipynb'
+        if kinetic_shock_lab:
+            code = [cell for cell in cells if cell.get('cell_type') == 'code']
+            assert all(cell.get('execution_count') is not None for cell in code), relative
+            outputs = [item for cell in code for item in cell.get('outputs', [])]
+            assert sum('image/png' in item.get('data', {}) for item in outputs) >= 9, relative
+            assert all(item.get('output_type') != 'error' for item in outputs), relative
+            assert not any('FigureCanvasAgg is non-interactive' in ''.join(item.get('text', []))
+                           for item in outputs), relative
+            for fragment in ('2605.29211v2', 'ks.collision_experiment', 'ks.transverse_counterexample',
+                             'five_field_S0', 'common-overlap nodes', '400-cell', '6400-cell',
+                             'kp.train(config)', 'LOSS_WEIGHTS', 'DEPTH = 2',
+                             'kd.solve(kd.DVMConfig', 'Table H', 'Table I',
+                             'RUN_CONTROLLED_STUDY = False'):
+                assert fragment in full_source, (relative, fragment)
+            receipt = json.loads((ROOT/'results/week10_2_kinetic_shock/execution.json').read_text())
+            assert receipt['new_shock_solve'] and receipt['new_neural_training'], relative
+            assert receipt['DVM_used_in_training'] is False, relative
+            report = json.loads((ROOT/'results/week10_2_kinetic_shock/pinn_cpu_report.json').read_text())
+            assert report['DVM_data_used_for_training_or_model_selection'] is False, relative
+            assert len(report['runs']) == 7, relative
+            for filename, expected in report['artifact_sha256'].items():
+                artifact = ROOT/'results/week10_2_kinetic_shock'/filename
+                assert hashlib.sha256(artifact.read_bytes()).hexdigest() == expected, filename
+        week01_4_lab = relative == 'notebooks/week01_4/W1_4_Spectral_DG_CPU.ipynb'
+        if week01_4_lab:
+            validate_week01_4_standalone(notebook, relative)
         week01_3_lab = relative == 'notebooks/week01_3/W1_3_Keras_Optimizers.ipynb'
         if week01_3_lab:
             code = [cell for cell in cells if cell.get("cell_type") == "code"]
@@ -511,15 +758,16 @@ def validate_notebooks() -> tuple[int, int]:
                        for item in cell.get("outputs", [])) == 8, relative
             assert all(item.get("output_type") != "error" for cell in code
                        for item in cell.get("outputs", [])), relative
-        # Week 1.3 generates its data in the notebook and needs no clone.
-        # Weeks 14 and 15 are documented full-checkout modules.  Week 15's
-        # evidence archives are release assets and cannot be bootstrapped by a
-        # fresh Colab clone alone. Weeks 17-22 have an exact portable contract
-        # checked above; their documented Colab upload/clone step is external.
+        # Week 1.3 generates its data; Week 1.4 embeds tested CPU solvers.
+        # The exact standalone contract above replaces a clone/article marker.
+        # Week14 remains a full-checkout research companion. Week15 has a
+        # CPU teaching path with a self-contained sparse Colab setup; external
+        # research archives are optional. Weeks17-22 use the canonical guarded
+        # setup checked above; the portable ZIP remains an alternative.
         assert week14_lab or week15_local or optional_bridge or week01_2_lab or transformer_week is not None or colab_url in full_source, (
             f"missing direct Colab launcher: {path}"
         )
-        assert week14_lab or week15_local or week16_lab or optional_bridge or week01_2_lab or week01_3_lab or cavity_followon or transformer_week is not None or "FLOWMLLAB_COLAB_BOOTSTRAP_V1" in full_source, (
+        assert week14_lab or week15_local or week16_lab or optional_bridge or week01_2_lab or startup_lab or settling_lab or week01_3_lab or week01_4_lab or cavity_followon or transformer_week is not None or "FLOWMLLAB_COLAB_BOOTSTRAP_V1" in full_source, (
             f"missing Colab repository bootstrap: {path}"
         )
         reconstruction_lab = relative == 'notebooks/week11/W11_Lab2_Reconstruction_and_Identification.ipynb'
@@ -529,13 +777,14 @@ def validate_notebooks() -> tuple[int, int]:
         if week16_lab:
             validate_week16_bootstrap(cells, relative)
             code = [c for c in cells if c.get('cell_type') == 'code']
-            # The retained Week 16 artifact is an unexecuted student lesson,
-            # not the older executed audit notebook. Scientific evidence and
-            # dataset/checkpoint hashes remain gated by validate_week16_results.
-            assert len(code) == 17, f"unexpected Week 16 student cell count: {path}"
+            # The current student lesson retains a fresh bounded CPU execution.
+            # Independent CFD and dataset/checkpoint identity gates are unchanged.
+            assert len(code) == 19, f"unexpected Week 16 student cell count: {path}"
             assert any('cone=cone_exact(' in ''.join(c.get('source', [])) for c in code), path
-            assert all(c.get('execution_count') is None for c in code), path
-            assert all(not c.get('outputs', []) for c in code), path
+            assert all(c.get('execution_count') is not None for c in code), path
+            physical=next(c for c in code if c.get('id')=='late-w16-all-models-code')
+            assert any('image/png' in o.get('data', {}) for o in physical.get('outputs', [])), path
+            assert not any(o.get('output_type')=='error' for c in code for o in c.get('outputs', [])), path
             for fragment in (
                 'np.load(R / "clean_dataset_v801.npz", allow_pickle=False)',
                 '"clean_campaign_audit.json"', '"weakwall_design_audit.json"',
@@ -570,14 +819,23 @@ def validate_notebooks() -> tuple[int, int]:
             assert 'dataset.npz' in full_source and 'def diagnostics(' in full_source
         if week15_complete:
             code = [c for c in cells if c.get('cell_type') == 'code']
-            assert len(code) == 17
+            assert len(code) == 20
+            for ident in ('late-operator-controls','late-operator-fit','late-operator-test'):
+                actual=next(c for c in code if c.get('id')==ident)
+                assert actual.get('execution_count') is not None, (path,ident)
+                assert any('image/png' in o.get('data', {}) for o in actual.get('outputs', [])), (path,ident)
+            assert 'manufactured kinematic flow' in full_source
+            assert 'operator_lab.fit(OPERATOR_CONFIG)' in full_source
+            assert 'operator_lab.evaluate(operator_model)' in full_source
             assert not any(
                 output.get('output_type') == 'error'
                 for cell in code for output in cell.get('outputs', [])
             )
             assert 'no double-step motif is used in training or validation' in full_source
             assert 'Selection reads no double-step arrays.' in full_source
-        assert week14_lab or week15_local or reconstruction_lab or week16_lab or optional_bridge or week01_2_lab or week01_3_lab or cavity_followon or transformer_week is not None or any(
+        # The new continuation companion has its own data/execution contract;
+        # it is not one of the historical article-aligned notebooks.
+        assert week14_lab or week15_local or reconstruction_lab or week16_lab or optional_bridge or week01_2_lab or startup_lab or settling_lab or week01_3_lab or week01_4_lab or cavity_followon or kinetic_shock_lab or transformer_week is not None or any(
             marker in full_source
             for marker in (
                 "MIE690A article-aligned validation v3",
@@ -1375,6 +1633,16 @@ def validate_pdfs() -> int:
     return len(pdfs)
 
 
+
+def source_crosscheck_detail(record: dict[str, object]) -> str:
+    """Render the already-validated result; supplied-source success has no reason key."""
+    if "reason" in record:
+        return str(record["reason"])
+    fields = {key: record[key] for key in ("source_commit", "height_percent", "compact_archive_match")
+              if key in record}
+    return json.dumps(fields, sort_keys=True)
+
+
 def main() -> None:
     missing = [name for name in REQUIRED if not (ROOT / name).is_file()]
     assert not missing, "missing release files: " + ", ".join(missing)
@@ -1441,7 +1709,7 @@ def main() -> None:
         ("python", "pass", f"{len(python_files)} files parsed"),
         ("core_dataset", "pass", actual),
         ("week7_grid", "pass", "formal asymptotic failure retained"),
-        ("week9_upstream_source", source_check["status"], source_check["reason"]),
+        ("week9_upstream_source", source_check["status"], source_crosscheck_detail(source_check)),
         ("full_report", "written", str(report_path.relative_to(ROOT))),
     ]
     print("FLOWMLLAB_RELEASE_QA_PASS")

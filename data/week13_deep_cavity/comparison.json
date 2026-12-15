@@ -4,9 +4,9 @@
     "depth_over_width": 2.2,
     "tri": 0.0
   },
-  "checkpoint": "/project/pi_roohie_umass_edu/FlowMLLab_chris_deep_tf_20260913/training/model/restart-55118.ckpt",
-  "nektar_file": "/project/pi_roohie_umass_edu/FlowMLLab_nektar_re1000_ar2p2_20260913/re1000-ar2p2-p6-n24x54/chunk-0119/attempt-00/cavity.vtu",
-  "previous_file": "/project/pi_roohie_umass_edu/FlowMLLab_nektar_re1000_ar2p2_20260913/re1000-ar2p2-p6-n24x54/chunk-0118/attempt-00/cavity.vtu",
+  "checkpoint": "/project/<pi-account>/FlowMLLab_chris_deep_tf_20260913/training/model/restart-55118.ckpt",
+  "nektar_file": "/project/<pi-account>/FlowMLLab_nektar_re1000_ar2p2_20260913/re1000-ar2p2-p6-n24x54/chunk-0119/attempt-00/cavity.vtu",
+  "previous_file": "/project/<pi-account>/FlowMLLab_nektar_re1000_ar2p2_20260913/re1000-ar2p2-p6-n24x54/chunk-0118/attempt-00/cavity.vtu",
   "velocity_relative_L2": 0.03586145920830385,
   "nektar_last_interval_relative_L2": 1.9441425293613026e-05,
   "lid_max_difference": 1.0274855292950273,

@@ -1,0 +1,191 @@
+{
+  "data_sha256": "53b29a394602db6c4c974f9141f58c1dcdc2d0962a55d5460b72d563a0210213",
+  "helper_source_sha256": "dd8047beec0b2a5fe2a4906b6e079abf2659a1be8b697c38c27414344326bc42",
+  "packages": {
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "keras": "3.15.0"
+  },
+  "tensorflow": "2.21.0",
+  "fit_Re": [
+    100.0,
+    150.0,
+    200.0,
+    250.0,
+    300.0,
+    400.0
+  ],
+  "validation_Re": [
+    225.0,
+    350.0
+  ],
+  "test_Re": [
+    175.0,
+    275.0,
+    375.0
+  ],
+  "rmin": 100.0,
+  "rmax": 400.0,
+  "target_mean": [
+    -0.10657116991471015,
+    0.5963541666666666,
+    0.6640625
+  ],
+  "target_std": [
+    0.002166093771063044,
+    0.02099546288619414,
+    0.043963393271182635
+  ],
+  "scalar_models": [
+    {
+      "config": {
+        "widths": [
+          32,
+          32
+        ],
+        "activation": "tanh",
+        "adam_steps": 600,
+        "lbfgs_steps": 250,
+        "learning_rate": 0.002,
+        "record_every": 20,
+        "boundary_aware": false,
+        "boundary_lifting": "product",
+        "seed": 11
+      },
+      "parameters": 1219,
+      "seconds": 1.0716095360112377,
+      "selected": {
+        "validation": 0.04576047935786822,
+        "stage": "L-BFGS",
+        "step": 20
+      },
+      "adam_gradient_steps": 600,
+      "lbfgs_iterations": 141,
+      "lbfgs_objective_evaluations": 148,
+      "lbfgs_gradient_evaluations": 148,
+      "lbfgs_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+    },
+    {
+      "config": {
+        "widths": [
+          32,
+          32
+        ],
+        "activation": "tanh",
+        "adam_steps": 600,
+        "lbfgs_steps": 250,
+        "learning_rate": 0.002,
+        "record_every": 20,
+        "boundary_aware": false,
+        "boundary_lifting": "product",
+        "seed": 22
+      },
+      "parameters": 1219,
+      "seconds": 1.217881441989448,
+      "selected": {
+        "validation": 0.04282105544040971,
+        "stage": "L-BFGS",
+        "step": 40
+      },
+      "adam_gradient_steps": 600,
+      "lbfgs_iterations": 139,
+      "lbfgs_objective_evaluations": 151,
+      "lbfgs_gradient_evaluations": 151,
+      "lbfgs_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+    },
+    {
+      "config": {
+        "widths": [
+          32,
+          32
+        ],
+        "activation": "tanh",
+        "adam_steps": 600,
+        "lbfgs_steps": 250,
+        "learning_rate": 0.002,
+        "record_every": 20,
+        "boundary_aware": false,
+        "boundary_lifting": "product",
+        "seed": 33
+      },
+      "parameters": 1219,
+      "seconds": 1.0097318300395273,
+      "selected": {
+        "validation": 0.0424492104809829,
+        "stage": "L-BFGS",
+        "step": 20
+      },
+      "adam_gradient_steps": 600,
+      "lbfgs_iterations": 193,
+      "lbfgs_objective_evaluations": 213,
+      "lbfgs_gradient_evaluations": 213,
+      "lbfgs_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+    }
+  ],
+  "field_models": {
+    "Coordinate DNN": {
+      "config": {
+        "widths": [
+          48,
+          48,
+          48
+        ],
+        "activation": "tanh",
+        "adam_steps": 400,
+        "lbfgs_steps": 2400,
+        "learning_rate": 0.002,
+        "record_every": 20,
+        "boundary_aware": false,
+        "boundary_lifting": "corner",
+        "seed": 690
+      },
+      "parameters": 4994,
+      "seconds": 45.04206954699475,
+      "selected": {
+        "validation": 1.3910571834630175e-05,
+        "stage": "L-BFGS",
+        "step": 2400
+      },
+      "adam_gradient_steps": 400,
+      "lbfgs_iterations": 2400,
+      "lbfgs_objective_evaluations": 2627,
+      "lbfgs_gradient_evaluations": 2627,
+      "lbfgs_message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+    },
+    "Boundary-aware DNN": {
+      "config": {
+        "widths": [
+          48,
+          48,
+          48
+        ],
+        "activation": "tanh",
+        "adam_steps": 400,
+        "lbfgs_steps": 2400,
+        "learning_rate": 0.002,
+        "record_every": 20,
+        "boundary_aware": true,
+        "boundary_lifting": "corner",
+        "seed": 690
+      },
+      "parameters": 4994,
+      "seconds": 45.63730362401111,
+      "selected": {
+        "validation": 1.786704419032754e-05,
+        "stage": "L-BFGS",
+        "step": 2380
+      },
+      "adam_gradient_steps": 400,
+      "lbfgs_iterations": 2400,
+      "lbfgs_objective_evaluations": 2606,
+      "lbfgs_gradient_evaluations": 2606,
+      "lbfgs_message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+    }
+  },
+  "training_points": 7350,
+  "validation_points": 8450,
+  "corner_metric_regions": "Native interior nodes within 0.2 L of both adjoining walls; wall nodes excluded.",
+  "test_labels_used_in_fitting_or_selection": false,
+  "public_test_previously_inspected": true,
+  "independent_blind_research_test": false
+}

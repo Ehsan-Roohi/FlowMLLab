@@ -32,7 +32,7 @@ import tempfile
 import time
 import traceback
 
-BASE = Path('/scratch4/workspace/roohie_umass_edu-mfc-a40-cv/flowmllab-geomdeeponet')
+BASE = Path(f"/scratch4/workspace/{os.environ.get('USER', '<unity-user>')}-mfc-a40-cv/flowmllab-geomdeeponet")
 REFERENCE = '2e9199bfa6efafd60c506374029c30aa3b4e009e'
 SOURCES = {
     'step_geom_deeponet.py': '4d6efb0d57007c7e3d35a092bd84259ea7725a91097a54c2db5d263696577bd1',
@@ -519,7 +519,7 @@ def submit(args):
         '',
     ])
     (out / 'job.sbatch').write_text(script)
-    job = command_text(['sbatch', '--parsable', '--account=pi_roohie_umass_edu',
+    job = command_text(['sbatch', '--parsable', '--account=' + os.environ['SBATCH_ACCOUNT'],
         '--partition=gpu', '--gpus=1', '--constraint=a40', '--cpus-per-task=4',
         '--mem=24G', '--time=02:00:00', '--job-name=geom-v3', '--chdir='+str(out),
         '--output='+str(out / 'slurm-%j.out'), '--error='+str(out / 'slurm-%j.err'),

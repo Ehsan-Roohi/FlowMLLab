@@ -1,0 +1,40 @@
+{
+  "verified_utc": "2026-12-06T12:01:12.620576+00:00",
+  "change": "Reduced signed-error tick counts and added Reynolds labels to wall diagnostic panels.",
+  "training_rerun": false,
+  "model_arrays_weights_metrics_histories_unchanged": true,
+  "scientific_source_ast_unchanged": true,
+  "notebook_code_unchanged": true,
+  "training_helper_sha256": "dd8047beec0b2a5fe2a4906b6e079abf2659a1be8b697c38c27414344326bc42",
+  "presentation_helper_sha256": "dd8047beec0b2a5fe2a4906b6e079abf2659a1be8b697c38c27414344326bc42",
+  "original_executed_notebook_sha256": "256b82228bf44d4c004f7133dbfb471dbb9c51b0234a519ca87c9c544cd789ac",
+  "presented_notebook_sha256": "5154b3529cc3de2eddf97ef0ed0e2ddcbc1f169ab060d6d48589d9c36adeeaaf",
+  "executed_code_sha256": "b1e37b7aadffa74b064f186265df7c1505a22f2275c28d3ef5aa342358097a63",
+  "protected_scientific_artifacts": {
+    "native_test_predictions.npz": "1c03c4fdd40f472562d8b2aebb1d4c41a351d259c6ef06593de95dbef168e6c6",
+    "scalar_predictions.npz": "2f5c9ab70d46f9c3062e1486ee4e68b709184909363013a3c1e30c877eb658b1",
+    "frozen_weights.npz": "80cae9ff6c981fed25eceb407a117230394af015f2aeb6c4ab608bd5f3663ba4",
+    "frozen_models.json": "47ce0489b4b46e5814617747ed7031270219fd129ddab5cc69a72cd6e488904f",
+    "field_metrics.csv": "d46e326c1df194d82bc85b8cb558bc1164a83461733e757a73e3c3a3ac06e0e7",
+    "week4_scalar_results.csv": "d23b648071f83303f13d540d9c2367553482e25c7848c2453e439c8cabb67447",
+    "training_histories.json": "d17836d0bc858e1e5e6ba0c21187aaf652c40721f6e4db7299d6fe85823a7f64"
+  },
+  "revised_artifacts": {
+    "profiles_re175.png": "6f77b1c2241b3571ac274aa08ab7b642dfd8cd7e6d0606207d75f4ff6e0ea3c6",
+    "profiles_re175.pdf": "d71aff2c11284c54a6e6bbf037ac59691a961fbc9942baf4ebd6f289180e0059",
+    "profiles_re275.png": "6bad55cdf0570cecf4c4f4dd800ff24210e4cb7f8890b22b97534ed07c206245",
+    "profiles_re275.pdf": "d5d6ff7a569f030c9ac750ba4ec86bd99c8f926817b79ca5e7a7e1bacf7f9948",
+    "profiles_re375.png": "62bc240f4ed11695c16cbfff2c6304ab0735c64106379d1d5fd24966d00e4798",
+    "profiles_re375.pdf": "e286e87d207f2eb1d447de7f7fd1fcedcbea353d215f42e52665e72be6f99ad0",
+    "wall_diagnostics_re175.png": "85b8fc60e9ae71ce2e75fa831c5758a48036b097e705c2c402da757c6ea3096e",
+    "wall_diagnostics_re175.pdf": "94a57ea9d29165a1a4de26b60178bc92013c06e4afd2d0b64309ee525f2ecf44",
+    "wall_diagnostics_re275.png": "9208f01b5f44b5423b73015ea3d6fe0ee56996ba6fb990df695f9bcfd4ee1316",
+    "wall_diagnostics_re275.pdf": "6368a0097cb17c9d3c79184850ff251a1e95df73bacd51afaebafdc61fff0e66",
+    "wall_diagnostics_re375.png": "96be89483dd820a2be379efe3e43bf426515c30f86100cdaed6b101d3df166e5",
+    "wall_diagnostics_re375.pdf": "dc5e7e0b8654db495ea61cf2b7e7415826aa6825360d5322c6e2846b5d5faf20"
+  },
+  "replot_script_sha256": "708de839e44312b2c6a032fc69b6ffa6ff4f5dca71ab995d5acd91af474912de",
+  "retained_training_helper_source": "results/week04_lab2/training_helper_source.py",
+  "reproduction_source_note": "The original training helper was byte-verified and retained separately so expendable transfer archives can be removed.",
+  "claim": "Only six saved PNG/PDF plots and their inline images were regenerated from frozen native arrays. Run All timing is unchanged."
+}

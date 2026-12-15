@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "source_location": "/work/pi_roohie_umass_edu/Nozzle",
+  "source_location": "/work/<pi-account>/Nozzle",
   "recovered_utc": "2026-09-06",
   "case_count": 15,
   "selection_rule": "Author files named exactly P=<back-pressure-kPa>full.dat; predicted and _full/_full_full derivatives excluded.",

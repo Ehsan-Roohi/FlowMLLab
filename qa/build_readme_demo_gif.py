@@ -24,104 +24,65 @@ def main() -> None:
     output.parent.mkdir(parents=True, exist_ok=True)
     plt.rcParams.update(
         {
-            "font.size": 10,
-            "axes.titlesize": 12,
-            "axes.labelsize": 10,
+            "font.family": "DejaVu Sans",
+            "font.size": 12,
+            "axes.titlesize": 13,
+            "axes.labelsize": 13,
+            "xtick.labelsize": 11,
+            "ytick.labelsize": 11,
             "figure.facecolor": "white",
         }
     )
-    figure, axes = plt.subplots(2, 2, figsize=(10.0, 7.25), constrained_layout=True)
-    colorbars = []
+    # Fixed colour limits across all blind cases keep the frames comparable and the layout still.
+    field_limit = max(max(float(np.max(c.reference_speed)), float(np.max(c.prediction_speed)))
+                      for c in cases)
+    pressure_limit = max(max(float(np.max(np.abs(c.reference_p))), float(np.max(np.abs(c.prediction_p))))
+                         for c in cases)
+    pressure_norm = SymLogNorm(linthresh=0.02, vmin=-pressure_limit, vmax=pressure_limit, base=10)
+    first = cases[0]
+    extent = [float(first.x[0]), float(first.x[-1]), float(first.y[0]), float(first.y[-1])]
+    figure, axes = plt.subplots(2, 2, figsize=(9.0, 7.6), layout="constrained")
+    images = {}
+    panels = (
+        (axes[0, 0], "reference_speed", "(a) CFD speed", "viridis", None),
+        (axes[0, 1], "prediction_speed", "(b) POD–DeepONet speed", "viridis", None),
+        (axes[1, 0], "reference_p", "(c) CFD pressure", "RdBu_r", pressure_norm),
+        (axes[1, 1], "prediction_p", "(d) POD–DeepONet pressure", "RdBu_r", pressure_norm),
+    )
+    for axis, key, title, cmap, norm in panels:
+        # Bilinear shading is display only; the retained arrays are not resampled or changed.
+        options = {"norm": norm} if norm is not None else {"vmin": 0.0, "vmax": field_limit}
+        images[key] = axis.imshow(getattr(first, key), origin="lower", extent=extent, cmap=cmap,
+                                  interpolation="bilinear", **options)
+        axis.set_title(title)
+        axis.set_aspect("equal")
+        axis.set_xticks(np.linspace(0, 1, 6))
+        axis.set_yticks(np.linspace(0, 1, 6))
+    for axis in axes[1]:
+        axis.set_xlabel("$x/L$")
+    for axis in axes[:, 0]:
+        axis.set_ylabel("$y/L$")
+    for axis in axes[0]:
+        axis.tick_params(labelbottom=False)
+    for axis in axes[:, 1]:
+        axis.tick_params(labelleft=False)
+    speed_bar = figure.colorbar(images["prediction_speed"], ax=axes[0, :].tolist(), shrink=0.95,
+                                pad=0.02, label=r"$|\mathbf{u}|/U_{lid}$")
+    speed_bar.set_ticks([t for t in np.arange(0, 1.01, 0.2) if t <= field_limit])
+    pressure_bar = figure.colorbar(images["prediction_p"], ax=axes[1, :].tolist(), shrink=0.95,
+                                   pad=0.02, label="Pressure (symmetric log)")
+    ticks = [t for t in (-1, -0.1, -0.02, 0, 0.02, 0.1, 1) if abs(t) <= pressure_limit]
+    pressure_bar.set_ticks(ticks, labels=[f"{t:g}" for t in ticks])
+    pressure_bar.ax.minorticks_off()
+    label = figure.suptitle("", fontsize=13)
 
     def render(frame: int):
         case = cases[frame]
-        for colorbar in colorbars:
-            colorbar.remove()
-        colorbars.clear()
-        for axis in axes.ravel():
-            axis.clear()
-
-        field_limit = max(
-            float(np.max(case.reference_speed)),
-            float(np.max(case.prediction_speed)),
-        )
-        extent = [float(case.x[0]), float(case.x[-1]), float(case.y[0]), float(case.y[-1])]
-        speed_images = []
-        for axis, values, title in (
-            (axes[0, 0], case.reference_speed, "Validated CFD velocity"),
-            (axes[0, 1], case.prediction_speed, "POD–DeepONet blind velocity"),
-        ):
-            image = axis.imshow(
-                values,
-                origin="lower",
-                extent=extent,
-                cmap="YlGnBu_r",
-                vmin=0.0,
-                vmax=field_limit,
-                interpolation="nearest",
-            )
-            axis.set_title(title, weight="bold")
-            axis.set_xlabel("$x/L$")
-            axis.set_ylabel("$y/L$")
-            axis.set_aspect("equal")
-            speed_images.append(image)
-
-        colorbars.append(
-            figure.colorbar(
-                speed_images[-1],
-                ax=axes[0, :].tolist(),
-                fraction=0.026,
-                pad=0.02,
-                label="$|\\mathbf{u}|/U_{lid}$",
-            )
-        )
-
-        pressure_limit = max(
-            float(np.max(np.abs(case.reference_p))),
-            float(np.max(np.abs(case.prediction_p))),
-        )
-        pressure_images = []
-        for axis, values, title in (
-            (axes[1, 0], case.reference_p, "CFD pressure (zero-mean gauge)"),
-            (axes[1, 1], case.prediction_p, "POD–DeepONet blind pressure"),
-        ):
-            image = axis.imshow(
-                values,
-                origin="lower",
-                extent=extent,
-                cmap="RdBu_r",
-                norm=SymLogNorm(
-                    linthresh=0.02,
-                    vmin=-pressure_limit,
-                    vmax=pressure_limit,
-                    base=10,
-                ),
-                interpolation="nearest",
-            )
-            axis.set_title(title, weight="bold")
-            axis.set_xlabel("$x/L$")
-            axis.set_ylabel("$y/L$")
-            axis.set_aspect("equal")
-            pressure_images.append(image)
-
-        colorbars.append(
-            figure.colorbar(
-                pressure_images[-1],
-                ax=axes[1, :].tolist(),
-                fraction=0.026,
-                pad=0.02,
-                label="Dimensionless pressure (symmetric-log colors)",
-            )
-        )
-
-        figure.suptitle(
-            f"Retained blind case: Re = {case.reynolds:g}   •   "
-            f"velocity $L_2$ = {100 * case.relative_l2_uv:.4f}%   •   "
-            f"pressure $L_2$ = {100 * case.relative_l2_p:.4f}%",
-            fontsize=12.5,
-            weight="bold",
-        )
-        return tuple(axes.ravel())
+        for key, image in images.items():
+            image.set_data(getattr(case, key))
+        # Small frame label identifies the blind case; error norms belong in the README caption.
+        label.set_text(f"Blind case Re = {case.reynolds:g}")
+        return tuple(images.values())
 
     animation = FuncAnimation(
         figure,
@@ -132,9 +93,12 @@ def main() -> None:
         blit=False,
     )
     temporary_output = output.with_name(f"{output.stem}.tmp{output.suffix}")
-    animation.save(temporary_output, writer=PillowWriter(fps=1), dpi=100)
+    animation.save(temporary_output, writer=PillowWriter(fps=1), dpi=155)
     temporary_output.replace(output)
     plt.close(figure)
+    for case in cases:  # caption numbers removed from the image
+        print(f"Re={case.reynolds:g}: velocity L2={100 * case.relative_l2_uv:.4f}%, "
+              f"pressure L2={100 * case.relative_l2_p:.4f}%")
     print(output)
 
 

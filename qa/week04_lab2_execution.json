@@ -1,0 +1,18 @@
+{
+  "notebook": "notebooks/week04/W4_Lab2_Scalar_and_Field_Surrogates_Student.ipynb",
+  "executed_on": "2026-12-06",
+  "execution_utc": "2026-12-06T11:20:11.565671+00:00",
+  "execution_host": "ceewater-cpu001",
+  "elapsed_run_all_seconds": 137.19097827002406,
+  "code_cells": 13,
+  "inline_figures": 13,
+  "error_outputs": 0,
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "kernel": "/scratch3/workspace/<unity-user>-flowml-ghia-highre-20261115/rerun-v7-20261205/venv/bin/python",
+  "notebook_sha256": "256b82228bf44d4c004f7133dbfb471dbb9c51b0234a519ca87c9c544cd789ac",
+  "executed_code_sha256": "b1e37b7aadffa74b064f186265df7c1505a22f2275c28d3ef5aa342358097a63",
+  "helper_source_sha256": "dd8047beec0b2a5fe2a4906b6e079abf2659a1be8b697c38c27414344326bc42",
+  "cpu": "x86_64",
+  "tensorflow_intra_op_threads": 2,
+  "claim": "Fresh complete CPU execution on the recorded host; hosted Colab execution not claimed."
+}

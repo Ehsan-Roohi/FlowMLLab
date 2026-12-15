@@ -1,36 +1,36 @@
 {
   "renderer": "qa/plot_transformer_homepage.py",
-  "renderer_sha256": "d3fad3f3d5cf75c4cc58ac3f2558e3b7700aa9dfd7e43ed50becd4def050ab40",
+  "renderer_sha256": "1ff9bcea4b1dba21837093c533f418cda3bcfb9e381efec0a04bb685d30919d6",
   "environment": {
-    "python": "3.12.14",
-    "platform": "Windows-11-10.0.26200-SP0",
+    "python": "3.12.3",
+    "platform": "Linux-6.8.0-151-generic-x86_64-with-glibc2.39",
     "packages": {
       "numpy": "2.2.6",
       "scipy": "1.15.3",
-      "torch": "2.14.1"
+      "torch": "2.5.1+cu118"
     },
-    "torch_threads": 8,
-    "torch_build": "PyTorch built with:\n  - C++ Version: 202002\n  - MSVC 194234444\n  - Intel(R) oneAPI Math Kernel Library Version 2026.1-Product Build 20260612 for Intel(R) 64 architecture applications\n  - Intel(R) MKL-DNN v3.12.0 (Git Hash 80afa71049cd69a3df32adcccb623b12cd7baa22)\n  - OpenMP 2019\n  - LAPACK is enabled (usually provided by MKL)\n  - CPU capability usage: AVX2\n  - Build settings: BLAS_INFO=mkl, BUILD_TYPE=Release, COMMIT_SHA=5c4886908584029761b579af026dcfb627c84070, CUDA_FLAGS= -DLIBCUDACXX_ENABLE_SIMPLIFIED_COMPLEX_OPERATIONS -Xcompiler /Zc:__cplusplus -Xcompiler /Zc:preprocessor -Xcompiler /w -w -Xcompiler /FS -Xfatbin -compress-all  -Xcompiler=/wd4819,/wd4503,/wd4190,/wd4244,/wd4251,/wd4275,/wd4522 -Wno-deprecated-gpu-targets --expt-extended-lambda -DCUB_WRAPPED_NAMESPACE=at_cuda_detail -DDISABLE_CUSPARSE_DEPRECATED -DCUDA_HAS_FP16=1 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__, CXX_COMPILER=C:/actions-runner/_work/pytorch/pytorch/.ci/pytorch/windows/tmp_bin/sccache-cl.exe, CXX_FLAGS=/DWIN32 /D_WINDOWS /EHsc /Zc:__cplusplus /bigobj /FS /utf-8 -DUSE_PTHREADPOOL -DNDEBUG -DUSE_KINETO -DSYMBOLICATE_MOBILE_DEBUG_HANDLE /wd4624 /wd4068 /wd4067 /wd4267 /wd4661 /wd4717 /wd4244 /wd4804 /wd4273, LAPACK_INFO=mkl, PERF_WITH_AVX=1, PERF_WITH_AVX2=1, TORCH_VERSION=2.14.1, USE_CUDA=0, USE_CUDNN=OFF, USE_CUSPARSELT=OFF, USE_GFLAGS=OFF, USE_GLOG=OFF, USE_GLOO=ON, USE_HIPSPARSELT=OFF, USE_MKL=ON, USE_MKLDNN=ON, USE_MPI=OFF, USE_NCCL=OFF, USE_NNPACK=OFF, USE_OPENMP=ON, USE_ROCM=OFF, USE_ROCM_KERNEL_ASSERT=OFF, USE_XCCL=OFF, USE_XPU=OFF, \n",
-    "matplotlib": "3.10.9"
+    "torch_threads": 16,
+    "torch_build": "PyTorch built with:\n  - GCC 9.3\n  - C++ Version: 201703\n  - Intel(R) oneAPI Math Kernel Library Version 2024.2-Product Build 20240605 for Intel(R) 64 architecture applications\n  - Intel(R) MKL-DNN v3.5.3 (Git Hash 66f0cb9eb66affd2da3bf5f8d897376f04aae6af)\n  - OpenMP 201511 (a.k.a. OpenMP 4.5)\n  - LAPACK is enabled (usually provided by MKL)\n  - NNPACK is enabled\n  - CPU capability usage: AVX512\n  - Build settings: BLAS_INFO=mkl, BUILD_TYPE=Release, CUDA_VERSION=11.8, CUDNN_VERSION=9.1.0, CXX_COMPILER=/opt/rh/devtoolset-9/root/usr/bin/c++, CXX_FLAGS= -D_GLIBCXX_USE_CXX11_ABI=0 -fabi-version=11 -fvisibility-inlines-hidden -DUSE_PTHREADPOOL -DNDEBUG -DUSE_KINETO -DLIBKINETO_NOROCTRACER -DLIBKINETO_NOXPUPTI=ON -DUSE_FBGEMM -DUSE_PYTORCH_QNNPACK -DUSE_XNNPACK -DSYMBOLICATE_MOBILE_DEBUG_HANDLE -O2 -fPIC -Wall -Wextra -Werror=return-type -Werror=non-virtual-dtor -Werror=bool-operation -Wnarrowing -Wno-missing-field-initializers -Wno-type-limits -Wno-array-bounds -Wno-unknown-pragmas -Wno-unused-parameter -Wno-strict-overflow -Wno-strict-aliasing -Wno-stringop-overflow -Wsuggest-override -Wno-psabi -Wno-error=old-style-cast -Wno-missing-braces -fdiagnostics-color=always -faligned-new -Wno-unused-but-set-variable -Wno-maybe-uninitialized -fno-math-errno -fno-trapping-math -Werror=format -Wno-stringop-overflow, LAPACK_INFO=mkl, PERF_WITH_AVX=1, PERF_WITH_AVX2=1, TORCH_VERSION=2.5.1, USE_CUDA=ON, USE_CUDNN=ON, USE_CUSPARSELT=1, USE_EXCEPTION_PTR=1, USE_GFLAGS=OFF, USE_GLOG=OFF, USE_GLOO=ON, USE_MKL=ON, USE_MKLDNN=ON, USE_MPI=OFF, USE_NCCL=1, USE_NNPACK=ON, USE_OPENMP=ON, USE_ROCM=OFF, USE_ROCM_KERNEL_ASSERT=OFF, \n",
+    "matplotlib": "3.10.3"
   },
   "input_sha256": {
     "data/modal_labs/re090.npz": "ced6cdb9fbf2017a93b2ed836b971dfc156c9ef5d28c83a4592d5c6295f98723",
+    "data/modal_labs/re110.npz": "da8f7c821f23334c84b8dcef6493277673c4fa6c66d5a18228a8774f51b2dd77",
     "data/modal_labs/re100.npz": "1f822cf0a8db62658eca3af6fbefed6664eada5c253a7c67cb1ef0885024e048",
     "data/modal_labs/re105.npz": "c31ed83e13ea3c668a4ac8243d553321171f713a110b05069238223d822d8b80",
-    "data/modal_labs/re110.npz": "da8f7c821f23334c84b8dcef6493277673c4fa6c66d5a18228a8774f51b2dd77",
-    "results/transformer_course_v3/checkpoints.pt": "418b39049f4c10e54b9f459c9d62f90d6d4d9e13aad1a2c2ab5d9522d249704c",
+    "results/transformer_course_v3/week20.png": "c87472d0e8865fda803367c5225d9a4ae8c352abe9fd0e8d67ee57461eae9800",
     "results/transformer_course_v3/forecast.json": "cde541367fd1607e5e1bbc44ecd3fcae1e40e318735423bd1f28e8c93aa9c5ac",
     "results/transformer_course_v3/manifest.json": "f61bd2d98015f11ac746c4660a07dbf726da483c00786136441b05fbd443083a",
-    "results/transformer_course_v3/plan.json": "455ee0a1ddf0076eb2dd5eb7999d5d40f052ab0863f91bfad0d005a0c41a3994",
-    "results/transformer_course_v3/predictions.npz": "de131cc3c635e3b137f8200035e231d92b87d1a4722682b032803e38524ef98a",
+    "results/transformer_course_v3/week21.png": "358b20e009bf3eb0c5a41205f0287fcc6818f24901de3b55c2cbd81edc8c742a",
     "results/transformer_course_v3/sensors.json": "bae6a7b280de388dbbd7edd86799dee6d02fba5789d1e2d77101f91eb3126fe8",
     "results/transformer_course_v3/transfer.json": "0092aba8a954e7292b5293d258bc6432973d135f890dda38374fb2d6ed094fa1",
-    "results/transformer_course_v3/week17.png": "656065dca088775621698395c0d00ab73a8998440deeee042b008d9c3bd16d68",
-    "results/transformer_course_v3/week18.png": "a065117c4e3a3b5c15fc73e68f379d8367ce1427d674b024c42da43a1cf0306f",
     "results/transformer_course_v3/week19.png": "3440dd8883c0b047d22ee0466101b06707787d445c1cd8104855d98ea38c0486",
-    "results/transformer_course_v3/week20.png": "c87472d0e8865fda803367c5225d9a4ae8c352abe9fd0e8d67ee57461eae9800",
-    "results/transformer_course_v3/week21.png": "358b20e009bf3eb0c5a41205f0287fcc6818f24901de3b55c2cbd81edc8c742a",
-    "results/transformer_course_v3/week22.png": "74b779ee7ad925728480d07595fa5069cadd5e8f0f8bc543e55ea4ff40e8bcab"
+    "results/transformer_course_v3/week17.png": "656065dca088775621698395c0d00ab73a8998440deeee042b008d9c3bd16d68",
+    "results/transformer_course_v3/week22.png": "74b779ee7ad925728480d07595fa5069cadd5e8f0f8bc543e55ea4ff40e8bcab",
+    "results/transformer_course_v3/checkpoints.pt": "418b39049f4c10e54b9f459c9d62f90d6d4d9e13aad1a2c2ab5d9522d249704c",
+    "results/transformer_course_v3/plan.json": "455ee0a1ddf0076eb2dd5eb7999d5d40f052ab0863f91bfad0d005a0c41a3994",
+    "results/transformer_course_v3/predictions.npz": "de131cc3c635e3b137f8200035e231d92b87d1a4722682b032803e38524ef98a",
+    "results/transformer_course_v3/week18.png": "a065117c4e3a3b5c15fc73e68f379d8367ce1427d674b024c42da43a1cf0306f"
   },
   "data_source": "https://github.com/Ehsan-Roohi/FlowMLLab/releases/download/cylinder-cfd-v1/",
   "fixed_selection": {
@@ -49,13 +49,13 @@
     "Read retained CFD arrays",
     "Project one truth snapshot into its saved training basis for a labeled diagnostic",
     "Compute instantaneous field-relative-L2 and absolute error",
-    "Native-grid contour display"
+    "Native-grid Gouraud-shaded display"
   ],
   "fitting_performed": false,
   "checkpoint_inference_performed": false,
   "snapshot_metric": "float64 ||prediction - CFD||_2 / ||CFD||_2 over all native-grid cells in the displayed frame; labels rounded to one decimal percent",
   "original_inputs_and_instructional_figures_unchanged": true,
-  "display": "81 shared signed field levels and 61 shared absolute-error levels per figure. No field regridding or smoothing; contour level crossings interpolate only for display. Equal x/D and y/D aspect.",
+  "display": "Gouraud shading of the native-grid values with one shared signed field range and one shared absolute-error range per figure. No field regridding or smoothing of the data; colour is interpolated between grid nodes only for display. Equal x/D and y/D aspect. Card title, subtitle and note are stored as title, caption_subtitle and caption_note; panel labels omit the snapshot L2 values, which remain in each panel title field.",
   "scope": "Previously inspected coarse LBM wake ROI; no new blind evaluation, grid-independence claim, full-domain CFD or language-model-generated CFD claim.",
   "reconstructed_prediction_keys": [
     "forecast__Causal-Transformer-17",
@@ -73,15 +73,17 @@
     {
       "week": 17,
       "title": "Attention models reconstruct a wake from sparse sensors",
+      "caption_subtitle": "Re = 105  |  fixed frame 140  |  16 known sensor locations  |  seed 17",
+      "caption_note": "Native 32 x 78 LBM wake ROI; cylinder lies upstream outside the displayed region. L2 values describe this fixed snapshot, not aggregate performance.",
       "file": "week17.png",
-      "sha256": "22643723d111faac9089a572488384e71dd55ec13127bc45fd60ebc74d4f4484",
+      "sha256": "e644dd947db7794e008d082028c2c016009904c4ba4376400fefbcb2c65a3aad",
       "shared_field_range": [
         -0.671005368232727,
         0.671005368232727
       ],
       "shared_absolute_error_range": [
         0,
-        0.12351374471268672
+        0.12351374471268683
       ],
       "grid_shape": [
         32,
@@ -101,6 +103,7 @@
           "re": 105,
           "frame": 140,
           "source": "data/modal_labs/re105.npz:v",
+          "display_label": "(a) CFD reference + 16 sensors",
           "array_sha256": "de3ec4d9026fe431310649930e29666fe4ac47ec7abdf52f4b4cf3de33d49333",
           "sensor_indices": [
             1425,
@@ -126,22 +129,26 @@
           "re": 105,
           "frame": 140,
           "prediction_key": "sensors__Sensor-set-17-all",
-          "array_sha256": "64e689ee6048f74b4938a4fa9bd2773ac3dfd832fad1f63f5bb0a6c4943972ff"
+          "display_label": "(b) SensorSet",
+          "array_sha256": "e68aa23bd022378b0d44dd2301cfa9ed8c4102dc478e5b06cbb2fbf7508bfb83"
         },
         {
           "title": "Reconstruction error",
           "re": 105,
           "frame": 140,
           "error": true,
-          "array_sha256": "9dfbbb33b11115de8a84cfa58f1017b246a189243190eb679082ded87262f32d"
+          "display_label": "(c) Reconstruction error",
+          "array_sha256": "436217b43856cf09c618c4008ff5634794d549c86cb02d4cd1448bff8bcfcda7"
         }
       ]
     },
     {
       "week": 18,
       "title": "Causal wake decoding, seen as flow-field contours",
+      "caption_subtitle": "Re = 110  |  two fixed evaluation frames  |  uninterrupted forecast after frame 159  |  seed 17",
+      "caption_note": "This is the continuous-state CFD decoder branch. The separate required character-language model is evaluated in the notebook, not in these fields.",
       "file": "week18.png",
-      "sha256": "e20ed56be66d7231d59595d077ab5e75b99b600e91b909c348b4a8c1bfa7c0a2",
+      "sha256": "74d254b96d9c466c7cabec7055b3f161ca196e7a865b124291f35680d42a3e13",
       "shared_field_range": [
         -3.495818614959717,
         3.495818614959717
@@ -168,6 +175,7 @@
           "re": 110,
           "frame": 210,
           "source": "data/modal_labs/re110.npz:omega",
+          "display_label": "(a) CFD reference, frame 210",
           "array_sha256": "03d177acf48ea29dd7bde18732b1390771ec4b3d4e334c060b19eb9814a80d0f"
         },
         {
@@ -175,20 +183,23 @@
           "re": 110,
           "frame": 210,
           "prediction_key": "forecast__Causal-Transformer-17",
-          "array_sha256": "59295718a6b5f00fbabf8a7374f0d0091951126f45ccc875ec39c387c091e547"
+          "display_label": "(b) Causal decoder",
+          "array_sha256": "104ca04086a40719471ecd64e0f32957813e6358aea4341603ab142b4ba17a67"
         },
         {
           "title": "Decoding error",
           "re": 110,
           "frame": 210,
           "error": true,
-          "array_sha256": "7a75c2443033ff62d7be7d8a694041bb27eb0ed50c7d855b49d77c78564a8de8"
+          "display_label": "(c) Decoding error",
+          "array_sha256": "c0f2b893cdaff6d736be64fe1df7154bdb0e217d7648b1bb3c19821f37d45d6d"
         },
         {
           "title": "CFD reference | frame 245",
           "re": 110,
           "frame": 245,
           "source": "data/modal_labs/re110.npz:omega",
+          "display_label": "(d) CFD reference, frame 245",
           "array_sha256": "6ef8cc3d98a621e0ca950b237703e0188674e041e5a225a16853d7cb2135b777"
         },
         {
@@ -196,29 +207,33 @@
           "re": 110,
           "frame": 245,
           "prediction_key": "forecast__Causal-Transformer-17",
-          "array_sha256": "92703c16545400bea2f5a49f853cc4c476e63b4e5b3f27e2b8653af8bc19cc97"
+          "display_label": "(e) Causal decoder",
+          "array_sha256": "82b7e90b35ff27f034a7a0ed760d1169a003c485a4f0e7431ce68442d5d6b698"
         },
         {
           "title": "Decoding error",
           "re": 110,
           "frame": 245,
           "error": true,
-          "array_sha256": "bcdfa853d8eb04eb3e24c55331d71992f7be424f5bbe7d34b5fed0064b150a6d"
+          "display_label": "(f) Decoding error",
+          "array_sha256": "c58c1c5458d5dae7e160a704cd1e60b9bb0a922397bef41a7621e6dce2854fa7"
         }
       ]
     },
     {
       "week": 19,
       "title": "Sensor placement and the representation limit",
+      "caption_subtitle": "Re = 105  |  fixed frame 140  |  training-selected sensor positions  |  retained noisy-observation predictions",
+      "caption_note": "Projection uses the saved representation without refitting. White markers are observation locations; the CFD region perimeter is not a wall.",
       "file": "week19.png",
-      "sha256": "0179eab6126cf57e6b1aa8dfbfd3f9b36d296648e037a638f1e86bc4be9f6342",
+      "sha256": "f629d807e1b15fad576f1f6edd9a20c90c54fb81c9cba3c07b8e60ae28ba732b",
       "shared_field_range": [
         -0.671005368232727,
         0.671005368232727
       ],
       "shared_absolute_error_range": [
         0,
-        0.05860246307018227
+        0.05860246307018219
       ],
       "grid_shape": [
         32,
@@ -238,6 +253,7 @@
           "re": 105,
           "frame": 140,
           "source": "data/modal_labs/re105.npz:v",
+          "display_label": "(a) CFD reference + 16 sensors",
           "array_sha256": "de3ec4d9026fe431310649930e29666fe4ac47ec7abdf52f4b4cf3de33d49333",
           "sensor_indices": [
             1425,
@@ -263,36 +279,41 @@
           "re": 105,
           "frame": 140,
           "operation": "Truth projected into the saved training basis; diagnostic, not a predictor",
-          "array_sha256": "84fa55610accb63d4798cb66d7347af1fb7c8be46ac837b0043e01f95f2341b6"
+          "display_label": "(b) POD projection",
+          "array_sha256": "06eeade66c533ccecb3ad939bbfdc185b86a5738b8e8731f3cca0d161c568755"
         },
         {
           "title": "Gappy POD | L2 4.7%",
           "re": 105,
           "frame": 140,
           "prediction_key": "sensors__Gappy-POD-variable-all",
-          "array_sha256": "0cee9666be935c40a236341e965d0e6dd12d361f3de48848491d2e1bb06c4a41"
+          "display_label": "(c) Gappy POD",
+          "array_sha256": "906a2470ad2fb11d393cfd8d8cbc55815d1f38fcb297e18fcbb96e7f393bd257"
         },
         {
           "title": "Gappy reconstruction error",
           "re": 105,
           "frame": 140,
           "error": true,
-          "array_sha256": "524b7ae7481d0738d4551abb1f89d4200007248c34a685c7dfc104983d8760bc"
+          "display_label": "(d) Gappy reconstruction error",
+          "array_sha256": "91c613a1586d06ed848088a7b0cdefad68264c2bb0fac64defe31d6d26134457"
         }
       ]
     },
     {
       "week": 20,
       "title": "Missing observations: compare the fields and the errors",
+      "caption_subtitle": "Re = 105  |  fixed frame 140  |  fixed 8-of-16 subset  |  SensorSet seed 17  |  same stored noisy observations",
+      "caption_note": "All field panels share one signed scale; both error panels share one absolute-error scale. This fixed snapshot is not an architecture ranking.",
       "file": "week20.png",
-      "sha256": "18eac0e353dd602c263f97e7d62f42053b070f16c369d19c111703b400e13da5",
+      "sha256": "495898c27c8609ba83e5d8cc95cef48cd9779da4954b7e5d25e91dcfc98f4f20",
       "shared_field_range": [
         -0.671005368232727,
         0.671005368232727
       ],
       "shared_absolute_error_range": [
         0,
-        0.20464727501758384
+        0.20464727501758379
       ],
       "grid_shape": [
         32,
@@ -312,6 +333,7 @@
           "re": 105,
           "frame": 140,
           "source": "data/modal_labs/re105.npz:v",
+          "display_label": "(a) CFD reference + 8 sensors",
           "array_sha256": "de3ec4d9026fe431310649930e29666fe4ac47ec7abdf52f4b4cf3de33d49333",
           "sensor_indices": [
             1425,
@@ -329,43 +351,50 @@
           "re": 105,
           "frame": 140,
           "prediction_key": "sensors__Sensor-set-17-drop-half",
-          "array_sha256": "d43d79f83395c91474370ac3c18fee1129515e776c79edd8d83a987e49566d73"
+          "display_label": "(b) SensorSet, 8",
+          "array_sha256": "84a86be5bf422cd2411bbd386ef2e42ef4a527f9a141a84ebf1d7679cc9e0188"
         },
         {
           "title": "Gappy POD, 8 | L2 9.0%",
           "re": 105,
           "frame": 140,
           "prediction_key": "sensors__Gappy-POD-variable-drop-half",
-          "array_sha256": "a02fd4cf323e90fa7c0d8052bc6eaf1d67c68df352ec9a867b694993c716823c"
+          "display_label": "(c) Gappy POD, 8",
+          "array_sha256": "178791465c2f28408dc5b94fc19dcc9ed3bcf3acd2f480e5a59497338c2c198f"
         },
         {
           "title": "SensorSet, 16 control | L2 12.0%",
           "re": 105,
           "frame": 140,
           "prediction_key": "sensors__Sensor-set-17-all",
-          "array_sha256": "64e689ee6048f74b4938a4fa9bd2773ac3dfd832fad1f63f5bb0a6c4943972ff"
+          "display_label": "(d) SensorSet, 16 control",
+          "array_sha256": "e68aa23bd022378b0d44dd2301cfa9ed8c4102dc478e5b06cbb2fbf7508bfb83"
         },
         {
           "title": "SensorSet error, 8",
           "re": 105,
           "frame": 140,
           "error": true,
-          "array_sha256": "fa4c1fb8a9a23631ebb5239df13d0a0b5a516f017647902504b1688331b6db53"
+          "display_label": "(e) SensorSet error, 8",
+          "array_sha256": "b2ae0a7c817144f5d6fa57bdf62f66ffc0ded43b52c304729c266c7271b9f712"
         },
         {
           "title": "Gappy POD error, 8",
           "re": 105,
           "frame": 140,
           "error": true,
-          "array_sha256": "5c3df2acf1be03a9afe43fd99955b248d76d1a91a06659f1e91ad635e55ff6ad"
+          "display_label": "(f) Gappy POD error, 8",
+          "array_sha256": "28cb27c0a20a9f419c0237916ee0edc8eb62e6885d2b5bef164692bb794b029b"
         }
       ]
     },
     {
       "week": 21,
       "title": "Autonomous prediction: CFD, neural models and DMD",
+      "caption_subtitle": "Re = 110  |  fixed frame 245  |  86 forecast updates after the last observed frame 159  |  neural seed 17",
+      "caption_note": "No observation resets occur at the evaluation boundary. Snapshot errors are separate from the full-trajectory and multi-seed scores in the retained evidence.",
       "file": "week21.png",
-      "sha256": "951c3234414c48a7b5894e37931b8e88b83af88211664a25efba50bb19cffd3c",
+      "sha256": "2f048036b435b7d540f18a02d33eade57b593676bdad007c633d2dc9efff0779",
       "shared_field_range": [
         -3.407707691192627,
         3.407707691192627
@@ -392,6 +421,7 @@
           "re": 110,
           "frame": 245,
           "source": "data/modal_labs/re110.npz:omega",
+          "display_label": "(a) CFD reference",
           "array_sha256": "6ef8cc3d98a621e0ca950b237703e0188674e041e5a225a16853d7cb2135b777"
         },
         {
@@ -399,43 +429,50 @@
           "re": 110,
           "frame": 245,
           "prediction_key": "forecast__Causal-Transformer-17",
-          "array_sha256": "92703c16545400bea2f5a49f853cc4c476e63b4e5b3f27e2b8653af8bc19cc97"
+          "display_label": "(b) Transformer",
+          "array_sha256": "82b7e90b35ff27f034a7a0ed760d1169a003c485a4f0e7431ce68442d5d6b698"
         },
         {
           "title": "History-MLP | L2 5.5%",
           "re": 110,
           "frame": 245,
           "prediction_key": "forecast__History-MLP-17",
-          "array_sha256": "8e1a0047b1a01945cd1a17d67e8c51e5eb29e5a029a507ece6397420d2b13e32"
+          "display_label": "(c) History-MLP",
+          "array_sha256": "1c0a103f2fb10c1498aff9c74f8059b840017aeaf72eeba542e9170cc13e7807"
         },
         {
           "title": "DMD | L2 6.6%",
           "re": 110,
           "frame": 245,
           "prediction_key": "forecast__DMD-r8",
-          "array_sha256": "ce39d66ff63d5d89791ae7df5400baeacf47aa01b640c1ffdf4aa6c6b7037b58"
+          "display_label": "(d) DMD",
+          "array_sha256": "7f3bf61870eb87a824b04857ce71e7c33c60ab49c69ee346191f6c5df80bab61"
         },
         {
           "title": "Transformer error",
           "re": 110,
           "frame": 245,
           "error": true,
-          "array_sha256": "bcdfa853d8eb04eb3e24c55331d71992f7be424f5bbe7d34b5fed0064b150a6d"
+          "display_label": "(e) Transformer error",
+          "array_sha256": "c58c1c5458d5dae7e160a704cd1e60b9bb0a922397bef41a7621e6dce2854fa7"
         },
         {
           "title": "History-MLP error",
           "re": 110,
           "frame": 245,
           "error": true,
-          "array_sha256": "089c21967b97f5be68f43f3b7c6a558a0c5fe83ddfe8b4d285837bdd02858a07"
+          "display_label": "(f) History-MLP error",
+          "array_sha256": "7b956193e14778b97d6ae8b970536061ace1981996023a31da7473c64dcdac7c"
         }
       ]
     },
     {
       "week": 22,
       "title": "Transfer auditing: pretraining, compute and representation",
+      "caption_subtitle": "Re = 105  |  fixed frame 245  |  84 target labels including validation and initialization  |  seed 17",
+      "caption_note": "Matched optimizer-update ceilings do not equal FLOPs or source access. Target-POD-MLP changes the representation; it is a diagnostic control.",
       "file": "week22.png",
-      "sha256": "ba0d98f8d2890b287b327c90a628addcfc40d2f880a2d98e64624ecb59b772e2",
+      "sha256": "fd74687758ba5d65baa4ef7dda82e6c3f1640595f81ac5d5e1045f03443d5013",
       "shared_field_range": [
         -4.212354842917506,
         4.212354842917506
@@ -462,6 +499,7 @@
           "re": 105,
           "frame": 245,
           "source": "data/modal_labs/re105.npz:omega",
+          "display_label": "(a) CFD reference",
           "array_sha256": "9701f448ea7c1e2fc77af68437704f889a7657e4cc7ba581e484ae323df91dc4"
         },
         {
@@ -469,35 +507,40 @@
           "re": 105,
           "frame": 245,
           "prediction_key": "transfer__Re105-B8-pretrained-17",
-          "array_sha256": "860450bb4ec6d5339b8b9a3b36512ec438aeaf10dc6ab4d0356d452fef7f775f"
+          "display_label": "(b) Pretrained",
+          "array_sha256": "889c1ff1cb3a87d51ac99ad9b1442d268a0e4f9e6a4d42a8dd0383550bbd18e0"
         },
         {
           "title": "Matched steps | L2 48.3%",
           "re": 105,
           "frame": 245,
           "prediction_key": "transfer__Re105-B8-matched-steps-17",
-          "array_sha256": "604ebcd67289a9cd71c6301cb20b4bc32b04137e66d1a0b02308e267600a9c45"
+          "display_label": "(c) Matched steps",
+          "array_sha256": "288d76cbc7505f142260ed93b98082f6385125e679bb853a215aa7493970033a"
         },
         {
           "title": "Target-POD-MLP | L2 51.0%",
           "re": 105,
           "frame": 245,
           "prediction_key": "transfer__Re105-B8-target-POD-MLP-17",
-          "array_sha256": "53443eeb7594f0d9fae918f8c7ceaa2d39c72e267df7ddac07e89af6e3414c56"
+          "display_label": "(d) Target-POD-MLP",
+          "array_sha256": "6b8733d51a45cce14adbd3007d887d832558ca41d61aa45a65d32c5b1f1a56d9"
         },
         {
           "title": "Pretrained error",
           "re": 105,
           "frame": 245,
           "error": true,
-          "array_sha256": "91744fd25f9627926220695e0a86cecba7178a6fea21ea7a4c55af9263371076"
+          "display_label": "(e) Pretrained error",
+          "array_sha256": "6b119a8a47f9c73035a86f4cd47ba388a1f985eeaac4e099b3f6b7607790c009"
         },
         {
           "title": "Matched-step error",
           "re": 105,
           "frame": 245,
           "error": true,
-          "array_sha256": "fe46193ed5a34876291ba6c25b0874180804b7d6c8e8fd33baf0341ada9410e7"
+          "display_label": "(f) Matched-step error",
+          "array_sha256": "355257c3b35a440c4a4e69d0d84c9dfc65785e42df936912c2e99dd4551e5f0b"
         }
       ]
     }

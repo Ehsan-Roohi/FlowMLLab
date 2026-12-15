@@ -1,8 +1,8 @@
 {
   "title": "FlowMLLab: An Open-Source Framework for Reproducible CFD-to-Scientific-Machine-Learning Experiments",
-  "description": "FlowMLLab v1.13.0 adds 45 actual cavity CFD fields on three grids, all seven Ghia cases, high-Re mesh/time sensitivity, and a full-field POD-DeepONet with whole-Re tests, matched interpolation baselines and retained validation-driven training-data augmentation. Two new executed student notebooks and six Week-4 lecture pages explain representation, optimization and physical/numerical limits. Earlier notebooks, frozen profile models and original lecture pages are preserved. High-Re mesh sensitivity remains material; neural error is relative to the stated CFD discretization, not exact physical truth.",
-  "version": "1.13.0",
-  "publication_date": "2026-11-15",
+  "description": "FlowMLLab v1.15.0 adds an English Week 10.2 laboratory that trains a characteristic-integral BGK PINN from random initialization on the CPU. Students control network depth and width, Adam/L-BFGS/hybrid optimization and conserved-moment loss weights. An independent NumPy reduced-BGK MUSCL/minmod-SSPRK2 DVM is evaluated only after training. Seven declared demonstrations retain initialized and trained physical profiles, individual loss components, computational work, reference errors and failures; paired spatial references and separate quadrature checks measure numerical sensitivity without a blanket convergence claim. An expanded lecture connects the trainable model with the retained BGK/Shakhov and stationary Mach-2 scientific evidence. Earlier course and cavity studies remain available with their stated limitations. New teaching software is MIT licensed; upstream research inputs retain their own attribution and license scope.",
+  "version": "1.15.0",
+  "publication_date": "2026-11-16",
   "creators": [
     {
       "name": "Roohi, Ehsan",
@@ -32,7 +32,11 @@
     "sparse sensor reconstruction",
     "transfer learning",
     "optimization",
-    "self-scaled Broyden"
+    "self-scaled Broyden",
+    "kinetic theory",
+    "BGK",
+    "Shakhov",
+    "discrete velocity method"
   ],
   "related_identifiers": [
     {
@@ -46,7 +50,7 @@
       "scheme": "url"
     },
     {
-      "identifier": "https://github.com/Ehsan-Roohi/FlowMLLab/releases/tag/v1.13.0",
+      "identifier": "https://github.com/Ehsan-Roohi/FlowMLLab/releases/tag/v1.15.0",
       "relation": "isVersionOf",
       "scheme": "url"
     },
@@ -72,6 +76,16 @@
     },
     {
       "identifier": "https://arxiv.org/abs/2610.38814v2",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2605.29211v2",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/Ehsan-Roohi/PINNs-DVM/tree/add5388f7da5f7eace95fff97d34d6ed58b90169",
       "relation": "references",
       "scheme": "url"
     }
