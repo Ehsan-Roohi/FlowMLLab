@@ -833,9 +833,18 @@ def validate_notebooks() -> tuple[int, int]:
             )
             assert 'no double-step motif is used in training or validation' in full_source
             assert 'Selection reads no double-step arrays.' in full_source
+        # Week 1 notebooks are short student lessons with their own contract: fully
+        # executed, error-free, and one explicit submission list. The instructions
+        # for article authors were removed from them on 2026-12-20.
+        week01_lesson = relative.startswith('notebooks/week01/')
+        if week01_lesson:
+            code = [cell for cell in cells if cell.get('cell_type') == 'code']
+            assert all(cell.get('execution_count') is not None for cell in code), relative
+            assert all(item.get('output_type') != 'error' for cell in code for item in cell.get('outputs', [])), relative
+            assert 'Revision 2026-12-20' in full_source and 'hat to submit' in full_source, relative
         # The new continuation companion has its own data/execution contract;
         # it is not one of the historical article-aligned notebooks.
-        assert week14_lab or week15_local or reconstruction_lab or week16_lab or optional_bridge or week01_2_lab or startup_lab or settling_lab or week01_3_lab or week01_4_lab or cavity_followon or kinetic_shock_lab or transformer_week is not None or any(
+        assert week01_lesson or week14_lab or week15_local or reconstruction_lab or week16_lab or optional_bridge or week01_2_lab or startup_lab or settling_lab or week01_3_lab or week01_4_lab or cavity_followon or kinetic_shock_lab or transformer_week is not None or any(
             marker in full_source
             for marker in (
                 "MIE690A article-aligned validation v3",
@@ -935,10 +944,13 @@ def validate_article_alignment() -> dict[str, float]:
             encoding="utf-8"
         )
     )
+    ghia_source = "\n".join("".join(cell.get("source", [])) for cell in ghia_notebook["cells"])
     ghia_opening = "\n".join("".join(cell.get("source", [])) for cell in ghia_notebook["cells"][:6])
     dsmc_opening = "\n".join("".join(cell.get("source", [])) for cell in dsmc_notebook["cells"][:6])
-    assert "build_ghia_velocity_validation" in ghia_opening
-    assert "build_pressure_validation" in ghia_opening
+    # Students solve Re=100 first; the Re=400/1000 evidence is Appendix A of the same notebook.
+    assert "What to submit" in ghia_source and "Re = 100" in ghia_opening
+    assert "build_ghia_velocity_validation" in ghia_source
+    assert "build_pressure_validation" in ghia_source
     assert "build_dsmc_wall_pressure_validation" in dsmc_opening
     assert "FIG4_CSV" not in "\n".join("".join(cell.get("source", [])) for cell in dsmc_notebook["cells"])
     return {

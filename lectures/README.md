@@ -16,9 +16,9 @@ with the equation renderer in [qa/week01_2_math.py](../qa/week01_2_math.py).
 
 | Week | Lecture (pages) | Main topics | Companion notebooks | Editable source |
 | --- | --- | --- | --- | --- |
-| 1 | [Numerical foundations](week01_numerical_foundations.pdf) (37 pages) | Continuity and momentum, nondimensionalization, streamfunction/vorticity derivations, finite differences, wall conditions, coupled iteration, convergence, Ghia validation | `notebooks/week01/` | [LaTeX](source/week01_numerical_foundations.tex), [code walkthrough](source/week01_code_walkthrough.tex), [pressure appendix](source/week01_pressure_derivation.tex) |
-| 1 (notebook 02) | [TensorFlow and Keras for AI in Fluids](week01_02_tensorflow_keras.pdf) (21 pages) | Tensors, gradients, training/validation/test roles, matched-weight losses, learning-rate diagnostics, depth/width/activation experiments, analytic fluid residuals and CNN shapes | notebooks/week01/02_tensorflow_for_ai_fluids.ipynb | [Editable guide and figure builders](source/week01_tensorflow/README.md) |
-| 1.1 | [AI-assisted scientific software](week01_1_ai_assisted_scientific_software.pdf) (10 pages) | Specification, manufactured-solution verification, physical gates, provenance, adversarial axis tests, human-agent authority and disclosure | `notebooks/week01_1/W1_1_AI_Assisted_Scientific_Software.ipynb` | [Markdown](source/week01_1_ai_assisted_scientific_software.md) |
+| 1 | [Numerical foundations](week01_numerical_foundations.pdf) (39 pages) | Continuity and momentum, nondimensionalization, streamfunction/vorticity derivations, finite differences, wall conditions, coupled iteration, convergence, Ghia validation | `notebooks/week01/` | [LaTeX](source/week01_numerical_foundations.tex), [code walkthrough](source/week01_code_walkthrough.tex), [pressure appendix](source/week01_pressure_derivation.tex), [figure sources](source/week01_figures/README.md). Slides: [PDF](slides/week01_slides.pdf), [PowerPoint](slides/week01_slides.pptx) |
+| 1 (notebook 02) | [TensorFlow and Keras for AI in Fluids](week01_02_tensorflow_keras.pdf) (23 pages) | Tensors, gradients, training/validation/test roles, one neuron by hand, a first network, learning-rate diagnostics, optional depth/width/activation experiments, analytic fluid residuals and CNN shapes | notebooks/week01/02_tensorflow_for_ai_fluids.ipynb | [Editable guide and figure builders](source/week01_tensorflow/README.md) |
+| 1.1 | [AI-assisted scientific software](week01_1_ai_assisted_scientific_software.pdf) (9 pages) | Specification, manufactured-solution verification, physical gates, provenance, adversarial axis tests, human-agent authority and disclosure | `notebooks/week01_1/W1_1_AI_Assisted_Scientific_Software.ipynb` | [Markdown](source/week01_1_ai_assisted_scientific_software.md) |
 | 1.2 | [Pressure-velocity coupling](week01_2_pressure_velocity.pdf) (85 pages) | Cell mass balance, scalar FV momentum, pressure-correction derivation, velocity-location diagrams, SIMPLE/PISO/PIMPLE algebra examples and loop diagrams, Re=100/400/1000 comparisons | `notebooks/week01_2/W1_2_Cavity_Pressure_Velocity.ipynb` | [LaTeX](source/week01_2_pressure_velocity.tex), [core equations](source/week01_2_pressure_velocity_core.tex), [notebook guide](../notebooks/week01_2/README.md) |
 | 1.3 | [Optimizers for Scientific Machine Learning](week01_3_keras_optimizers.pdf) (18 pages) | Momentum, Adam, L-BFGS, SOAP and self-scaled Broyden. Convergence and signed-error comparisons plus six exercises. | `notebooks/week01_3/W1_3_Keras_Optimizers.ipynb` | [PDF builder](source/build_week01_3_keras_optimizers.py) |
 | 1.4 | [Spectral and discontinuous Galerkin methods](week01_4_spectral_dg.pdf) | Chebyshev Navier-Stokes cavity and Ghia comparison, Poisson verification, modal DG, SSPRK3, refinement and nine investigations | [Standalone CPU notebook](../notebooks/week01_4/W1_4_Spectral_DG_CPU.ipynb) | [Lecture source and builder](../qa/build_week01_4_lecture.py) |
@@ -79,10 +79,10 @@ The four-node Poisson examples are in
 The Week 1.2 control-volume derivation is in
 [`source/week01_2_control_volume_derivation.tex`](source/week01_2_control_volume_derivation.tex).
 
-Its figure and single-grid diagnostics are regenerated from the repository root with
-`python qa/build_week01_foundations_figure.py` (NumPy and Matplotlib only); the
-outputs are retained in `source/week01_assets/` and are not a claim of grid
-independence. The [coverage audit](source/week01_coverage.md) records what the
+Its figures are regenerated with `python lectures/source/week01_figures/build_figures.py`
+(see the [figure guide](source/week01_figures/README.md)). The single-grid diagnostics in
+`source/week01_assets/validation.json` come from `python qa/build_week01_foundations_figure.py`
+and are not a claim of grid independence. The [coverage audit](source/week01_coverage.md) records what the
 rewrite restored or clarified. Earlier editions of this lecture are kept under
 [`versions/`](versions/) for reference only; the main PDF supersedes them.
 

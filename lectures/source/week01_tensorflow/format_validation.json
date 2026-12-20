@@ -1,13 +1,16 @@
 {
-  "pages": 21,
+  "pages": 23,
   "fonts": [
+    "Consolas",
     "TimesNewRomanPS-BoldMT",
+    "TimesNewRomanPS-ItalicMT",
     "TimesNewRomanPSMT"
   ],
   "text_colors": [
-    0
+    0,
+    1720220
   ],
-  "clickable_links": 21,
+  "clickable_links": 23,
   "links": [
     {
       "source_page": 1,
@@ -31,106 +34,118 @@
       "source_page": 1,
       "kind": 1,
       "uri": null,
-      "target_page": 1
+      "target_page": 2
     },
     {
       "source_page": 1,
       "kind": 1,
       "uri": null,
-      "target_page": 5
+      "target_page": 6
     },
     {
       "source_page": 1,
       "kind": 1,
       "uri": null,
-      "target_page": 9
+      "target_page": 11
     },
     {
       "source_page": 1,
       "kind": 1,
       "uri": null,
-      "target_page": 13
+      "target_page": 14
     },
     {
       "source_page": 1,
       "kind": 1,
       "uri": null,
-      "target_page": 17
+      "target_page": 19
     },
     {
-      "source_page": 3,
+      "source_page": 1,
+      "kind": 1,
+      "uri": null,
+      "target_page": 21
+    },
+    {
+      "source_page": 1,
+      "kind": 1,
+      "uri": null,
+      "target_page": 22
+    },
+    {
+      "source_page": 4,
       "kind": 2,
       "uri": "https://www.tensorflow.org/guide/tensor",
-      "target_page": null
-    },
-    {
-      "source_page": 7,
-      "kind": 2,
-      "uri": "https://www.tensorflow.org/guide/autodiff",
       "target_page": null
     },
     {
       "source_page": 8,
       "kind": 2,
-      "uri": "https://keras.io/api/optimizers/sgd/",
+      "uri": "https://www.tensorflow.org/guide/autodiff",
       "target_page": null
     },
     {
       "source_page": 9,
       "kind": 2,
-      "uri": "https://www.tensorflow.org/guide/keras/sequential_model",
-      "target_page": null
-    },
-    {
-      "source_page": 10,
-      "kind": 2,
-      "uri": "https://www.tensorflow.org/guide/keras/training_with_built_in_methods",
+      "uri": "https://keras.io/api/optimizers/sgd/",
       "target_page": null
     },
     {
       "source_page": 11,
       "kind": 2,
-      "uri": "https://keras.io/api/optimizers/adam/",
+      "uri": "https://www.tensorflow.org/guide/keras/sequential_model",
       "target_page": null
     },
     {
       "source_page": 12,
       "kind": 2,
+      "uri": "https://www.tensorflow.org/guide/keras/training_with_built_in_methods",
+      "target_page": null
+    },
+    {
+      "source_page": 13,
+      "kind": 2,
+      "uri": "https://keras.io/api/optimizers/adam/",
+      "target_page": null
+    },
+    {
+      "source_page": 14,
+      "kind": 2,
       "uri": "https://keras.io/getting_started/faq/",
       "target_page": null
     },
     {
-      "source_page": 17,
+      "source_page": 19,
       "kind": 2,
       "uri": "https://keras.io/api/layers/activations/",
       "target_page": null
     },
     {
-      "source_page": 20,
+      "source_page": 22,
       "kind": 2,
       "uri": "https://www.tensorflow.org/api_docs/python/tf/keras/layers/Conv2D",
       "target_page": null
     },
     {
-      "source_page": 21,
+      "source_page": 23,
       "kind": 2,
       "uri": "https://www.tensorflow.org/guide/tensor",
       "target_page": null
     },
     {
-      "source_page": 21,
+      "source_page": 23,
       "kind": 2,
       "uri": "https://www.tensorflow.org/guide/autodiff",
       "target_page": null
     },
     {
-      "source_page": 21,
+      "source_page": 23,
       "kind": 2,
       "uri": "https://keras.io/api/models/model_training_apis/",
       "target_page": null
     },
     {
-      "source_page": 21,
+      "source_page": 23,
       "kind": 2,
       "uri": "https://keras.io/getting_started/faq/",
       "target_page": null
@@ -138,54 +153,61 @@
   ],
   "images": [
     {
-      "name": "tensor_pipeline.png",
-      "monochrome": true,
-      "width": 1313,
-      "height": 459
-    },
-    {
-      "name": "dense_network.png",
-      "monochrome": true,
-      "width": 1313,
-      "height": 530
-    },
-    {
-      "name": "split_roles.png",
-      "monochrome": true,
-      "width": 1326,
-      "height": 803
-    },
-    {
-      "name": "training_loop.png",
-      "monochrome": true,
-      "width": 1313,
-      "height": 612
-    },
-    {
       "name": "activations.png",
-      "monochrome": true,
-      "width": 1256,
-      "height": 698
-    },
-    {
-      "name": "loss_diagnostics.png",
-      "monochrome": true,
-      "width": 1276,
-      "height": 608
+      "width": 1824,
+      "height": 485
     },
     {
       "name": "channel_boundary.png",
-      "monochrome": true,
-      "width": 1277,
-      "height": 608
+      "width": 1200,
+      "height": 680
     },
     {
       "name": "cnn_shapes.png",
-      "monochrome": true,
-      "width": 1313,
-      "height": 445
+      "width": 1846,
+      "height": 520
+    },
+    {
+      "name": "dense_network.png",
+      "width": 1846,
+      "height": 676
+    },
+    {
+      "name": "loss_measured.png",
+      "width": 1824,
+      "height": 706
+    },
+    {
+      "name": "manufactured_channels.png",
+      "width": 1823,
+      "height": 542
+    },
+    {
+      "name": "one_neuron.png",
+      "width": 1849,
+      "height": 663
+    },
+    {
+      "name": "split_roles.png",
+      "width": 1564,
+      "height": 737
+    },
+    {
+      "name": "tensor_pipeline.png",
+      "width": 1846,
+      "height": 585
+    },
+    {
+      "name": "tiny_network.png",
+      "width": 1836,
+      "height": 653
+    },
+    {
+      "name": "training_loop.png",
+      "width": 1846,
+      "height": 676
     }
   ],
-  "sha256": "f08169658565734f820ca3057958019cf86323f302972371e54b115137ea78ed",
+  "sha256": "6d3e00dd3c798608c482ed90e170c6bf42fb911e838aef9cb3215afacd769c59",
   "all_20_teaching_sections_present": true
 }

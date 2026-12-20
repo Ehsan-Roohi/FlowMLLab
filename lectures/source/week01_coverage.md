@@ -1,6 +1,16 @@
 # Week 1: preservation and explanation audit
 
-## Current organization (26-page edition)
+## Current edition: 20 December 2026 (39 pages)
+
+The current [lecture note](../week01_numerical_foundations.pdf) keeps the derivations listed below and adds:
+
+- Section 0.1: the cavity problem with a schematic, what is given, what to find and the meaning of the Reynolds number, then computed flows at several Reynolds numbers with the reason why the vortex changes.
+- The computed fields at Re = 100, with one reading question for each field.
+- A sketch that explains the vorticity at the moving lid.
+
+The figures are drawn by [week01_figures/build_figures.py](week01_figures/README.md). The previous 37-page edition is [kept here](../versions/week01_37pages.pdf). The sections below are the audit records of earlier editions; their page numbers refer to those editions.
+
+## Organization of the 26-page edition
 
 The complete finite-difference lesson appears once, in Sections 7–7.3
 (pages 8–12): Taylor expansions, forward/backward/central derivatives,
@@ -92,9 +102,9 @@ Jacobi/Euler algorithm is explicitly distinguished from Ghia's CSI-MG method.
 The prior 23-page PDF is preserved in `lectures/versions/week01_23pages.pdf`;
 the current edition has its own 27-page filename in that same directory.
 
-## Current edition: 32 pages
+## The 32-page edition
 
-The current [lecture](../week01_numerical_foundations.pdf) covers the following derivations:
+That edition covers the following derivations:
 
 - Pages 7-9: continuity and both momentum equations, full differentiation before simplification, mixed-derivative commutation, product rule and vorticity diffusion.
 - Page 10: the separate divergence operation and four-term viscous cancellation.

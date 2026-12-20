@@ -7,7 +7,7 @@ Course version **v1.15.0**. These counts describe the current checkout; they do 
 | Asset | Count |
 | --- | ---: |
 | Active lecture PDFs | 39 |
-| Pages in those PDFs | 807 |
+| Pages in those PDFs | 809 |
 | Student notebooks, including historical companion | 66 |
 | Historical student audit companion (included above) | 1 |
 | Optional self-study notebooks (separate) | 1 |
@@ -24,13 +24,13 @@ Course version **v1.15.0**. These counts describe the current checkout; they do 
 
 | File | Pages |
 | --- | ---: |
-| [week01_02_tensorflow_keras.pdf](../lectures/week01_02_tensorflow_keras.pdf) | 21 |
-| [week01_1_ai_assisted_scientific_software.pdf](../lectures/week01_1_ai_assisted_scientific_software.pdf) | 10 |
+| [week01_02_tensorflow_keras.pdf](../lectures/week01_02_tensorflow_keras.pdf) | 23 |
+| [week01_1_ai_assisted_scientific_software.pdf](../lectures/week01_1_ai_assisted_scientific_software.pdf) | 9 |
 | [week01_2_pressure_velocity.pdf](../lectures/week01_2_pressure_velocity.pdf) | 85 |
 | [week01_3_keras_optimizers.pdf](../lectures/week01_3_keras_optimizers.pdf) | 18 |
 | [week01_4_spectral_dg.pdf](../lectures/week01_4_spectral_dg.pdf) | 25 |
-| [week01_numerical_foundations.pdf](../lectures/week01_numerical_foundations.pdf) | 37 |
-| [week02_1_probabilistic_uq.pdf](../lectures/week02_1_probabilistic_uq.pdf) | 10 |
+| [week01_numerical_foundations.pdf](../lectures/week01_numerical_foundations.pdf) | 39 |
+| [week02_1_probabilistic_uq.pdf](../lectures/week02_1_probabilistic_uq.pdf) | 9 |
 | [week02_supervised_learning_rarefaction.pdf](../lectures/week02_supervised_learning_rarefaction.pdf) | 26 |
 | [week03_kinetic_dsmc.pdf](../lectures/week03_kinetic_dsmc.pdf) | 47 |
 | [week04_2_grid51_validation.pdf](../lectures/week04_2_grid51_validation.pdf) | 4 |

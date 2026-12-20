@@ -24,9 +24,52 @@
 {\large Numerical foundations for students new to CFD}
 \end{center}
 \vspace{8pt}
-\textbf{The learning question.} How can a computer predict the recirculating flow in a box when only the wall motion, fluid properties, and geometry are given?
+\textbf{The learning question.} How can a computer predict the recirculating flow in a box when only the wall motion, the fluid, and the geometry are given?
 
-\textbf{After Week 1, you should be able to}
+\topic{0}{The problem: one box, one moving wall}\label{sec:problem}
+\begin{minipage}[c]{.53\linewidth}
+\includegraphics[width=\linewidth]{week01_assets/problem.png}
+\end{minipage}\hfill
+\begin{minipage}[c]{.44\linewidth}\setlength{\parskip}{6pt}
+A square box of side $L$ is full of fluid. Three walls stand still. The top wall, the \textbf{lid}, slides to the right at constant speed $U$.
+
+The fluid sticks to every wall (\textbf{no slip}) and cannot pass through it. So the lid drags the top layer to the right. At the right wall this fluid must turn down, then return along the bottom, then climb the left wall. One large clockwise vortex fills the box.
+
+\textbf{Given:} $U$, $L$, and the kinematic viscosity $\nu$ of the fluid.
+
+\textbf{Find:} the velocity $(u,v)$ at every point of the box.
+
+\textbf{Check:} compare $u$ on the red line and $v$ on the blue line with published values.
+\end{minipage}
+
+\textbf{One number describes the problem.} The flow pattern does not depend on $U$, $L$ and $\nu$ separately. It depends only on the Reynolds number,
+\[
+\boxed{Re=\frac{UL}{\nu}=\frac{\text{how strongly the fluid keeps its motion (inertia)}}{\text{how strongly friction spreads and removes it (viscosity)}}.}
+\]
+\textbf{Example.} Water has $\nu\approx10^{-6}\,\mathrm{m^2/s}$. A box with $L=1\,\mathrm{cm}$ and a lid with $U=1\,\mathrm{cm/s}$ give $Re=0.01\times0.01/10^{-6}=100$. This is the case you compute this week. Section~3 derives this number from the equations.
+
+\textbf{Why this box?} It is simple to describe and needs no inlet or outlet, yet it has walls, a vortex, and a nonlinear equation. Reference values have been published since 1982, so you can test your own code against them.
+\checkpoint{You double the lid speed and also double the viscosity. Does the flow pattern change? Answer: no, $Re$ is the same.}
+\newpage
+\topic{0.1}{Change only Re: what happens, and why?}\label{sec:whyre}
+\begin{center}\includegraphics[width=\linewidth]{week01_assets/re_strip.png}\end{center}
+{\small\textbf{Streamlines at four Reynolds numbers.} Red: the main vortex, clockwise. Blue: corner eddies, which turn the other way. White dot: center of the main vortex. These are stored steady solutions on a $512\times512$ grid, shown for context. You compute only the first one, $Re=100$. The colors share the area equally, so compare shapes and not colors between panels.}
+
+\textbf{What you see.} As $Re$ grows, the vortex center moves down to the middle of the box, and the corner eddies grow.
+
+\begin{center}\includegraphics[width=\linewidth]{week01_assets/why_re.png}\end{center}
+{\small\textbf{The reason, in the local rotation of the fluid.} Color: clockwise rotation $-\omega$ (vorticity, Section~4), cut off at $-4$ and $6$.}
+
+\textbf{Why it happens}
+\begin{itemize}
+\item \textbf{Small $Re$: friction rules.} Only the lid supplies motion. Viscosity passes this motion from layer to layer, and the three fixed walls brake it. Fluid far from the lid moves slowly, so the vortex stays high, near the lid.
+\item \textbf{Large $Re$: inertia rules.} Fluid that the lid has accelerated keeps its speed. It runs down the right wall and around the whole box before friction can stop it. The core then rotates almost like a solid disk, and its center sits near the middle. Friction is important only in thin layers near the walls.
+\item \textbf{Corners: the flow lets go of the wall.} Fluid in the wall layer is slow. It approaches a corner, where the pressure rises, and it cannot follow the sharp turn. It leaves the wall, and a small eddy turning the other way fills the corner. At larger $Re$ these eddies are larger.
+\end{itemize}
+The vortex itself does not need a large $Re$: it exists even in very slow, friction-dominated flow. The Reynolds number changes its position, its wall layers, and its corner eddies.
+\checkpoint{At $Re=7500$ the core is almost one color. What does this say about the rotation there, and where does friction still act?}
+\newpage
+\textbf{After Week 1, you should be able to}\label{sec:outcomes}
 \begin{enumerate}
 \item Write continuity and both momentum components, and derive their nondimensional form.
 \item Define $\psi$ and $\omega$, explain their physical meaning, and prove $\nabla^2\psi=-\omega$.
@@ -36,32 +79,45 @@
 \item Compare centerline profiles quantitatively and describe the limits of that evidence.
 \end{enumerate}
 
-A neural network can fit a field without ensuring that it conserves mass or satisfies a wall condition. This week establishes the physical and numerical language needed to judge both CFD solutions and later machine-learning predictions. We start with conservation of mass and momentum, derive a pressure-free formulation for two-dimensional incompressible flow, and connect each equation to the existing cavity notebook.
+\textbf{Why start with CFD in a course on AI?} Later you will train models on fields like this one. A model can fit its data well and still lose mass or slip at a wall, and it copies every error in its training data. You can judge it only if you know how the data were made.
 
-\textbf{Three companion notebooks}
+\textbf{Words used in this course}
+\begin{center}\begin{tabular}{p{.2\linewidth}p{.73\linewidth}}\toprule
+Word & Meaning here\\\midrule
+Solver & A program that computes the flow from the equations.\\
+Grid, node & The grid is the set of points where we store numbers; each point is a node.\\
+Residual & How far the current numbers are from satisfying an equation.\\
+Benchmark & A trusted published result for a standard problem.\\
+Validation & Comparing your result with such independent evidence.\\
+Surrogate & A fast model, often a neural network, trained to imitate a slow solver.\\\bottomrule
+\end{tabular}\end{center}
+
+\textbf{Three notebooks go with this note}
 \begin{enumerate}
 \item \texttt{01\_python\_for\_cfd\_ai\_fluids.ipynb}: variables, functions, arrays, derivatives, and residuals.
-\item \texttt{02\_tensorflow\_for\_ai\_fluids.ipynb}: tensors, shapes, losses, automatic differentiation, and a small neural network.
-\item \texttt{03\_cavity\_ghia.ipynb}: a finite-difference streamfunction--vorticity solver and centerline comparison at $Re=100$.
+\item \texttt{02\_tensorflow\_for\_ai\_fluids.ipynb}: tensors, losses, automatic differentiation, and a small neural network.
+\item \texttt{03\_cavity\_ghia.ipynb}: the cavity solver at $Re=100$ and the comparison with Ghia et al.
 \end{enumerate}
-All three are in \texttt{notebooks/week01/}. This lecture explains the introductory $Re=100$ solver; retained pressure-validation demonstrations elsewhere in the notebook have their own conditions and evidence.
 
-\textbf{Reading route}
+\textbf{What to submit for Week 1, by Wednesday 30 December, 11:59 pm Eastern.} The Python and TensorFlow warm-ups listed at the end of Notebooks 01 and 02, and the cavity validation listed at the end of Notebook 03. This note has nothing extra to hand in.
+
+\textbf{Reading route.} Short on time? Read Sections 0--5 and 7--11, and only the boxed results of Section 6. Come back to the proofs later.
 \begin{center}\begin{tabular}{p{.16\linewidth}p{.75\linewidth}}
 \toprule
 Sections & Topic\\\midrule
+0--0.1 & The cavity problem, and what the Reynolds number does to the flow\\
 1--3 & Fluid fields, conservation laws, and nondimensional equations\\
 4--6 & Streamfunction, vorticity, and the pressure-free formulation\\
 7--7.3 & Finite differences: Taylor series, errors, stencils, and a coupled system\\
 8--10 & Wall conditions, time integration, convergence, and stability\\
-11 & Benchmark comparison and assessment\\
-12--12.2 & Optional pressure derivation, wall data, and recovery\\
-B1--B4 & Code applications of the preceding derivations\\
-C & Algorithm diagrams\\\bottomrule
+11 & Comparison with the benchmark\\
+12--12.2 & Optional: pressure derivation, wall data, and recovery\\
+B1--B4 & The same steps as Python code\\
+C & Diagrams of the algorithm\\\bottomrule
 \end{tabular}\end{center}
 \textbf{Conventions.} A right-handed $(x,y,z)$ system is used, with $x$ rightward and $y$ upward. Positive $\omega=\omega_z$ means counterclockwise local rotation. Dimensional quantities have a subscript $d$ when scales are introduced. After nondimensionalization, unadorned variables are dimensionless.
 
-\textbf{Scope.} A constant-density, constant-viscosity Newtonian fluid; two-dimensional incompressible motion; no nonconservative body force. The cavity is a square with a uniformly translating top wall. This is a teaching model, not a model for rarefied or compressible flow.
+\textbf{Scope.} A constant-density, constant-viscosity Newtonian fluid; two-dimensional incompressible motion; no nonconservative body force. This teaching model does not cover rarefied or compressible flow.
 \newpage
 \topic{1}{Fluids, fields, and acceleration}\label{sec:fields}
 A fluid continuously deforms under an applied shear stress. A solid can sustain a static shear deformation; a fluid keeps deforming under sustained shear. Air, water, oil, and gas mixtures are examples. Both liquids and gases are fluids, although their density and compressibility differ. In the continuum description, density, velocity, pressure, and temperature are fields rather than properties of individually tracked molecules. The approximation requires molecular length scales to be small compared with the relevant flow scales.
@@ -149,7 +205,7 @@ u_x+v_y&=0,\\
 u_t+uu_x+vu_y&=-p_x+\frac{1}{Re}(u_{xx}+u_{yy}),\\
 v_t+uv_x+vv_y&=-p_y+\frac{1}{Re}(v_{xx}+v_{yy}).
 \end{align}
-\textbf{Interpretation.} Reynolds number compares inertial and viscous effects using the chosen scales. Its value alone does not give a universal transition threshold: geometry, disturbances, and boundary conditions also matter. At small $Re$, viscous diffusion dominates; increasing inertia can produce recirculation and thinner layers. At sufficiently large $Re$, instability, transition, and turbulence may occur, depending on the flow. These are tendencies, not universal Reynolds-number thresholds.
+\textbf{Interpretation.} Reynolds number compares inertial and viscous effects using the chosen scales. Its value alone does not give a universal transition threshold: geometry, disturbances, and boundary conditions also matter. At small $Re$, viscous diffusion dominates; as inertia grows, wall layers become thinner and separated regions, such as the cavity's corner eddies, grow (Section~0.1). At sufficiently large $Re$, instability, transition, and turbulence may occur, depending on the flow. These are tendencies, not universal Reynolds-number thresholds.
 
 \textbf{Notebook translation.} The square becomes $0\leq x,y\leq1$, and the lid speed is $u=1$. At $Re=100$, the dimensionless diffusion coefficient is $0.01$. This does \emph{not} imply a physical kinematic viscosity of $0.01\,\mathrm{m^2/s}$ unless the dimensional scales make that true. For example, $L=0.1\,\mathrm{m}$ and $U=0.01\,\mathrm{m/s}$ give $\nu=10^{-5}\,\mathrm{m^2/s}$ at the same Reynolds number.
 
@@ -174,6 +230,16 @@ Vorticity measures local rotation; the local rigid-body angular velocity is $\om
 \textbf{Example: Couette shear.} For $u=y$, $v=0$, choose $\psi=y^2/2$. Then $u=\psi_y$, $v=-\psi_x$, and $\omega=-1$. Horizontal layers move at different speeds, producing clockwise local rotation. This sign convention is also consistent with the negative wall vorticity generated by a rightward-moving cavity lid.
 
 \textbf{A useful numerical distinction.} Central differences for $u= D_y\psi$ and $v=-D_x\psi$ give a zero discrete divergence wherever the same commuting stencils are used. Overwriting wall velocities or switching stencils near boundaries requires separate checks; the continuum identity is not a guarantee that every boundary discretization is consistent.
+\newpage
+\textbf{The four fields at Re = 100.} Before the proofs, look at what each field contains. Black lines in $u$, $v$ and $\omega$ mark zero; green means a value near zero.
+\begin{center}\includegraphics[width=.86\linewidth]{week01_assets/fields_re100.png}\end{center}
+\begin{itemize}
+\item $u$ is positive (right) only in a layer under the lid. Below it the fluid returns to the left.
+\item $v$ is positive (up) on the left side and negative (down) on the right side. Together with $u$ this is one clockwise turn.
+\item $\psi$ is negative in the main vortex. Its contours are the streamlines, and the vortex center is its minimum, $\psi\approx-0.103$. In the two blue corners $\psi$ is slightly positive: the fluid turns the other way.
+\item $\omega$ is strongly negative (clockwise) under the lid, and positive along the side walls, where the fixed wall holds back the moving fluid.
+\end{itemize}
+The notebook computes $\psi$ and $\omega$ and then obtains $u$ and $v$ from $\psi$. {\small Color steps cover equal areas, so the color scale is not uniform. Stored solution on a $256\times256$ grid.}
 \checkpoint{For solid-body rotation $u=-\Omega y$, $v=\Omega x$, find $\omega$ and a compatible $\psi$. Answer: $2\Omega$ and $-\Omega(x^2+y^2)/2$ plus a constant.}
 \newpage
 \topic{5}{Proof of the streamfunction Poisson equation}\label{sec:poissonproof}
@@ -212,6 +278,9 @@ This verifies the sign and provides smooth fields for checking derivative code. 
 \newpage
 \topic{8}{Boundary conditions: closing the system}\label{sec:boundary}
 No slip means that the fluid velocity equals the solid-wall velocity; impermeability means no flow through the wall. The square cavity has $u=1,v=0$ on the moving top lid away from corners and $u=v=0$ on the other walls. Set $\psi=0$ on the entire boundary to impose impermeability. The tangential velocity conditions are encoded in boundary values of $\omega$.
+
+\begin{center}\includegraphics[width=.8\linewidth]{week01_assets/lid_sketch.png}\end{center}
+\textbf{The idea.} The fluid at the lid moves at $U_{\rm lid}$, but the fluid one node below, at $P$, is much slower. A fast change of $u$ over a short distance is strong rotation. So the moving wall \emph{creates} vorticity, and the code must compute how much.
 
 \textbf{Derive the top-wall formula.} Let $P$ be the first interior point, a distance $h=\Delta y$ below the top wall $w$. Taylor expansion into the domain gives
 \[
@@ -288,7 +357,7 @@ Report a norm such as RMS or maximum absolute value, the grid and normalization,
 \begin{equation}
 \frac{\Delta t}{Re}\left(\frac{1}{\Delta x^2}+\frac{1}{\Delta y^2}\right)\leq\frac12.
 \end{equation}
-For $h=1/64$ and $Re=100$, this gives $\Delta t\leq Re\,h^2/4\approx0.00610$. The notebook's $0.001$ passes this \emph{diffusion-only} check. Also monitor advective Courant numbers, for example
+For $h=1/64$ and $Re=100$, this gives $\Delta t\leq Re\,h^2/4\approx0.00610$. The notebook's $0.001$ passes this \emph{diffusion-only} check. Notebook 01 quotes $0.0122$, twice as much, because it treats one space dimension. In two dimensions each node also exchanges momentum with its north and south neighbors, so the largest step is half. Also monitor advective Courant numbers, for example
 \[
 C_x=\max|u|\Delta t/\Delta x,\qquad C_y=\max|v|\Delta t/\Delta y.
 \]
@@ -307,9 +376,18 @@ E_v=\frac{\|v_{\rm interp}-v_{\rm Ghia}\|_2}{\|v_{\rm Ghia}\|_2}.
 \end{equation}
 These are errors at benchmark sample points, not full-domain errors. Use the same Reynolds number, velocity normalization, centerline locations, and sign convention.
 \begin{center}
-\includegraphics[width=\linewidth]{week01_assets/cavity_validation.pdf}
+\includegraphics[width=\linewidth]{week01_assets/cavity_validation.png}
 \end{center}
-{\small\textbf{Fresh teaching computation.} Existing notebook solver, $Re=100$, $65\times65$ nodes, $\Delta t=0.001$, 10,000 steps, 60 inner sweeps per step. Markers are the notebook's Ghia table values. The relative centerline errors are $E_u=0.343\%$ and $E_v=1.771\%$; the last reported relative vorticity change is $6.02\times10^{-7}$. The associated \texttt{validation.json} records these diagnostics. This single-grid comparison is not grid-independent certification.}
+{\small\textbf{The Notebook 03 result.} $Re=100$, $65\times65$ nodes, $\Delta t=0.001$, 10,000 steps, 60 inner sweeps per step. Red circles are the values of Ghia et al. The relative errors are $E_u=0.343\%$ and $E_v=1.771\%$. The last reported relative vorticity change is $6.02\times10^{-7}$. Color steps cover equal areas.}
+
+\textbf{Has the run converged, and what is left of the error?} We repeated the same code with one setting changed at a time.
+\begin{center}\begin{tabular}{lccc}\toprule
+Run & $E_u$ & $E_v$ & Last change of $\omega$ per step\\\midrule
+$65\times65$, up to $t=10$ (the notebook) & 0.34\% & 1.77\% & $6.0\times10^{-7}$\\
+$65\times65$, up to $t=20$ & 0.30\% & 2.13\% & $2.7\times10^{-9}$\\
+$33\times33$, up to $t=10$ & 1.14\% & 4.24\% & $6.0\times10^{-7}$\\\bottomrule
+\end{tabular}\end{center}
+Running longer makes the flow steadier, yet $E_v$ goes slightly \emph{up}. At $t=10$ a small leftover of the start-up motion cancels part of the grid error, so the earlier number looks better than it is. A coarser grid more than doubles $E_v$. The remaining error therefore comes mainly from the grid. One good-looking number on one grid is not proof of accuracy.
 
 \textbf{Interpret the flow.} The rightward lid drives a dominant clockwise circulation. Near the vertical centerline the lower part of the cavity has negative $u$, showing the return flow. Weak corner eddies may be difficult to resolve or display: streamline density, grid resolution, and convergence all affect their appearance. A plausible vortex alone is not validation.
 
@@ -318,7 +396,7 @@ These are errors at benchmark sample points, not full-domain errors. Use the sam
 \newpage
 \input{week01_pressure_derivation.tex}
 \newpage
-\textbf{Summary.} The six outcomes listed on page~1 are the checklist for this week; test each against the checkpoints above before moving to the notebooks.
+\textbf{Summary.} The six outcomes listed on page~\pageref{sec:outcomes} are the checklist for this week; test each against the checkpoints above before moving to the notebooks.
 
 \textbf{Optional derivation exercise.} Reproduce the curl-of-momentum calculation on page~\pageref{sec:transport}, identifying the exact use of incompressibility. Then derive the moving-wall vorticity formula from a Taylor expansion.
 

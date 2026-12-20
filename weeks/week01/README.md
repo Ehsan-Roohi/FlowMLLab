@@ -14,7 +14,13 @@ Python, numerical methods and CFD validation.
 
 ## Lecture and notebooks
 
-**Lecture:** [Lecture 1](../../lectures/week01_numerical_foundations.pdf)
+**Slides:** [Lecture 1 slides, PDF](../../lectures/slides/week01_slides.pdf) · [PowerPoint with speaker notes](../../lectures/slides/week01_slides.pptx)
+
+**Lecture note:** [Week 1 lecture note](../../lectures/week01_numerical_foundations.pdf)
+
+**Start here:** the slides first, then Notebook 01, Notebook 02 and Notebook 03. Each notebook ends with a short "What to submit" list. Work marked optional is extra practice.
+
+**Revised 20 December 2026.** The slides are new. The lecture note, the TensorFlow guide and the three notebooks were revised together.
 
 | Notebook | Read | Run / setup |
 | --- | --- | --- |
@@ -24,15 +30,15 @@ Python, numerical methods and CFD validation.
 
 ### Notebook 02: TensorFlow self-study route
 
-**Companion PDF:** [TensorFlow and Keras for AI in Fluids (21 pages)](../../lectures/week01_02_tensorflow_keras.pdf). Read the guide alongside the existing notebook. Its controlled experiments change training/validation counts, hidden layers, widths, activations, batch size and learning rate. The guide distinguishes epoch-end losses from online training logs and provides a loss-jump diagnostic.
+**Companion PDF:** [TensorFlow and Keras for AI in Fluids](../../lectures/week01_02_tensorflow_keras.pdf). Read the guide alongside the notebook. It starts from one neuron and a hand calculation, then builds a small network and explains training, validation and test data. Optional experiments change the data counts, the network size, the activation, the batch size and the learning rate.
 
-**Revised 5 November 2026.** The expanded lab explains tensor axes and precision, catches silent broadcasting errors, derives and verifies loss gradients, and separates training, validation and test data in a small Keras experiment. Analytic velocity/vorticity fields and a parallel-plate momentum balance connect the programming steps to fluid mechanics. Guided checkpoints, self-check hints and troubleshooting accompany the runnable examples.
+The lab explains tensor axes and precision, catches silent broadcasting errors, derives and verifies loss gradients, and separates training, validation and test data in a small Keras experiment. Analytic velocity/vorticity fields and a parallel-plate momentum balance connect the programming steps to fluid mechanics. Guided checkpoints, self-check hints and troubleshooting accompany the runnable examples.
 
-The notebook generates its own demonstration data and runs on a CPU. Open it through the Colab link above and check its **2026-11-05** revision label; an older Google Drive copy will not update automatically. Keep your existing work separately.
+The notebook generates its own demonstration data and runs on a CPU. Open it through the Colab link above and check its **2026-12-20** revision label; an older Google Drive copy will not update automatically. Keep your existing work separately.
 
 **Continue the Keras experiment:** [Week 1.3 — Optimizers for Scientific Machine Learning with TensorFlow and Keras](../week01_3/README.md) resumes the sine example after Notebook 02 and Week 2 data-protocol practice, and compares optimizers on more demanding analytic functions. [Open the Week 1.3 notebook in Colab](https://colab.research.google.com/github/Ehsan-Roohi/FlowMLLab/blob/main/notebooks/week01_3/W1_3_Keras_Optimizers.ipynb).
 
-**Moving to Week 2:** finish Sections 1–9 and the readiness checklist at the end of notebook 02. If you can identify input/target shapes, perform a gradient update and explain the three data roles, continue to [AI in Fluids — Week 2](https://colab.research.google.com/github/Ehsan-Roohi/FlowMLLab/blob/main/notebooks/week02/AI_in_Fluids_Week2_Colab_Expanded.ipynb). Its first sections revisit a neuron and one update. The channel-residual and convolution examples can be revisited alongside later topics.
+**Moving to Week 2:** finish Sections 1–8, 9.1 and 9.5 and the readiness checklist at the end of Notebook 02. If you can identify input/target shapes, perform a gradient update and explain the three data roles, continue to [AI in Fluids — Week 2](https://colab.research.google.com/github/Ehsan-Roohi/FlowMLLab/blob/main/notebooks/week02/AI_in_Fluids_Week2_Colab_Expanded.ipynb). Its first sections revisit a neuron and one update. The channel-residual and convolution examples can be revisited alongside later topics.
 
 **Module guides:** [Week 1 labs](../../notebooks/week01/)
 

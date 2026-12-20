@@ -19,20 +19,36 @@ for name,filename in fontfiles.items():
         raise FileNotFoundError(f"Times New Roman is required: {fp}. Set FLOWMLLAB_FONT_DIR to its licensed font directory.")
     pdfmetrics.registerFont(TTFont(name,str(fp)))
 pdfmetrics.registerFontFamily("Guide",normal="Guide",bold="GuideBold",italic="GuideItalic",boldItalic="GuideBoldItalic")
+pdfmetrics.registerFont(TTFont("Code",str(fontdir/"consola.ttf")))
 styles=getSampleStyleSheet()
-for name,size,leading in [("Body",11,14.5),("H1",19,23),("H2",14,18),("H3",11,15),("Caption",8.4,11),("Table",8.2,10.8),("Code",9,11.5)]:
-    styles.add(ParagraphStyle(name="G"+name,fontName="GuideBold" if name.startswith("H") else "Guide",fontSize=size,leading=leading,bulletFontName="Guide",bulletFontSize=size,keepWithNext=name.startswith("H"),spaceBefore=4 if name.startswith("H") else 0,spaceAfter=6 if name!="Table" else 0,textColor=colors.black,backColor=colors.HexColor("#f5f5f5") if name=="Code" else None,borderPadding=6 if name=="Code" else 0))
+for name,size,leading in [("Body",11,14.5),("H1",19,23),("H2",14,18),("H3",11,15),("Caption",9.5,12),("Table",9.5,12),("Code",9,11.5)]:
+    styles.add(ParagraphStyle(name="G"+name,fontName="GuideBold" if name.startswith("H") else "Code" if name=="Code" else "Guide",fontSize=size,leading=leading,bulletFontName="Guide",bulletFontSize=size,keepWithNext=name.startswith("H"),spaceBefore=4 if name.startswith("H") else 0,spaceAfter=6 if name!="Table" else 0,textColor=colors.black,backColor=colors.HexColor("#f5f5f5") if name=="Code" else None,borderPadding=6 if name=="Code" else 0))
 width=A4[0]-92
 tick=chr(96)
 def clean(s):
     return s.replace("\u2011","-").replace("\u2013","-").replace("\u2014"," - ")
 def inline(s):
     s=html.escape(clean(s))
-    s=re.sub(r'\[([^\]]+)\]\(((?:https?://|#)[^)]+)\)',lambda m:f'<link href="{m[2]}" color="#000000"><u>{m[1]}</u></link>',s)
+    s=re.sub(r'\[([^\]]+)\]\(((?:https?://|#)[^)]+)\)',lambda m:f'<link href="{m[2]}" color="#1a3f9c"><u>{m[1]}</u></link>',s)
     s=re.sub(r'\*\*(.+?)\*\*',r'<b>\1</b>',s)
     s=re.sub(tick+r'([^'+tick+r']+)'+tick,r'<font name="Guide">\1</font>',s)
     s=re.sub(r'\*(.+?)\*',r'<i>\1</i>',s)
     return s
+import matplotlib;matplotlib.use("Agg")
+from matplotlib.figure import Figure
+from matplotlib.font_manager import fontManager
+for f in fontfiles.values(): fontManager.addfont(str(fontdir/f))
+(ROOT/"equations").mkdir(exist_ok=True)
+def equation(tex,size=11.5,dpi=500):
+    """Display equation drawn with Times-like math fonts and centered."""
+    from PIL import Image as Pic
+    path=ROOT/"equations"/(hashlib.md5(tex.encode()).hexdigest()[:10]+".png")
+    with matplotlib.rc_context({"mathtext.fontset":"stix","font.family":"Times New Roman"}):
+        fig=Figure(figsize=(7,1));fig.text(.5,.5,"$"+tex+"$",ha="center",va="center",fontsize=size)
+        fig.savefig(path,dpi=dpi,bbox_inches="tight",pad_inches=.02)
+    w,h=Pic.open(path).size;im=Image(str(path),width=w*72/dpi,height=h*72/dpi);im.hAlign="CENTER";im.spaceBefore=3;im.spaceAfter=8
+    assert w*72/dpi<width,tex
+    return im
 lines=(ROOT/"week01_02_tensorflow_guide.md").read_text(encoding="utf-8-sig").splitlines()
 story=[]
 i=0
@@ -54,14 +70,16 @@ while i<len(lines):
                 block.append(s)
             i+=1
         story.append(Preformatted(clean("\n".join(block)),styles["GCode"]));i+=1;continue
+    if line.startswith("$$") and line.endswith("$$"):
+        story.append(equation(line[2:-2].strip()));i+=1;continue
     image=re.fullmatch(r"!\[([^]]*)\]\(([^)]+)\)",line)
     if image:
         path=ROOT/image[2]
         assert path.exists(),path
-        im=Image(str(path));im._restrictSize(width,{"split_roles.png":235,"training_loop.png":205}.get(path.name,185))
+        im=Image(str(path));im._restrictSize(width,{"loss_measured.png":165}.get(path.name,235))
         story.append(im)
         if image[1]:
-            story.append(Paragraph(inline(image[1]),styles["GCaption"]))
+            story.append(Paragraph("<i>"+inline(image[1])+"</i>",styles["GCaption"]))
         i+=1;continue
     if line.startswith("|"):
         rows=[]
@@ -75,7 +93,7 @@ while i<len(lines):
         widths=[width*w/sum(weights) for w in weights]
         data=[[Paragraph("<b>"+inline(c)+"</b>" if ri==0 else inline(c),styles["GTable"]) for c in r+[""]*(n-len(r))] for ri,r in enumerate(rows)]
         table=Table(data,colWidths=widths,repeatRows=1,hAlign="LEFT")
-        table.setStyle(TableStyle([("BACKGROUND",(0,0),(-1,0),colors.white),("GRID",(0,0),(-1,-1),.35,colors.black),("VALIGN",(0,0),(-1,-1),"TOP"),("LEFTPADDING",(0,0),(-1,-1),5),("RIGHTPADDING",(0,0),(-1,-1),5),("TOPPADDING",(0,0),(-1,-1),5),("BOTTOMPADDING",(0,0),(-1,-1),5)]))
+        table.setStyle(TableStyle([("BACKGROUND",(0,0),(-1,0),colors.HexColor("#e8eefb")),("GRID",(0,0),(-1,-1),.35,colors.black),("VALIGN",(0,0),(-1,-1),"TOP"),("LEFTPADDING",(0,0),(-1,-1),5),("RIGHTPADDING",(0,0),(-1,-1),5),("TOPPADDING",(0,0),(-1,-1),5),("BOTTOMPADDING",(0,0),(-1,-1),5)]))
         story.extend([table,Spacer(1,9)]);continue
     if line.startswith("#"):
         m=re.match(r"(#{1,3})\s+(.+)",line)
@@ -83,7 +101,7 @@ while i<len(lines):
             heading=inline(m[2])
             if len(m[1])==1:
                 number=re.match(r"(\d+)\.",m[2])
-                anchor="section-"+number[1] if number else "guide-map"
+                anchor="section-"+number[1] if number else re.sub(r"\W+","-",m[2].lower())
                 heading=f'<a name="{anchor}"/>'+heading
             story.append(Paragraph(heading,styles["G"+"H"+str(len(m[1]))]));i+=1;continue
     block=[line];i+=1
@@ -108,7 +126,7 @@ def page(canvas,doc):
 output=ROOT.parents[1]/"week01_02_tensorflow_keras.pdf"
 doc=SimpleDocTemplate(str(output),pagesize=A4,rightMargin=46,leftMargin=46,topMargin=53,bottomMargin=47,title="FlowMLLab - TensorFlow and Keras for fluid engineers",author="Ehsan Roohi")
 doc.build(story,onFirstPage=page,onLaterPages=page,canvasmaker=partial(Canvas,initialFontName="Guide"))
-import fitz
+import pymupdf as fitz
 pdf=fitz.open(output)
 qa=ROOT/"pdf_qa";qa.mkdir(exist_ok=True)
 audit=[]

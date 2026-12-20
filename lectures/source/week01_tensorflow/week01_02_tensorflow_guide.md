@@ -3,51 +3,65 @@
 
 [FlowMLLab course website](https://ehsan-roohi.github.io/FlowMLLab/)
 
-**Start the lab:** [Run notebook 02 in Colab](https://colab.research.google.com/github/Ehsan-Roohi/FlowMLLab/blob/main/notebooks/week01/02_tensorflow_for_ai_fluids.ipynb) or [read its current GitHub version](https://github.com/Ehsan-Roohi/FlowMLLab/blob/main/notebooks/week01/02_tensorflow_for_ai_fluids.ipynb).
+**Start the lab:** [Run Notebook 02 in Colab](https://colab.research.google.com/github/Ehsan-Roohi/FlowMLLab/blob/main/notebooks/week01/02_tensorflow_for_ai_fluids.ipynb) or [read it on GitHub](https://github.com/Ehsan-Roohi/FlowMLLab/blob/main/notebooks/week01/02_tensorflow_for_ai_fluids.ipynb). In Colab choose *Runtime > Run all*. **Revision: 20 December 2026.**
 
-This guide accompanies the existing Week 1 TensorFlow notebook 02.
-The course also contains a separate pressure-velocity lab called Week 1.2.
-Here, notebook 02 means the introductory TensorFlow lab.
+### What is this lab about?
 
-The first part explains every worked section in notebook order. The second
-part turns the small sine-function network into a controlled laboratory.
-You will change data counts, network architecture and training settings,
-then explain the resulting predictions and loss curves.
+A numerical solver computes a flow from the equations. A neural network learns a flow from examples. It is a formula with many adjustable numbers, and training changes these numbers until the formula fits the examples. In this lab you build such a formula from zero and train it on a function you already know, sin(2πx). The answer is known, so you can check every step. From Week 2 on, the same steps are used with flow data.
 
-Work with the notebook and this guide side by side. Run all cells once
-in a fresh kernel before changing the configuration. Keep a baseline and
-a short experiment record. State what you expected, what you changed,
-what you measured and what the evidence supports.
+You need only basic Python and the idea of a derivative. No earlier knowledge of neural networks is needed. Section 8 starts with one neuron and one hand calculation.
 
-The field examples are manufactured analytic functions. The sine network
-learns a known function on a specified interval. The convolutional example
-checks tensor shapes using random inputs. These examples establish the
-programming and evaluation methods needed before learning from computed
-or measured flow fields.
+### What you will be able to do
 
-### Learning goals
+- build an array with the right shape and explain each axis;
+- compute a loss and its gradient, and check both by hand;
+- explain what a neuron, a layer and an epoch are;
+- train a small network and judge it with data it has never seen.
 
-Construct a correctly shaped tensor, check an automatic derivative,
-train a small neural network and compare training with validation fairly.
-Explain a loss change using a controlled experiment rather than
-attributing it to a cause from the curve alone.
+### What to read in Week 1
 
-### What to submit
+| Part of this guide | Week 1 |
+|---|---|
+| [Sections 1-4: setup, tensors, shapes, channels](#section-1) | read |
+| [Sections 5-8: loss, gradient, training, neural network](#section-5) | read; the most important part |
+| [Sections 9-11: data split, settings, loss curves](#section-9) | read |
+| [Sections 12-16: loss jumps and controlled experiments](#section-12) | optional practice |
+| [Sections 17-18: derivatives and boundary conditions](#section-17) | read |
+| [Section 19: convolution](#section-19) | optional |
+| [Section 20: what to submit](#section-20) | read |
 
-Submit the executed notebook, a compact experiment table and figures
-showing predictions and loss histories. Report the analytic reference,
-data counts and selected model. Evaluate the held-out test set after
-model selection is complete.
+**Due: Wednesday, December 30, 2026, 11:59 pm Eastern.**
 
-### Guide map
+<!-- PAGEBREAK -->
 
-Use these links to move through the guide.
+# Words used in this guide
 
-- [Sections 1-4: setup, tensors, broadcasting and channels](#section-1)
-- [Sections 5-8: losses, automatic differentiation and networks](#section-5)
-- [Sections 9-12: data splits, training and loss diagnostics](#section-9)
-- [Sections 13-16: data-count, architecture and activation experiments](#section-13)
-- [Sections 17-20: physical checks, convolution and submission](#section-17)
+| Word | Meaning |
+|---|---|
+| tensor | an array; TensorFlow's name for it |
+| shape | the length of every axis of an array, for example (65, 65, 3) |
+| label | the correct answer for one input |
+| neural network, model | a formula with many adjustable numbers |
+| weights, parameters | these adjustable numbers |
+| loss | one number that says how wrong the model is |
+| gradient | how the loss changes when each weight changes a little |
+| training | changing the weights in small steps to make the loss smaller |
+| learning rate | the size of these steps |
+| batch | the group of training points used for one step |
+| epoch | one pass through all the training points |
+| optimizer | the rule that turns gradients into steps, for example Adam |
+| validation data | points used to choose settings and the stopping time |
+| test data | points used once, at the end, to judge the final model |
+| residual | what is left when a solution is put into an equation; zero for an exact solution |
+| surrogate | a fast model trained to imitate a slow solver |
+| PINN | physics-informed neural network: its loss also contains the residual of an equation |
+| CNN | convolutional neural network: a network for fields on a grid |
+
+### How one training step works
+
+![](figures/training_loop.png)
+
+Keep this picture in mind. Sections 5 to 8 explain its five steps one by one.
 
 <!-- PAGEBREAK -->
 
@@ -70,10 +84,6 @@ the data without retraining can combine old weights with new labels.
 Restarting the kernel and running from the top checks the computation
 you intend to submit.
 
-A saved Google Drive copy is a separate document. Open the current
-GitHub or Colab link when checking a course update. The notebook revision
-should agree with the material you are reading.
-
 ### Check every cell
 
 Write down input shape, output shape and represented quantity.
@@ -82,7 +92,7 @@ It could also contain 121 scalar temperatures. Shape alone supplies
 neither physical meaning nor units.
 
 Identify values generated from an analytic formula, trainable values
-and evaluation data. A lower loss is meaningful only after you know
+(the numbers that training may change) and evaluation data. A lower loss is meaningful only after you know
 which data and model state produced it.
 
 ### First independent checks
@@ -122,12 +132,12 @@ With indexing="xy", X and Y have shape (65, 65). The first index selects
 a y-row. Thus phi[10, :] follows a horizontal line, while phi[:, 10]
 follows a vertical line.
 
-The manufactured field is phi = sin(pi x) sin(pi y). Its values are
-zero on the unit-square boundary and one at the centre. The 65-point
-grid includes that centre. Check these facts in the contour figure.
+The manufactured field is *φ* = sin(π*x*) sin(π*y*). Its values are
+zero on the unit-square boundary and one at the center. The 65-point
+grid includes that center. Check these facts in the contour figure.
 
 TensorFlow evaluates sine and multiplication over the arrays.
-For h = f + 0.1 g, where g = X squared + Y squared, all arrays have
+For *h* = *f* + 0.1 *g*, where *g* = *X*² + *Y*², all arrays have
 matching shapes. Printing minima and maxima checks the range but
 does not validate every coordinate.
 
@@ -195,25 +205,25 @@ Coordinate alignment, units and physical meaning require further checks.
 
 The notebook defines a manufactured streamfunction on the unit square.
 
-psi = sin(pi x) sin(pi y) / pi
+$$ \psi=\dfrac{1}{\pi}\,\sin(\pi x)\,\sin(\pi y) $$
 
-Velocity follows u = dpsi/dy and v = -dpsi/dx. Therefore
+The velocity follows from its derivatives:
 
-u = sin(pi x) cos(pi y)
+$$ u=\dfrac{\partial\psi}{\partial y}=\sin(\pi x)\cos(\pi y),\qquad v=-\dfrac{\partial\psi}{\partial x}=-\cos(\pi x)\sin(\pi y) $$
 
-v = -cos(pi x) sin(pi y)
+The divergence is zero, so mass is conserved. The vorticity says how fast the fluid rotates:
 
-Their divergence du/dx + dv/dy is zero. Out-of-plane vorticity is
+$$ \dfrac{\partial u}{\partial x}+\dfrac{\partial v}{\partial y}=0,\qquad \omega=\dfrac{\partial v}{\partial x}-\dfrac{\partial u}{\partial y}=2\pi\,\sin(\pi x)\,\sin(\pi y) $$
 
-omega = dv/dx - du/dy = 2 pi sin(pi x) sin(pi y).
+![The three channels of the notebook. Each picture is one 65 x 65 array.](figures/manufactured_channels.png)
 
-The notebook independently checks these identities with centred
+The notebook independently checks these identities with centered
 finite differences in the interior. The checks have tolerances
 because discretization and roundoff introduce errors.
 
-This analytic field has impermeable square walls. It does not impose
-the no-slip moving-lid conditions of a lid-driven cavity. Describe it
-as a manufactured demonstration field.
+No fluid crosses the walls of this square, but the fluid slides along
+them. So this is not the lid-driven cavity. It is a made-up field whose
+exact derivatives are known, which is what a check needs.
 
 tf.stack([u, v, omega], axis=-1) gives shape (65, 65, 3).
 The last axis identifies the channel. All channels must refer to the
@@ -223,7 +233,7 @@ same coordinates. sample[None, ...] adds a batch axis and produces
 Twenty such snapshots have shape (20, 65, 65, 3). The first index selects
 a whole sample. In later CFD learning, train/test splits should reflect
 the intended physical prediction. Holding out a new geometry requires
-holding out that case's field, rather than a few neighbouring pixels.
+holding out that case's field, rather than a few neighboring pixels.
 
 ### Try it
 
@@ -241,15 +251,19 @@ vorticity need not have comparable ranges or the same units.
 # 5. A loss needs a definition and a sample set
 ## Notebook Section 6
 
-For N matched scalar predictions, mean squared error is
+The loss says how wrong the model is, in one number. For *N* predictions
+and *N* labels (correct answers), the mean squared error is
 
-MSE = sum of squared prediction-label differences / N.
+$$ \mathrm{MSE}=\dfrac{1}{N}\sum_{i=1}^{N}\left(\hat y_i-y_i\right)^2 $$
+
+The hat marks a prediction. Squaring makes every error positive and makes
+large errors count more.
 
 The labels [1, 2, 3] and predictions [0.8, 2.2, 2.9] give squared errors
 0.04, 0.04 and 0.01. Their sum is 0.09 and their mean is 0.03.
 Use this hand calculation to check TensorFlow.
 
-For a velocity label measured in metres per second, MSE has units
+For a velocity label measured in meters per second, MSE has units
 of squared velocity. Root mean squared error has velocity units.
 A quantity called loss without its definition and scale is incomplete.
 
@@ -262,10 +276,12 @@ A physics-informed objective can combine data, equation and boundary
 terms. Each term needs a declared normalization. A small velocity-data
 MSE does not establish mass conservation or accurate pressure.
 
-The sine example reports test MSE and relative L2 error.
-Relative L2 divides the error-vector norm by the reference-vector norm
-and multiplies by 100 for a percentage. This global normalization avoids
-dividing separately by reference values near the sine zeros.
+The sine example reports the test MSE and the relative L2 error:
+
+$$ E=100\,\%\times\sqrt{\dfrac{\sum_i(\hat y_i-y_i)^2}{\sum_i y_i^2}} $$
+
+It divides the total error by the size of the whole reference, not point
+by point. A point-by-point division would fail where the sine is zero.
 A nearly zero global norm would still require a different declared scale.
 
 ### Try it
@@ -283,10 +299,14 @@ not establish improved physical accuracy.
 # 6. Automatic differentiation records a computation
 ## Notebook Section 7
 
+Training needs to know in which direction to change each weight. The
+derivative of the loss gives this direction. TensorFlow computes the
+derivative for us.
+
 Reference: [TensorFlow automatic differentiation](https://www.tensorflow.org/guide/autodiff).
 
 The notebook creates x0 as a trainable variable with value 3.
-Inside tf.GradientTape it calculates y0 = x0 squared.
+Inside tf.GradientTape it calculates y0 = x0².
 tape.gradient(y0, x0) returns 6.
 
 A tape records supported TensorFlow operations executed while it is
@@ -303,14 +323,12 @@ TensorFlow path. Keep TensorFlow operations inside the derivative
 calculation. Convert the final result for plotting or an independent
 check.
 
-For prediction = a x + b, the MSE gradients are
+For a straight line, ŷ = *ax* + *b*, the two derivatives of the MSE are
 
-dMSE/da = 2 mean((prediction - label) x)
-
-dMSE/db = 2 mean(prediction - label).
+$$ \dfrac{\partial\,\mathrm{MSE}}{\partial a}=\dfrac{2}{N}\sum_i(\hat y_i-y_i)\,x_i,\qquad \dfrac{\partial\,\mathrm{MSE}}{\partial b}=\dfrac{2}{N}\sum_i(\hat y_i-y_i) $$
 
 The notebook calculates these formulas independently with NumPy.
-Before training, a and b are zero while labels follow 2 x + 0.5.
+Before training, a and b are zero while labels follow 2*x* + 0.5.
 Both gradients are negative. Subtracting a positive learning rate
 times the gradients increases the parameters.
 
@@ -331,36 +349,38 @@ independent scrutiny.
 
 Reference: [Gradient descent (SGD)](https://keras.io/api/optimizers/sgd/).
 
-Gradient descent subtracts a scaled gradient.
+A positive gradient means that a larger weight gives a larger loss. So we
+step the other way. The learning rate η (eta) sets the size of the step:
 
-a_new = a_old - learning_rate times dMSE/da
+$$ a_{\rm new}=a_{\rm old}-\eta\,\dfrac{\partial\,\mathrm{MSE}}{\partial a},\qquad b_{\rm new}=b_{\rm old}-\eta\,\dfrac{\partial\,\mathrm{MSE}}{\partial b} $$
 
-b_new = b_old - learning_rate times dMSE/db
+This is called **gradient descent**.
 
 The notebook starts a and b at zero and fits 50 points from the known
-relation 2 x + 0.5. Gradients are recalculated after every update.
+relation 2*x* + 0.5. Gradients are recalculated after every update.
 The history stores post-update MSE, so its last point corresponds to
 the printed final parameters.
 
 The known coefficients provide a stronger check than a decreasing
 curve. Compare the predicted line with the reference and check both
-a and b.
-
-![One training update](figures/training_loop.png)
+*a* and *b*. The notebook finds *a* = 1.999 and *b* = 0.501 after 100 updates.
 
 The worked learning rate 0.5 suits this scaled quadratic problem.
 Changing the x range changes the objective's curvature and can change
 the stable step-size range.
 
-The separate scalar diagnostic uses L(w)=(w-2) squared.
-Writing e=w-2 gives e_new=(1-2 eta) e_old, so the step-to-step
-loss ratio is (1-2 eta) squared whenever the old loss is nonzero.
-This exact result explains how an overly large step can increase loss.
+Why can a large step make the loss grow? Take the simplest loss,
+*L*(*w*) = (*w* - 2)², and call the error *e* = *w* - 2. One step gives
+
+$$ e_{\rm new}=(1-2\eta)\,e_{\rm old},\qquad \dfrac{L_{\rm new}}{L_{\rm old}}=(1-2\eta)^2 $$
+
+With η = 0.1 the loss falls to 64% at each step. With η = 1.5 it becomes
+four times larger: the step jumps over the minimum and lands farther away.
 It does not give a universal stability limit for a network using Adam.
 
 ### Try it
 
-Change the target relation to 3 x - 0.2. Predict the coefficients, then
+Change the target relation to 3*x* - 0.2. Predict the coefficients, then
 train from a fresh initialization. Increase the learning rate in a
 separate experiment and identify when post-update loss first increases
 or becomes non-finite.
@@ -370,23 +390,70 @@ Changing target and rate together cannot isolate the effect of either.
 
 <!-- PAGEBREAK -->
 
-# 8. A dense network builds a nonlinear function
-## Notebook Section 9, model construction
+# 8. Build a neural network from zero
+## Notebook Sections 8.1 to 8.3
+
+Section 7 fitted a straight line. A line cannot bend, and our next target,
+sin(2π*x*), goes up, down and up again. We need a formula that can bend.
+
+### One neuron
+
+A neuron does two small steps. First a line, then a bend:
+
+$$ z=wx+b,\qquad h=\tanh(z) $$
+
+The number *w* is the **weight** and *b* is the **bias**. The function tanh is
+the **activation**. It squeezes any number into the range from -1 to 1.
+
+![One neuron. A larger w makes the curve steeper; b moves it to the side. The dot is the hand calculation.](figures/one_neuron.png)
+
+### A layer: several neurons side by side
+
+One neuron gives one bend. Take eight neurons. Each one reads the same *x*
+and has its own weight and bias. The output adds them up:
+
+$$ \hat y(x)=c_1\tanh(w_1x+b_1)+c_2\tanh(w_2x+b_2)+\cdots+c_8\tanh(w_8x+b_8)+d $$
+
+**This formula is a neural network.** It has 8 + 8 + 8 + 1 = 25 adjustable
+numbers. Nobody types them in. Training finds them with the loop of
+Section 7: predict, measure the loss, compute the gradients, take a small
+step.
+
+![The network, its curve before and after 600 epochs, and the eight neurons that add up to the curve (black). Measured in the notebook.](figures/tiny_network.png)
+
+No single neuron looks like the sine, but their sum does. The network has
+seen only points between 0 and 1. Nothing guarantees a good answer outside
+this interval.
+
+### The same network in Keras
+
+```python
+tiny = tf.keras.Sequential([
+    tf.keras.layers.Input(shape=(1,)),          # one number x
+    tf.keras.layers.Dense(8, activation="tanh"),  # eight neurons
+    tf.keras.layers.Dense(1),                   # weighted sum
+])
+tiny.compile(optimizer=tf.keras.optimizers.Adam(0.03), loss="mse")
+tiny.fit(x_small, y_small, epochs=600, batch_size=40, verbose=0)
+```
+
+Sequential lists the layers. compile chooses the loss and the optimizer.
+fit repeats the training loop. In the notebook the loss falls from 0.44 to
+0.0026.
+
+## A larger network: the baseline of Notebook Section 9
 
 Reference: [The Keras Sequential model](https://www.tensorflow.org/guide/keras/sequential_model).
 
-A dense layer forms weighted sums and adds a bias per output unit.
-A layer with d inputs and h outputs has d times h plus h parameters.
+The baseline has two hidden layers with 32 neurons each. The second layer
+reads the 32 outputs of the first. The output has no activation, so it can
+take any value, positive or negative.
 
-The hidden activation transforms these sums. The baseline uses two
-tanh hidden layers and a linear output. A linear output can represent
-both signs of sin(2 pi x).
+How many adjustable numbers is that? A layer with *d* inputs and *h* neurons
+has *d* × *h* weights and *h* biases. Compare the total with
+model.count_params().
 
-The architecture 1 -> 32 -> 32 -> 1 has 64 parameters in its first
-layer, 1056 in its second and 33 in its output layer. The total is 1153.
-Compare this arithmetic with model.count_params().
-
-![Baseline dense network](figures/dense_network.png)
+![The baseline network.](figures/dense_network.png)
 
 Keras supplies Sequential and Dense. TensorFlow evaluates their
 operations and gradients. model.compile chooses optimizer and loss.
@@ -397,9 +464,9 @@ Width counts the units in a hidden layer. Depth counts successive
 hidden layers. HIDDEN_UNITS=(32, 32) specifies two hidden layers of
 width 32. A tuple (16,) specifies one hidden layer.
 
-Increasing width or depth changes capacity and optimization.
-A sequence of linear dense layers remains affine, so depth alone
-cannot accurately represent the full sine curve.
+A wider or deeper network can make more complicated curves, but it is also
+harder to train. The activation is essential: without it, many layers
+together still give only a straight line.
 
 ### Try it
 
@@ -426,11 +493,11 @@ model during development and select stopping time or architecture.
 Test points assess the frozen choice. Selecting an architecture using
 test error makes those test points model-selection data.
 
-The target is sin(2 pi x) on [0, 1]. The task measures interpolation
+The target is sin(2π*x*) on [0, 1]. The task measures interpolation
 at held-out coordinates from a known analytic function. It does not
 test a new Reynolds number, geometry or coordinate outside [0, 1].
 
-![Disjoint data roles](figures/split_roles.png)
+![The points used in the notebook. The three groups do not share any point.](figures/split_roles.png)
 
 N_TRAIN, N_VAL and N_TEST request counts. make_sine_data uses disjoint,
 independently ordered pools with nested prefixes. Changing a training
@@ -473,7 +540,7 @@ experiment. The helper resets the model and random seed.
 | ACTIVATION | "tanh" |
 | LEARNING_RATE | 0.01 |
 | BATCH_SIZE | 32 |
-| MAX_EPOCHS | 300 |
+| MAX_EPOCHS | 300 (the baseline stops at 280) |
 | SEED | 42 |
 
 An epoch is a pass through training data. A mini-batch is a subset used
@@ -531,7 +598,13 @@ The notebook also records end_epoch_history["train_mse"] and
 end_epoch_history["val_mse"]. Both use the same end-of-epoch weights
 with training=False. This removes the online-accumulation difference.
 
-![Schematic curves, not measured notebook results](figures/loss_diagnostics.png)
+![Measured loss of the baseline in the notebook. Your curve can differ a little.](figures/loss_measured.png)
+
+How to read it: the loss is almost flat for about 45 epochs, then drops
+as the curve takes the shape of the sine. Training and validation
+stay close, so the network fits the points between the training points as
+well. After epoch 240 the validation loss no longer improves; 40 epochs later
+training stops and the weights of epoch 240 are restored.
 
 The baseline has no dropout or batch-normalization layers.
 Other models can behave differently during training and inference.
@@ -547,7 +620,7 @@ data MSE. Compare the same terms in the same mode.
 A finite validation set estimates performance at its particular
 coordinates. Its curve can fluctuate as weights change.
 One low point does not establish a broad improvement.
-Inspect neighbouring epochs, profiles and the stopping rule.
+Inspect neighboring epochs, profiles and the stopping rule.
 
 The last history entry and the restored model need not describe the
 same weights. To report the final selected model, use summary train_mse
@@ -562,13 +635,12 @@ val_curve = same_weights["val_mse"]
 online_curve = small["history"].history["loss"]
 ```
 
-Plot each against the matching epoch indices. Name the three curves
-so the reader can distinguish their definitions.
+Plot the three curves against the epoch and label each one.
 
 <!-- PAGEBREAK -->
 
-# 12. Investigate jumps in a loss curve
-## Notebook loss-diagnostic experiments
+# 12. Investigate jumps in a loss curve (optional)
+## Notebook Section 9.2
 
 A jump is an observation. Investigate its cause through an intervention.
 First identify whether the horizontal axis counts batches, updates
@@ -588,7 +660,7 @@ interpreting efficiency. A smooth full-batch curve can represent
 fewer updates.
 
 Check data ordering and the helper's shuffle settings.
-Batches grouped by nearby x coordinates emphasise different parts
+Batches grouped by nearby x coordinates emphasize different parts
 of the sine wave. Record any ordering change.
 
 | Observation | Controlled check |
@@ -602,22 +674,22 @@ of the sine wave. Record any ordering change.
 
 Use the scalar quadratic diagnostic to study a known loss ratio.
 Return to the network, where parameter interactions and Adam's state
-make the behaviour more complicated.
+make the behavior more complicated.
 
 If the baseline has no jumps, report that. The optional learning-rate
 and batch-size experiment plans provide controlled conditions to
 investigate. Never add artificial spikes to an empirical curve.
 
-### Deliverable
+### If you do this experiment
 
 Give the baseline, one lower-rate run and one changed-batch run.
 Show actual loss histories and profiles. Explain which intervention
-changed the behaviour and what remains uncertain.
+changed the behavior and what remains uncertain.
 
 <!-- PAGEBREAK -->
 
-# 13. Change training count and inspect the function
-## Student experiment A
+# 13. Change training count and inspect the function (optional)
+## Experiment A, Notebook Section 9.3
 
 Compare training counts 30, 121 and 484 with N_VAL=40 and N_TEST=40.
 Keep architecture, activation, seed, rate and stopping controls fixed.
@@ -661,7 +733,7 @@ For a stronger data-efficiency study, compare a fixed update budget
 or fixed wall-clock budget. The worked lab uses an epoch cap and
 validation stopping, so describe its comparison accordingly.
 
-### Deliverable
+### If you do this experiment
 
 Overlay the analytic function and three prediction profiles.
 Show training locations and validation histories.
@@ -670,8 +742,8 @@ the figures. Retain the experiment summaries as a table.
 
 <!-- PAGEBREAK -->
 
-# 14. Change validation and test counts thoughtfully
-## Student experiment B
+# 14. Change validation and test counts (optional)
+## Experiment B, Notebook Section 9.4
 
 Keep a trained model frozen and evaluate its validation MSE on
 10, 40, 160 and 640 coordinates from the validation pool.
@@ -708,7 +780,7 @@ Choose N_TEST before the final test cell.
 Changing it after freezing the model changes the error estimator,
 not the learned network. Do not use that feedback to tune the model.
 
-### Deliverable
+### If you do this experiment
 
 Explain whether the validation-count study changed primarily
 the estimate or the selected model. State how a small set could
@@ -720,8 +792,8 @@ requires a declared resampling or independent-sampling design.
 
 <!-- PAGEBREAK -->
 
-# 15. Make the network shallower, wider or deeper
-## Student experiment C
+# 15. Make the network shallower, wider or deeper (optional)
+## Experiment C, Notebook Section 9.3
 
 With fixed data, compare (32,), (32, 32) and
 (32, 32, 32, 32). Hold activation and training settings fixed.
@@ -760,7 +832,7 @@ because it benefits from earlier updates.
 Compare architectures using validation. Freeze the choice before the
 final test.
 
-### Deliverable
+### If you do this experiment
 
 Provide function profiles and validation histories for the shallow,
 baseline and deep models. Describe the best and worst spatial regions.
@@ -772,8 +844,8 @@ for high-dimensional fluid fields or other data distributions.
 
 <!-- PAGEBREAK -->
 
-# 16. Change the activation and explain the result
-## Student experiment D
+# 16. Change the activation and explain the result (optional)
+## Experiment D, Notebook Section 9.3
 
 Reference: [Keras activation functions](https://keras.io/api/layers/activations/).
 
@@ -785,7 +857,7 @@ input magnitudes. Sigmoid is smooth with output in [0, 1] and can
 saturate. ReLU returns zero for negative input and the input itself
 for positive input. None specifies a linear layer.
 
-![Analytic activation profiles](figures/activations.png)
+![Four activations. The linear one does not bend anything.](figures/activations.png)
 
 Compare "tanh", "relu", "sigmoid" and "linear" with the same widths,
 seed and initial training controls.
@@ -817,9 +889,9 @@ is affine. Compare this prediction with its fitted profile.
 Then compare tanh and ReLU derivative profiles, especially near
 interval boundaries.
 
-### Deliverable
+### If you do this experiment
 
-Submit function and first-derivative profiles, validation MSE and
+Show function and first-derivative profiles, validation MSE and
 parameter counts. Explain one difference using activation shape
 and the learning evidence.
 
@@ -832,10 +904,10 @@ not an independently verified physical residual.
 # 17. A derivative check differs from training a PINN
 ## Notebook Section 10
 
-The first nested-tape example uses the exact function sin(pi x).
-Its first derivative is pi cos(pi x), and its second derivative
-is -pi squared sin(pi x). Therefore the ordinary differential
-equation residual u'' + pi squared sin(pi x) is zero analytically.
+The first example uses an exact function, so the residual of its equation
+must be zero:
+
+$$ u=\sin(\pi x),\quad \dfrac{du}{dx}=\pi\cos(\pi x),\quad \dfrac{d^2u}{dx^2}=-\pi^2\sin(\pi x)\quad\Rightarrow\quad r=\dfrac{d^2u}{dx^2}+\pi^2\sin(\pi x)=0 $$
 
 The notebook uses float64 and verifies derivatives and residuals
 against small tolerances.
@@ -844,9 +916,8 @@ The inner tape records the function and calculates the first
 derivative. The outer records that derivative calculation and
 obtains the second. Both explicitly watch coordinates.
 
-The learned network approximates sin(2 pi x), whose derivative is
-2 pi cos(2 pi x). Its residual uses the matching (2 pi) squared
-factor. The frequency must match the target.
+The learned network approximates sin(2π*x*), whose derivative is
+2π cos(2π*x*). Its residual uses the matching factor (2π)². The frequency must match the target.
 
 The network was trained on function values. Its residual is a
 post-training diagnostic. A physics-informed neural network (PINN)
@@ -880,23 +951,23 @@ gradient or curvature.
 ## Notebook Section 10, channel example
 
 The dimensionless steady, fully developed incompressible channel
-problem uses y in [-1, 1], u'' + 2 = 0 and no-slip wall conditions
-u(-1)=u(1)=0.
+problem uses *y* in [-1, 1] and fluid at rest at both walls:
 
-The solution is u = 1 - y squared.
+$$ \dfrac{d^2u}{dy^2}+2=0,\qquad u(-1)=u(1)=0\qquad\Rightarrow\qquad u=1-y^2 $$
+
 The constant 2 represents the selected dimensionless pressure-gradient
 and viscosity ratio. This laminar example is separate from Week 2's
 rarefied-flow surrogate.
 
-Adding 0.3 y leaves the second derivative unchanged.
+Adding 0.3*y* leaves the second derivative unchanged.
 The modified profile satisfies the equation but has wall velocities
 -0.3 and +0.3.
 
-![Equation and boundary information](figures/channel_boundary.png)
+![Both curves satisfy the equation. Only the blue one is at rest at the walls.](figures/channel_boundary.png)
 
 The notebook checks the equation residual and both wall values.
-For arbitrary c, u = 1 - y squared + c y gives u(-1)=-c and u(1)=c.
-The differential equation alone does not determine c.
+For any number *c*, *u* = 1 - *y*² + *cy* gives *u*(-1) = -*c* and *u*(1) = *c*.
+The differential equation alone does not determine *c*.
 
 ### Try it
 
@@ -918,13 +989,15 @@ and programming before the larger problems are attempted.
 
 <!-- PAGEBREAK -->
 
-# 19. A CNN preserves spatial organisation
+# 19. A CNN works on a whole field (optional)
 ## Notebook Section 11
 
 Reference: [TensorFlow Conv2D API](https://www.tensorflow.org/api_docs/python/tf/keras/layers/Conv2D).
 
-A convolutional neural network (CNN) applies local learned filters
-at many grid locations with shared weights.
+A convolutional neural network (CNN) moves a small window, here 3 by 3
+points, over the grid. At every position it uses the same few weights. A
+finite-difference stencil does the same with fixed numbers; a CNN learns
+the numbers.
 
 Input shape (4, 32, 32, 1) means four samples, a 32-by-32 grid
 and one channel. The first layer creates 16 channels, the second
@@ -963,36 +1036,32 @@ model also needs matched targets and an appropriate held-out evaluation.
 
 <!-- PAGEBREAK -->
 
-# 20. Submission and interpretation checklist
+# 20. What to submit
 ## Notebook Section 12
 
-Your submission should let another student reproduce the experiment
-from a fresh kernel.
+**Due: Wednesday, December 30, 2026, 11:59 pm Eastern**, together with
+Notebooks 01 and 03.
 
-Include the manufactured scalar-field plot and explain its axes.
-Describe channel and batch dimensions. Give manual-fit coefficients
-and the known reference. Show the Keras profile, loss histories
-and final held-out evaluation.
+Submit the notebook with its outputs (or a PDF export) containing:
 
-Complete two controlled comparisons from the experiment menu,
-including one data-count and one network-design comparison.
-The remaining comparisons are optional extensions. Include the
-frozen-network validation-size audit and scalar loss-jump diagnostic.
-State unchanged controls and changes in updates or stopping time.
+1. one field plot, with one sentence on the shape (batch, Ny, Nx, channels);
+2. the line fit of Notebook Section 8, with the final *a* and *b*;
+3. the sine-network plots of Notebook Section 9, with the number of training, validation and test points and the held-out relative error;
+4. one short paragraph in your own words: what is the difference between a loss and the residual of an equation?
 
-### Questions to answer
+Do not report the final training loss as test accuracy. Sections 12 to 16 and
+19 of this guide are optional practice.
 
-1. Which samples updated weights?
-2. Which selected stopping time and architecture?
-3. When was the test evaluated?
-4. Which training loss was compared with validation?
-5. Which intervention explained a jump, if any?
-6. Where did the profile improve or deteriorate?
-7. Did value and derivative accuracy agree?
-8. What did the channel and CNN checks verify?
+### Are you ready for Week 2?
 
-Avoid attributing a difference to depth if parameter count and budget
-changed too. Explain which intervention supports the claim.
+You should be able to answer these questions without looking them up:
+
+1. What do the numbers *w* and *b* do in one neuron?
+2. Which points changed the weights, and which points chose the stopping time?
+3. When was the test data used, and how many times?
+4. Why is a small loss not yet a proof of correct physics?
+
+### If something goes wrong
 
 | Symptom | First check |
 |---|---|
@@ -1002,7 +1071,6 @@ changed too. Explain which intervention supports the claim.
 | None gradient | Watched input and recorded path |
 | Dtype error | Matching explicit dtypes |
 | Non-finite loss | Scale and learning rate |
-| Old Colab text | Reopen current source |
 
 ### API references
 

@@ -1,7 +1,7 @@
 % Code applications of the derivations in Sections 7--12.
 \newpage
 \topic{B1}{Reading the code: grid and Poisson solve}\label{sec:code-start}
-The following excerpts are from the introductory solver in \texttt{03\_cavity\_ghia.ipynb}; comments and line wrapping are added for teaching. Execute the definitions before calling \texttt{run\_cavity}. The separate pressure-validation cells at the start of that notebook are not required to understand these functions.
+The following excerpts are from the introductory solver in \texttt{03\_cavity\_ghia.ipynb}; comments and line wrapping are added for teaching. Execute the definitions before calling \texttt{run\_cavity}. The optional pressure appendix at the end of that notebook is not needed here.
 
 \textbf{\texttt{build\_grid(N)}: positions before fields}
 \begin{lstlisting}
@@ -170,6 +170,6 @@ There is no tolerance-triggered exit in the current teaching loop. Inspect equat
 \draw[->] (u)--(rhs);\draw[->] (rhs)--(p);\draw[->] (p)--(g);
 \end{tikzpicture}
 \end{center}
-The gauge removes an arbitrary constant. Correct wall data and Neumann compatibility still matter, as explained on page~\pageref{sec:pressure-proof}. The introductory \texttt{run\_cavity} return dictionary does not contain a pressure field; the notebook's separate pressure-validation material is an extension with its own run settings.
+The gauge removes an arbitrary constant. Correct wall data and Neumann compatibility still matter, as explained on page~\pageref{sec:pressure-bc}. The introductory \texttt{run\_cavity} return dictionary does not contain a pressure field; the notebook's optional appendix on pressure uses its own runs.
 
-\textbf{Suggested classroom sequence.} Derive one stencil, do one update by hand, identify the matching array slice, and then run the full example. Ask students to predict the effect of a sign error before showing a plot.
+\textbf{A good way to study the code.} Derive one stencil, do one update by hand, find the matching array slice, and only then run the full example. Before you plot, predict what one wrong sign would do to the flow.

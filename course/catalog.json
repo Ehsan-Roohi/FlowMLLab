@@ -11,7 +11,13 @@
       "compute_estimate": "10–40 min per lab; classroom work longer.",
       "estimate_status": "Planning estimate carried from course guides, or explicitly unmeasured; not a timing measurement of this revision.",
       "execution_status": "Colab link is an entry point, not a guarantee of a fresh hosted Run All.",
-      "keywords": ""
+      "keywords": "",
+      "followups": [
+        {
+          "title": "Lecture 1 slides (PDF)",
+          "page": "lectures/slides/week01_slides.pdf"
+        }
+      ]
     },
     {
       "id": "1.1",

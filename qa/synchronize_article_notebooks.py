@@ -181,6 +181,10 @@ FIGURE_OWNER = {
 
 
 def sync_notebook(path: Path) -> None:
+    if path.parent.name == "week01":
+        # The Week 1 notebooks are student lessons; notebook 03 keeps the article
+        # evidence in its own optional Appendix A, so nothing is inserted here.
+        return
     notebook = json.loads(path.read_text(encoding="utf-8"))
     cells = notebook["cells"]
     managed_ids = {

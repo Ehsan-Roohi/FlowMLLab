@@ -87,7 +87,7 @@ p_{\rm obs}=\frac{\log(E_h/E_{h/2})}{\log2}.
 The cubic example above gives $\log(0.01/0.0025)/\log2=2$. The notebook tests $\sin(\pi x)$ on five grids and compares its numerical derivative with $\pi\cos(\pi x)$; it then repeats a boundary check for $e^x$. Known derivatives reveal errors that a smooth-looking curve can hide.
 
 \begin{center}
-\includegraphics[width=.88\linewidth]{week01_assets/derivative_refinement.pdf}
+\includegraphics[width=.74\linewidth]{week01_assets/derivative_refinement.png}
 \end{center}
 {\small\textbf{Executed derivative check.} $f(x)=\sin(\pi x)$, $N=11,21,41,81,161$, $h=1/(N-1)$. Both methods are evaluated at interior nodes. The finest-pair observed orders are 1.005 (forward) and 1.995 (centered). This checks derivative accuracy; it does not establish cavity grid independence.}
 

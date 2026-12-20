@@ -10,7 +10,7 @@
   },
   "counts": {
     "active_lecture_pdfs": 39,
-    "lecture_pages": 807,
+    "lecture_pages": 809,
     "student_notebooks": 66,
     "historical_student_companions": 1,
     "optional_notebooks": 1,
@@ -19,11 +19,11 @@
   "lecture_pdfs": [
     {
       "path": "lectures/week01_02_tensorflow_keras.pdf",
-      "pages": 21
+      "pages": 23
     },
     {
       "path": "lectures/week01_1_ai_assisted_scientific_software.pdf",
-      "pages": 10
+      "pages": 9
     },
     {
       "path": "lectures/week01_2_pressure_velocity.pdf",
@@ -39,11 +39,11 @@
     },
     {
       "path": "lectures/week01_numerical_foundations.pdf",
-      "pages": 37
+      "pages": 39
     },
     {
       "path": "lectures/week02_1_probabilistic_uq.pdf",
-      "pages": 10
+      "pages": 9
     },
     {
       "path": "lectures/week02_supervised_learning_rarefaction.pdf",
@@ -451,7 +451,13 @@
       "compute_estimate": "10–40 min per lab; classroom work longer.",
       "estimate_status": "Planning estimate carried from course guides, or explicitly unmeasured; not a timing measurement of this revision.",
       "execution_status": "Colab link is an entry point, not a guarantee of a fresh hosted Run All.",
-      "keywords": ""
+      "keywords": "",
+      "followups": [
+        {
+          "title": "Lecture 1 slides (PDF)",
+          "page": "lectures/slides/week01_slides.pdf"
+        }
+      ]
     },
     {
       "id": "1.1",
