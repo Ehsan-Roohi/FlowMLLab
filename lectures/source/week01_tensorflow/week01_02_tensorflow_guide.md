@@ -30,7 +30,7 @@ You need only basic Python and the idea of a derivative. No earlier knowledge of
 | [Section 19: convolution](#section-19) | optional |
 | [Section 20: what to submit](#section-20) | read |
 
-**Due: Wednesday, December 30, 2026, 11:59 pm Eastern.**
+**Due: Thursday, December 31, 2026, 11:59 pm Eastern.**
 
 <!-- PAGEBREAK -->
 
@@ -1039,7 +1039,7 @@ model also needs matched targets and an appropriate held-out evaluation.
 # 20. What to submit
 ## Notebook Section 12
 
-**Due: Wednesday, December 30, 2026, 11:59 pm Eastern**, together with
+**Due: Thursday, December 31, 2026, 11:59 pm Eastern**, together with
 Notebooks 01 and 03.
 
 Submit the notebook with its outputs (or a PDF export) containing:
