@@ -8,7 +8,7 @@
   "error_outputs": 0,
   "retained_plot_outputs": 12,
   "execution_seconds": 60.4,
-  "notebook_sha256": "2a555759915208041afddc58243f7de38a148b6fd57da513e17350356dadafe1",
+  "notebook_sha256": "b1bf198bac49a3e86235d247a8c0ab10bc5e902f546cdf3f3c34a8b8ada0aee6",
   "checks": [
     "tensor shapes and dtypes",
     "broadcasting mismatch demonstration",
@@ -22,5 +22,5 @@
     "channel momentum residual and both wall conditions"
   ],
   "execution_scope": "Fresh kernel on CPU in the repository layout with the published settings. Analytic teaching data; no CFD and no hosted Colab run.",
-  "post_execution_change": "The published outputs come from an earlier fresh run of the same code cells. Only links in the first text cell changed afterwards."
+  "post_execution_change": "The published outputs come from an earlier fresh run of the same code cells. Afterwards the links and the due date changed in text cells. The setup cell and the two training cells got progress messages, and the repository download was removed; all cells were run again without errors, and the new outputs of these three cells are shown."
 }
