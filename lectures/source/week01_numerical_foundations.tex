@@ -50,6 +50,13 @@ The fluid sticks to every wall (\textbf{no slip}) and cannot pass through it. So
 
 \textbf{Why this box?} It is simple to describe and needs no inlet or outlet, yet it has walls, a vortex, and a nonlinear equation. Reference values have been published since 1982, so you can test your own code against them.
 \checkpoint{You double the lid speed and also double the viscosity. Does the flow pattern change? Answer: no, $Re$ is the same.}
+
+\par\smallskip
+\textcolor{accent}{\textbf{Discovery Challenge 01: Where will the vortex move?}}\quad\textit{Optional, 10--15 minutes.}
+
+\textbf{Before turning the page,} open Notebook 03. Measure the vortex height from the floor in units of the cavity side. On the sampled grid it is 0.7344 at $Re=100$ and 0.6094 at $Re=400$. First predict the heights at $Re=1000$ and $7500$ on your own. Give one physical reason.
+
+Now use the prompt in Notebook 03 with ChatGPT or Claude to obtain two competing formulas. Record your choice before revealing the CFD results. Compare absolute errors and explain whether the two tests can distinguish the models at a grid spacing of $1/64$.
 \newpage
 \topic{0.1}{Change only Re: what happens, and why?}\label{sec:whyre}
 \begin{center}\includegraphics[width=\linewidth]{week01_assets/re_strip.png}\end{center}

@@ -18,6 +18,8 @@ Python, numerical methods and CFD validation.
 
 **Lecture note:** [Week 1 lecture note](../../lectures/week01_numerical_foundations.pdf)
 
+**Discovery Challenge 01 — Where will the vortex move?** Before slide 3 or page 2 of the note, pause at slides 2A–2B and open [Notebook 03](https://colab.research.google.com/github/Ehsan-Roohi/FlowMLLab/blob/main/notebooks/week01/03_cavity_ghia.ipynb) at the start of Section 1. Predict two vortex heights on your own, then ask ChatGPT or Claude for two models. Choose one before revealing the stored CFD. This optional 10–15 minute activity needs no extra simulation or separate submission. (Updated 22 December 2026)
+
 **Start here:** the slides first, then Notebook 01, Notebook 02 and Notebook 03. Each notebook ends with a short "What to submit" list. Work marked optional is extra practice.
 
 **Revised 20 December 2026.** The slides are new. The lecture note, the TensorFlow guide and the three notebooks were revised together.
