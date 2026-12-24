@@ -1,0 +1,65 @@
+<!-- page {"title": "Does a network know when it is guessing?", "description": "A short film about the border of the data: a small network learns from five streams how often the wake of a rod swings. Between them it is right. Outside it goes on answering, even where the water does not swing at all.", "menu": "films", "image": "films/does-it-know/does-it-know.jpg", "head": "<script defer src=\"site:assets/film-page.js\"></script>\n"} -->
+<!-- written by make_film_pages.py from the film folder; change the texts in films.py -->
+<p class="crumbs"><a href="../">All films</a></p>
+<h1 id="film-title">Does a network know when it is guessing?</h1>
+<p class="lede">Behind a thin rod in a stream, the water swings from side to side. A small network learns from five computed streams how often it swings. Between them, its answers are right. But what does it say about a stream that is slower than all five?</p>
+<section class="screening" aria-labelledby="film-title">
+<figure>
+<div class="player">
+<video width="1920" height="1080" controls playsinline preload="none" poster="does-it-know.jpg" aria-labelledby="film-title"><source src="does-it-know.mp4" type="video/mp4"><track kind="captions" src="does-it-know.en.vtt" srclang="en" label="English"><track kind="subtitles" src="does-it-know.fa.vtt" srclang="fa" label="فارسی"><a href="does-it-know.mp4">Download the film (MP4)</a></video>
+<button type="button" class="play" hidden aria-label="Play Does a network know when it is guessing?"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M25 17 L49 32 L25 47 Z" fill="currentColor"/></svg></button>
+</div>
+<figcaption class="meta"><span>English narration · English and Persian subtitles</span><a href="does-it-know.mp4" download>Download MP4 ({{size docs/films/does-it-know/does-it-know.mp4}})</a></figcaption>
+<p id="status" role="status"></p>
+</figure>
+<div class="chapters">
+<p class="episode">Film 03 &nbsp;·&nbsp; 2 min 49 s</p>
+<h2 class="chapter-title" id="chapters">Jump to a scene</h2>
+<ol aria-labelledby="chapters">
+<li><button class="jump" type="button" data-seconds="0"><span class="stamp">0:00</span>How often does the water swing?</button></li>
+<li><button class="jump" type="button" data-seconds="15.8"><span class="stamp">0:15</span>Five examples</button></li>
+<li><button class="jump" type="button" data-seconds="38.8"><span class="stamp">0:38</span>Learn, and test between the points</button></li>
+<li><button class="jump" type="button" data-seconds="56.7"><span class="stamp">0:56</span>Outside the data</button></li>
+<li><button class="jump" type="button" data-seconds="81.4"><span class="stamp">1:21</span>Five networks</button></li>
+<li><button class="jump" type="button" data-seconds="105.6"><span class="stamp">1:45</span>A better question</button></li>
+<li><button class="jump" type="button" data-seconds="148.9"><span class="stamp">2:28</span>Where the data end</button></li>
+</ol>
+</div>
+</section>
+<section class="split" id="course"><div><h2>In the course</h2></div><div>
+<p><strong><a href="site:course/week02/">Week 2: supervised learning</a>.</strong> The lecture explains features, scaling, a simple baseline, and how to test a model. The film adds one question: where do your data end?</p>
+<p><strong><a href="site:course/week02_1/">Week 2.1: uncertainty</a>.</strong> Five networks that disagree are a simple kind of error bar. The film shows when it helps and when it does not.</p>
+<p>How the wake behind a cylinder is computed: <a href="site:results/wakes/#reference">how good is the computed wake?</a></p>
+<h3>Think about it</h3>
+<ul>
+<li>Put a straight line through the five points of the first question. What does it say about a stream of 1.2 cm/s? The <a href="wakes.csv">numbers of the film</a> are all you need. Is this trap a problem of networks only?</li>
+<li>After the push, the water at 1.2 cm/s swings {{docs/films/does-it-know/wakes.csv | [speed_cm_s=1.2].swings_per_second_after_a_push | f2}} times per second while it calms down. The five networks say {{docs/films/does-it-know/networks.csv | [speed_cm_s=1.2].swings_lowest | f2}} to {{docs/films/does-it-know/networks.csv | [speed_cm_s=1.2].swings_highest | f2}}. So what exactly is wrong with their answer?</li>
+<li>At 6 cm/s, the five networks disagree: {{docs/films/does-it-know/networks.csv | [speed_cm_s=6].swings_lowest | f2}} to {{docs/films/does-it-know/networks.csv | [speed_cm_s=6].swings_highest | f2}} swings per second. The water has {{docs/films/does-it-know/wakes.csv | [speed_cm_s=6].swings_per_second | f2}}. What does the spread of several networks tell you, and what does it not tell you?</li>
+<li>The second question worked because the push becomes zero when the swing ends. Which quantity would you ask for if you wanted to know when a flow separates from a wall?</li>
+</ul>
+</div></section>
+<section id="simulated"><h2>What is simulated, what the networks say, and what others have measured</h2>
+<div class="kinds">
+<div class="sim"><h3>Simulated</h3><p>The wakes from 1.6 to 6 cm/s, the pushed water from 1 to 2 cm/s, and the dye. They were computed for this film with the lattice Boltzmann method of the course, in two dimensions, with 24 cells across the rod. A push from the side dies out below {{docs/films/does-it-know/numbers.txt | "networks 1.60 to 1.64 cm/s, pushed water <<1.54>>, measured 1.57"}} cm/s. Above this speed, the swing grows by itself.</p></div>
+<div class="net"><h3>Said by the networks</h3><p>The violet curves: ten small networks, five for each question, trained for this film on the five computed speeds from 2 to 4 cm/s. At 1.2 cm/s they say {{docs/films/does-it-know/networks.csv | [speed_cm_s=1.2].swings_lowest | f2}} to {{docs/films/does-it-know/networks.csv | [speed_cm_s=1.2].swings_highest | f2}} swings per second. There, the water does not swing by itself. For the speed at which the swing ends, they say {{docs/films/does-it-know/numbers.txt | "networks <<1.60 to 1.64>> cm/s, pushed water 1.54, measured 1.57"}} cm/s.</p></div>
+<div class="pub"><h3>Measured by others</h3><p>Used only as a test. At 3 cm/s, the computed water swings {{docs/films/does-it-know/wakes.csv | [speed_cm_s=3].swings_per_second | f2}} times per second; a law found from experiments (Norberg, 2003) gives {{docs/films/does-it-know/wakes.csv | [speed_cm_s=3].measured_law_swings_per_second | f2}}. In experiments, the swing begins at Reynolds number 47. For this rod, that is a stream of {{docs/films/does-it-know/numbers.txt | "networks 1.60 to 1.64 cm/s, pushed water 1.54, measured <<1.57>>"}} cm/s.</p></div>
+</div>
+<p>The film uses water at 20 °C and a rod 3 mm thick. The network of the first question gives only the rhythm; the height of its line in the film is drawn. A real wake becomes three-dimensional at a Reynolds number near 190 (<a href="https://doi.org/10.1017/S0022112096002777">Barkley and Henderson, 1996</a>), a little above the fastest stream of the film (Reynolds number {{docs/films/does-it-know/wakes.csv | [speed_cm_s=6].reynolds_number | f0}}).</p>
+<p class="links"><a href="wakes.csv">The computed wakes (CSV)</a><a href="networks.csv">The answers of the ten networks (CSV)</a><a href="gh:flowmllab/cylinder_lbm.py">The solver of the course</a><a href="numbers.txt">Every number of the film, computed again</a></p>
+</section>
+<section class="split" id="sources"><div><h2>Further reading</h2></div><div><ul>
+<li>C. Norberg, <i>Fluctuating lift on a circular cylinder: review and new measurements</i>, Journal of Fluids and Structures 17, 57–96 (2003). The measured rhythm and the measured side push. <a href="https://doi.org/10.1016/S0889-9746(02)00099-3">doi.org/10.1016/S0889-9746(02)00099-3</a></li>
+<li>U. Fey, M. König and H. Eckelmann, <i>A new Strouhal–Reynolds-number relationship for the circular cylinder in the range 47 &lt; Re &lt; 2×10<sup>5</sup></i>, Physics of Fluids 10, 1547–1549 (1998). Where the swing begins. <a href="https://doi.org/10.1063/1.869675">doi.org/10.1063/1.869675</a></li>
+<li>M. Provansal, C. Mathis and L. Boyer, <i>Bénard–von Kármán instability: transient and forced regimes</i>, Journal of Fluid Mechanics 182, 1–22 (1987). How the swing grows, and why its square is a good question. <a href="https://doi.org/10.1017/S0022112087002222">doi.org/10.1017/S0022112087002222</a></li>
+<li>C. H. K. Williamson, <i>Vortex dynamics in the cylinder wake</i>, Annual Review of Fluid Mechanics 28, 477–539 (1996). An overview. <a href="https://doi.org/10.1146/annurev.fl.28.010196.002401">doi.org/10.1146/annurev.fl.28.010196.002401</a></li>
+</ul></div></section>
+<details class="script"><summary>Read the English transcript</summary>
+<div class="transcript">
+<p><button type="button" class="stamp" data-seconds="0" aria-label="Play from 0:00">0:00</button> A thin rod stands in a stream of water. Behind it, the water swings from side to side. How often? That depends on the speed. Can a neural network learn it? And does it know when it is only guessing?</p>
+<p><button type="button" class="stamp" data-seconds="15.8" aria-label="Play from 0:15">0:15</button> First, it needs examples. A computer calculates the flow at five speeds, from 2 to 4 centimeters per second. We count the swings. The faster the stream, the faster they come: from about one to more than two per second. Five speeds, five numbers. That is all the network will ever see.</p>
+<p><button type="button" class="stamp" data-seconds="38.8" aria-label="Play from 0:38">0:38</button> Now a small network learns. It turns its knobs, until its curve goes through all five points. Then we test it between the points, at speeds it has never seen. Its answer and the water swing in step. The error is less than one percent.</p>
+<p><button type="button" class="stamp" data-seconds="56.7" aria-label="Play from 0:56">0:56</button> Now we leave our data: a slower stream, 1.2 centimeters per second. The network answers at once: about one swing every two seconds. But the water does not swing at all. We push it from the side. The swing dies out. The network gave no warning. Its wrong answer looks just like its right ones.</p>
+<p><button type="button" class="stamp" data-seconds="81.4" aria-label="Play from 1:21">1:21</button> Is one network not enough? We train five. They differ only in the random numbers they start from. Between the points, all five agree. Outside, they drift apart. That is a useful sign: here, they are guessing. But at the slow speed, all five say: it swings. And all five are wrong.</p>
+<p><button type="button" class="stamp" data-seconds="105.6" aria-label="Play from 1:45">1:45</button> So ask a better question. Not only: how often does it swing? Also: how strongly? Each swing pushes the rod to the side. The slower the stream, the weaker the push. A new network learns this push, squared, from the same five speeds. Its curve falls to zero at 1.6 centimeters per second. So there, the swing should end. That is a guess, too. So we test it. At 1.4, a push dies out. At 1.8, the swing grows by itself. The border is near 1.5. The guess was close.</p>
+<p><button type="button" class="stamp" data-seconds="148.9" aria-label="Play from 2:28">2:28</button> A network always answers. It never says: I do not know. So mark where your data end. Between the points, test it. Outside, ask physics what can change there.</p>
+</div></details>

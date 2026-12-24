@@ -1,0 +1,156 @@
+﻿FlowMLLab film 03, "Does a network know when it is guessing?": check of all numbers
+data: the wake behind a rod at 14 speeds, pushed water at 8 speeds, 5 + 5 trained networks
+
+1. NARRATION
+    cue   words of the narration                                                         recomputed                                                                 where it comes from
+ok  B1    "five speeds, from 2 to 4 centimeters per second"                              2.0 2.5 3.0 3.5 4.0                                                        speeds the networks have learned from
+ok  B2    "from about one to more than two per second"                                   0.918 and 2.337                                                            computed wakes at 2 and 4 cm/s
+ok  B3    "Five speeds, five numbers"                                                    0.918 1.258 1.609 1.969 2.337                                              numbers the first network has learned from
+ok  C1    "all five points"                                                              largest distance +0.051% for the network of the scene, +0.149% for all five five networks, evaluated again
+ok  C2    "less than one percent"                                                        2.25 cm/s: -0.08%, 2.75 cm/s: +0.00%                                       answer of the first network against the computed wake
+ok  D1    "1.2 centimeters per second"                                                   computed; below all five examples                                          data/wakes.json
+ok  D1    "about one swing every two seconds"                                            one swing every 2.27 s; the other four: 1.96 2.05 2.09 2.02                first network
+ok  E1    "We train five"                                                                5                                                                          data/networks.npz
+ok  E2    "all five agree"                                                               from 1.0843 to 1.0866; 1.4327 to 1.4342                                    five networks at 2.25 and 2.75 cm/s
+ok  E3    "all five say: it swings"                                                      0.441 0.509 0.488 0.480 0.495 swings per second                            five networks at 1.2 cm/s
+ok  E3    "all five are wrong"                                                           the water: a push dies out, -0.20 per second                               computed
+ok  F2    "the same five speeds"                                                         0.0182 0.0484 0.0841 0.1243 0.1701                                         numbers the second network has learned from
+ok  F3    "1.6 centimeters per second"                                                   1.634 1.622 1.604 1.644 1.614                                              five networks for the second question
+ok  F4    "1.4"                                                                          1.4 cm/s                                                                   speed of the pushed water
+ok  F4    "1.8"                                                                          1.8 cm/s                                                                   speed of the pushed water
+ok  F4    "near 1.5"                                                                     see below                                                                  pushed water, computed
+ok  all   every cue has a Persian subtitle                                               19 and 19                                                                  
+ok  B2    "The faster the stream, the faster they come"                                  0.65 0.72 0.79 0.85 0.92 1.09 1.26 1.43 1.61 1.97 2.34 2.71 3.09 3.86      computed wakes at 1.60 1.70 1.80 1.90 2.00 2.25 2.50 2.75 3.00 3.50 4.00 4.50 5.00 6.00 cm/s
+ok  D2    "The swing dies out."                                                          largest sideways speed 0.197 in the first 4 seconds after the push, 0.090 in seconds 6 to 8, 0.019 in seconds 13 to 15, where the scene ends computed water at 1.2 cm/s; three times faster than real
+ok  D2    before the push, the water runs straight                                       largest sideways speed on the middle line 0.0e+00 of the speed of the stream computed water at 1.2 cm/s
+ok  E2    "Outside, they drift apart."                                                   spread / answer: 2.25: 0.21%, 2.75: 0.11%, 1.2: 14.21%, 6: 12.17%          five networks
+ok  F2    "The slower the stream, the weaker the push."                                  0.135 0.220 0.290 0.353 0.412; in newtons it falls even faster, because of the smaller speed lift coefficient of the computed wakes
+ok  F4    "At 1.4, a push dies out. At 1.8, the swing grows by itself."                  1: -0.28, 1.2: -0.20, 1.4: -0.09, 1.5: -0.03, 1.6: +0.04, 1.7: +0.11, 1.8: +0.18, 2: +0.33 per second pushed water, computed
+ok  F4    "The border is near 1.5."                                                      1.542 cm/s                                                                 pushed water: straight line between the two neighbors
+ok  F4    "The guess was close."                                                         1.634 against 1.542 cm/s: +6.0%                                            first network for the second question; pushed water
+ok  F3    the guess of the second question against the computed water                    networks 1.60 to 1.64 cm/s, pushed water 1.54, measured 1.57 (Reynolds number 47) Fey, König and Eckelmann, Phys. Fluids 10, 1547 (1998)
+
+2. SCREEN
+    scene text on the screen                                                             recomputed                                                                 where it comes from
+ok  A     03                                                                             film or chapter number                                                     label
+ok  A     A rod, 3 millimeters thick, in water.                                          3 mm                                                                       chosen
+ok  A     The stream: 3 centimeters per second.                                          the wake at 3 cm/s                                                         data/dye/wide_3.00
+ok  A     dye in the computed flow, Reynolds number 90                                   89.7                                                                       speed x thickness / viscosity
+ok  B     01                                                                             film or chapter number                                                     label
+ok  B     It cuts the stream into 967,680 small cells,                                   967,680                                                                    length x width of the computed stream
+ok  B     24 of them across the rod, and follows the water                               24                                                                         data/wakes.json
+ok  B     less than 3 percent apart.                                                     at most 2.41%, seven speeds                                                law from experiments, Norberg (2003), doi 10.1016/S0889-9746(02)00099-3
+ok  B     0.92                                                                           0.9184                                                                     computed wake, swings per second
+ok  B     1.26                                                                           1.2584                                                                     computed wake, swings per second
+ok  B     1.61                                                                           1.6094                                                                     computed wake, swings per second
+ok  B     1.97                                                                           1.9695                                                                     computed wake, swings per second
+ok  B     2.34                                                                           2.3368                                                                     computed wake, swings per second
+ok  C     0.92                                                                           0.9184                                                                     computed wake, swings per second
+ok  C     1.26                                                                           1.2584                                                                     computed wake, swings per second
+ok  C     1.61                                                                           1.6094                                                                     computed wake, swings per second
+ok  C     1.97                                                                           1.9695                                                                     computed wake, swings per second
+ok  C     2.34                                                                           2.3368                                                                     computed wake, swings per second
+ok  C     02                                                                             film or chapter number                                                     label
+ok  C     321 knobs to turn, 5 examples to learn                                         1x16 + 16 + 16x16 + 16 + 16 + 1 = 321                                      stored network
+ok  C     2.25                                                                           speed of the test                                                          not among the five examples
+ok  C     2.75                                                                           speed of the test                                                          not among the five examples
+ok  C     network 1.09                                                                   1.0861                                                                     first network, evaluated again
+ok  C     network 1.43                                                                   1.4327                                                                     first network, evaluated again
+ok  C     less than one percent off.                                                     as in C2                                                                   
+ok  C     water 1.09                                                                     1.0870                                                                     computed wake
+ok  C     water 1.43                                                                     1.4327                                                                     computed wake
+ok  D     03                                                                             film or chapter number                                                     label
+ok  D     0.44                                                                           0.4407                                                                     first network at 1.2 cm/s
+ok  D     10                                                                             seconds of the water                                                       axis
+ok  D     15                                                                             seconds of the water                                                       axis
+ok  D     20                                                                             seconds of the water                                                       axis
+ok  D     25                                                                             seconds of the water                                                       axis
+ok  D     1.2 cm/s, three times faster than real; ring: here the water is recorded       3 times                                                                    both pens and the dye
+ok  D     at 2.25 cm/s, the network says                                                 speed of the stream                                                        label
+ok  D     1.09                                                                           1.0861                                                                     first network, evaluated again
+ok  D     at 2.75 cm/s, the network says                                                 speed of the stream                                                        label
+ok  D     1.43                                                                           1.4327                                                                     first network, evaluated again
+ok  D     at 1.2 cm/s, the network says                                                  speed of the stream                                                        label
+ok  E     04                                                                             film or chapter number                                                     label
+ok  E     network 1                                                                      label                                                                      
+ok  E     network 2                                                                      label                                                                      
+ok  E     network 3                                                                      label                                                                      
+ok  E     network 4                                                                      label                                                                      
+ok  E     network 5                                                                      label                                                                      
+ok  E     between the points, at 2.25 cm/s                                               speed of the stream                                                        label
+ok  E     1.084 to 1.087                                                                 1.0843 to 1.0866                                                           five networks at 2.25 cm/s
+ok  E     the water: 1.087                                                               1.0870                                                                     computed wake at 2.25 cm/s
+ok  E     outside, at 6 cm/s                                                             speed of the stream                                                        label
+ok  E     2.98 to 3.36                                                                   2.977 to 3.357                                                             five networks at 6 cm/s
+ok  E     the water: 3.86                                                                3.8597                                                                     computed wake at 6 cm/s
+ok  E     network 1 says                                                                 label                                                                      
+ok  E     0.44                                                                           0.4407                                                                     five networks at 1.2 cm/s
+ok  E     At 1.2 centimeters per second,                                                 label                                                                      
+ok  E     network 2 says                                                                 label                                                                      
+ok  E     0.51                                                                           0.5093                                                                     five networks at 1.2 cm/s
+ok  E     network 3 says                                                                 label                                                                      
+ok  E     0.49                                                                           0.4883                                                                     five networks at 1.2 cm/s
+ok  E     network 4 says                                                                 label                                                                      
+ok  E     0.48                                                                           0.4795                                                                     five networks at 1.2 cm/s
+ok  E     network 5 says                                                                 label                                                                      
+ok  F     05                                                                             film or chapter number                                                     label
+ok  F     3 cm/s, real speed; arrow: the push of the water across the stream             speed of the stream                                                        label
+ok  F     0.13                                                                           0.1349                                                                     lift coefficient of the computed wake
+ok  F     0.22                                                                           0.2200                                                                     lift coefficient of the computed wake
+ok  F     0.29                                                                           0.2901                                                                     lift coefficient of the computed wake
+ok  F     0.35                                                                           0.3526                                                                     lift coefficient of the computed wake
+ok  F     0.41                                                                           0.4124                                                                     lift coefficient of the computed wake
+ok  F     0.018                                                                          0.01821                                                                    its square
+ok  F     0.048                                                                          0.04840                                                                    its square
+ok  F     0.084                                                                          0.08414                                                                    its square
+ok  F     0.124                                                                          0.12433                                                                    its square
+ok  F     0.170                                                                          0.17009                                                                    its square
+ok  F     1.6                                                                            1.634                                                                      first network for the second question
+ok  F     Five networks say: 1.60 to 1.64.                                               1.604 1.644                                                                five networks for the second question
+ok  F     None of them has seen a stream below 2.                                        2                                                                          the five examples
+ok  F     (Provansal, Mathis and Boyer, 1987).                                           published                                                                  Provansal, Mathis and Boyer, J. Fluid Mech. 182, 1-22, doi 10.1017/S0022112087002222
+ok  F     papers: the water after a small push, 10 times faster than real; each has its own scale 10                                                                         36 s of water in 3.6 s of film
+ok  F     1.4                                                                            computed                                                                   speed of the pushed water
+ok  F     1.8                                                                            computed                                                                   speed of the pushed water
+ok  F     the network: 1.63 cm/s                                                         1.634                                                                      first network for the second question
+ok  F     the water: 1.54 cm/s                                                           1.542                                                                      pushed water: it neither dies out nor grows
+ok  G     06                                                                             film or chapter number                                                     label
+ok  G     Below 1.54 cm/s:                                                               1.542                                                                      pushed water, computed
+ok  G     03                                                                             film or chapter number                                                     label
+ok  G     FLOWMLLAB, WEEK 2                                                              weeks/week02                                                               repository
+ok  G     and Structures 17, 57 (2003).                                                  published                                                                  doi 10.1016/S0889-9746(02)00099-3
+ok  G     dye in the computed flow, Reynolds number 90                                   89.7                                                                       speed x thickness / viscosity
+ok  A     24 texts, from "1" to "24"                                                     swings so far: whole part of time x swings per second                      computed wake at 3 cm/s
+ok  B     8 texts, from "2" to "5"                                                       speed, or seconds                                                          label or axis
+ok  C     7 texts, from "0" to "3.5"                                                     scale or speed                                                             axis
+ok  D     6 texts, from "0" to "5"                                                       scale or speed                                                             axis
+ok  D     9 texts, from "2.0" to "1.2"                                                   speed of the moving ring                                                   from 2 to 1.2 cm/s
+ok  E     7 texts, from "0" to "6"                                                       scale or speed                                                             axis
+ok  F     9 texts, from "0" to "3.5"                                                     scale or speed                                                             axis
+ok  F     9 texts, from "−0.05" to "30"                                                  scale                                                                      axis
+ok  G     7 texts, from "0" to "6"                                                       scale or speed                                                             axis
+ok  G     18 texts, from "at 0.1 cm/s:" to "at 6.4 cm/s:"                                speed of the moving ring                                                   from 0.1 to 6.4 cm/s
+ok  G     19 texts, from "0.00" to "3.46"                                                answer of the first network at this moment                                 evaluated again
+
+3. PHYSICS
+          test                                                                           found                                                                      must be
+ok  wake  swings per second against the law from experiments, 2 to 6 cm/s                2: +2.4%, 2.25: +2.0%, 2.5: +1.7%, 2.75: +1.5%, 3: +1.4%, 3.5: +1.3%, 4: +1.2%, 4.5: +1.3%, 5: +1.3%, 6: +1.5% close to 0 (Norberg 2003)
+ok  wake  the same against a law that fits very accurate computations in two dimensions  2: +0.6%, 2.25: +0.3%, 2.5: +0.0%, 2.75: -0.1%, 3: -0.2%, 3.5: -0.3%, 4: -0.3%, 4.5: -0.3%, 5: -0.2%, 6: -0.1% close to 0 (Williamson and Brown 1998)
+ok  wake  side push against the law from experiments                                     2: -4%, 2.25: -0%, 2.5: +1%, 2.75: +2%, 3: +3%, 3.5: +4%, 4: +4%, 4.5: +5%, 5: +5%, 6: +5% close to 0 (Norberg 2003)
+ok  wake  speed at which the swing is born                                               1.542 cm/s, Reynolds number 46.1                                           1.572 cm/s, Reynolds number 47 (measured, Fey, König and Eckelmann 1998)
+ok  wake  square of the push near its birth (1.6, 1.7, 1.8, 1.9, 2 cm/s): a line, bent a little 0.0013 0.0045 0.0085 0.0131 0.0182; the line is zero at 1.554 cm/s         1.54 cm/s, where the push neither dies out nor grows
+ok  wake  3 cm/s with a stream 60 rods wide instead of 40                                swings per second -0.73%, side push -1.52%, push along the stream -1.04%   nearly the same
+ok  wake  3 cm/s with 36 cells across the rod instead of 24                              swings per second +0.17%, side push -0.02%, push along the stream -0.17%   nearly the same
+ok  wake  every swing is like the one before                                             length 9.9e-06, strength 3.0e-04 (largest relative changes)                nearly 0
+ok  net   curves stored after the training and evaluated again here from the weights     largest difference 7e-07                                                   equal
+ok  net   second question: the networks meet their five numbers                          largest distance 0.0009; the five numbers go from 0.0182 to 0.1701         nearly 0
+ok  net   not a network, but a straight line and a parabola through the five points, at 1.2 cm/s 0.34 and 0.39 swings per second                                            the same trap: they also say that it swings
+ok  flow  equation of motion at 2 cm/s, worked out again from the speeds alone, 2 to 19 rods behind the rod viscosity that fits best: 1.000 of the true one; what is left over: 0.6%; water that appears or is lost: 0.1% of the spin 1, 0 and 0
+ok  flow  rhythm at 2 cm/s, from a spectrum instead of counting                          0.9184 and 0.9184 swings per second                                        equal
+ok  flow  equation of motion at 3 cm/s, worked out again from the speeds alone, 2 to 19 rods behind the rod viscosity that fits best: 1.000 of the true one; what is left over: 0.8%; water that appears or is lost: 0.1% of the spin 1, 0 and 0
+ok  flow  rhythm at 3 cm/s, from a spectrum instead of counting                          1.6094 and 1.6094 swings per second                                        equal
+ok  flow  equation of motion at 4 cm/s, worked out again from the speeds alone, 2 to 19 rods behind the rod viscosity that fits best: 0.999 of the true one; what is left over: 0.9%; water that appears or is lost: 0.1% of the spin 1, 0 and 0
+ok  flow  rhythm at 4 cm/s, from a spectrum instead of counting                          2.3368 and 2.3368 swings per second                                        equal
+ok  dye   500 points of three pictures followed back a second time, with other steps     colored where it must be: 100% 100% 100% of the points                     nearly all (threads thinner than a pixel can differ)
+
+RESULT: all numbers agree

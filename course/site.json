@@ -485,6 +485,18 @@
         "1",
         "4"
       ]
+    },
+    {
+      "number": "03",
+      "slug": "does-it-know",
+      "title": "Does a network know when it is guessing?",
+      "length": "2 min 49 s",
+      "card": "A network learns from five streams. Between them, it is right. Outside, it is wrong, and it gives no warning.",
+      "alt": "Orange and blue dye swings from side to side behind a thin rod in a stream of water.",
+      "units": [
+        "2",
+        "2.1"
+      ]
     }
   ]
 }
