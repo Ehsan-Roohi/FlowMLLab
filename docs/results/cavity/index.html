@@ -24,6 +24,8 @@
 <figure class="fig"><img src="fig:results/cavity_highre_ghia/highre_cfd_ghia.png" alt="Velocity on the two center lines for four Reynolds numbers on three grids, with the values of Ghia as circles"><figcaption>Velocity on the two center lines. Lines: computed here on three grids. Circles: Ghia, Ghia and Shin (1982). Red crosses: printed values that had been marked as doubtful before the comparison. They are shown, but not used in the table.</figcaption></figure>
 <p class="source">Numbers: <a href="gh:results/cavity_highre_ghia/mesh_sensitivity.csv">grid changes</a> · <a href="gh:results/cavity_highre_ghia/ghia_scores.csv">comparison with Ghia</a> · <a href="gh:results/cavity_highre_ghia/README.md">how it was computed</a> · <a href="https://doi.org/10.1016/0021-9991(82)90058-4">Ghia, Ghia and Shin (1982)</a> · Look at every case in the <a href="../../lab/">interactive lab</a>.</p></section>
 
+{{block film who-is-right}}
+
 <section id="network"><h2>A network at Reynolds numbers it has not seen</h2>
 <p>The network, a POD-DeepONet, learned from eleven Reynolds numbers between 100 and 10,000. Two others, 400 and 6,500, were used to choose its design. Then it was frozen and tested at 3,200 and 7,500. The two simple methods had exactly the same training fields.</p>
 <div class="scroll"><table class="num"><thead><tr><th>Error of the velocity field</th><th>Network</th><th>Interpolation in Re</th><th>Interpolation in log Re</th></tr></thead><tbody>

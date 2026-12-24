@@ -1,0 +1,147 @@
+WEBVTT
+
+1
+00:00:00.900 --> 00:00:06.243
+A box full of water. Its lid slides
+to the right and drags the water along.
+
+2
+00:00:06.393 --> 00:00:11.587
+A computer made this picture.
+It looks good. But is it right?
+
+3
+00:00:12.237 --> 00:00:18.230
+The computer cuts the box into small cells.
+Here there are 64 along each side.
+
+4
+00:00:18.480 --> 00:00:23.950
+Look at the line through the middle.
+Near the lid, the water runs to the right.
+
+5
+00:00:24.010 --> 00:00:26.917
+Near the floor, it runs back to the left.
+
+6
+00:00:27.367 --> 00:00:38.680
+Now 128 cells: the curve moves. With 256,
+it moves less. With 512, hardly at all.
+
+7
+00:00:39.030 --> 00:00:43.474
+So the computer agrees with itself.
+That is the first test.
+
+8
+00:00:44.124 --> 00:00:47.266
+The second test: does somebody else agree?
+
+9
+00:00:47.416 --> 00:00:52.978
+In 1982, three researchers computed
+the same flow and printed a table.
+
+10
+00:00:53.038 --> 00:00:55.703
+People test their programs
+with it to this day.
+
+11
+00:00:56.153 --> 00:01:02.779
+Seventeen heights, seventeen speeds.
+Sixteen fit. One does not.
+
+12
+00:01:03.429 --> 00:01:10.628
+The computer says minus 0.08,
+the table minus 0.87. Who is right?
+
+13
+00:01:11.078 --> 00:01:18.755
+Cover the number, and ask its neighbors.
+A smooth curve through them says: minus 0.087.
+
+14
+00:01:19.105 --> 00:01:25.462
+Almost the same digits, but ten times smaller.
+It looks as if the decimal point slipped.
+
+15
+00:01:25.912 --> 00:01:30.950
+And water cannot pile up: what runs
+to the right must run back to the left.
+
+16
+00:01:31.010 --> 00:01:33.623
+Only the small number gives this balance.
+
+17
+00:01:34.173 --> 00:01:37.322
+Another column, for a faster lid.
+
+18
+00:01:37.382 --> 00:01:43.523
+Here the neighbors give the same number, but
+with a minus sign. It seems to be lost in print.
+
+19
+00:01:43.873 --> 00:01:49.728
+So this time, the computer seems to be
+right. The table's own numbers say so.
+
+20
+00:01:50.378 --> 00:01:56.747
+The table is still excellent work:
+235 of its 238 numbers fit.
+
+21
+00:01:57.097 --> 00:02:01.672
+So we do not throw it away,
+and we do not repair it in secret.
+
+22
+00:02:01.731 --> 00:02:06.895
+We mark the three numbers, say why,
+and show our result with them and without them.
+
+23
+00:02:07.645 --> 00:02:13.054
+Why does this matter for AI? Because
+a network learns from numbers like these.
+
+24
+00:02:13.404 --> 00:02:19.792
+This small network learned the whole table,
+almost perfectly. The wrong number, too.
+
+25
+00:02:20.242 --> 00:02:25.058
+So its curve is wrong. Even for a lid
+speed that is not in the table.
+
+26
+00:02:25.508 --> 00:02:31.032
+A second network learned without the marked
+numbers. Its curve fits both times.
+
+27
+00:02:31.382 --> 00:02:39.227
+But on their own numbers, both look equally good:
+0.2 percent error. That score did not warn us.
+
+28
+00:02:39.877 --> 00:02:44.823
+So ask three questions.
+Do more cells change the answer?
+
+29
+00:02:44.883 --> 00:02:50.060
+Does somebody else agree?
+And if not, who is right, and why?
+
+30
+00:02:50.510 --> 00:02:57.992
+A number is not right because it is printed. And
+not because it comes from a computer. Check it.

@@ -1,0 +1,63 @@
+<!-- page {"title": "Who is right: the computer or the table?", "description": "A short film about checking a number: sixteen of seventeen printed speeds fit a computed flow, one does not. Its neighbors and the balance of the water tell why. And a neural network learns the wrong number, too.", "menu": "films", "image": "films/who-is-right/who-is-right.jpg", "head": "<script defer src=\"site:assets/film-page.js\"></script>\n"} -->
+<!-- written by make_film_pages.py from the film folder; change the texts in films.py -->
+<p class="crumbs"><a href="../">All films</a></p>
+<h1 id="film-title">Who is right: the computer or the table?</h1>
+<p class="lede">The lid of a box slides and drags the water along. A computer calculates the flow. A famous table from 1982 has the same flow in print. Sixteen of seventeen numbers fit, one does not. How do you find out who is right?</p>
+<section class="screening" aria-labelledby="film-title">
+<figure>
+<div class="player">
+<video width="1920" height="1080" controls playsinline preload="none" poster="who-is-right.jpg" aria-labelledby="film-title"><source src="who-is-right.mp4" type="video/mp4"><track kind="captions" src="who-is-right.en.vtt" srclang="en" label="English"><track kind="subtitles" src="who-is-right.fa.vtt" srclang="fa" label="فارسی"><a href="who-is-right.mp4">Download the film (MP4)</a></video>
+<button type="button" class="play" hidden aria-label="Play Who is right: the computer or the table?"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M25 17 L49 32 L25 47 Z" fill="currentColor"/></svg></button>
+</div>
+<figcaption class="meta"><span>English narration · English and Persian subtitles</span><a href="who-is-right.mp4" download>Download MP4 ({{size docs/films/who-is-right/who-is-right.mp4}})</a></figcaption>
+<p id="status" role="status"></p>
+</figure>
+<div class="chapters">
+<p class="episode">Film 02 &nbsp;·&nbsp; 3 min 3 s</p>
+<h2 class="chapter-title" id="chapters">Jump to a scene</h2>
+<ol aria-labelledby="chapters">
+<li><button class="jump" type="button" data-seconds="0"><span class="stamp">0:00</span>A box of water</button></li>
+<li><button class="jump" type="button" data-seconds="11.7"><span class="stamp">0:11</span>Smaller cells</button></li>
+<li><button class="jump" type="button" data-seconds="43.6"><span class="stamp">0:43</span>The table</button></li>
+<li><button class="jump" type="button" data-seconds="62.9"><span class="stamp">1:02</span>Ask the neighbors</button></li>
+<li><button class="jump" type="button" data-seconds="109.9"><span class="stamp">1:49</span>Mark it</button></li>
+<li><button class="jump" type="button" data-seconds="127.1"><span class="stamp">2:07</span>A network learns the table</button></li>
+<li><button class="jump" type="button" data-seconds="159.4"><span class="stamp">2:39</span>Three questions</button></li>
+</ol>
+</div>
+</section>
+<section class="split" id="course"><div><h2>In the course</h2></div><div>
+<p><strong><a href="site:course/week01/">Week 1: numerical foundations</a>.</strong> In the third notebook you compute the flow at Reynolds number 100 and compare it with the same table.</p>
+<p><strong><a href="site:course/week04/">Week 4: cavity surrogates and DeepONet</a>.</strong> Lab 7 has the flow of this film, on 128, 256 and 512 cells along each side. The doubtful numbers carry a cross there, and the scores are given with them and without them.</p>
+<p>The result page has the comparison for all seven Reynolds numbers of the table: <a href="site:results/cavity/#reference">how good is the computed flow?</a></p>
+<h3>Think about it</h3>
+<ul>
+<li>Take the column for Reynolds number 10,000. Does as much water run to the right as back to the left? Does a minus sign in front of 0.03111 help? The <a href="gh:references/ghia/published_samples.csv">printed numbers</a> are all you need.</li>
+<li>The third marked number, −0.23827, is not ten times too large, and no sign is missing. What would you write about it in a report?</li>
+<li>Both networks have the same small error on their own numbers. Which test would have warned you?</li>
+</ul>
+</div></section>
+<section id="simulated"><h2>What is simulated, what is in print, and what a network learned</h2>
+<div class="kinds">
+<div class="sim"><h3>Simulated</h3><p>The flow at Reynolds number 3,200 on 64, 128, 256 and 512 cells along each side, and the dye in it. The flow on 64 cells was solved for this film. The others are stored in the repository.</p></div>
+<div class="pub"><h3>In print since 1982</h3><p>The table of Ghia, Ghia and Shin: 238 speeds for seven Reynolds numbers. They were computed, too, not measured. Distance between table and computer in the column of the film: {{results/cavity_highre_ghia/ghia_scores.csv | [Re=3200,cells=512].u_published_relative_l2 | pct1}} with all 17 numbers, {{results/cavity_highre_ghia/ghia_scores.csv | [Re=3200,cells=512].u_screened_relative_l2 | pct1}} without the marked one.</p></div>
+<div class="net"><h3>Drawn by the network</h3><p>A small network, trained for this film on the 119 speeds along the line from floor to lid. The film shows one of five training runs. In the other four, the network that learned the wrong number is even further from the computed flow.</p></div>
+</div>
+<p>Nothing in the film is a measurement. A number “fits” if it is closer than 0.05 to our computation (speed of the lid = 1). We found no published correction of the table. So the slipped decimal point and the lost minus sign remain suspicions. Our computation is not the last word either: from 256 to 512 cells along each side, the velocity in the box still changes by {{results/cavity_highre_ghia/mesh_sensitivity.csv | [Re=3200,cells=256].velocity_relative_l2 | pct1}}.</p>
+<p class="links"><a href="gh:results/cavity_highre_ghia/ghia_scores.csv">Distance between table and computer</a><a href="gh:results/cavity_highre_ghia/mesh_sensitivity.csv">What smaller cells change</a><a href="gh:references/ghia/README.md">The marked numbers</a><a href="gh:flowmllab/cavity_steady.py">The solver</a><a href="numbers.txt">Every number of the film, computed again</a></p>
+</section>
+<section class="split" id="sources"><div><h2>Further reading</h2></div><div><ul>
+<li>U. Ghia, K. N. Ghia and C. T. Shin, <i>High-Re solutions for incompressible flow using the Navier–Stokes equations and a multigrid method</i>, Journal of Computational Physics 48, 387–411 (1982). The table. <a href="https://doi.org/10.1016/0021-9991(82)90058-4">doi.org/10.1016/0021-9991(82)90058-4</a></li>
+<li>E. Erturk, T. C. Corke and C. Gökçöl, <i>Numerical solutions of 2-D steady incompressible driven cavity flow at high Reynolds numbers</i>, International Journal for Numerical Methods in Fluids 48, 747–774 (2005). The same box on a finer grid, for Reynolds numbers up to 21,000. <a href="https://doi.org/10.1002/fld.953">doi.org/10.1002/fld.953</a></li>
+<li>E. Erturk, <i>Discussions on driven cavity flow</i>, International Journal for Numerical Methods in Fluids 60, 275–294 (2009). Why a real flow at high Reynolds numbers does not stay two-dimensional. <a href="https://doi.org/10.1002/fld.1887">doi.org/10.1002/fld.1887</a></li>
+</ul></div></section>
+<details class="script"><summary>Read the English transcript</summary>
+<div class="transcript">
+<p><button type="button" class="stamp" data-seconds="0" aria-label="Play from 0:00">0:00</button> A box full of water. Its lid slides to the right and drags the water along. A computer made this picture. It looks good. But is it right?</p>
+<p><button type="button" class="stamp" data-seconds="11.7" aria-label="Play from 0:11">0:11</button> The computer cuts the box into small cells. Here there are 64 along each side. Look at the line through the middle. Near the lid, the water runs to the right. Near the floor, it runs back to the left. Now 128 cells: the curve moves. With 256, it moves less. With 512, hardly at all. So the computer agrees with itself. That is the first test.</p>
+<p><button type="button" class="stamp" data-seconds="43.6" aria-label="Play from 0:43">0:43</button> The second test: does somebody else agree? In 1982, three researchers computed the same flow and printed a table. People test their programs with it to this day. Seventeen heights, seventeen speeds. Sixteen fit. One does not.</p>
+<p><button type="button" class="stamp" data-seconds="62.9" aria-label="Play from 1:02">1:02</button> The computer says minus 0.08, the table minus 0.87. Who is right? Cover the number, and ask its neighbors. A smooth curve through them says: minus 0.087. Almost the same digits, but ten times smaller. It looks as if the decimal point slipped. And water cannot pile up: what runs to the right must run back to the left. Only the small number gives this balance. Another column, for a faster lid. Here the neighbors give the same number, but with a minus sign. It seems to be lost in print. So this time, the computer seems to be right. The table's own numbers say so.</p>
+<p><button type="button" class="stamp" data-seconds="109.9" aria-label="Play from 1:49">1:49</button> The table is still excellent work: 235 of its 238 numbers fit. So we do not throw it away, and we do not repair it in secret. We mark the three numbers, say why, and show our result with them and without them.</p>
+<p><button type="button" class="stamp" data-seconds="127.1" aria-label="Play from 2:07">2:07</button> Why does this matter for AI? Because a network learns from numbers like these. This small network learned the whole table, almost perfectly. The wrong number, too. So its curve is wrong. Even for a lid speed that is not in the table. A second network learned without the marked numbers. Its curve fits both times. But on their own numbers, both look equally good: 0.2 percent error. That score did not warn us.</p>
+<p><button type="button" class="stamp" data-seconds="159.4" aria-label="Play from 2:39">2:39</button> So ask three questions. Do more cells change the answer? Does somebody else agree? And if not, who is right, and why? A number is not right because it is printed. And not because it comes from a computer. Check it.</p>
+</div></details>

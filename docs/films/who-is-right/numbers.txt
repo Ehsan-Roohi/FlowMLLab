@@ -1,0 +1,183 @@
+﻿FlowMLLab film 02, "Who is right: the computer or the table?": check of all numbers
+data: the flow at Reynolds number 3200 on 64, 128, 256 and 512 cells; tables I and II of Ghia, Ghia and Shin (1982), 238 numbers; 5 + 5 trained networks
+
+1. NARRATION
+    cue   words of the narration                                                 recomputed                                                     where it comes from
+ok  B1    "64 along each side"                                                   stored flow: 64 x 64 cells                                     sim/coarse_grids.py
+ok  B3    "128 cells: the curve moves"                                           by up to 0.145                                                 largest change of the curve (speed of the lid = 1)
+ok  B3    "256, it moves less"                                                   by up to 0.042                                                 the same
+ok  B3    "512, hardly at all"                                                   by up to 0.011                                                 the same
+ok  B4    "the first test"                                                       a count                                                        
+ok  C1    "second test"                                                          a count                                                        
+ok  C2    "In 1982, three researchers"                                           U. Ghia, K. N. Ghia and C. T. Shin, J. Comput. Phys. 48, 387-411 (1982) doi 10.1016/0021-9991(82)90058-4
+ok  C3    "Seventeen heights, seventeen speeds"                                  17                                                             table I, column for 3200
+ok  C3    "Sixteen fit. One does not"                                            16 within 0.05; the other one is off by 0.79                   table against the flow on 512 cells
+ok  D1    "minus 0.08"                                                           -0.0808                                                        flow on 512 cells at height 0.4531
+ok  D1    "minus 0.87"                                                           -0.86636                                                       printed
+ok  D2    "minus 0.087"                                                          four kinds of curves: -0.0868 -0.0862 -0.0891 -0.0869          the other 16 numbers of the column
+ok  D3    "ten times smaller"                                                    9.98                                                           printed number / what the neighbors say
+ok  D4    "the same number, but with a minus sign"                               printed +0.03111; curves -0.0311 -0.0312 -0.0317 -0.0313       the other 16 numbers of the column
+ok  E1    "235 of its 238"                                                       235 of 238 within 0.05 (largest of them 0.044)                 tables I and II against the flows on 512 cells
+ok  E2    "three numbers"                                                        off by 0.786 (I, 3200), 0.151 (II, 400), 0.058 (I, 10000)      the three largest differences are the marked ones
+ok  F2    "almost perfectly"                                                     error on the table 0.22% 0.19% 0.23% 0.22% 0.21%               five runs, evaluated again
+ok  F2    "The wrong number, too"                                                answers -0.8663 to -0.8661, printed -0.8664                    five runs
+ok  F5    "0.2 percent"                                                          0.19% to 0.23%; without the marked numbers 0.24% to 0.24%      ten networks
+ok  G1    "three questions"                                                      a count                                                        
+ok  all   every cue has a Persian subtitle                                       24 and 24                                                      
+ok  B2    "Near the lid ... to the right. Near the floor ... back to the left."  +0.29 at height 0.94, -0.25 at 0.09                            stored curve on 64 cells
+ok  D3b   "what runs to the right must run back ... Only the small number ..."   printed: 0.1206 and 0.2039; ten times smaller: 0.1197 and 0.1196 exact areas under the curve through the 17 numbers
+ok  D4    "a faster lid"; "It seems to be lost in print."                        10000 / 3200 = 3.12; the flow on 512 cells gives -0.0267       wording: a suspicion, not a published correction
+ok  D5    "the computer seems to be right. The table's own numbers say so."      neighbors against computer: 0.0060 and 0.0044; printed: 0.786, 0.058 both columns
+ok  F3    "its curve is wrong. Even for a lid speed that is not in the table."   at 3200: 84% 103% 88% 103% 112%; at 4000: 38% 48% 48% 120% 60% distance from the computed curve, five runs
+ok  F4    "without the marked numbers. Its curve fits both times."               4.1% 4.6% 3.9% 3.7% 4.8%; 4.0% 4.1% 3.6% 3.0% 4.1%             the same
+
+2. SCREEN
+    scene text on the screen                                                     recomputed                                                     where it comes from
+ok  A     02                                                                     film or chapter number                                         label
+ok  A     A box of water, for example 10 centimeters wide.                       width of the box                                               chosen
+ok  A     Then the lid moves at 3.2 centimeters a second.                        3.21 cm/s                                                      Reynolds number 3200 and the viscosity of water at 20 °C
+ok  A     The film shows it about four times faster.                             1.2 time units per second x 3.11 s = 3.74                      box / speed of the lid = one time unit
+ok  A     dye in the computed flow, Reynolds number 3,200                        3200                                                           sim/dye.py
+ok  B     01                                                                     film or chapter number                                         label
+ok  B     64 × 64 = 4,096 cells                                                  64 x 64 = 4,096                                                product
+ok  B     the same flow on 64, 128, 256 and 512 cells along each side, Reynolds number 3,200 stored flows                                                   data/cavity.npz
+ok  B     −1                                                                     scale                                                          axis
+ok  B     −0.5                                                                   scale                                                          axis
+ok  B     0                                                                      scale                                                          axis
+ok  B     0.5                                                                    scale                                                          axis
+ok  B     1                                                                      scale                                                          axis
+ok  B     speed of the water along the middle line (speed of the lid = 1)        unit                                                           axis
+ok  B     64 cells                                                               label of the curve                                             data/cavity.npz
+ok  B     128 × 128 = 16,384 cells                                               128 x 128 = 16,384                                             product
+ok  B     128 cells                                                              label of the curve                                             data/cavity.npz
+ok  B     0.15                                                                   0.1450 0.0421 0.0111                                           largest change of the curve when the number of cells is doubled
+ok  B     256 × 256 = 65,536 cells                                               256 x 256 = 65,536                                             product
+ok  B     256 cells                                                              label of the curve                                             data/cavity.npz
+ok  B     0.04                                                                   0.1450 0.0421 0.0111                                           largest change of the curve when the number of cells is doubled
+ok  B     512 × 512 = 262,144 cells                                              512 x 512 = 262,144                                            product
+ok  B     512 cells                                                              label of the curve                                             data/cavity.npz
+ok  B     0.01                                                                   0.1450 0.0421 0.0111                                           largest change of the curve when the number of cells is doubled
+ok  C     −1                                                                     scale                                                          axis
+ok  C     −0.5                                                                   scale                                                          axis
+ok  C     0                                                                      scale                                                          axis
+ok  C     0.5                                                                    scale                                                          axis
+ok  C     1                                                                      scale                                                          axis
+ok  C     speed of the water along the middle line (speed of the lid = 1)        unit                                                           axis
+ok  C     02                                                                     film or chapter number                                         label
+ok  C     U. Ghia, K. N. Ghia and C. T. Shin, 1982                               doi 10.1016/0021-9991(82)90058-4                               published
+ok  C     Journal of Computational Physics 48, 387                               doi 10.1016/0021-9991(82)90058-4                               published
+ok  C     16 of 17 fit                                                           as in C3                                                       limit 0.05
+ok  D     U. Ghia, K. N. Ghia and C. T. Shin, 1982                               doi 10.1016/0021-9991(82)90058-4                               published
+ok  D     Journal of Computational Physics 48, 387                               doi 10.1016/0021-9991(82)90058-4                               published
+ok  D     −1                                                                     scale                                                          axis
+ok  D     −0.5                                                                   scale                                                          axis
+ok  D     0                                                                      scale                                                          axis
+ok  D     0.5                                                                    scale                                                          axis
+ok  D     1                                                                      scale                                                          axis
+ok  D     speed of the water along the middle line (speed of the lid = 1)        unit                                                           axis
+ok  D     03                                                                     film or chapter number                                         label
+ok  D     −0.08                                                                  -0.0808                                                        flow on 512 cells at height 0.4531
+ok  D     −0.87                                                                  -0.86636                                                       printed
+ok  D     line: a smooth curve through the other 16 numbers of the column        17 - 1                                                         column of the table
+ok  D     the neighbors: −0.087                                                  neighbors -0.0868; printed number / 10: -0.0866                as in D2
+ok  D     −0.0868                                                                neighbors: -0.08685, -0.03111                                  data/cavity.npz; curve through the other 16 numbers
+ok  D     −0.                                                                    digits of -0.86636                                             printed
+ok  D     86636                                                                  digits of -0.86636                                             printed
+ok  D     ten times smaller.                                                     9.98                                                           as in D3
+ok  D     areas: the water that crosses the middle line (speed of the lid × height of the box = 1) unit                                                           areas under the curve
+ok  D     −0.087                                                                 neighbors -0.0868; printed number / 10: -0.0866                as in D2
+ok  D     −0.3                                                                   scale                                                          axis
+ok  D     −0.2                                                                   scale                                                          axis
+ok  D     −0.1                                                                   scale                                                          axis
+ok  D     0.1                                                                    scale                                                          axis
+ok  D     0.2                                                                    scale                                                          axis
+ok  D     0.3                                                                    scale                                                          axis
+ok  D     A lid three times faster:                                              3.12                                                           Reynolds numbers
+ok  D     column for Reynolds number 10,000; line: a smooth curve through the other 16 numbers 17 - 1                                                         column of the table
+ok  D     table: 0.031                                                           0.0311                                                         printed
+ok  D     neighbors: −0.031                                                      -0.0311                                                        as in D4
+ok  D     0.0311                                                                 neighbors: -0.08685, -0.03111                                  data/cavity.npz; curve through the other 16 numbers
+ok  D     Reynolds number 3,200                                                  column of the table                                            label
+ok  D     Reynolds number 10,000, middle part                                    column of the table                                            label
+ok  D     computed flow: 512 cells along each side                               512                                                            data/cavity.npz
+ok  E     100                                                                    columns 100 400 1000 3200 5000 7500 10000                      tables I and II
+ok  E     400                                                                    columns 100 400 1000 3200 5000 7500 10000                      tables I and II
+ok  E     1,000                                                                  columns 100 400 1000 3200 5000 7500 10000                      tables I and II
+ok  E     3,200                                                                  columns 100 400 1000 3200 5000 7500 10000                      tables I and II
+ok  E     5,000                                                                  columns 100 400 1000 3200 5000 7500 10000                      tables I and II
+ok  E     7,500                                                                  columns 100 400 1000 3200 5000 7500 10000                      tables I and II
+ok  E     10,000                                                                 columns 100 400 1000 3200 5000 7500 10000                      tables I and II
+ok  E     04                                                                     film or chapter number                                         label
+ok  E     235 of 238 numbers fit.                                                235 of 238 within 0.05                                         as in E1
+ok  E     tables I and II of Ghia, Ghia and Shin (1982); columns: Reynolds numbers published                                                      label
+ok  E     235                                                                    235 of 238 within 0.05                                         as in E1
+ok  E     of 238 numbers                                                         235 of 238 within 0.05                                         as in E1
+ok  E     are within 0.05 of our computation                                     235 of 238 within 0.05                                         as in E1
+ok  E     (speed of the lid = 1).                                                235 of 238 within 0.05                                         as in E1
+ok  E     −0.86636                                                               one of the three largest differences                           printed
+ok  E     0.03111                                                                one of the three largest differences                           printed
+ok  E     −0.23827                                                               one of the three largest differences                           printed
+ok  E     Reynolds number 3,200, line from floor to lid                          column for 3200                                                label
+ok  E     with all 17 numbers                                                    column for 3200                                                label
+ok  E     41.6%                                                                  41.55%                                                         size of the difference / size of the 17 printed numbers
+ok  E     3.0%                                                                   3.04%                                                          the same with 16 numbers
+ok  F     05                                                                     film or chapter number                                         label
+ok  F     119 printed speeds                                                     119                                                            table I
+ok  F     a small neural network learns the first table; shown: the column for Reynolds number 3,200 table I                                                        label
+ok  F     205 numbers to adjust                                                  2 x 12 + 12 + 12 x 12 + 12 + 12 + 1                            stored network
+ok  F     −1                                                                     scale                                                          axis
+ok  F     −0.5                                                                   scale                                                          axis
+ok  F     0                                                                      scale                                                          axis
+ok  F     0.5                                                                    scale                                                          axis
+ok  F     1                                                                      scale                                                          axis
+ok  F     speed of the water (speed of the lid = 1)                              unit                                                           axis
+ok  F     Reynolds number 3,200: in the table                                    columns 100 400 1000 3200 5000 7500 10000                      table I
+ok  F     Reynolds number 4,000: not in the table                                columns 100 400 1000 3200 5000 7500 10000                      table I
+ok  F     it fits both times.                                                    at most 4.8% away                                              as in F4
+ok  F     Reynolds number 3,200, in the table                                    columns 100 400 1000 3200 5000 7500 10000                      table I
+ok  F     84%                                                                    83.9%                                                          first network, first run
+ok  F     4%                                                                     4.07% 3.96%                                                    second network, first run
+ok  F     Reynolds number 4,000, not in the table                                columns 100 400 1000 3200 5000 7500 10000                      table I
+ok  F     38%                                                                    37.7%                                                          first network, first run
+ok  G     06                                                                     film or chapter number                                         label
+ok  G     1                                                                      scale                                                          axis
+ok  G     2                                                                      number of the question                                         label
+ok  G     3                                                                      number of the question                                         label
+ok  G     64 × 64                                                                64 x 64 = 4,096                                                product
+ok  G     128 × 128                                                              128 x 128 = 16,384                                             product
+ok  G     256 × 256                                                              256 x 256 = 65,536                                             product
+ok  G     512 × 512                                                              512 x 512 = 262,144                                            product
+ok  G     0                                                                      scale                                                          axis
+ok  G     −0.87                                                                  -0.86636                                                       printed
+ok  G     −0.087                                                                 neighbors -0.0868; printed number / 10: -0.0866                as in D2
+ok  G     02                                                                     film or chapter number                                         label
+ok  G     dye in the computed flow, Reynolds number 3,200                        3200                                                           sim/dye.py
+ok  G     FLOWMLLAB, WEEK 1                                                      weeks/week01                                                   repository
+ok  G     Journal of Computational Physics 48, 387 (1982).                       doi 10.1016/0021-9991(82)90058-4                               published
+ok  G     512 cells along each side.                                             512                                                            data/cavity.npz
+ok  C     34 numbers, from "1.0000" to "0.00000"                                 printed (table I)                                              data/cavity.npz; curve through the other 16 numbers
+ok  D     35 numbers, from "1.0000" to "0.03111"                                 printed (table I)                                              data/cavity.npz; curve through the other 16 numbers
+ok  D     5 numbers, from "0.12" to "0.13"                                       the balance for the number at this moment                      exact areas under the curve through the 17 numbers
+ok  F     11 numbers, from "86%" to "0.2%"                                       error after this step of the training                          stored training of the first run
+ok  F     "in the other four runs, the first network is even further away"       84% against 88% to 112%; 38% against 48% to 120%               five runs
+ok  E     "does not fit its neighbors" (table II, Reynolds number 400, place 0.9063) printed -0.23827; curves -0.366 -0.385 -0.376 -0.371; computed -0.389 the other 16 numbers of the column
+
+3. PHYSICS
+          test                                                                   found                                                          must be
+ok  flow  twice as many cells: how much smaller does the change become?          3.4 and 3.8 times                                              about 4 times (errors fall with the square of the cell size)
+ok  flow  net flow through the middle line, computed flow                        0.000035                                                       0 (the box is closed)
+ok  table right minus left for the seven printed columns                         +0.0007 +0.0021 +0.0004 -0.0832 +0.0007 +0.0012 +0.0063        0; only the column for 3200 is far from it
+ok  table the same for 10000, with a minus sign in front of 0.03111              +0.0024 instead of +0.0063                                     closer to 0 (a weak hint; the film does not use it)
+ok  table every inner number covered once: which one is farthest from its neighbors? 0.78 (I, 3200, 0.4531); 0.63 (I, 3200, 0.5); 0.27 (I, 3200, 0.2813); 0.13 (II, 400, 0.9063) the marked one; the next two stand beside it
+ok  net   not a network, but a smooth surface through the same numbers           with all: 113% and 60%; without the marked: 3% and 7%          the same lesson: the wrong number spoils 3200 and 4000
+ok  net   errors stored after the training and evaluated again here (all numbers) 15 numbers, largest difference 9e-14                           equal
+ok  net   errors stored after the training and evaluated again here (marked ones left out) 15 numbers, largest difference 8e-14                           equal
+ok  data  curves of the film and the stored flows of the repository              the same numbers                                               results/cavity_highre_ghia
+ok  data  flow on 128 cells, solved again for the film, against the repository   largest difference 3e-12                                       equal: so the flow on 64 cells comes from the same solver
+ok  data  the 238 printed numbers and the three marks, against the list in the repository 238 numbers, the same                                          references/ghia/published_samples.csv
+ok  data  distance between table and computer: here and in the repository        41.552% and 41.552%; 3.039% and 3.039%                         ghia_scores.csv
+ok  flow  equation of motion, worked out again from the speeds alone (inner 3/4) what is left over: 3e-05 of the transport; no water appears or is lost 0
+ok  flow  speed on the lid and on the three walls                                1 on the lid, 0 on the walls                                   water sticks to the walls
+ok  dye   400 points of pictures 50, 200 and 420 followed back a second time     same color: 100% 100% 99% of the points                        nearly all (threads thinner than a pixel can differ)
+
+RESULT: all numbers agree

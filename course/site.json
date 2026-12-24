@@ -473,6 +473,18 @@
       "units": [
         "7"
       ]
+    },
+    {
+      "number": "02",
+      "slug": "who-is-right",
+      "title": "Who is right: the computer or the table?",
+      "length": "3 min 3 s",
+      "card": "One number in a famous table does not fit the computed flow. Its neighbors know better. And a neural network learns the wrong number, too.",
+      "alt": "Orange, white and blue dye, wound up by the water in a box with a sliding lid.",
+      "units": [
+        "1",
+        "4"
+      ]
     }
   ]
 }
