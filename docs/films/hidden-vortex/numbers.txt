@@ -1,0 +1,123 @@
+﻿FlowMLLab film 04, "Can a small error hide a whole vortex?": check of all numbers
+data: the flow in a box five times deeper than wide, Reynolds number 99.65; two trainings of a network with 5,122 numbers; the published box of Roohi and McDevitt
+
+1. NARRATION
+    cue   words of the narration                                                         recomputed                                                                     where it comes from
+ok  A1    "one centimeter wide and five centimeters deep"                                1 cm and 5 cm                                                                  chosen
+ok  A3    "Fourteen minutes: a second vortex turns once."                                13.92 minutes                                                                  computed flow, second method: one turn near the center of the vortex
+ok  A3    "Three and a half days: a third one."                                          3.46 days                                                                      computed flow, second method: one turn near the center of the vortex
+ok  A3    "the fourth one needs more than three years"                                   3.36 years                                                                     computed flow, second method: one turn near the center of the vortex
+ok  C2    "below one percent"                                                            from step 1,350 on                                                             data/run_a.npz
+ok  C2    "below one hundredth of a percent"                                             0.0067%                                                                        first network, evaluated again
+ok  C3    "The two pictures look the same."                                              the dust of the two pictures is at most 0.01 pixels apart after one opening of the shutter largest difference of the speeds x 0.42 s x 172 pixels per cm
+ok  D1    "The first two vortices are right."                                            errors 0.00346%  1.03%                                                         first network, evaluated again
+ok  D2    "the third one is wrong"                                                       error 181%                                                                     first network, evaluated again
+ok  D2    "in the fourth one, the water of the network runs more than sixty times too fast" 62.3 times                                                                     its speed against the computed speed (root of the mean squares)
+ok  E1    "If the lower half stood still, the average error would still be less than one hundredth of a percent." 0.0052%                                                                        share of the lower half in the sum of the squares, square root
+ok  F1    "A theory from 1964"                                                           published                                                                      H. K. Moffatt, J. Fluid Mech. 18, 1-18 (1964), doi 10.1017/S0022112064000015
+ok  F1    "each vortex is about 350 times weaker than the one above"                     357.7 times                                                                    theory: smallest solution of sin z = -z
+ok  F2    "the same network, the same number of steps"                                   6,000 and 6,000 steps; 5,122 numbers                                           data/run_a.npz, run_b.npz
+ok  F2    "there they are: all four vortices"                                            errors 0.0558%  0.679%  1.28%  1.86%                                           second network, evaluated again
+ok  F3    "The average error is even larger than before."                                0.056% against 0.0067%                                                         both networks, evaluated again
+ok  F3    "every vortex is less than two percent off"                                    0.0558%  0.679%  1.28%  1.86%                                                  second network, evaluated again
+ok  G2    "Down to the deepest vortex, their network is only 1.4 percent off."           8.75%  1.4%  1.4%  1.42%                                                       data/week13_d5/reynolds_common_fields.npz of FlowMLLab, second to fourth vortex
+ok  G3    "made the average error almost eighty times smaller"                           78.2 times: 0.00805 before (the stored fields give 0.008049), 0.000103 after   published: Roohi and McDevitt, arXiv:2610.38814v4, Table 16, Re = 100, interior
+ok  H1    "One small number"                                                             0.0067%                                                                        average error of the first network
+ok  all   every cue has a Persian subtitle                                               20 and 20                                                                      
+ok  C1    "At first, almost everything is wrong."                                        errors before the training: 79.2%  1.27e+03%  4.03e+05%  3.86e+07%             data/run_a.npz
+ok  E2    "even a wrong flow hardly breaks the law"                                      left over of the law in the fourth vortex 5.4e-07, near the lid at the start 1.01; error of the flow there 6.27e+03% first network at the end
+ok  E2    "the network learns from an average, too"                                      the network makes the mean square of what is left over of the law small        sim/pinn.py, function loss
+ok  G1    "the lid moves at full speed almost up to the corners"                         0.63 of the full speed at 0.03 cm from a corner, 0.993 at 0.07 cm; ours: 0.07 at 0.07 cm data/week13_d5/author_source/cavity.py of FlowMLLab
+ok  G2    "Its largest errors are at the top, in the corners of the lid."                67% and 16% of the sum of the squared errors lie less than 0.1 cm from the two corners the same data
+ok  G1    "The idea comes from McDevitt."                                                the depth envelope was supplied by C. J. McDevitt                              published: arXiv:2610.38814v4, section 3.1; NOTICE.md in data/week13_d5/author_source of FlowMLLab
+ok  G3    "They found the cause"                                                         the factor that holds the water at rest on the walls is too small near the lid of a deep box published: arXiv:2610.38814v4, abstract and section 7.1
+
+2. SCREEN
+    scene text on the screen                                                             recomputed                                                                     where it comes from
+ok  A     04                                                                             film or chapter number                                                         label
+ok  A     A box of water, 1 centimeter wide                                              1 cm                                                                           chosen
+ok  A     and 5 centimeters deep. The lid slides                                         5 cm                                                                           data/box.npz
+ok  A     at up to 1 centimeter per second.                                              1 cm/s                                                                         speed of the lid 16 x² (1 - x)² in its middle
+ok  A     dust in the computed flow, Reynolds number 100                                 99.65                                                                          speed x width / viscosity
+ok  A     4 seconds                                                                      4.41289                                                                        computed flow, second method: one turn
+ok  A     14 minutes                                                                     13.9245                                                                        computed flow, second method: one turn
+ok  A     3.5 days                                                                       3.45517                                                                        computed flow, second method: one turn
+ok  A     3.4 years                                                                      3.3627                                                                         computed flow, second method: one turn
+ok  B     01                                                                             film or chapter number                                                         label
+ok  B     5,122 knobs to turn                                                            5,122                                                                          2 -> 40 -> 40 -> 40 -> 40 -> 2, with constants
+ok  C     5,122 knobs to turn                                                            5,122                                                                          2 -> 40 -> 40 -> 40 -> 40 -> 2, with constants
+ok  C     02                                                                             film or chapter number                                                         label
+ok  D     03                                                                             film or chapter number                                                         label
+ok  D     189                                                                            189.3 67,648.8 24,047,442.6                                                    one turn of the vortex / one turn of the first, second method
+ok  D     times faster                                                                   label                                                                          
+ok  D     68,000                                                                         189.3 67,648.8 24,047,442.6                                                    one turn of the vortex / one turn of the first, second method
+ok  D     24 million                                                                     189.3 67,648.8 24,047,442.6                                                    one turn of the vortex / one turn of the first, second method
+ok  D     after 6,000 training steps; average error 0.007%                               6,000; 0.0067%                                                                 first network, evaluated again
+ok  D     0.003%                                                                         0.00346112                                                                     first network, evaluated again
+ok  D     1.0%                                                                           1.02998                                                                        first network, evaluated again
+ok  D     180%                                                                           180.97                                                                         first network, evaluated again
+ok  D     6,300%                                                                         6269.47                                                                        first network, evaluated again
+ok  D     62 times too fast                                                              62.2579                                                                        first network, evaluated again
+ok  E     04                                                                             film or chapter number                                                         label
+ok  E     0.005%                                                                         0.00516461                                                                     lower half at rest: share of the squares, square root
+ok  F     05                                                                             film or chapter number                                                         label
+ok  F     Mechanics 18, 1 (1964)                                                         published                                                                      doi 10.1017/S0022112064000015
+ok  F     1.4 cm deeper,                                                                 1.39581                                                                        theory: pi / imaginary part of the solution of sin z = -z
+ok  F     358 times slower                                                               357.70                                                                         theory: smallest solution of sin z = -z
+ok  F     0.003%                                                                         0.00346112                                                                     first network, evaluated again
+ok  F     1.0%                                                                           1.02998                                                                        first network, evaluated again
+ok  F     180%                                                                           180.97                                                                         first network, evaluated again
+ok  F     6,300%                                                                         6269.47                                                                        first network, evaluated again
+ok  F     0.06%                                                                          0.0558567                                                                      second network, evaluated again
+ok  F     before: 0.007%                                                                 0.00670484                                                                     first network, evaluated again
+ok  G     published results, Reynolds number 100; the deeper, the faster the clock       arrays re100_...                                                               data/week13_d5/README.md of FlowMLLab
+ok  G     06                                                                             film or chapter number                                                         label
+ok  G     arXiv:2610.38814 (2026)                                                        published                                                                      Roohi and McDevitt
+ok  G     1.4%                                                                           1.3989                                                                         data/run_b.npz, and second network evaluated again; published fields
+ok  G     strongest red: 20% of the speed of the lid, or more                            largest error at one point: 41% of the speed of the lid                        color scale in film/scenes.py, corner_picture
+ok  G     8.8%                                                                           8.75425                                                                        data/run_b.npz, and second network evaluated again; published fields
+ok  G     78 times smaller                                                               78.1553                                                                        published: arXiv:2610.38814v4, Table 16
+ok  G     average error now (their Table 16)                                             published                                                                      arXiv:2610.38814v4
+ok  H     04                                                                             film or chapter number                                                         label
+ok  H     dust in the computed flow, Reynolds number 100; the deeper, the faster the clock 99.65                                                                          speed x width / viscosity
+ok  H     FLOWMLLAB, WEEKS 4 AND 13                                                      weeks/week04, weeks/week13                                                     repository
+ok  H     Fading of the motion: H. K. Moffatt, Journal of Fluid Mechanics 18, 1 (1964).  published                                                                      doi 10.1017/S0022112064000015
+ok  H     Every depth counts the same: C. J. McDevitt, in Roohi and McDevitt, arXiv:2610.38814 (2026). published                                                                      arXiv
+ok  A     77 texts, from "1 seconds" to "6.7 years"                                      time in the water: the sum of all moments, each times the speed of the clock   worked out again in small steps
+ok  A     11 texts, from "7 times faster than real" to "24 million times faster than real" speed of the clock at this moment                                              film/scenes.py, rate_a
+ok  B     13 texts, from "0" to "370"                                                    training step, at most 6,000                                                   stored steps
+ok  C     56 texts, from "370" to "6,000"                                                training step, at most 6,000                                                   stored steps
+ok  C     18 texts, from "3.6%" to "0.007%"                                              average error at the step that stands on the screen                            data/run_a.npz
+ok  C     5 texts, from "100%" to "0.01%"                                                scale                                                                          axis
+ok  E     3 texts, from "100%" to "0"                                                    scale                                                                          axis
+ok  E     18 texts, from "training step 0" to "training step 6,000"                      training step, at most 6,000                                                   stored steps
+ok  F     1 texts, from "1 cm/s" to "1 cm/s"                                             scale                                                                          axis
+ok  F     19 texts, from "0" to "6,000"                                                  training step, at most 6,000                                                   stored steps
+ok  F     42 texts, from "79%" to "1.9%"                                                 error at the step that stands on the screen; at the end 0.0558%  0.679%  1.28%  1.86% data/run_b.npz, and second network evaluated again; published fields
+
+3. PHYSICS
+          test                                                                           found                                                                          must be
+ok  flow  borders between the vortices, two methods (polynomials; differences on a square grid) 1.2989 2.6957 4.0921  and  1.2990 2.6957 4.0922 cm                             equal
+ok  flow  time of one turn, two methods                                                  differ by -0.0361%  -0.0522%  -0.0337%  -0.0263%                               nearly 0
+ok  flow  centers of the vortices, two methods                                           largest distance 0.0001 cm                                                     nearly 0
+ok  flow  strength of the vortices (stream function in the center), two methods          differ by 0.0129%  0.0575%  0.0711%  0.0899%                                   nearly 0
+ok  flow  speeds with 40 x 110 and with 32 x 90 polynomials, at every depth              largest difference 8e-08 of the speed at this depth                            nearly 0
+ok  flow  as much water goes down as comes up, at every depth                            largest difference 2e-04 of the water that moves                               nearly 0
+ok  page  only on the page: walls that differ by 0.001 degrees move the water by its weight 0.00016 cm/s: 12 times faster than the fastest water of the third vortex       not in the calculation; g beta dT L^2 / (72 sqrt(3) nu). Fastest water of the four vortices: 0.9 0.0053 1.4e-05 3.8e-08 cm/s
+ok  fade  distance of the borders, and how much weaker every vortex is than the one above 1.3967 1.3965 cm; 193.5 359.3 366.7 times                                      1.3958 cm and, far from the lid, 357.7 times (Moffatt 1964)
+ok  fade  the fading that the second training uses                                       4.212392 per width of the box; one vortex deeper: 357.7 times weaker           the same as in the theory
+ok  net   first network: the water keeps to the walls and to the lid                     largest speed at the walls 5e-10, difference to the speed of the lid 6e-09     0
+ok  net   first network: the red dots (what is left over of the law), at 43 places and three moments difference to the stored ones 6.27e-05%  0.225%  0.0943%                       nearly 0
+ok  net   first network: errors of the four vortices, stored and worked out again        differ by 0.00094%  0.0194%  0.00127%  0.0128%                                 nearly 0
+ok  net   second network: the water keeps to the walls and to the lid                    largest speed at the walls 2e-09, difference to the speed of the lid 6e-09     0
+ok  net   second network: the red dots (what is left over of the law), at 43 places and three moments difference to the stored ones 6.18e-05%  0.834%  0.0159%                       nearly 0
+ok  net   second network: errors of the four vortices, stored and worked out again       differ by 1.76e-05%  0.015%  0.00127%  0.0139%                                 nearly 0
+ok  dust  dust in the water of the first network at the end of its training: way per time and speed, 17 bits differ by 0.04%                                                                equal
+ok  dust  dust in the water of the second network at the end of its training: way per time and speed, 63 bits differ by 0.14%                                                                equal, with the clock that runs faster below
+ok  dust  time of one turn on 41 ways of the dust: length / speed, added up              differ by 0.56% (median), 2.05% (nine of ten below)                            nearly 0
+ok  paper the box of Roohi and McDevitt, solved again with differences: borders of the vortices 1.203 2.601 3.998  and  1.210 2.608 4.005 cm                                   equal
+ok  paper strength of its four vortices                                                  differ by -0.000996%  0.00305%  0.0406%  0.0406%                               nearly 0
+ok  again first training once more, from another random start                            average error 0.0036%; vortices 0.00287%  0.384%  76.1%  4.42e+03%; its water is faster by 1.00 1.00 1.39 43.92 the same story
+ok  again second training once more, from another random start                           average error 0.0369%; vortices 0.0369%  0.212%  0.376%  0.715%; its water is faster by 1.00 1.00 1.00 0.99 the same story
+
+RESULT: all numbers agree

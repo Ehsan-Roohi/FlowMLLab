@@ -497,6 +497,18 @@
         "2",
         "2.1"
       ]
+    },
+    {
+      "number": "04",
+      "slug": "hidden-vortex",
+      "title": "Can a small error hide a whole vortex?",
+      "length": "2 min 58 s",
+      "card": "The average error of a network is tiny. And still, two of the four vortices are wrong. Why does nobody notice?",
+      "alt": "Four vortices turn one below the other in a deep, narrow box of water.",
+      "units": [
+        "13",
+        "4"
+      ]
     }
   ]
 }

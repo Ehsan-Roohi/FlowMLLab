@@ -1,0 +1,67 @@
+<!-- page {"title": "Can a small error hide a whole vortex?", "description": "A short film about averages: a small network learns the flow in a deep box of water from the law of motion alone. Its average error is below one hundredth of a percent, and still its two lower vortices are wrong. When every depth counts the same, it finds all four.", "menu": "films", "image": "films/hidden-vortex/hidden-vortex.jpg", "head": "<script defer src=\"site:assets/film-page.js\"></script>\n"} -->
+<!-- written by make_film_pages.py from the film folder; change the texts in films.py -->
+<p class="crumbs"><a href="../">All films</a></p>
+<h1 id="film-title">Can a small error hide a whole vortex?</h1>
+<p class="lede">A box of water is one centimeter wide and five centimeters deep. The lid slides, and four vortices turn, one below the other. The deepest one needs more than three years for one turn. A small network learns this flow from the law of motion alone, and its average error is tiny. Did it find all four vortices?</p>
+<section class="screening" aria-labelledby="film-title">
+<figure>
+<div class="player">
+<video width="1920" height="1080" controls playsinline preload="none" poster="hidden-vortex.jpg" aria-labelledby="film-title"><source src="hidden-vortex.mp4" type="video/mp4"><track kind="captions" src="hidden-vortex.en.vtt" srclang="en" label="English"><track kind="subtitles" src="hidden-vortex.fa.vtt" srclang="fa" label="فارسی"><a href="hidden-vortex.mp4">Download the film (MP4)</a></video>
+<button type="button" class="play" hidden aria-label="Play Can a small error hide a whole vortex?"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M25 17 L49 32 L25 47 Z" fill="currentColor"/></svg></button>
+</div>
+<figcaption class="meta"><span>English narration · English and Persian subtitles</span><a href="hidden-vortex.mp4" download>Download MP4 ({{size docs/films/hidden-vortex/hidden-vortex.mp4}})</a></figcaption>
+<p id="status" role="status"></p>
+</figure>
+<div class="chapters">
+<p class="episode">Film 04 &nbsp;·&nbsp; 2 min 58 s</p>
+<h2 class="chapter-title" id="chapters">Jump to a scene</h2>
+<ol aria-labelledby="chapters">
+<li><button class="jump" type="button" data-seconds="0"><span class="stamp">0:00</span>Four vortices in a deep box</button></li>
+<li><button class="jump" type="button" data-seconds="31.6"><span class="stamp">0:31</span>A law instead of examples</button></li>
+<li><button class="jump" type="button" data-seconds="50.3"><span class="stamp">0:50</span>It learns</button></li>
+<li><button class="jump" type="button" data-seconds="70.7"><span class="stamp">1:10</span>Look deeper</button></li>
+<li><button class="jump" type="button" data-seconds="85.2"><span class="stamp">1:25</span>Why nobody noticed</button></li>
+<li><button class="jump" type="button" data-seconds="107.2"><span class="stamp">1:47</span>Physics helps</button></li>
+<li><button class="jump" type="button" data-seconds="137.9"><span class="stamp">2:17</span>A harder box</button></li>
+<li><button class="jump" type="button" data-seconds="164.3"><span class="stamp">2:44</span>How large, and where?</button></li>
+</ol>
+</div>
+</section>
+<section class="split" id="course"><div><h2>In the course</h2></div><div>
+<p><strong><a href="site:course/week13/">Week 13: networks for deep boxes</a>.</strong> The lesson builds such a network, which learns from the law of motion, and tests it region by region. The film shows why one number for the whole box is not enough.</p>
+<p><strong><a href="site:course/week04/">Week 4: networks for the flow in a box</a>.</strong> Other ways to learn the same kind of flow, and what an average over the whole field can miss.</p>
+<p>The published numbers for the deep box, from Reynolds number 100 to 1,000: <a href="site:results/pinn/#deep">deep cavities</a>.</p>
+<h3>Think about it</h3>
+<ul>
+<li>Put all water below the second vortex to rest and keep the rest exact. The average error is then only {{docs/films/hidden-vortex/vortices.csv | [vortex=3].average_error_if_all_below_the_upper_border_stood_still | pct4}}. What can an average error never tell you?</li>
+<li>The second training has the larger average error: {{docs/films/hidden-vortex/vortices.csv | [vortex=whole box].second_training_error | pct2}} against {{docs/films/hidden-vortex/vortices.csv | [vortex=whole box].first_training_error | pct4}}. Which of the two networks would you use for the force on the lid? And which one to find out where a grain of dust goes near the floor?</li>
+<li>Draw the error of the third vortex against the training step, with the <a href="training.csv">stored numbers of both trainings</a>. Does it fall steadily? If you knew only the average error, when would you stop?</li>
+<li>The second training has to know how fast the motion fades with depth. Here, a theory says it. What could you do for a flow without such a theory?</li>
+</ul>
+</div></section>
+<section id="simulated"><h2>What is simulated, what the networks say, and what is published</h2>
+<div class="kinds">
+<div class="sim"><h3>Simulated</h3><p>The flow in the box, the four vortices, and the dust. The flow was computed for this film in two dimensions, with two different methods that agree. Near the middle of the four vortices, one turn takes {{docs/films/hidden-vortex/vortices.csv | [vortex=1].one_turn | f1}} seconds, {{docs/films/hidden-vortex/vortices.csv | [vortex=2].one_turn | f1}} minutes, {{docs/films/hidden-vortex/vortices.csv | [vortex=3].one_turn | f1}} days and {{docs/films/hidden-vortex/vortices.csv | [vortex=4].one_turn | f1}} years. The borders between them lie {{docs/films/hidden-vortex/vortices.csv | [vortex=1].to_depth_cm | f2}}, {{docs/films/hidden-vortex/vortices.csv | [vortex=2].to_depth_cm | f2}} and {{docs/films/hidden-vortex/vortices.csv | [vortex=3].to_depth_cm | f2}} cm below the lid.</p></div>
+<div class="net"><h3>Said by the networks</h3><p>The violet numbers and the red dots. The same small network was trained twice for this film, from the law of motion alone; the computed flow was used only to work out its errors. In the first training, the average counts: its error is {{docs/films/hidden-vortex/vortices.csv | [vortex=1].first_training_error | pct4}}, {{docs/films/hidden-vortex/vortices.csv | [vortex=2].first_training_error | pct1}}, {{docs/films/hidden-vortex/vortices.csv | [vortex=3].first_training_error | pct0}} and {{docs/films/hidden-vortex/vortices.csv | [vortex=4].first_training_error | pct0}} in the four vortices. In the second one, every depth counts the same: {{docs/films/hidden-vortex/vortices.csv | [vortex=1].second_training_error | pct2}}, {{docs/films/hidden-vortex/vortices.csv | [vortex=2].second_training_error | pct2}}, {{docs/films/hidden-vortex/vortices.csv | [vortex=3].second_training_error | pct1}} and {{docs/films/hidden-vortex/vortices.csv | [vortex=4].second_training_error | pct1}}.</p></div>
+<div class="pub"><h3>Published</h3><p>A theory from 1964 for slow water in a deep gap: every vortex is {{docs/films/hidden-vortex/numbers.txt | "far from the lid, <<357.7>> times (Moffatt 1964)" | f0}} times weaker than the one above. And the harder box: these fields for Reynolds number 100 belong to the paper of Roohi and McDevitt (2026) and are stored in FlowMLLab. The errors of their first network in the four vortices, {{docs/films/hidden-vortex/vortices.csv | [vortex=1].roohi_mcdevitt_re100_error | pct1}}, {{docs/films/hidden-vortex/vortices.csv | [vortex=2].roohi_mcdevitt_re100_error | pct1}}, {{docs/films/hidden-vortex/vortices.csv | [vortex=3].roohi_mcdevitt_re100_error | pct1}} and {{docs/films/hidden-vortex/vortices.csv | [vortex=4].roohi_mcdevitt_re100_error | pct1}}, were worked out from the fields for this film. In the newest version of the paper, they trace the error in the corners to the factor that holds the water at rest on the walls. With a better factor, the average error is {{docs/films/hidden-vortex/numbers.txt | "almost eighty times smaller" <<78.2>> times" | f0}} times smaller (Table 16 of version 4).</p></div>
+</div>
+<p>The box is 1 cm wide, with water at 20 °C; its lid moves at 1 cm/s in the middle and rests at both ends (Reynolds number 100). In most scenes, the dust runs faster, the deeper it is; its ways are the true ones. In a real box, nobody could see the deep vortices: walls that differ by a thousandth of a degree would already move the water at {{docs/films/hidden-vortex/numbers.txt | "move the water by its weight <<0.00016>> cm/s"}} cm/s, more than ten times faster than the third vortex. The film shows perfectly quiet water at one temperature. That makes a sharp test for a method, not an experiment.</p>
+<p class="links"><a href="vortices.csv">The four vortices and the errors of the networks (CSV)</a><a href="training.csv">The errors during both trainings (CSV)</a><a href="gh:results/week13_d5/README.md">The published deep box: data and how to read them</a><a href="numbers.txt">Every number of the film, computed again</a></p>
+</section>
+<section class="split" id="sources"><div><h2>Further reading</h2></div><div><ul>
+<li>E. Roohi and C. J. McDevitt, <i>Regional accuracy of physics-informed neural networks in deep lid-driven cavities</i>, arXiv:2610.38814 (2026). The harder box, and the way to let every depth count the same, which the paper credits to C. J. McDevitt. <a href="https://arxiv.org/abs/2610.38814">arxiv.org/abs/2610.38814</a></li>
+<li>H. K. Moffatt, <i>Viscous and resistive eddies near a sharp corner</i>, Journal of Fluid Mechanics 18, 1–18 (1964). Why there is one vortex below the other, and how fast they fade. <a href="https://doi.org/10.1017/S0022112064000015">doi.org/10.1017/S0022112064000015</a></li>
+<li>P. N. Shankar and M. D. Deshpande, <i>Fluid mechanics in the driven cavity</i>, Annual Review of Fluid Mechanics 32, 93–136 (2000). An overview. <a href="https://doi.org/10.1146/annurev.fluid.32.1.93">doi.org/10.1146/annurev.fluid.32.1.93</a></li>
+<li>M. Raissi, P. Perdikaris and G. E. Karniadakis, <i>Physics-informed neural networks</i>, Journal of Computational Physics 378, 686–707 (2019). Networks that learn from an equation. <a href="https://doi.org/10.1016/j.jcp.2018.10.045">doi.org/10.1016/j.jcp.2018.10.045</a></li>
+</ul></div></section>
+<details class="script"><summary>Read the English transcript</summary>
+<div class="transcript">
+<p><button type="button" class="stamp" data-seconds="0" aria-label="Play from 0:00">0:00</button> A box of water, one centimeter wide and five centimeters deep. The lid slides, and the water below it turns. Deeper down, the water seems to rest. But let the time run faster. Fourteen minutes: a second vortex turns once. Three and a half days: a third one. And the fourth one needs more than three years. Can a neural network find this flow? And would we notice, if it missed a whole vortex?</p>
+<p><button type="button" class="stamp" data-seconds="31.6" aria-label="Play from 0:31">0:31</button> This network gets no example. It gets only a law: at every point, the forces on the water must explain how it moves. The network proposes a flow. Where it breaks the law, we draw a red dot. Then it turns its knobs, until the dots are gone.</p>
+<p><button type="button" class="stamp" data-seconds="50.3" aria-label="Play from 0:50">0:50</button> Watch it learn. At first, almost everything is wrong. Then the big vortex appears. We compare it with an accurate calculation. The average error falls below one percent, and in the end below one hundredth of a percent. The two pictures look the same. Are we done?</p>
+<p><button type="button" class="stamp" data-seconds="70.7" aria-label="Play from 1:10">1:10</button> Now let the clock run faster, the deeper we look. The first two vortices are right. But the third one is wrong. And in the fourth one, the water of the network runs more than sixty times too fast.</p>
+<p><button type="button" class="stamp" data-seconds="85.2" aria-label="Play from 1:25">1:25</button> How can that be? The average counts all the water, but the deep water is so slow that it hardly counts. If the lower half stood still, the average error would still be less than one hundredth of a percent. And the network learns from an average, too. Where the water hardly moves, even a wrong flow hardly breaks the law.</p>
+<p><button type="button" class="stamp" data-seconds="107.2" aria-label="Play from 1:47">1:47</button> Here, physics helps. A theory from 1964 tells how fast the motion fades with depth: each vortex is about 350 times weaker than the one above. So now, every depth counts the same. We train again: the same network, the same number of steps. And there they are: all four vortices. The average error is even larger than before. But now, every vortex is less than two percent off.</p>
+<p><button type="button" class="stamp" data-seconds="137.9" aria-label="Play from 2:17">2:17</button> The idea comes from McDevitt. Roohi and McDevitt took a harder box: there, the lid moves at full speed almost up to the corners. Down to the deepest vortex, their network is only 1.4 percent off. Its largest errors are at the top, in the corners of the lid. So they knew where to look. They found the cause, and made the average error almost eighty times smaller.</p>
+<p><button type="button" class="stamp" data-seconds="164.3" aria-label="Play from 2:44">2:44</button> One small number can hide a whole vortex. So do not only ask how large the error is. Ask where.</p>
+</div></details>

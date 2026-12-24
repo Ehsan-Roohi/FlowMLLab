@@ -1,0 +1,6 @@
+vortex,from_depth_cm,to_depth_cm,one_turn_seconds,one_turn,unit,share_of_squared_speed,average_error_if_all_below_the_upper_border_stood_still,first_training_error,first_training_speed_ratio,second_training_error,second_training_speed_ratio,roohi_mcdevitt_re100_error
+1,0,1.299,4.411,4.41,seconds,1,1,3.461e-05,1,0.0005575,0.9997,0.08754
+2,1.299,2.696,835,13.9,minutes,2.516e-05,0.005016,0.0103,0.9975,0.006791,0.9966,0.01355
+3,2.696,4.092,2.984e+05,3.45,days,1.904e-10,1.38e-05,1.81,1.501,0.01283,0.9912,0.01357
+4,4.092,5,1.061e+08,3.36,years,1.432e-15,3.784e-08,62.69,62.25,0.01858,0.9887,0.01377
+whole box,0,5,,,,1,,6.705e-05,,0.0005586,,0.08754

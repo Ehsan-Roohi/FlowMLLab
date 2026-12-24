@@ -1,0 +1,157 @@
+WEBVTT
+
+1
+00:00:00.900 --> 00:00:05.748
+A box of water, one centimeter
+wide and five centimeters deep.
+
+2
+00:00:05.808 --> 00:00:09.019
+The lid slides, and the water below it turns.
+
+3
+00:00:09.269 --> 00:00:14.622
+Deeper down, the water seems to rest.
+But let the time run faster.
+
+4
+00:00:15.172 --> 00:00:22.080
+Fourteen minutes: a second vortex turns once.
+Three and a half days: a third one.
+
+5
+00:00:22.140 --> 00:00:24.820
+And the fourth one needs
+more than three years.
+
+6
+00:00:25.370 --> 00:00:31.458
+Can a neural network find this flow?
+And would we notice, if it missed a whole vortex?
+
+7
+00:00:32.108 --> 00:00:34.627
+This network gets no example.
+
+8
+00:00:34.687 --> 00:00:40.466
+It gets only a law: at every point, the forces
+on the water must explain how it moves.
+
+9
+00:00:40.816 --> 00:00:46.612
+The network proposes a flow. Where it
+breaks the law, we draw a red dot.
+
+10
+00:00:46.672 --> 00:00:50.110
+Then it turns its knobs,
+until the dots are gone.
+
+11
+00:00:50.760 --> 00:00:57.667
+Watch it learn. At first, almost everything
+is wrong. Then the big vortex appears.
+
+12
+00:00:58.117 --> 00:01:01.157
+We compare it with an accurate calculation.
+
+13
+00:01:01.217 --> 00:01:06.603
+The average error falls below one percent,
+and in the end below one hundredth of a percent.
+
+14
+00:01:06.953 --> 00:01:10.568
+The two pictures look the same. Are we done?
+
+15
+00:01:11.218 --> 00:01:17.340
+Now let the clock run faster, the deeper
+we look. The first two vortices are right.
+
+16
+00:01:17.690 --> 00:01:19.684
+But the third one is wrong.
+
+17
+00:01:19.744 --> 00:01:25.038
+And in the fourth one, the water of the network
+runs more than sixty times too fast.
+
+18
+00:01:25.688 --> 00:01:32.915
+How can that be? The average counts all the water,
+but the deep water is so slow that it hardly counts.
+
+19
+00:01:32.975 --> 00:01:38.650
+If the lower half stood still, the average error
+would still be less than one hundredth of a percent.
+
+20
+00:01:39.100 --> 00:01:42.494
+And the network learns from an average, too.
+
+21
+00:01:42.554 --> 00:01:47.011
+Where the water hardly moves,
+even a wrong flow hardly breaks the law.
+
+22
+00:01:47.661 --> 00:01:54.800
+Here, physics helps. A theory from 1964 tells
+how fast the motion fades with depth:
+
+23
+00:01:54.860 --> 00:01:59.064
+each vortex is about 350 times
+weaker than the one above.
+
+24
+00:01:59.514 --> 00:02:07.678
+So now, every depth counts the same. We train
+again: the same network, the same number of steps.
+
+25
+00:02:07.738 --> 00:02:10.538
+And there they are: all four vortices.
+
+26
+00:02:10.988 --> 00:02:17.766
+The average error is even larger than before. But
+now, every vortex is less than two percent off.
+
+27
+00:02:18.416 --> 00:02:20.801
+The idea comes from McDevitt.
+
+28
+00:02:20.861 --> 00:02:27.286
+Roohi and McDevitt took a harder box: there, the
+lid moves at full speed almost up to the corners.
+
+29
+00:02:27.736 --> 00:02:33.021
+Down to the deepest vortex,
+their network is only 1.4 percent off.
+
+30
+00:02:33.081 --> 00:02:36.958
+Its largest errors are at the top,
+in the corners of the lid.
+
+31
+00:02:37.408 --> 00:02:39.457
+So they knew where to look.
+
+32
+00:02:39.517 --> 00:02:44.097
+They found the cause, and made the average
+error almost eighty times smaller.
+
+33
+00:02:44.847 --> 00:02:53.201
+One small number can hide a whole vortex. So do
+not only ask how large the error is. Ask where.
