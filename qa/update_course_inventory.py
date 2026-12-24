@@ -8,7 +8,6 @@ Editorial routes live in course/catalog.json. Counts are never edited by hand.
 from __future__ import annotations
 import argparse
 import html
-from html.parser import HTMLParser
 import json
 import re
 import subprocess
@@ -18,8 +17,7 @@ from pathlib import Path
 from urllib.parse import unquote, urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
-REPO = 'https://github.com/Ehsan-Roohi/FlowMLLab/blob/main/'
-PRIMARY_DOCS = ['README.md', 'START_HERE.md', 'COURSE_MAP.md', 'lectures/README.md', 'notebooks/README.md', 'docs/COURSE_INVENTORY.md', 'docs/RESULTS_GALLERY.md', 'docs/index.html']
+PRIMARY_DOCS = ['README.md', 'START_HERE.md', 'COURSE_MAP.md', 'lectures/README.md', 'notebooks/README.md', 'docs/COURSE_INVENTORY.md', 'docs/RESULTS_GALLERY.md']
 
 
 def pdf_pages(path: Path) -> int:
@@ -94,19 +92,6 @@ def inventory_md(inv: dict) -> str:
     return '\n'.join(lines)
 
 
-def site_modules(inv: dict) -> str:
-    esc=html.escape
-    cards=[]
-    for m in inv['modules']:
-        route=REPO+m['page'];setup=REPO+m['setup']
-        followup_links=''.join(f'<p><a href="{esc(REPO+x["page"], quote=True)}">{esc(x["title"])}</a></p>' for x in m.get('followups', []))
-        cards.append(f'''<article class="module" data-search="{esc((m['id']+' '+m['title']+' '+m['mode']+' '+m['prerequisites']+' '+m.get('keywords','')).lower(), quote=True)}">
-<h3><span class="eyebrow">Week {esc(m['id'])}</span><a href="{route}">{esc(m['title'])}</a></h3>
-<p class="mode">{esc(m['mode'])}</p>
-<details><summary>Prerequisites, time and setup</summary><p><strong>Before this unit:</strong> {esc(m['prerequisites'])}</p><p><strong>Compute planning estimate:</strong> {esc(m['compute_estimate'])} Not a timing measurement of this revision; study and discussion take longer.</p><p>{esc(m['execution_status'])}</p><p><a href="{setup}">Read the setup guide</a></p></details>{followup_links}</article>''')
-    return '\n'.join(cards)
-
-
 def desired_files(inv: dict) -> dict[Path,str]:
     out={ROOT/'docs/course_inventory.json':json.dumps(inv,indent=2,ensure_ascii=False)+'\n', ROOT/'docs/COURSE_INVENTORY.md':inventory_md(inv)}
     readme=(ROOT/'README.md').read_text(encoding='utf-8')
@@ -123,26 +108,7 @@ def desired_files(inv: dict) -> dict[Path,str]:
         return f'{match.group(1)} ({counts[name]} pages)'
     lecture=re.sub(r'(\[[^\]]+\]\((week[^)]+\.pdf)\))\s*\(\d+(?: pages)?\)',fix_pages,lecture)
     out[ROOT/'lectures/README.md']=lecture
-    site=(ROOT/'docs/index.html').read_text(encoding='utf-8')
-    c=inv['counts']
-    site=replace_block(site,'course-summary',f'<p class="release">Current course version v{inv["course_version"]} · Weeks 1–22</p>\n<p>{c["student_notebooks"]} student notebooks, including {c["historical_student_companions"]} historical companion · {c["active_lecture_pdfs"]} active lecture PDFs · {c["lecture_pages"]} pages. Optional supplements are separate.</p>')
-    site=replace_block(site,'course-modules',site_modules(inv))
-    out[ROOT/'docs/index.html']=site
     return out
-
-
-class SiteStructure(HTMLParser):
-    def __init__(self):
-        super().__init__()
-        self.ids = []
-        self.anchors = []
-        self.images = []
-    def handle_starttag(self, tag, attrs):
-        attrs = dict(attrs)
-        if 'id' in attrs: self.ids.append(attrs['id'])
-        if tag == 'a' and attrs.get('href', '').startswith('#'):
-            self.anchors.append(attrs['href'][1:])
-        if tag == 'img': self.images.append(attrs)
 
 
 def link_errors(files: dict[Path,str]) -> list[str]:
@@ -159,15 +125,10 @@ def link_errors(files: dict[Path,str]) -> list[str]:
     for relative in PRIMARY_DOCS:
         file=ROOT/relative
         text=files.get(file,file.read_text(encoding='utf-8') if file.exists() else '')
-        urls=re.findall(r'\]\(([^)\s]+)(?:\s+"[^"]*")?\)',text) if file.suffix=='.md' else re.findall(r'(?:href|src)="([^"]+)"',text)
+        urls=re.findall(r'\]\(([^)\s]+)(?:\s+"[^"]*")?\)',text)
         for url in urls:
             u=urlparse(html.unescape(url));path=unquote(u.path)
             if not path or u.scheme in ('mailto','data'):continue
-            # These exact paths are generated, then checked by build_site/check_site.
-            if relative == 'docs/index.html' and not u.scheme and path in {
-                'build.json', 'assets/cavity/manifest.json',
-                'assets/cavity/re7500-speed-cfd.png', 'assets/cavity/re7500-profiles.csv',
-            }:continue
             if u.scheme or u.netloc:
                 prefixes=['/Ehsan-Roohi/FlowMLLab/blob/main/','/Ehsan-Roohi/FlowMLLab/tree/main/'] if u.netloc=='github.com' else ['/github/Ehsan-Roohi/FlowMLLab/blob/main/'] if u.netloc=='colab.research.google.com' else []
                 prefix=next((p for p in prefixes if path.startswith(p)),None)
@@ -178,12 +139,7 @@ def link_errors(files: dict[Path,str]) -> list[str]:
             targets.add(str(target))
             if not target.exists() and target not in files and not deliberately_sparse(target):
                 errors.append(f'{relative}: missing target {url}')
-    structure=SiteStructure()
-    structure.feed(files[ROOT/'docs/index.html'])
-    if len(structure.ids)!=len(set(structure.ids)):errors.append('docs/index.html: duplicate HTML ids')
-    errors += [f'docs/index.html: missing fragment #{a}' for a in structure.anchors if a not in structure.ids]
-    errors += ['docs/index.html: image without alternative text' for image in structure.images if not image.get('alt')]
-    print(f'Checked {len(targets)} local/indexed repository/Colab targets, site fragments and image alt text (no network).')
+    print(f'Checked {len(targets)} local/indexed repository/Colab targets (no network).')
     return errors
 
 

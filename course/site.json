@@ -1,0 +1,478 @@
+{
+  "about": "Texts and pictures of the website that are not in course/catalog.json or in the week guides. Read by qa/site_pages.py. A unit without an entry here still gets its page, with the first sentence and the first picture of its week guide. crop = the part of the picture on the card: left, top, right, bottom as fractions.",
+  "parts": [
+    {
+      "id": "foundations",
+      "weeks": "Weeks 1–4",
+      "title": "Computed flows and first networks",
+      "units": [
+        "1",
+        "1.1",
+        "1.2",
+        "1.3",
+        "1.4",
+        "2",
+        "2.1",
+        "3",
+        "4",
+        "4.1",
+        "4.2"
+      ]
+    },
+    {
+      "id": "project",
+      "weeks": "Weeks 5–6",
+      "title": "Guided project",
+      "units": [
+        "5",
+        "6"
+      ]
+    },
+    {
+      "id": "wakes",
+      "weeks": "Week 7",
+      "title": "Flow past a cylinder",
+      "units": [
+        "7",
+        "7.1",
+        "7.2",
+        "7.3",
+        "7.4"
+      ]
+    },
+    {
+      "id": "gas",
+      "weeks": "Weeks 8–12",
+      "title": "Shocks and rarefied gas",
+      "units": [
+        "8",
+        "9",
+        "10",
+        "10.1",
+        "10.2",
+        "11",
+        "12"
+      ]
+    },
+    {
+      "id": "physics",
+      "weeks": "Weeks 13–16",
+      "title": "Physics-informed networks, new shapes, design",
+      "units": [
+        "13",
+        "14",
+        "15",
+        "16"
+      ]
+    },
+    {
+      "id": "attention",
+      "weeks": "Weeks 17–22",
+      "title": "Transformers for flow fields",
+      "units": [
+        "17",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22"
+      ]
+    }
+  ],
+  "units": {
+    "1": {
+      "image": "docs/assets/showcase/week01-cavity-streamlines.png",
+      "crop": [
+        0,
+        0.085,
+        0.505,
+        0.97
+      ],
+      "result": "results/cavity/",
+      "intro": "Learn Python and TensorFlow for fluid mechanics, compute the flow in a square cavity with a moving lid, and check it against published reference values."
+    },
+    "1.1": {
+      "image": "results/week01_1_scientific_software/week01_1_acceptance_summary.png",
+      "crop": [
+        0.05,
+        0.08,
+        0.54,
+        1
+      ],
+      "intro": "Work with an AI assistant on a small flow program: write down what it must do, test it against an exact solution, and reject a version with a hidden error."
+    },
+    "1.2": {
+      "image": "docs/assets/showcase/week01-2-coupling-streamlines.png",
+      "crop": [
+        0.04,
+        0,
+        1,
+        0.48
+      ],
+      "result": "results/cavity/#coupling",
+      "intro": "How does a flow solver find the pressure? Compare SIMPLE, PISO and PIMPLE on the same cavity, then watch the flow start from rest."
+    },
+    "1.3": {
+      "image": "docs/assets/showcase/week01-3-optimizer-comparison.png",
+      "crop": [
+        0,
+        0.09,
+        0.5,
+        0.53
+      ],
+      "intro": "Train the same small network with momentum, Adam, L-BFGS, SOAP and self-scaled Broyden. Which one fits the curve, and how much work does it need?"
+    },
+    "1.4": {
+      "image": "results/week01_4_spectral_dg/cavity_fields_re400.png",
+      "crop": [
+        0.04,
+        0,
+        0.47,
+        0.46
+      ],
+      "result": "results/cavity/#coupling",
+      "intro": "Two high-order methods on an ordinary computer: solve the cavity with Chebyshev polynomials, and move a wave with discontinuous Galerkin elements."
+    },
+    "2": {
+      "image": "assets/week02_synthetic_response.png",
+      "intro": "What does a neural network learn? Scale and split the data, try a simple polynomial first, and see where a prediction leaves the range of its data. The example is gas flow from continuum to free-molecular."
+    },
+    "2.1": {
+      "image": "results/probabilistic_uq/probabilistic_uq_validation.png",
+      "crop": [
+        0.66,
+        0.383,
+        0.98,
+        0.7
+      ],
+      "result": "results/cavity/#error-bars",
+      "intro": "Give every prediction an error bar, then test on unseen cases whether the error bars can be believed."
+    },
+    "3": {
+      "image": "results/article_figures/fig10a_mohammadzadeh_validation.png",
+      "crop": [
+        0,
+        0,
+        0.575,
+        1
+      ],
+      "result": "results/rarefied/",
+      "slides": [
+        [
+          "PowerPoint",
+          "lectures/source/week03_lecture.pptx"
+        ]
+      ],
+      "intro": "A gas as molecules: draw their velocities, move them, let them collide, and watch velocity and temperature appear as averages."
+    },
+    "4": {
+      "image": "results/pod_deeponet/pod_deeponet_ghia_validation.png",
+      "crop": [
+        0.02,
+        0.04,
+        0.35,
+        0.5
+      ],
+      "result": "results/cavity/#network",
+      "intro": "Turn cavity simulations into training data, then predict whole velocity fields at Reynolds numbers the network has not seen."
+    },
+    "4.1": {
+      "image": "results/cavity_rom/cavity_rom_validation.png",
+      "crop": [
+        0.01,
+        0.54,
+        0.36,
+        1
+      ],
+      "result": "results/cavity/#few-shapes",
+      "intro": "Before any network: describe the flow with a few shapes found by POD, and compute only their strengths in time."
+    },
+    "4.2": {
+      "image": "figures/Cavity_diverse_velocity_pressure.png",
+      "crop": [
+        0.02,
+        0.505,
+        0.55,
+        0.73
+      ],
+      "result": "results/cavity/#stokes",
+      "intro": "Start from the cheap Stokes solution and let a network learn only what inertia adds."
+    },
+    "5": {
+      "image": "assets/flowmllab_blind_demo.gif",
+      "crop": [
+        0,
+        0.03,
+        1,
+        0.49
+      ],
+      "result": "results/cavity/",
+      "intro": "Choose a project and write down the question, the simple baseline and the error measure before you look at the answer."
+    },
+    "6": {
+      "image": "results/article_figures/fig08_pressure_recovery.png",
+      "crop": [
+        0,
+        0.05,
+        0.57,
+        0.93
+      ],
+      "result": "results/cavity/",
+      "intro": "Finish the project: test the physics as well as the error, and write down what your evidence supports and what it does not."
+    },
+    "7": {
+      "image": "docs/assets/showcase/week07-cylinder-vorticity.png",
+      "crop": [
+        0,
+        0.07,
+        0.36,
+        0.8
+      ],
+      "result": "results/wakes/",
+      "intro": "Compute the vortices behind a cylinder with a lattice Boltzmann solver, then see how far ahead a model can predict them."
+    },
+    "7.1": {
+      "image": "results/hypersonic_cylinder_week7_1/cylinder_homepage.png",
+      "crop": [
+        0.02,
+        0.325,
+        0.53,
+        0.635
+      ],
+      "result": "results/rarefied/#cylinder",
+      "intro": "Hypersonic, rarefied gas past a cylinder. Can a network predict the field at a new Mach number better than plain interpolation?"
+    },
+    "7.2": {
+      "image": "results/week07_2_state_estimation/state_estimation_fields.png",
+      "crop": [
+        0.02,
+        0.015,
+        0.43,
+        0.345
+      ],
+      "result": "results/wakes/#sensors",
+      "intro": "Rebuild the whole wake from a few noisy sensors with a Kalman filter."
+    },
+    "7.3": {
+      "image": "results/week07_3_pretraining/masking_example.png",
+      "result": "results/wakes/#pretraining",
+      "intro": "Hide most of the picture and let a network fill it in. Does practice on unlabelled flows help, and does it beat a classical method?"
+    },
+    "7.4": {
+      "image": "results/week07_4_diverse_pretraining/homepage_week07_4.png",
+      "crop": [
+        0.5,
+        0.07,
+        1,
+        1
+      ],
+      "result": "results/wakes/#pretraining",
+      "intro": "Pretrain on many wakes, then predict the lift force of a new one from few labelled pictures."
+    },
+    "8": {
+      "image": "results/gas_dynamics_week8/week8_model_evidence.png",
+      "crop": [
+        0,
+        0.04,
+        0.51,
+        0.5
+      ],
+      "result": "results/shocks/",
+      "intro": "First the exact formulas for shocks and for ducts with heat or friction, then networks that learn to invert them, and a clear rule for when interpolation is the better choice."
+    },
+    "9": {
+      "image": "results/mahdavi_deeponet/step_independent_contours/held_out_H44_independent.png",
+      "crop": [
+        0.012,
+        0.115,
+        0.35,
+        0.36
+      ],
+      "result": "results/rarefied/#step-nozzle",
+      "intro": "Networks for gas flow over a micro-step and through a micro-nozzle, trained on molecular simulations, and a hidden data error that spoils a model without any warning."
+    },
+    "10": {
+      "image": "results/aescte_dsmc/week10_dsmc_reproduction_summary.png",
+      "crop": [
+        0,
+        0.5,
+        0.47,
+        1
+      ],
+      "result": "results/rarefied/#between",
+      "intro": "Published molecular simulations of a cavity and of shock waves: predict the cases in between and check density, velocity and temperature."
+    },
+    "10.1": {
+      "image": "results/abinitio_deeponet_cylinder/temperature_exact_deeponet.png",
+      "crop": [
+        0.02,
+        0.14,
+        0.47,
+        0.92
+      ],
+      "result": "results/rarefied/#collisions",
+      "intro": "How do two molecules scatter off each other? Compute the collision, replace it by a fast model, and find out where that model fails."
+    },
+    "10.2": {
+      "image": "results/week10_2_kinetic_shock/pinn_from_scratch_profiles.png",
+      "crop": [
+        0.02,
+        0.56,
+        0.67,
+        0.98
+      ],
+      "result": "results/rarefied/#kinetic",
+      "intro": "Train a small network on the BGK kinetic equation itself, and compare heat flux and stress, not only density, with an independent solution."
+    },
+    "11": {
+      "image": "results/week11_research/airfoil_2.png",
+      "crop": [
+        0.36,
+        0,
+        1,
+        0.92
+      ],
+      "result": "results/shocks/#find",
+      "intro": "Teach a network to find shock waves, vortex cores and vapour clouds in computed flow fields."
+    },
+    "12": {
+      "image": "results/week12_research/cavity_qy_hero_robust.png",
+      "crop": [
+        0.345,
+        0.06,
+        0.91,
+        0.97
+      ],
+      "result": "results/rarefied/#noise",
+      "intro": "Molecular simulations are noisy. Recover the heat flux from few samples, and learn when the result can be trusted."
+    },
+    "13": {
+      "image": "results/week13_deep_cavity/cfd_pinn_fields.png",
+      "crop": [
+        0,
+        0.05,
+        1,
+        0.52
+      ],
+      "result": "results/pinn/",
+      "intro": "Networks that learn from the flow equations instead of data. Build one, then examine research runs for deep cavities."
+    },
+    "14": {
+      "image": "results/week14_validation/profiles.png",
+      "crop": [
+        0.5,
+        0,
+        1,
+        0.86
+      ],
+      "result": "results/pinn/#turbulence",
+      "intro": "Correct a turbulence model with networks, and see why a better turbulent energy can come with a worse velocity."
+    },
+    "15": {
+      "image": "results/step_transolver/all_models_g011_Re100.png",
+      "crop": [
+        0,
+        0,
+        0.52,
+        0.58
+      ],
+      "result": "results/shapes/",
+      "intro": "Can a network predict the flow in a channel with a shape it has never seen?"
+    },
+    "16": {
+      "image": "results/week16_lowboom/reference/clean_cfd_fields.png",
+      "crop": [
+        0.15,
+        0.05,
+        0.87,
+        0.53
+      ],
+      "result": "results/shocks/#design",
+      "intro": "Change the shape of a supersonic body to weaken its pressure wave, and check the new shape with a fresh flow computation."
+    },
+    "17": {
+      "image": "docs/assets/transformer-contours/week17.png",
+      "crop": [
+        0,
+        0,
+        0.52,
+        0.48
+      ],
+      "result": "results/transformers/",
+      "intro": "What attention computes, step by step, shown on the wake behind a cylinder."
+    },
+    "18": {
+      "image": "docs/assets/transformer-contours/week18.png",
+      "crop": [
+        0.37,
+        0,
+        0.69,
+        0.4
+      ],
+      "result": "results/transformers/",
+      "intro": "Predict the next letter of a text, then use the same idea to predict the next picture of a flow."
+    },
+    "19": {
+      "image": "docs/assets/transformer-contours/week19.png",
+      "crop": [
+        0.525,
+        0.39,
+        1,
+        0.82
+      ],
+      "result": "results/transformers/",
+      "intro": "How to cut a flow field into pieces for a Transformer, and where to put sensors when they are noisy."
+    },
+    "20": {
+      "image": "docs/assets/transformer-contours/week20.png",
+      "crop": [
+        0,
+        0,
+        0.35,
+        0.4
+      ],
+      "result": "results/transformers/",
+      "intro": "Rebuild a flow field when half of the sensors fail, and compare with classical methods."
+    },
+    "21": {
+      "image": "docs/assets/transformer-contours/week21.png",
+      "crop": [
+        0.365,
+        0.43,
+        0.685,
+        0.83
+      ],
+      "result": "results/transformers/",
+      "intro": "Let a Transformer run on its own predictions, and separate errors in shape from errors in timing."
+    },
+    "22": {
+      "image": "docs/assets/transformer-contours/week22.png",
+      "crop": [
+        0.365,
+        0,
+        0.685,
+        0.39
+      ],
+      "result": "results/transformers/",
+      "intro": "Does pretraining on one wake really help on another? Count every label and every training step before you answer."
+    }
+  },
+  "published_media": [
+    "results/cylinder_phase/re095_phase_stable_lbm_vs_decoder.mp4",
+    "results/cylinder_cnn/re105_lbm_vs_multiscale_cnn.mp4",
+    "results/cylinder_ml/blind_re100_lbm_vs_neural.mp4"
+  ],
+  "films": [
+    {
+      "number": "01",
+      "slug": "how-far-ahead",
+      "title": "How far ahead can a network see?",
+      "length": "2 min 58 s",
+      "card": "A network gets four pictures of a wake and draws the next one. Then it has to go on from its own pictures.",
+      "alt": "Blue and red dye rolls up into vortices behind a post.",
+      "units": [
+        "7"
+      ]
+    }
+  ]
+}

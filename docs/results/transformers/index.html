@@ -1,0 +1,59 @@
+<!-- page {"title":"Transformers","description":"Transformers tested on a cylinder wake: the whole field from sixteen sensors, forecasts, and practice on another wake, always next to simple methods.","menu":"transformers","under":"results"} -->
+<p class="crumbs"><a href="../">Results</a></p>
+<h1>Transformers</h1>
+<p class="lede">Transformers are the networks behind today's language models. The last six weeks of the course take them apart and test them on one small wake. What do they add, and when is a simple method just as good?</p>
+<div class="kinds">
+<div class="sim"><h3>Simulated</h3><p>Wakes of a cylinder at Re = 90 to 110, from the solver of this repository.</p></div>
+<div class="net"><h3>Predicted by a network</h3><p>The whole field from a few sensors, the coming motion of the wake, and the motion of a wake at a new Reynolds number.</p></div>
+<div class="pub"><h3>Compared with</h3><p>Classical methods and small, simple networks that get exactly the same data.</p></div>
+</div>
+<p class="toc"><a href="#sensors">From sensors to a field</a><a href="#missing">Missing sensors</a><a href="#forecast">Looking ahead</a><a href="#transfer">Practice on another wake</a></p>
+
+<section id="sensors"><h2>From sparse sensors to a flow field</h2>
+<p>Sixteen sensors in the wake measure the velocity across the stream. A Transformer treats them as a set of words and writes the whole field. It learned from Re = 90 and 110 and is tested at Re = 105.</p>
+<figure class="fig"><img src="fig:docs/assets/transformer-contours/week17.png" alt="Velocity in the wake at Re 105 with sixteen sensors, the field rebuilt by a Transformer, and the error"><figcaption>Re = 105, one moment: the computed velocity with the sixteen sensors, the field rebuilt from these sensors, and the error on its own scale.</figcaption></figure>
+<p>The attention weights inside the Transformer show how it computes. They do not prove that one place in the flow acts on another one.</p>
+<p class="source">Source: <a href="gh:docs/assets/transformer-contours/README.md">origin of the pictures and how to make them again</a>. These are stored results. Re = 105 had been looked at in earlier weeks.</p></section>
+
+<section id="missing"><h2>Missing sensors</h2>
+<p>What happens if every second sensor fails? The same measurements were given to four methods.</p>
+<div class="scroll"><table class="num"><thead><tr><th>Error of the velocity field, Re = 105</th><th>All 16 sensors</th><th>8 of 16 sensors</th></tr></thead><tbody>
+<tr><td>Transformer for sets of sensors</td><td>{{results/transformer_course_v3/sensors.json | mean rows[method=Sensor-set,condition=all].metrics.field_relative_l2 | pct1}}</td><td><b>{{results/transformer_course_v3/sensors.json | mean rows[method=Sensor-set,condition=drop-half].metrics.field_relative_l2 | pct1}}</b></td></tr>
+<tr><td>DeepONet with eight flow shapes</td><td><b>{{results/transformer_course_v3/sensors.json | mean rows[method=POD-DeepONet,condition=all].metrics.field_relative_l2 | pct1}}</b></td><td>{{results/transformer_course_v3/sensors.json | mean rows[method=POD-DeepONet,condition=drop-half].metrics.field_relative_l2 | pct1}}</td></tr>
+<tr><td>Linear formula, missing values filled in</td><td>{{results/transformer_course_v3/sensors.json | mean rows[method=Ridge-imputation,condition=all].metrics.field_relative_l2 | pct1}}</td><td>{{results/transformer_course_v3/sensors.json | mean rows[method=Ridge-imputation,condition=drop-half].metrics.field_relative_l2 | pct1}}</td></tr>
+<tr><td>Classical fit of eight flow shapes</td><td>{{results/transformer_course_v3/sensors.json | mean rows[method=Gappy-POD-variable,condition=all].metrics.field_relative_l2 | pct1}}</td><td>{{results/transformer_course_v3/sensors.json | mean rows[method=Gappy-POD-variable,condition=drop-half].metrics.field_relative_l2 | pct1}}</td></tr>
+</tbody></table></div>
+<p>With all sensors the Transformer is the worst of the four. With half of them it is the best. The reason is its training, not only its design: it had practised with missing sensors. Trained without this practice, the same Transformer has {{results/transformer_sensor_ablation/metrics.json | mean rows[arm=all-sensors-only,condition=all].metrics.field_relative_l2 | pct1}} error with all sensors and {{results/transformer_sensor_ablation/metrics.json | mean rows[arm=all-sensors-only,condition=drop-half].metrics.field_relative_l2 | pct1}} with half of them. Practice for the bad day costs quality on the good day.</p>
+<figure class="fig"><img src="fig:docs/assets/transformer-contours/week20.png" alt="Field rebuilt from eight sensors by a Transformer and by a classical fit, with errors"><figcaption>One moment with eight sensors: computed field, Transformer, classical fit, and the errors on one scale. In this moment the classical fit is better. The mean over all moments decides.</figcaption></figure>
+<p class="source">Numbers: <a href="gh:results/transformer_course_v3/sensors.json">four methods, three trainings each for the networks</a> · <a href="gh:results/transformer_sensor_ablation/README.md">training with and without missing sensors</a></p></section>
+
+<section id="forecast"><h2>Looking ahead</h2>
+<p>The wake at Re = 110 is described by the strengths of eight flow shapes. The models see 160 pictures and then run on alone for 121 steps. The table gives the mean error over the last 71 steps.</p>
+<div class="scroll"><table class="num"><thead><tr><th>Method</th><th>Error of the vorticity</th></tr></thead><tbody>
+<tr><td>Transformer, mean of three trainings</td><td>{{results/transformer_course_v3/forecast.json | mean rows[method=Causal-Transformer].metrics.field_relative_l2 | pct1}}</td></tr>
+<tr><td>Small simple network, mean of three trainings</td><td>{{results/transformer_course_v3/forecast.json | mean rows[method=History-MLP].metrics.field_relative_l2 | pct1}}</td></tr>
+<tr><td>Linear model of the motion (DMD)</td><td>{{results/transformer_course_v3/forecast.json | mean rows[method=DMD-r8].metrics.field_relative_l2 | pct1}}</td></tr>
+<tr><td>Keep the last picture</td><td>{{results/transformer_course_v3/forecast.json | mean rows[method=Persistence].metrics.field_relative_l2 | pct1}}</td></tr>
+<tr class="best"><td>Best possible with eight flow shapes</td><td>{{results/transformer_course_v3/forecast.json | mean rows[method=POD-oracle].metrics.field_relative_l2 | pct1}}</td></tr>
+</tbody></table></div>
+<p>Both networks reach the limit that is set by the eight shapes, and the simple one is as good as the Transformer. Such a regular wake cannot show what a Transformer is good for.</p>
+<figure class="fig"><img src="fig:docs/assets/transformer-contours/week21.png" alt="Vorticity 86 steps after the last observed picture: computed, Transformer, simple network, linear model, and errors"><figcaption>86 steps after the last picture that the models have seen: computed vorticity, three forecasts, and the errors of the two networks on one scale.</figcaption></figure>
+<p class="source">Numbers: <a href="gh:results/transformer_course_v3/forecast.json">all runs</a> · <a href="gh:results/transformer_budget_audit/summary.json">the same with twice the training budget</a></p></section>
+
+<section id="transfer"><h2>Practice on another wake</h2>
+<p>Large models are trained on much data first and then adapted to a new task with little data. Does this work here? The Transformer practises on the wake at Re = 90 and then gets a few pictures of the wake at Re = 105.</p>
+<div class="scroll"><table class="num"><thead><tr><th rowspan="2">Error of the forecast at Re = 105, mean of three trainings</th><th colspan="3">Known pictures of the new wake</th></tr><tr><th>44</th><th>84</th><th>154</th></tr></thead><tbody>
+<tr><td>Transformer, no practice</td><td>{{results/transformer_course_v3/transfer.json | mean rows[target_re=105,arm=scratch,block_budget=4].metrics.field_relative_l2 | pct0}}</td><td>{{results/transformer_course_v3/transfer.json | mean rows[target_re=105,arm=scratch,block_budget=8].metrics.field_relative_l2 | pct0}}</td><td>{{results/transformer_course_v3/transfer.json | mean rows[target_re=105,arm=scratch,block_budget=15].metrics.field_relative_l2 | pct0}}</td></tr>
+<tr><td>Transformer, no practice, but as many training steps</td><td>{{results/transformer_course_v3/transfer.json | mean rows[target_re=105,arm=matched-steps,block_budget=4].metrics.field_relative_l2 | pct0}}</td><td>{{results/transformer_course_v3/transfer.json | mean rows[target_re=105,arm=matched-steps,block_budget=8].metrics.field_relative_l2 | pct0}}</td><td>{{results/transformer_course_v3/transfer.json | mean rows[target_re=105,arm=matched-steps,block_budget=15].metrics.field_relative_l2 | pct0}}</td></tr>
+<tr><td>Transformer, with practice on the wake at Re = 90</td><td><b>{{results/transformer_course_v3/transfer.json | mean rows[target_re=105,arm=pretrained,block_budget=4].metrics.field_relative_l2 | pct0}}</b></td><td>{{results/transformer_course_v3/transfer.json | mean rows[target_re=105,arm=pretrained,block_budget=8].metrics.field_relative_l2 | pct0}}</td><td>{{results/transformer_course_v3/transfer.json | mean rows[target_re=105,arm=pretrained,block_budget=15].metrics.field_relative_l2 | pct0}}</td></tr>
+<tr><td>Linear model of the motion (DMD)</td><td>{{results/transformer_course_v3/transfer.json | mean rows[target_re=105,arm=DMD,block_budget=4].metrics.field_relative_l2 | pct0}}</td><td><b>{{results/transformer_course_v3/transfer.json | mean rows[target_re=105,arm=DMD,block_budget=8].metrics.field_relative_l2 | pct0}}</b></td><td>{{results/transformer_course_v3/transfer.json | mean rows[target_re=105,arm=DMD,block_budget=15].metrics.field_relative_l2 | pct0}}</td></tr>
+<tr><td>Small network with flow shapes of the new wake</td><td>{{results/transformer_course_v3/transfer.json | mean rows[target_re=105,arm=target-POD-MLP,block_budget=4].metrics.field_relative_l2 | pct0}}</td><td>{{results/transformer_course_v3/transfer.json | mean rows[target_re=105,arm=target-POD-MLP,block_budget=8].metrics.field_relative_l2 | pct0}}</td><td><b>{{results/transformer_course_v3/transfer.json | mean rows[target_re=105,arm=target-POD-MLP,block_budget=15].metrics.field_relative_l2 | pct0}}</b></td></tr>
+</tbody></table></div>
+<p>With very few pictures practice helps most, but an error of {{results/transformer_course_v3/transfer.json | mean rows[target_re=105,arm=pretrained,block_budget=4].metrics.field_relative_l2 | pct0}} is still too large to be of use. With 84 pictures a linear model does as well. With 154 pictures a small network wins clearly, because it may use flow shapes of the new wake. The others describe the new wake with the shapes of the old one, and this alone costs {{results/transformer_course_v3/transfer.json | rows[key=Re105-B15-scratch-17].metrics.representation_floor | pct0}}.</p>
+<figure class="fig"><img src="fig:docs/assets/transformer-contours/week22.png" alt="Vorticity at Re 105: computed, forecast with practice, without practice, with new flow shapes, and errors"><figcaption>One moment with 84 known pictures: computed vorticity, forecast with practice, without practice but with as many training steps, and with flow shapes of the new wake. Below right: the errors of the first two on one scale.</figcaption></figure>
+<div class="limits"><p><b>Limits.</b> Small networks and one kind of flow. The result says nothing about large models trained on many flows. It shows which comparisons are needed before one may say that practice on other data has helped.</p></div>
+<p class="source">Numbers: <a href="gh:results/transformer_course_v3/transfer.json">135 runs, three Reynolds numbers</a> · <a href="gh:docs/TRANSFORMER_COURSE.md">which data were used for what</a></p></section>
+
+<section id="weeks"><h2>In the course</h2>
+{{block weeks 17 18 19 20 21 22}}
+</section>

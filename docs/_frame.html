@@ -1,0 +1,64 @@
+<!-- frame: head, menu and foot of every page of the website. qa/site_pages.py puts each page into [[body]]. -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[[title]]</title>
+<meta name="description" content="[[description]]">
+<link rel="canonical" href="[[url]]">
+<meta property="og:type" content="website"><meta property="og:site_name" content="FlowMLLab"><meta property="og:title" content="[[og_title]]"><meta property="og:description" content="[[description]]"><meta property="og:url" content="[[url]]"><meta property="og:image" content="[[image]]"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="[[root]]assets/favicon.png">
+<link rel="stylesheet" href="[[root]]assets/flowmllab.css">
+[[head]]<script defer src="[[root]]assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header>
+<a class="logo" href="[[root]]" aria-label="FlowMLLab home"><img src="[[root]]assets/logo.png" width="750" height="198" alt="FlowMLLab"></a>
+<a class="umass" href="https://www.umass.edu/" aria-label="University of Massachusetts Amherst"><img src="[[root]]assets/umass_amherst.png" width="820" height="327" alt="University of Massachusetts Amherst"></a>
+<nav class="main" aria-label="Main">
+<a href="[[root]]" data-menu="home">Home</a>
+<span class="dd" data-dd="course"><button type="button" aria-haspopup="true" aria-expanded="false">Course</button><span class="dd-menu">
+<a href="[[root]]course/" data-menu="course">All weeks</a>
+<a href="[[root]]course/#foundations">Weeks 1–4 <small>Computed flows and first networks</small></a>
+<a href="[[root]]course/#project">Weeks 5–6 <small>Guided project</small></a>
+<a href="[[root]]course/#wakes">Week 7 <small>Flow past a cylinder</small></a>
+<a href="[[root]]course/#gas">Weeks 8–12 <small>Shocks and rarefied gas</small></a>
+<a href="[[root]]course/#physics">Weeks 13–16 <small>Physics-informed networks, new shapes, design</small></a>
+<a href="[[root]]course/#attention">Weeks 17–22 <small>Transformers for flow fields</small></a>
+<a href="[[root]]course/#paths">Where to start</a>
+</span></span>
+<span class="dd" data-dd="lab"><button type="button" aria-haspopup="true" aria-expanded="false">Interactive lab</button><span class="dd-menu">
+<a href="[[root]]lab/" data-menu="lab">Cavity explorer</a>
+<a href="[[root]]cavity-startup/">Cavity from rest, time 0–10</a>
+<a href="[[root]]cavity-continuation/">Cavity from rest, time 0–100</a>
+<a href="[[root]]cavity-settling/">When has a cavity flow settled?</a>
+</span></span>
+<span class="dd" data-dd="results"><button type="button" aria-haspopup="true" aria-expanded="false">Results</button><span class="dd-menu">
+<a href="[[root]]results/" data-menu="results">All results</a>
+<a href="[[root]]results/cavity/" data-menu="cavity">Lid-driven cavity</a>
+<a href="[[root]]results/wakes/" data-menu="wakes">Flow past a cylinder</a>
+<a href="[[root]]results/pinn/" data-menu="pinn">Physics-informed networks</a>
+<a href="[[root]]results/shocks/" data-menu="shocks">Gas dynamics and shocks</a>
+<a href="[[root]]results/rarefied/" data-menu="rarefied">Rarefied gas</a>
+<a href="[[root]]results/shapes/" data-menu="shapes">New shapes</a>
+<a href="[[root]]results/transformers/" data-menu="transformers">Transformers</a>
+</span></span>
+<a href="[[root]]lectures/" data-menu="lectures">Lectures</a>
+<a href="[[root]]videos/" data-menu="videos">Videos</a>
+<a href="[[root]]films/" data-menu="films">Films</a>
+<span class="dd" data-dd="about"><button type="button" aria-haspopup="true" aria-expanded="false">About</button><span class="dd-menu">
+<a href="[[root]]about/" data-menu="about">The course and the paper</a>
+<a href="[[root]]about/#data">Where the data come from</a>
+<a href="[[root]]about/#evidence">Evidence and notebooks to read</a>
+<a href="[[root]]about/#release">Version, licenses and limits</a>
+</span></span>
+<a href="https://github.com/Ehsan-Roohi/FlowMLLab">GitHub</a>
+</nav>
+</header>
+<main id="main">
+[[body]]
+</main>
+<footer><span>FlowMLLab · AI in Fluid Mechanics</span><span>Developed by Dr. Ehsan Roohi · University of Massachusetts Amherst</span><span><a href="[[root]]about/">Paper</a> · <a href="gh:DATA_PROVENANCE.md">Data sources</a> · <a href="gh:LICENSE">Code license</a></span>
+<span class="fine">Scientific interpretation and publication decisions remain the authors’ responsibility. See the <a href="gh:DATA_PROVENANCE.md">data-specific attribution and AI-assistance disclosure</a>.</span></footer>
+</body></html>

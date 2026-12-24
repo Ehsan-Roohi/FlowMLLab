@@ -1,0 +1,25 @@
+<!-- page {"title":"Course: all weeks","description":"All weeks of the course AI in Fluid Mechanics, each with its lecture, slides, notebook, results and film.","menu":"course","under":"course"} -->
+<h1>All weeks</h1>
+<p class="lede">Every week has its own page with the lecture, the notebook, the results and, where there is one, a film. The numbers give an order, but what you need to know before a week matters more than its number.</p>
+<p class="toc"><a href="#paths">Where to start</a><a href="#foundations">Weeks 1–4</a><a href="#project">Weeks 5–6</a><a href="#wakes">Week 7</a><a href="#gas">Weeks 8–12</a><a href="#physics">Weeks 13–16</a><a href="#attention">Weeks 17–22</a><a href="#modes">What will you run?</a></p>
+
+<section id="paths" aria-labelledby="paths-h"><h2 id="paths-h">Where to start</h2>
+<div class="routes">
+<article class="route"><span class="eyebrow">Learn from the beginning</span><h3>Build a first result you can trust</h3><p>Basic fluid mechanics and algebra are enough. Learn Python arrays and plotting, then test the cavity solver against an independent reference.</p><a class="btn" href="gh:notebooks/week01/01_python_for_cfd_ai_fluids.ipynb">Open the first Python lab</a></article>
+<article class="route"><span class="eyebrow">You already use Python</span><h3>Connect data to physical checks</h3><p>Start with the cavity test and continue with Weeks 2 to 4. After that, begin the guided project.</p><a class="btn" href="gh:notebooks/week01/03_cavity_ghia.ipynb">Start with the cavity</a></article>
+<article class="route"><span class="eyebrow">You teach, or want to reproduce</span><h3>Choose a route of the right size</h3><p>A workshop, the six-week core or one extension. Read the setup, the data sources and the limits before you plan class time or computing time.</p><a class="btn" href="gh:COURSE_MAP.md#suggested-adoption-modes">Plan a course or workshop</a></article>
+</div><p class="note">P0 is the first step of the guided project, about 20 minutes, <strong>after Week 4</strong>. It is not the first lab for a beginner. <a href="gh:START_HERE.md">Read setup and prerequisites</a>.</p></section>
+
+<div id="search-controls" hidden><label for="unit-search">Search by topic, method or what you need to know</label><div class="searchrow"><input id="unit-search" type="search" placeholder="Try POD, uncertainty, shock, attention or CPU" aria-controls="unit-list"><button id="clear-search" type="button">Clear</button></div><p id="search-status" class="note" role="status" aria-live="polite"></p></div>
+<p id="no-results" class="empty" hidden>No matching units. Try a broader topic or clear the search.</p>
+<div id="unit-list">
+{{block units}}
+</div>
+<p class="note">Computing times are planning estimates from the course guides. They were not measured for this version, and reading, derivations, coding and discussion take longer.</p>
+<p class="note"><a href="gh:docs/COURSE_INVENTORY.md#optional-self-study">Optional self-study supplements</a> are listed separately. The <a href="pub:lectures/optional_geometry_time_bridge.pdf">geometry–time bridge</a> follows Weeks 15 and 21 and uses manufactured arrays; it does not replace a week.</p>
+
+<section id="modes" aria-labelledby="modes-h"><h2 id="modes-h">What will you run?</h2><div class="routes">
+<article class="route"><h3>Read and score again</h3><p>Look at saved fields, plots and trained models, or compute their errors again. This is usually the lightest way and needs only a CPU. To replay a saved prediction is not new training and not a new flow computation.</p></article>
+<article class="route"><h3>Run a teaching exercise</h3><p>Run a small solver, a simple baseline or a small network. Follow the guide of the week for software and data. Many labs need only a CPU.</p></article>
+<article class="route"><h3>Repeat a full study</h3><p>Build data sets, sweeps or research results again only with the stated tools and computing time. Closure training with CUDA and new flow computations with Gmsh and SU2 have their own requirements.</p></article>
+</div><p class="note">A Colab link does not promise that a fresh run succeeds there. Week 14 has its own environment, Week 15 needs the linked evidence archive, and for Weeks 17–22 a test on Colab and a test with a typical student computer are still open.</p></section>

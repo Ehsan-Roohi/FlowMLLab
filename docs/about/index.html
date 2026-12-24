@@ -1,0 +1,46 @@
+<!-- page {"title":"About the course","description":"Who made FlowMLLab, the paper that describes it, where the data come from, the evidence, version, licenses and limits.","menu":"about","under":"about"} -->
+<h1>About FlowMLLab</h1>
+<p class="lede">FlowMLLab is the open software of the course MIE 690A: AI in Fluid Mechanics at the University of Massachusetts Amherst, developed by Dr. Ehsan Roohi. It connects computed flows, neural networks and published reference values, so that every prediction can be tested.</p>
+
+<section class="split" id="paper" aria-labelledby="paper-h"><div><h2 id="paper-h">The paper</h2></div><div>
+<p>The framework and its applications are described in the <a href="https://doi.org/10.1016/j.aitf.2026.100064">FlowMLLab paper in <i>AI Thermal Fluids</i></a>. The <a href="gh:ARTICLE_FIGURE_MAP.md">figure map</a> shows which script and which data belong to each figure.</p>
+<p>How to cite the software: <a href="gh:CITATION.cff">citation file</a> and the <a href="https://doi.org/10.5281/zenodo.22074169">Zenodo archive of all versions</a>.</p></div></section>
+
+<section class="split" id="data" aria-labelledby="data-h"><div><h2 id="data-h">Where the data come from</h2></div><div>
+<p>The molecular (DSMC) cases that are linked to articles come from earlier research by Ehsan Roohi and collaborators. FlowMLLab brings selected data into a teaching setting; its new loaders, baselines and classroom models are distinct from the original research solvers and the published neural models.</p>
+<p>Reference values by others, for example the cavity tables of Ghia, Ghia and Shin and the turbulent-channel statistics of Lee and Moser, are named wherever they are used. On the <a href="../results/">result pages</a>, every page says what was simulated, what a network predicted, and what others measured or published.</p>
+<p><a href="gh:DATA_PROVENANCE.md">Sources, citations and conditions of use, case by case</a> · <a href="gh:docs/NOZZLE_DATA_NOTE.md">Note on the nozzle data</a></p></div></section>
+
+<section class="split" id="evidence" aria-labelledby="evidence-h"><div><h2 id="evidence-h">Evidence and notebooks to read</h2></div><div>
+<h3>Executed notebooks, to read in the browser</h3>
+<p>Their saved outputs are reading material. They do not prove that a fresh run works on your computer.</p>
+<ul>
+<li><a href="../notebooks/W5_Lab2_Sparse_Sensing_Dynamics.html">Week 5: sparse sensing and dynamics</a></li>
+<li><a href="../notebooks/W7_Lab2_Modal_Forecasting.html">Week 7: modal forecasting</a></li>
+<li><a href="../notebooks/W7_1_Hypersonic_Rarefied_Cylinder_DeepONet.html">Week 7.1: cylinder network and interpolation</a></li>
+<li><a href="../notebooks/W9_Lab2_Shock_Aligned_Nozzle_DeepONet_Student.html">Week 9 Lab 2: nozzle baselines and registration</a></li>
+<li><a href="../notebooks/W10_1_Collision_Map_Surrogate_Audit.html">Week 10.1: scattering and surrogate audit</a></li>
+</ul>
+<h3>Research guides</h3>
+<ul>
+<li><a href="gh:notebooks">All notebooks and Colab links</a> · <a href="gh:lectures">Lecture notes and their sources</a></li>
+<li><a href="gh:docs/RESULTS_GUIDE.md">Saved results, commands to reproduce them and known defects</a> · <a href="gh:docs/RESULTS_GALLERY.md">Gallery of results</a></li>
+<li><a href="gh:lectures/week04_2_stokes_to_navier_stokes.pdf">Week 4 Lab 4: Stokes-to-Navier–Stokes correction</a>: matched physical low-fidelity input, constant and diverse lids, saved same-grid evidence.</li>
+<li><a href="gh:lectures/week04_2_pinn_cavity.pdf">Historical PINN foundations reading</a>: preparation for Week 13.</li>
+<li><a href="gh:lectures/week10_1_abinitio_collision_deeponet.md">Week 10.1 reading companion: ab initio collision DeepONet and colored cylinder fields</a>, related to <a href="https://doi.org/10.1063/5.0328463">Roohi et al., Physics of Fluids 38, 057123 (2026)</a>; different output times, qualitative comparison only.</li>
+<li><a href="gh:notebooks/week11">Week 11: shock and vortex identification</a>: CPU controls and <a href="gh:results/week11_research">six real airfoil and cylinder model runs</a>; no new CFD and no accuracy confirmed by people.</li>
+<li><a href="gh:results/week11_reconstruction">Week 11 reconstruction comparison</a>: interpolation, U-Net velocity reconstruction then vortex identification, and direct mask prediction; three seeds on saved coarse wakes, with weak-reference scores and loss histories.</li>
+<li><a href="gh:notebooks/week12">Week 12: DSMC moment reconstruction</a>: synthetic controls, <a href="gh:results/week12_noise2noise">fresh CPU training in the style of Noise2Noise on real DSMC observations</a>, and a separate <a href="gh:results/week12_research">historical research audit</a>. Whole-seed splits, simple baselines and saved failures; no new DSMC simulation.</li>
+<li><a href="gh:notebooks/week13">Week 13: rectangular-cavity PINN research audit</a>: saved float64 A100 runs over Reynolds number and depth, Adam-to-SSBroyden2 histories, exact walls, CFD gates for square cases, and stated limits for deep cases without a field reference. It includes the saved Re = 1000, D/W = 2.2 field (checkpoint 55118) and a separately labeled loss history through checkpoint 65711; they are not matched-checkpoint CFD validation.</li>
+<li><a href="gh:notebooks/week14">Week 14: Davidson-based RANS, inverse PINN and neural closures</a>: executed teaching code, source audit and the trade between velocity error and turbulence-energy error. <a href="gh:lectures/week14_rans_pinn_nn.pdf">Lecture 14</a>.</li>
+<li><a href="gh:notebooks/week15">Week 15: geometry-aware neural operators</a>: 130 OpenFOAM fields, geometry splits, Geo-DeepONet, FNO and U-FNO audits, separately attributed DSMC evidence for the ordinary DeepONet, and the <a href="gh:weeks/week15/larger_networks.md">larger-network capacity extension</a>. <a href="gh:lectures/week15_geometry_generalization.pdf">Lecture 15</a>.</li>
+<li><a href="gh:demo/README.md">Run the cavity evidence explorer on your own computer</a></li>
+</ul>
+<p>Saved results are evidence, not notebook scratch space. To run a teaching example does not by itself reproduce the accuracy of a paper.</p></div></section>
+
+<section class="split" id="release" aria-labelledby="release-h"><div><h2 id="release-h">Version, licenses and limits</h2></div><div>
+{{block summary}}
+<p>This website is built automatically from the repository. <a href="https://github.com/Ehsan-Roohi/FlowMLLab/releases/latest">Current release and source code</a> · <a href="https://doi.org/10.5281/zenodo.22074169">Zenodo archive of all versions</a> · <a href="../build.json">Build record of the site</a>.</p>
+<p>The historical v1.4.0 and v1.4.1 archives keep their original DOI records. Earlier release descriptions are historical statements, not current file counts.</p>
+<p>The code has the <a href="gh:LICENSE">MIT license</a>. The cylinder teaching data set is CC BY 4.0 with Ehsan Roohi's authorization; see its <a href="gh:data/hypersonic_cylinder/DATA_LICENSE.md">data license</a>. A license alone does not make a data set ready to serve as an external benchmark.</p>
+<p>Defects of the nozzle data at the symmetry plane and in their export remain unresolved. The NASA reference case of Week 16 did not pass its convergence and physical checks and remains a deferred extension. Weeks 17–22 use wake trajectories that had been inspected before; they do not establish the performance of a foundation model, an independent blind test or a grid-independent result. See the <a href="gh:docs/TRANSFORMER_COURSE.md">data roles and execution rules</a>.</p></div></section>

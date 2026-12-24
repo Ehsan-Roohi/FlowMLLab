@@ -1,7 +1,7 @@
 /* Saved scientific data only; no telemetry or client-side fitting. */
 (() => {
 'use strict';
-const $=id=>document.getElementById(id), base='assets/cavity/';
+const $=id=>document.getElementById(id), base=new URL('cavity/',document.currentScript.src).href;
 const ids=['reynolds','quantity','comparison','region','show-streamlines'];
 const bounds={full:[0,1,0,1],left:[0,.2,0,.2],right:[.8,1,0,.2],upper:[0,.2,.8,1]};
 let manifest,generation=0;const cache=new Map();

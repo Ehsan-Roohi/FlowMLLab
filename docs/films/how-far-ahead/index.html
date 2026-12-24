@@ -1,0 +1,64 @@
+<!-- page {"title": "How far ahead can a network see?", "description": "A short film about forecasts of a flow: a neural network draws the next picture of a wake very well, and is lost after 15 of its own pictures. A sum of six waves, set like a clock, stays on time.", "menu": "films", "image": "films/how-far-ahead/how-far-ahead.jpg", "head": "<script defer src=\"site:assets/film-page.js\"></script>\n"} -->
+<!-- written by make_film_pages.py from the film folder; change the texts in films.py -->
+<p class="crumbs"><a href="../">All films</a></p>
+<h1 id="film-title">How far ahead can a network see?</h1>
+<p class="lede">Behind a post in slow water, vortices leave in turn, one above, one below. A small neural network gets four pictures of this wake and has to draw the next ones. How long does it stay right when nobody helps?</p>
+<section class="screening" aria-labelledby="film-title">
+<figure>
+<div class="player">
+<video width="1920" height="1080" controls playsinline preload="none" poster="how-far-ahead.jpg" aria-labelledby="film-title"><source src="how-far-ahead.mp4" type="video/mp4"><track kind="captions" src="how-far-ahead.en.vtt" srclang="en" label="English"><track kind="subtitles" src="how-far-ahead.fa.vtt" srclang="fa" label="فارسی"><a href="how-far-ahead.mp4">Download the film (MP4)</a></video>
+<button type="button" class="play" hidden aria-label="Play How far ahead can a network see?"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M25 17 L49 32 L25 47 Z" fill="currentColor"/></svg></button>
+</div>
+<figcaption class="meta"><span>English narration · English and Persian subtitles</span><a href="how-far-ahead.mp4" download>Download MP4 ({{size docs/films/how-far-ahead/how-far-ahead.mp4}})</a></figcaption>
+<p id="status" role="status"></p>
+</figure>
+<div class="chapters">
+<p class="episode">Film 01 &nbsp;·&nbsp; 2 min 58 s</p>
+<h2 class="chapter-title" id="chapters">Jump to a scene</h2>
+<ol aria-labelledby="chapters">
+<li><button class="jump" type="button" data-seconds="0"><span class="stamp">0:00</span>What comes next?</button></li>
+<li><button class="jump" type="button" data-seconds="13.3"><span class="stamp">0:13</span>The game: four pictures</button></li>
+<li><button class="jump" type="button" data-seconds="35.3"><span class="stamp">0:35</span>How the network looks</button></li>
+<li><button class="jump" type="button" data-seconds="58.6"><span class="stamp">0:58</span>Alone with its own pictures</button></li>
+<li><button class="jump" type="button" data-seconds="84.7"><span class="stamp">1:24</span>How far? The limit of 15%</button></li>
+<li><button class="jump" type="button" data-seconds="109.6"><span class="stamp">1:49</span>What time is it?</button></li>
+<li><button class="jump" type="button" data-seconds="137.3"><span class="stamp">2:17</span>The race over 277 pictures</button></li>
+<li><button class="jump" type="button" data-seconds="158"><span class="stamp">2:37</span>Look at the flow first</button></li>
+</ol>
+</div>
+</section>
+<section class="split" id="course"><div><h2>In the course</h2></div><div>
+<p><strong><a href="site:course/week07/">Week 7: flow past a cylinder</a>.</strong> The lecture explains how the wake is computed, how the network is trained, and why a good next step is not yet a good forecast. The notebooks run the same comparison.</p>
+<p>The result page shows the stored pictures and numbers of this case, with a link to every file: <a href="site:results/wakes/#one-step">one step ahead</a> and <a href="site:results/wakes/#forecast">the forecast that keeps time</a>.</p>
+<h3>Think about it</h3>
+<ul>
+<li>The old picture gets better again after one round. For which other flows of the course would that work, and for which would it not?</li>
+<li>The model with the clock learned from two wakes, one a little slower and one a little faster. What could go wrong at a speed far away from both?</li>
+<li>The simple formula is almost as good as the network one step ahead. What does that say about a test that looks only one step ahead?</li>
+</ul>
+</div></section>
+<section id="simulated"><h2>What is simulated, and what a network drew</h2>
+<div class="kinds">
+<div class="sim"><h3>Simulated</h3><p>The wake at Reynolds number 105 and the dye in it. It was computed with the lattice Boltzmann method of the course, with 12 cells across the post. This is a small teaching case, and its rhythm is about 10% faster than measured for a single post in a wide stream.</p></div>
+<div class="net"><h3>Drawn by the network</h3><p>The next picture from four computed ones (error {{results/cylinder_cnn/multiscale_cnn_metrics.json | blind.models.prediction.vorticity_relative_l2 | pct1}}), and 50 pictures in a row from its own drawings. The film shows one of six runs; the average of all six is the same within 2 points.</p></div>
+<div class="sim"><h3>Calculated, no network</h3><p>The model with the clock: an average picture and six waves, found in the computed wakes at Reynolds numbers 90 and 110. Average error over 277 pictures: {{results/cylinder_phase/phase_stable_metrics.json | retained_test.vorticity_global_relative_l2 | pct1}}. The curve that never repeats comes from the equations of Lorenz.</p></div>
+</div>
+<p>Nothing in the film is a measurement. The wake at Reynolds number 105 had already been looked at when the model with the clock was made. On a fresh wake, at Reynolds number 95, its average error is {{results/cylinder_phase/phase_stable_metrics.json | fresh_test.vorticity_global_relative_l2 | pct1}}. The error is the size of the difference between two pictures of the vorticity, compared with the computed picture.</p>
+<p class="links"><a href="gh:results/cylinder_cnn/multiscale_cnn_metrics.json">Stored numbers of the network</a><a href="gh:results/cylinder_phase/phase_stable_metrics.json">Stored numbers of the model with the clock</a><a href="gh:flowmllab/cylinder_cnn.py">The network</a><a href="gh:flowmllab/cylinder_phase.py">The model with the clock</a><a href="numbers.txt">Every number of the film, computed again</a></p>
+</section>
+<section class="split" id="sources"><div><h2>Further reading</h2></div><div><ul>
+<li>C. H. K. Williamson, <i>Vortex dynamics in the cylinder wake</i>, Annual Review of Fluid Mechanics 28, 477–539 (1996). <a href="https://doi.org/10.1146/annurev.fl.28.010196.002401">doi.org/10.1146/annurev.fl.28.010196.002401</a></li>
+<li>C. H. K. Williamson, <i>Defining a universal and continuous Strouhal–Reynolds number relationship for the laminar vortex shedding of a circular cylinder</i>, Physics of Fluids 31, 2742 (1988). <a href="https://doi.org/10.1063/1.866978">doi.org/10.1063/1.866978</a></li>
+<li>E. N. Lorenz, <i>Deterministic nonperiodic flow</i>, Journal of the Atmospheric Sciences 20, 130–141 (1963). <a href="https://doi.org/10.1175/1520-0469(1963)020%3C0130:DNF%3E2.0.CO;2">doi.org/10.1175/1520-0469(1963)020&lt;0130:DNF&gt;2.0.CO;2</a></li>
+</ul></div></section>
+<details class="script"><summary>Read the English transcript</summary>
+<div class="transcript">
+<p><button type="button" class="stamp" data-seconds="0" aria-label="Play from 0:00">0:00</button> Water flows past a post. Behind it, vortices leave in turn: one above, one below. The pattern looks simple. Can a neural network tell what comes next?</p>
+<p><button type="button" class="stamp" data-seconds="13.3" aria-label="Play from 0:13">0:13</button> This is a computer simulation. Red turns to the left, blue to the right. Behind a post one centimeter thick, in slow water, one round takes about five seconds. We cut the flow into pictures, ten a second. Now a game. Here are four pictures. Draw the next one.</p>
+<p><button type="button" class="stamp" data-seconds="35.3" aria-label="Play from 0:35">0:35</button> The network looks at every place three times: sharp, blurred, and very blurred. It does not draw a new picture. It only draws the change. It has 83,000 numbers to adjust, learned from wakes at six other speeds. Now a speed that it has never seen. The next picture is less than one percent off.</p>
+<p><button type="button" class="stamp" data-seconds="58.6" aria-label="Play from 0:58">0:58</button> But one step is an easy game. A simple formula is almost as good. So we take the true pictures away. The network must go on from its own. Ten pictures ahead, it still looks good. At thirty, false stripes grow. At fifty, the wake is ruined. Every picture inherits the mistakes of the last one, and adds its own.</p>
+<p><button type="button" class="stamp" data-seconds="84.7" aria-label="Play from 1:24">1:24</button> The limit was set before the test: 15 percent. The network keeps it for only 15 pictures. Now the laziest forecast: keep the old picture, and wait. It gets worse and worse. But then, it gets better again! After 52 pictures, the old picture is almost right. The wake repeats, like a clock.</p>
+<p><button type="button" class="stamp" data-seconds="109.6" aria-label="Play from 1:49">1:49</button> So we change the question. Not: what comes next? But: what time is it? Every position of the hand has its own picture. An average picture, and six waves on top of it: that is all. The waves are learned from two other wakes, one a little slower, one a little faster. This is no neural network, only a sum of waves. But the rhythm is built in.</p>
+<p><button type="button" class="stamp" data-seconds="137.3" aria-label="Play from 2:17">2:17</button> The same four pictures set the clock. Then both models run alone. After fifty pictures, the network is lost. The clock is on time. After 277 pictures, more than five rounds, it is only six percent off.</p>
+<p><button type="button" class="stamp" data-seconds="158" aria-label="Play from 2:37">2:37</button> This has a price: it only works because this wake repeats. So how far can a network see? Let it walk alone, and count. And look at the flow first. It may tell you what to build in.</p>
+</div></details>

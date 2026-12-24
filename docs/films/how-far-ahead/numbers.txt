@@ -1,0 +1,208 @@
+﻿FlowMLLab film 01, "How far ahead can a network see?": check of all numbers
+data: 281 computed pictures at Re 105, 6 runs of the network on its own pictures (50 each), 281 pictures of the model with the clock; stored results of the repository
+
+1. NARRATION
+    cue   words of the narration                                             recomputed                                           where it comes from
+ok  B2    "one centimeter"                                                   speed for Re 105: 1.05 cm/s ("slow water")           chosen; water at 20 °C
+ok  B2    "about five seconds"                                               5.17 s                                               pictures in one round x time between pictures
+ok  B3    "ten a second"                                                     10.1                                                 time between two pictures in water
+ok  B4    "four pictures"                                                    4                                                    stored protocol
+ok  C1    "three times"                                                      all cells, averages of 2 x 2 and of 4 x 4            flowmllab/cylinder_cnn.py, build_multiscale_predictor
+ok  C3    "83,000 numbers"                                                   83,091                                               stored model
+ok  C3    "six other speeds"                                                 60 80 90 110 120 140                                 stored protocol
+ok  C4    "less than one percent"                                            0.82% (stored 0.81%)                                 277 pictures
+ok  D3    "Ten pictures"                                                     8.8% (stored 8.8%); run in the film 9.1%             average of six runs
+ok  D4    "thirty"                                                           35.4% (stored 35.4%); run in the film 34.9%          the same
+ok  D4    "fifty"                                                            90.7% (stored 90.7%); run in the film 92.1%          the same
+ok  E1    "15 percent"                                                       mean vorticity relative L2 below 15% through 50 recu stored limit
+ok  E1    "15 pictures"                                                      14.1% at 15, 15.3% at 16; film 14.1%, 15.1%          average of six runs; run in the film
+ok  E4    "52 pictures"                                                      3.6% at 52; 121% at 26                               the last given picture against later ones
+ok  F3    "six waves"                                                        6 waves, sine and cosine of each                     stored model
+ok  F4    "two other wakes"                                                  1/4 of Re 90 + 3/4 of Re 110: differs by at most 0.0 stored waves (speed of the water = 1)
+ok  G1    "four pictures"                                                    4, and no later one                                  stored protocol
+ok  G2    "fifty pictures"                                                   clock 3.8%, network 92.1%                            both against the computed picture
+ok  G3    "277 pictures"                                                     277                                                  all pictures after the first four
+ok  G3    "more than five rounds"                                            5.30                                                 the same
+ok  G3    "six percent"                                                      6.15% (stored 6.15%); worst 6.24%                    last picture
+ok  all   every cue has a Persian subtitle                                   30 and 30                                            
+ok  A1    "one above, one below"; B1 "Red turns to the left, blue to the rig close to the post: left below the middle, right abov sign of the vorticity
+ok  D1    "A simple formula is almost as good."                              formula 1.07%, network 0.82%, last picture kept 11.0 one step ahead, 277 pictures
+ok  D5    "Every picture inherits the mistakes ... and adds its own."        the error grows at every one of the 50 steps         six runs and the run in the film
+ok  E3    "worse and worse. But then, it gets better again!"                 grows to 121% at 26 pictures, then falls until 52    the last given picture against later ones
+ok  F4    "one a little slower, one a little faster"                         one round: 54.3, 52.3, 51.7 pictures                 Re 90, 105, 110
+ok  G1    "The same four pictures set the clock."                            hand at 0.175 (stored 0.172)                         best position for the first four pictures, searched again
+
+2. SCREEN
+    scene text on the screen                                                 recomputed                                           where it comes from
+ok  A     01                                                                 film or chapter number                               label
+ok  A     dye in a computed flow, Reynolds number 105                        105                                                  stored protocol
+ok  B     dye in a computed flow, Reynolds number 105                        105                                                  stored protocol
+ok  B     01                                                                 film or chapter number                               label
+ok  B     the flow around a post, Reynolds number 105; colors: how fast the  105                                                  stored protocol
+ok  B     the same flow in water at 20 °C, around a row of posts 8 cm apart  8 thicknesses, sides periodic                        grid; flowmllab/cylinder_lbm.py
+ok  B     1 cm                                                               thickness of the post                                chosen
+ok  B     1 cm per second                                                    1.05 cm/s                                            Reynolds number and viscosity
+ok  B     0.0 s                                                              0.00 s                                               time between two pictures
+ok  B     0.1 s                                                              0.10 s                                               time between two pictures
+ok  B     0.2 s                                                              0.20 s                                               time between two pictures
+ok  B     0.3 s                                                              0.30 s                                               time between two pictures
+ok  B     0.4 s                                                              0.40 s                                               time between two pictures
+ok  B     0.5 s                                                              0.49 s                                               time between two pictures
+ok  B     0.6 s                                                              0.59 s                                               time between two pictures
+ok  B     0.7 s                                                              0.69 s                                               time between two pictures
+ok  B     0.8 s                                                              0.79 s                                               time between two pictures
+ok  B     0.9 s                                                              0.89 s                                               time between two pictures
+ok  C     0.0 s                                                              0.00 s                                               time between two pictures
+ok  C     0.1 s                                                              0.10 s                                               time between two pictures
+ok  C     0.2 s                                                              0.20 s                                               time between two pictures
+ok  C     0.3 s                                                              0.30 s                                               time between two pictures
+ok  C     0.4 s                                                              0.40 s                                               time between two pictures
+ok  C     02                                                                 film or chapter number                               label
+ok  C     averages of 2 × 2 cells                                            average pooling 2 and 4                              flowmllab/cylinder_cnn.py
+ok  C     averages of 4 × 4 cells                                            average pooling 2 and 4                              flowmllab/cylinder_cnn.py
+ok  C     colors 5 times stronger                                            as drawn                                             scenes.py
+ok  C     83,091                                                             83,091                                               stored model
+ok  C     Re 60                                                              training speeds                                      stored protocol
+ok  C     Re 80                                                              training speeds                                      stored protocol
+ok  C     Re 90                                                              training speeds                                      stored protocol
+ok  C     Re 110                                                             training speeds                                      stored protocol
+ok  C     Re 120                                                             training speeds                                      stored protocol
+ok  C     Re 140                                                             training speeds                                      stored protocol
+ok  C     Re 105                                                             test speed                                           stored protocol
+ok  C     0.8%                                                               0.82%                                                one step ahead, 277 pictures
+ok  C     average of 277 pictures                                            277                                                  stored pictures
+ok  D     Re 105                                                             test speed                                           stored protocol
+ok  D     0.8%                                                               0.82%                                                one step ahead, 277 pictures
+ok  D     average of 277 pictures                                            277                                                  stored pictures
+ok  D     03                                                                 film or chapter number                               label
+ok  D     11.0%                                                              11.01%                                               last picture kept
+ok  D     average of 277 pictures at Re 105                                  277                                                  stored pictures
+ok  D     1.1%                                                               1.07%                                                cubic through four pictures
+ok  D     computed pictures left: 4                                          4, 3, 2, 1, 0                                        the newest picture goes back into the row
+ok  D     computed pictures left: 3                                          4, 3, 2, 1, 0                                        the newest picture goes back into the row
+ok  D     computed pictures left: 2                                          4, 3, 2, 1, 0                                        the newest picture goes back into the row
+ok  D     computed pictures left: 1                                          4, 3, 2, 1, 0                                        the newest picture goes back into the row
+ok  D     computed pictures left: 0                                          4, 3, 2, 1, 0                                        the newest picture goes back into the row
+ok  D     one of six runs at Re 105                                          largest difference 1.5 points                        run in the film / average
+ok  D     1 picture                                                          steps shown                                          choice
+ok  D     10 pictures                                                        steps shown                                          choice
+ok  D     20 pictures                                                        steps shown                                          choice
+ok  D     30 pictures                                                        steps shown                                          choice
+ok  D     40 pictures                                                        steps shown                                          choice
+ok  D     59%                                                                0.9% 9% 20% 35% 59% 92%                              run in the film
+ok  D     50 pictures                                                        steps shown                                          choice
+ok  E     1 picture                                                          steps shown                                          choice
+ok  E     0.9%                                                               0.9% 9% 20% 35% 59% 92%                              run in the film
+ok  E     10 pictures                                                        steps shown                                          choice
+ok  E     9%                                                                 0.9% 9% 20% 35% 59% 92%                              run in the film
+ok  E     20 pictures                                                        steps shown                                          choice
+ok  E     20%                                                                0.9% 9% 20% 35% 59% 92%                              run in the film
+ok  E     30 pictures                                                        steps shown                                          choice
+ok  E     35%                                                                0.9% 9% 20% 35% 59% 92%                              run in the film
+ok  E     40 pictures                                                        steps shown                                          choice
+ok  E     59%                                                                0.9% 9% 20% 35% 59% 92%                              run in the film
+ok  E     50 pictures                                                        steps shown                                          choice
+ok  E     92%                                                                0.9% 9% 20% 35% 59% 92%                              run in the film
+ok  E     0%                                                                 scale                                                axis
+ok  E     50%                                                                scale                                                axis
+ok  E     100%                                                               scale                                                axis
+ok  E     0                                                                  scale                                                axis
+ok  E     20                                                                 scale                                                axis
+ok  E     40                                                                 scale                                                axis
+ok  E     60                                                                 scale                                                axis
+ok  E     80                                                                 scale                                                axis
+ok  E     100                                                                scale                                                axis
+ok  E     15 percent error.                                                  0.15                                                 stored limit
+ok  E     04                                                                 film or chapter number                               label
+ok  E     one of six runs at Re 105; the average of all six looks the same   largest difference 1.5 points                        run in the film / average
+ok  E     limit: 15%                                                         0.15                                                 stored limit
+ok  E     15 pictures                                                        15                                                   as in E1
+ok  E     In water, that is 1.5 seconds:                                     1.48 s                                               15 pictures in water
+ok  E     52 pictures: 4%                                                    3.61%                                                as in E4
+ok  F     05                                                                 film or chapter number                               label
+ok  F     64%                                                                63.8% 26.9% 18.4% 8.3% 5.8% 4.9% 4.6%                average and 0 to 6 waves, every third picture
+ok  F     the waves run 1 to 6 times as fast as the hand; error over 277 pic sin and cos of 1 to 6 times the angle                stored model
+ok  F     average picture + 1 wave                                           number of the wave                                   label
+ok  F     wave 1                                                             number of the wave                                   label
+ok  F     average picture + 2 waves                                          number of the wave                                   label
+ok  F     wave 2                                                             number of the wave                                   label
+ok  F     27%                                                                63.8% 26.9% 18.4% 8.3% 5.8% 4.9% 4.6%                average and 0 to 6 waves, every third picture
+ok  F     18%                                                                63.8% 26.9% 18.4% 8.3% 5.8% 4.9% 4.6%                average and 0 to 6 waves, every third picture
+ok  F     average picture + 3 waves                                          number of the wave                                   label
+ok  F     wave 3                                                             number of the wave                                   label
+ok  F     average picture + 4 waves                                          number of the wave                                   label
+ok  F     wave 4                                                             number of the wave                                   label
+ok  F     8.3%                                                               63.8% 26.9% 18.4% 8.3% 5.8% 4.9% 4.6%                average and 0 to 6 waves, every third picture
+ok  F     average picture + 5 waves                                          number of the wave                                   label
+ok  F     wave 5                                                             number of the wave                                   label
+ok  F     5.8%                                                               63.8% 26.9% 18.4% 8.3% 5.8% 4.9% 4.6%                average and 0 to 6 waves, every third picture
+ok  F     4.9%                                                               63.8% 26.9% 18.4% 8.3% 5.8% 4.9% 4.6%                average and 0 to 6 waves, every third picture
+ok  F     average picture + 6 waves                                          number of the wave                                   label
+ok  F     wave 6                                                             number of the wave                                   label
+ok  F     4.6%                                                               63.8% 26.9% 18.4% 8.3% 5.8% 4.9% 4.6%                average and 0 to 6 waves, every third picture
+ok  F     Re 105                                                             test speed                                           stored protocol
+ok  F     its waves come from the computed flows at Re 90 and Re 110         the two neighbours in speed                          as in F4
+ok  F     Re 90                                                              the two neighbours in speed                          as in F4
+ok  F     Re 110                                                             the two neighbours in speed                          as in F4
+ok  F     one round: 52.3 pictures                                           52.34                                                model
+ok  F     computed flow: 52.2 pictures                                       52.27                                                zero crossings of the speed behind the post
+ok  G     0%                                                                 scale                                                axis
+ok  G     50%                                                                scale                                                axis
+ok  G     100%                                                               scale                                                axis
+ok  G     0                                                                  scale                                                axis
+ok  G     50                                                                 scale                                                axis
+ok  G     100                                                                scale                                                axis
+ok  G     150                                                                scale                                                axis
+ok  G     200                                                                scale                                                axis
+ok  G     250                                                                scale                                                axis
+ok  G     limit: 15%                                                         0.15                                                 stored limit
+ok  G     06                                                                 film or chapter number                               label
+ok  G     Re 105; the same test at a fresh speed, Re 95: 4.3% on average     4.28%                                                stored result of the repository
+ok  G     40                                                                 scale                                                axis
+ok  G     the network: 92%                                                   92.1%                                                picture 50
+ok  G     stopped after 50 pictures                                          50                                                   stored run
+ok  G     277 pictures:                                                      277                                                  as in G3
+ok  G     the clock: 6%                                                      6.15%                                                last picture
+ok  H     example: the equations of Lorenz (1963)                            Lorenz (1963): sigma 10, rho 28, beta 8/3            solved for the film
+ok  H     round 1                                                            scale                                                52.3 pictures each
+ok  H     round 2                                                            scale                                                52.3 pictures each
+ok  H     round 3                                                            scale                                                52.3 pictures each
+ok  H     round 4                                                            scale                                                52.3 pictures each
+ok  H     round 5                                                            scale                                                52.3 pictures each
+ok  H     1 round                                                            scale                                                52.3 pictures each
+ok  H     2 rounds                                                           scale                                                52.3 pictures each
+ok  H     3 rounds                                                           scale                                                52.3 pictures each
+ok  H     4 rounds                                                           scale                                                52.3 pictures each
+ok  H     5 rounds                                                           scale                                                52.3 pictures each
+ok  H     pictures with an error below 15% at Re 105                         0.15                                                 stored limit
+ok  H     15 pictures: 1.5 seconds in water                                  1.48 s                                               as in E1
+ok  H     277 pictures: 27 seconds in water, all we had                      27.4 s                                               as in G3
+ok  H     the flow around a post, Reynolds number 105                        105                                                  stored protocol
+ok  H     FLOWMLLAB, WEEK 7                                                  weeks/week07                                         repository
+ok  H     Further reading: C. H. K. Williamson, Vortex dynamics in the cylin doi 10.1146/annurev.fl.28.010196.002401              published
+ok  H     Simulation: lattice Boltzmann method, 12 cells across the post. A  12                                                   grid
+ok  B     13 moving numbers, from "0.8 seconds" to "5.2 seconds"             runs from 0 to 5.17 s                                one round in water
+ok  D     23 moving numbers, from "1" to "50"                                number of the picture on the screen                  film time
+ok  D     23 moving numbers, from "0.9%" to "92%"                            error of the picture on the screen                   run in the film
+ok  E     51 moving numbers, from "0 pictures later" to "104 pictures later" number of the picture on the screen                  film time
+ok  G     6 moving numbers, from "round 1" to "round 6"                      pictures so far / pictures in one round              film time
+ok  G     40 moving numbers, from "1" to "277"                               number of the picture on the screen                  film time
+
+3. PHYSICS
+          test                                                               found                                                must be
+ok  flow  half a round later: the mirror picture with the colors exchanged   differs by 0.3%                                      the same picture (a wake of this kind has this symmetry)
+ok  flow  rhythm from the zero crossings and from the stored spectrum        0.1837 and 0.1839                                    equal (rounds x thickness / speed of the water)
+ok  flow  rhythm against measurements for one post in a wide stream          0.184, 10% faster                                    0.167 (Williamson 1988); faster here: neighbours 8 thicknesses away, 12 cells
+ok  flow  rhythm for Re 90, 105, 110, 120, 140                               0.1767 0.1834 0.1857 0.1890 0.1955                   rises with the speed, as in measurements
+ok  flow  turning far ahead of the post                                      at most 0.02, behind the post up to 3.1              close to zero
+ok  net   false stripes: turning ahead of the post in the pictures of the ne 0.014 0.079 0.261 (computed 0.007)                   grows with every step; 10, 30, 50 pictures
+ok  all   error, one step: from the pictures of the film and stored in the r 0.00815 and 0.00815                                  equal
+ok  all   error, formula: from the pictures of the film and stored in the re 0.01067 and 0.01053                                  equal within 2% (it adds up 15 times the rounding of the stored pictures)
+ok  all   error, kept: from the pictures of the film and stored in the repos 0.11009 and 0.11009                                  equal
+ok  all   error, clock: from the pictures of the film and stored in the repo 0.04626 and 0.04625                                  equal
+ok  all   errors of the network on its own: film and repository, seven horiz largest difference 0.09%                             equal
+ok  clock the average and six waves, added up here                           4.65%                                                4.63% (stored pictures of the model)
+ok  H1    the second curve obeys the equations of Lorenz                     solved again from one of its points: differs by 0.18 small for a short time
+ok  H1    "something that never repeats"                                     best repetition of the first five time units: 1.13 o no repetition
+
+RESULT: all numbers agree

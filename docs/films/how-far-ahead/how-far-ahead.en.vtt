@@ -1,0 +1,149 @@
+WEBVTT
+
+1
+00:00:00.900 --> 00:00:08.159
+Water flows past a post. Behind it,
+vortices leave in turn: one above, one below.
+
+2
+00:00:08.309 --> 00:00:13.198
+The pattern looks simple.
+Can a neural network tell what comes next?
+
+3
+00:00:13.848 --> 00:00:19.282
+This is a computer simulation.
+Red turns to the left, blue to the right.
+
+4
+00:00:19.532 --> 00:00:25.762
+Behind a post one centimeter thick,
+in slow water, one round takes about five seconds.
+
+5
+00:00:26.112 --> 00:00:29.350
+We cut the flow into pictures, ten a second.
+
+6
+00:00:29.800 --> 00:00:35.009
+Now a game. Here are four
+pictures. Draw the next one.
+
+7
+00:00:35.759 --> 00:00:41.474
+The network looks at every place three times:
+sharp, blurred, and very blurred.
+
+8
+00:00:41.924 --> 00:00:46.417
+It does not draw a new picture.
+It only draws the change.
+
+9
+00:00:46.867 --> 00:00:52.210
+It has 83,000 numbers to adjust,
+learned from wakes at six other speeds.
+
+10
+00:00:52.760 --> 00:00:58.436
+Now a speed that it has never seen.
+The next picture is less than one percent off.
+
+11
+00:00:59.086 --> 00:01:04.161
+But one step is an easy game.
+A simple formula is almost as good.
+
+12
+00:01:04.511 --> 00:01:09.589
+So we take the true pictures away.
+The network must go on from its own.
+
+13
+00:01:10.239 --> 00:01:13.230
+Ten pictures ahead, it still looks good.
+
+14
+00:01:14.380 --> 00:01:19.722
+At thirty, false stripes grow.
+At fifty, the wake is ruined.
+
+15
+00:01:20.072 --> 00:01:24.778
+Every picture inherits the mistakes
+of the last one, and adds its own.
+
+16
+00:01:25.162 --> 00:01:32.177
+The limit was set before the test: 15 percent.
+The network keeps it for only 15 pictures.
+
+17
+00:01:32.427 --> 00:01:36.940
+Now the laziest forecast:
+keep the old picture, and wait.
+
+18
+00:01:37.290 --> 00:01:41.927
+It gets worse and worse.
+But then, it gets better again!
+
+19
+00:01:42.177 --> 00:01:49.359
+After 52 pictures, the old picture is almost
+right. The wake repeats, like a clock.
+
+20
+00:01:50.109 --> 00:01:57.057
+So we change the question. Not:
+what comes next? But: what time is it?
+
+21
+00:01:57.407 --> 00:02:00.206
+Every position of the hand
+has its own picture.
+
+22
+00:02:00.656 --> 00:02:05.086
+An average picture, and six waves
+on top of it: that is all.
+
+23
+00:02:05.636 --> 00:02:11.055
+The waves are learned from two other wakes,
+one a little slower, one a little faster.
+
+24
+00:02:11.405 --> 00:02:17.125
+This is no neural network, only a sum
+of waves. But the rhythm is built in.
+
+25
+00:02:17.775 --> 00:02:22.652
+The same four pictures set the clock.
+Then both models run alone.
+
+26
+00:02:23.702 --> 00:02:29.035
+After fifty pictures, the network
+is lost. The clock is on time.
+
+27
+00:02:31.085 --> 00:02:37.718
+After 277 pictures, more than five
+rounds, it is only six percent off.
+
+28
+00:02:38.468 --> 00:02:42.821
+This has a price: it only works
+because this wake repeats.
+
+29
+00:02:43.059 --> 00:02:48.043
+So how far can a network see?
+Let it walk alone, and count.
+
+30
+00:02:48.393 --> 00:02:53.159
+And look at the flow first.
+It may tell you what to build in.

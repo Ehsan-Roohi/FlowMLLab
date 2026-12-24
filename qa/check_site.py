@@ -1,5 +1,7 @@
 """Publication gates for the generated browser artifact (no training)."""
+from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import unquote,urljoin,urlsplit
 import hashlib
 import json
 import sys
@@ -9,6 +11,42 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from flowmllab import ghia
 from qa.build_cavity_continuation_viewer import BUNDLE as CONTINUATION_BUNDLE, check_bundle
+
+class Page(HTMLParser):
+    def __init__(self):
+        super().__init__();self.ids=[];self.links=[];self.no_alt=0;self.titles=0
+    def handle_starttag(self,tag,attrs):
+        item=dict(attrs)
+        if item.get('id'):self.ids.append(item['id'])
+        self.links+=[item[k] for k in ('href','src','poster') if item.get(k)]
+        self.no_alt+=tag=='img' and 'alt' not in item
+        self.titles+=tag=='title'
+
+def check_pages(site):
+    """Every internal link, anchor, picture and video of every page; returns what the site links to outside."""
+    root='https://site.invalid/';pages={};errors=[];outside=set()
+    for file in sorted(site.rglob('*.html')):
+        text=file.read_text(encoding='utf-8');address=file.relative_to(site).as_posix()
+        page=pages[address]=Page();page.feed(text)
+        if address.startswith('notebooks/'):continue # executed notebooks, published as they are
+        if len(page.ids)!=len(set(page.ids)):errors.append(f'{address}: an id is used twice')
+        if page.no_alt:errors.append(f'{address}: picture without alternative text')
+        if page.titles!=1:errors.append(f'{address}: needs one title')
+        for mark in ('{{','[[','<!-- page','\u00c2\u00b7','\u00e2\u20ac'):
+            if mark in text:errors.append(f'{address}: unfinished or damaged text {mark!r}')
+    for address,page in pages.items():
+        if address.startswith('notebooks/'):continue
+        for link in page.links:
+            parts=urlsplit(urljoin(root+address,link))
+            if parts.scheme in ('data','mailto','javascript'):continue
+            if parts.netloc!='site.invalid':outside.add(link);continue
+            path=unquote(parts.path).lstrip('/')
+            target=path+'index.html' if path.endswith('/') or not path else path
+            if not (site/target).is_file():errors.append(f'{address}: missing {link}')
+            elif parts.fragment and target in pages and unquote(parts.fragment) not in pages[target].ids:
+                errors.append(f'{address}: missing anchor {link}')
+    assert not errors,'\n'+'\n'.join(errors)
+    return pages,outside
 
 def check(site):
     site=Path(site);data=site/'assets/cavity'
@@ -46,13 +84,22 @@ def check(site):
             for low,high in meta['ranges'].values():
                 assert scale['min']<=low<=high<=scale['max']
         assert (data/f're{re}-profiles.csv').is_file()
-    page=(site/'index.html').read_text(encoding='utf-8')
+    pages,outside=check_pages(site)
+    read=lambda address:(site/address/'index.html').read_text(encoding='utf-8')
+    home,course,about,coupling=read('.'),read('course'),read('about'),read('course/week01_2')
     inv=json.loads((site/'course_inventory.json').read_text())
-    assert page.count('<article class="module"')==len(inv['modules'])
-    assert 'https://doi.org/10.1016/j.aitf.2026.100064' in page
-    assert 'https://github.com/Ehsan-Roohi/FlowMLLab' in page
-    assert ' · Weeks 1–22</p>' in page
-    assert 'Â·' not in page and 'â€“' not in page
+    # The complete maintained unit sequence must survive the presentation layer.
+    assert course.count('<article class="module"')==len(inv['modules'])
+    for unit in inv['modules']:
+        folder=unit['page'].split('/')[1]
+        assert f'href="../course/{folder}/"' in course,folder
+        assert f'https://github.com/Ehsan-Roohi/FlowMLLab/blob/main/{unit["page"]}' in read(f'course/{folder}'),folder
+    assert 'https://doi.org/10.1016/j.aitf.2026.100064' in home
+    assert 'https://github.com/Ehsan-Roohi/FlowMLLab' in home
+    assert ' · Weeks 1–22</p>' in about
+    size=sum(f.stat().st_size for f in site.rglob('*') if f.is_file())
+    assert size<900e6,f'GitHub Pages allows 1 GB; the site has {size/1e6:.0f} MB'
+    print(f'PASS: {len(pages)} pages, every internal link, anchor and picture; {len(outside)} outside links not contacted; {size/1e6:.0f} MB.')
     assert (site/'build.json').is_file()
     movie_receipt = ROOT/'results/cavity_startup/media/movies.json'
     if movie_receipt.is_file():
@@ -62,7 +109,7 @@ def check(site):
         for entry in movie_manifest['fields'].values():
             assert hashlib.sha256((site/'cavity-startup'/entry['movie']).read_bytes()).hexdigest() == entry['movie_sha256']
     if (CONTINUATION_BUNDLE/'media/preview_manifest.json').is_file():
-        assert '<a href="cavity-continuation/" target="_blank" rel="noopener noreferrer">' in page
+        assert 'href="../../cavity-continuation/"' in coupling
         source_preview = check_bundle(CONTINUATION_BUNDLE)
         deployed_preview = check_bundle(site/'cavity-continuation', require_readme=False)
         assert source_preview == deployed_preview
@@ -71,7 +118,7 @@ def check(site):
         print('PASS: separate continuation route; 3 verified video/poster pairs; 201 common physical times from 0 to 100.')
     final_results = ROOT/'results/cavity_settling'
     if (final_results/'index.html').is_file():
-        assert '<a href="cavity-settling/" target="_blank" rel="noopener noreferrer">' in page
+        assert 'href="../../cavity-settling/"' in coupling
         target=site/'cavity-settling'
         assert (target/'index.html').read_bytes()==(final_results/'index.html').read_bytes()
         identities=json.loads((final_results/'manifest.json').read_text())['files']
@@ -79,16 +126,6 @@ def check(site):
         figures += [(item['file'],item['sha256']) for item in json.loads((final_results/'lesson_figures/manifest.json').read_text())['files']]
         for name,expected in figures:
             assert hashlib.sha256((target/name).read_bytes()).hexdigest()==expected,name
-        from html.parser import HTMLParser
-        from urllib.parse import urlsplit,unquote
-        class Assets(HTMLParser):
-            def handle_starttag(self,tag,attrs):
-                item=dict(attrs);url=item.get('href',item.get('src',''))
-                parsed=urlsplit(url)
-                if parsed.path and not parsed.scheme and not parsed.netloc:
-                    assert (target/unquote(parsed.path)).exists(),url
-                if tag=='img':assert item.get('alt')
-        Assets().feed((target/'index.html').read_text(encoding='utf-8'))
         assert len(figures)==76
         assert not (target/'data').exists()
         print('PASS: final-results route; 38 physical figures in PNG/PDF; all seven outcomes and CPU companion.')
