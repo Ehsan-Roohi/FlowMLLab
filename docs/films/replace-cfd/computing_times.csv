@@ -1,0 +1,12 @@
+solution,made_by,computer,computing_time_minutes,close_to_its_end_after_minutes,difference_from_the_accurate_cfd_percent,compared_on
+CFD with 552960 equal cells,this film,laptop (graphics processor),1.35,0.3085,2.753,plane in the middle of the box
+CFD with 552960 fitted cells,this film,laptop (graphics processor),4.419,1.114,0.9239,plane in the middle of the box
+CFD with 1310720 fitted cells,this film,laptop (graphics processor),16.58,4.317,0.5224,plane in the middle of the box
+CFD with 552960 equal cells on the processor,this film,laptop (4 processor cores),11.85,,2.753,plane in the middle of the box
+network with 10276 numbers after 5 minutes,this film,laptop (graphics processor),5,,10.35,plane in the middle of the box
+network with 10276 numbers after 10 minutes,this film,laptop (graphics processor),10,,3.348,plane in the middle of the box
+network with 10276 numbers after 15 minutes,this film,laptop (graphics processor),15,,0.6025,plane in the middle of the box
+network with 10276 numbers when it is as close as CFD with 552960 fitted cells,this film,laptop (graphics processor),13.05,,0.8892,plane in the middle of the box
+network with 10276 numbers when it is as close as CFD with 1310720 fitted cells,this film,laptop (graphics processor),14.6,,0.5175,plane in the middle of the box
+network with 10276 numbers at the end,this film,laptop (graphics processor),22.92,,0.2731,plane in the middle of the box
+network of the study with 22084 numbers,Roohi and McDevitt 2026,one NVIDIA B200,798,,0.1795,whole box without a strip at the walls

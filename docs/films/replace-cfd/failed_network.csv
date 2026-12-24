@@ -1,0 +1,11 @@
+reynolds_number,from_widths_below_the_lid,to_widths_below_the_lid,error_percent_of_the_failed_network_of_the_study,error_percent_of_the_smaller_cfd_of_the_study
+1000,0,0.5,2.696,1.189
+1000,0.5,1,11.82,1.028
+1000,1,1.5,42.56,2.121
+1000,1.5,2,52.43,1.393
+1000,2,2.5,64.55,0.8617
+1000,2.5,3,97.59,4.126
+1000,3,3.5,39.14,2.548
+1000,3.5,4,60.64,0.8375
+1000,4,4.5,96.62,6.323
+1000,4.5,5,29.02,5.533

@@ -1,0 +1,9 @@
+reynolds_number,vortex,times_slower_than_the_lid,height_cfd_of_the_study,height_network_of_the_study,height_small_cfd,small_cfd_first_seen_after_seconds,error_percent_of_the_network_trained_for_the_film
+250,1,5,0.6551,0.6552,0.6589,0.1,0.2575
+250,2,110,-0.3138,-0.3129,-0.3209,0.6,1.238
+250,3,250000,-1.94,-1.937,-1.949,4.9,6.326
+250,4,520000000,-3.547,-3.542,-3.555,14,10.78
+1000,1,,0.2898,0.337,,,
+1000,2,,-0.6036,-0.4043,,,
+1000,3,,-1.779,-1.542,,,
+1000,4,,-3.407,-3.168,,,

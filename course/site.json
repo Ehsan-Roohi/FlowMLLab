@@ -509,6 +509,18 @@
         "13",
         "4"
       ]
+    },
+    {
+      "number": "05",
+      "slug": "replace-cfd",
+      "title": "Can a neural network replace CFD?",
+      "length": "3 min 8 s",
+      "card": "The same box of water, once with CFD and once with a neural network. How close do they come, and what does it cost?",
+      "alt": "Two deep boxes of water side by side, one computed with CFD, one found by a neural network. Both show the same vortices.",
+      "units": [
+        "13",
+        "4"
+      ]
     }
   ]
 }

@@ -1,0 +1,140 @@
+﻿FlowMLLab film 05, "Can a neural network replace CFD?": check of all numbers
+data: a small CFD with 552,960 cells and a small network with 10,276 numbers, both made for the film on one laptop; the study of Roohi and McDevitt from FlowMLLab
+
+1. NARRATION
+    cue   words of the narration                                                                   recomputed                                                                           where it comes from
+ok  A1    "five times deeper than wide"                                                            48 x 240 x 48 cells of equal size                                                    data/cfd_middle.npz
+ok  A2    "a second way"                                                                           CFD and a network                                                                    
+ok  B1    "more than half a million small cells"                                                   552,960                                                                              data/cfd_middle.npz
+ok  B2    "a second vortex"                                                                        born after 0.1 0.6 4.9 14.0 seconds                                                  small CFD: changes of direction on the vertical line in the middle
+ok  B2    "a third"                                                                                4 vortices at the end                                                                small CFD
+ok  B2    "a fourth"                                                                               4 vortices at the end                                                                small CFD
+ok  B3    "After forty seconds"                                                                    100 units of time of 0.40 s; from then until 60 s the speed changes by 0.025% at most, at any depth small CFD
+ok  B3    "less than two minutes"                                                                  72 90 seconds; on 4 processor cores 11.8 minutes                                     clock of the calculation on the graphics processor
+ok  C1    "with ten thousand numbers"                                                              10,276                                                                               weights and constants of all layers: 13 -> 48 -> 48 -> 48 -> 48 -> 48 -> 4
+ok  C2    "thousands of points"                                                                    20,000 points at a time                                                              data/network.npz
+ok  D1    "three million cells"                                                                    3,124,224                                                                            FlowMLLab, results/deep_cavity_cfd_pinn
+ok  D2    "a hundred times slower"                                                                 113                                                                                  speed_by_height_3d.csv at the center of the vortex
+ok  D2    "two hundred and fifty thousand times"                                                   245,327                                                                              the same
+ok  D2    "five hundred and twenty million times"                                                  516,876,257                                                                          the same
+ok  D3    "less than two tenths of a percent"                                                      0.1795%                                                                              errors_3d.csv, Reynolds number 250, interior
+ok  D3    "CFD with fewer cells is further away than the network"                                  0.4471% with 921,600 cells                                                           errors_3d.csv
+ok  E1    "After one minute on a laptop, our CFD is three percent off"                             2.75% after one minute, 2.75% at the end                                             data/race.npz, against the CFD of the study, middle plane
+ok  E1    "With the same number of cells"                                                          552,960 and 552,960                                                                  data/race.npz
+ok  E1    "small ones where they are needed"                                                       heights of the cells from 0.0033 at the lid to 0.0265 at the floor; all equal: 0.0208 data/race.npz
+ok  E1    "it is only one percent off"                                                             1.09% after one minute, 0.92% at the end                                             data/race.npz
+ok  E2    "thirteen minutes to come as close"                                                      as close as the CFD with fitted cells after 13.0 minutes                             stored steps of the training
+ok  E2    "With more training, it comes even closer"                                               0.27% at the end of the training, against 0.92%                                      network, evaluated again; data/race.npz
+ok  E2    "so does CFD, with more cells"                                                           1,310,720 fitted cells: 0.52%                                                        data/race.npz
+ok  F1    "four times faster"                                                                      Reynolds number 1000 and 250                                                         errors_3d.csv
+ok  F1    "eighteen hours"                                                                         published                                                                            Roohi and McDevitt 2026 (under review): attempt A
+ok  F1    "the vortices are still in the wrong place"                                              heights of the lower three vortices off by 0.20 0.24 0.24 widths                     vortices.csv
+ok  G1    "It is slower"                                                                           as close as the CFD after 13.0 minutes, the CFD after 1.1                            data/race.npz, both on the same graphics processor
+ok  G1    "it can fail without a warning"                                                          8.601% off after 18 hours at Reynolds number 1000                                    errors_3d.csv; Roohi and McDevitt 2026 (under review)
+ok  G2    "two different ways"                                                                     CFD and a network                                                                    
+ok  all   every cue has a Persian subtitle                                                         18 and 18                                                                            
+ok  C2    "At first, these numbers are random, and so is the flow."                                error of the first flow 168%                                                         stored steps of the training
+ok  C3    "the law is broken less and less"                                                        typical size of what is left over: 2.9 at the start, 9.7e-04 at the end              data/learning.npz
+ok  C3    "And still, the same vortices appear."                                                   errors in the four vortices 0.257%  1.24%  6.33%  10.8%                              network, evaluated again
+ok  C3    "The network never sees the CFD."                                                        the CFD is read only to keep the score                                               sim/net_qn.py
+ok  D2    "Even there, both show the same vortex."                                                 centers of the four vortices differ by at most 0.005 widths                          vortex_centers_3d.csv
+ok  F2    "No check of the training could tell. Only the comparison with CFD showed it."           published                                                                            Roohi and McDevitt 2026: "no check without a reference was found that tells an accurate solution from a wrong one"
+
+2. SCREEN
+    scene text on the screen                                                                       recomputed                                                                           where it comes from
+ok  A     05                                                                                       film or chapter number                                                               label
+ok  A     A box of water, 1 centimeter wide                                                        1 cm                                                                                 chosen
+ok  A     and 5 centimeters deep. Only its lid moves,                                              5 cm                                                                                 chosen
+ok  A     at up to 2.5 centimeters per second.                                                     2.5 cm/s                                                                             chosen, for Reynolds number 250
+ok  A     particles in computed flows, Reynolds number 250                                         249.1                                                                                speed x width / viscosity of water at 20 °C
+ok  B     particles in computed flows, Reynolds number 250                                         249.1                                                                                speed x width / viscosity of water at 20 °C
+ok  B     01                                                                                       film or chapter number                                                               label
+ok  B     552,960 cells                                                                            552,960                                                                              data/cfd_middle.npz
+ok  B     5 times slower than the lid                                                              5.0121                                                                               speed_by_height_3d.csv at the centers of the vortices
+ok  B     110 times slower than the lid                                                            113.305                                                                              speed_by_height_3d.csv at the centers of the vortices
+ok  B     250,000 times slower than the lid                                                        245327                                                                               speed_by_height_3d.csv at the centers of the vortices
+ok  B     520 million times slower than the lid                                                    5.16876e+08                                                                          speed_by_height_3d.csv at the centers of the vortices
+ok  B     80 seconds                                                                               1.35 minutes                                                                         clock of the calculation on the graphics processor
+ok  C     02                                                                                       film or chapter number                                                               label
+ok  C     the real one has 48 circles in every layer                                               48 in each of the 5 layers between the first and the last                            weights and constants of all layers
+ok  C     10,276 numbers                                                                           10,276                                                                               weights and constants of all layers
+ok  D     computed on 3.1 million cells                                                            3.12422e+06                                                                          96 x 339 x 96
+ok  D     03                                                                                       film or chapter number                                                               label
+ok  D     2026                                                                                     published                                                                            Roohi and McDevitt
+ok  D     times                                                                                    unit of the number above                                                             
+ok  D     million times                                                                            unit of the number above                                                             
+ok  D     0.18%                                                                                    0.1795                                                                               errors_3d.csv, Reynolds number 250, interior
+ok  D     (0.9 million) is off by                                                                  0.922 million                                                                        64 x 225 x 64
+ok  D     0.45%                                                                                    0.4471                                                                               errors_3d.csv
+ok  E     04                                                                                       film or chapter number                                                               label
+ok  E     2.8%                                                                                     2.75315                                                                              against the CFD of the study, middle plane
+ok  E     552,960 cells in each                                                                    552,960                                                                              cells of the two runs, data/race.npz
+ok  E     0.92%                                                                                    0.923932                                                                             against the CFD of the study, middle plane
+ok  E     0.27%                                                                                    0.273095                                                                             against the CFD of the study, middle plane
+ok  E     0.52%                                                                                    0.522408                                                                             against the CFD of the study, middle plane
+ok  E     more cells: 1,310,720, fitted too                                                        1,310,720                                                                            data/race.npz
+ok  F     Roohi and McDevitt, 2026; one of three attempts, all failed                              published                                                                            Roohi and McDevitt 2026 (under review)
+ok  F     05                                                                                       film or chapter number                                                               label
+ok  F     The lid moves four times faster:                                                         Reynolds number 1000 and 250                                                         errors_3d.csv
+ok  F     Reynolds number 1,000                                                                    1,000                                                                                errors_3d.csv
+ok  F     after 18 hours of training                                                               published                                                                            Roohi and McDevitt 2026 (under review)
+ok  F     3%                                                                                       2.696                                                                                failed_network.csv
+ok  F     12%                                                                                      11.82                                                                                failed_network.csv
+ok  F     43%                                                                                      42.56                                                                                failed_network.csv
+ok  F     52%                                                                                      52.43                                                                                failed_network.csv
+ok  F     65%                                                                                      64.55                                                                                failed_network.csv
+ok  F     98%                                                                                      97.59                                                                                failed_network.csv
+ok  F     39%                                                                                      39.14                                                                                failed_network.csv
+ok  F     61%                                                                                      60.64                                                                                failed_network.csv
+ok  F     97%                                                                                      96.62                                                                                failed_network.csv
+ok  F     29%                                                                                      29.02                                                                                failed_network.csv
+ok  G     05                                                                                       film or chapter number                                                               label
+ok  G     the study, Reynolds number 250                                                           249.1                                                                                speed x width / viscosity of water at 20 °C
+ok  G     FLOWMLLAB, WEEKS 4 AND 13                                                                weeks/week04, weeks/week13                                                           repository
+ok  G     The study: E. Roohi and C. J. McDevitt, 2026 (under review);                             published                                                                            Roohi and McDevitt
+ok  G     earlier version, two dimensions: arXiv:2610.38814.                                       published                                                                            Roohi and McDevitt
+ok  A     1 texts, from "a billion times slower" to "a billion times slower"                       scale of the colors: 9 powers of ten                                                 film/box3d.py, speed_color
+ok  B     1 texts, from "a billion times slower" to "a billion times slower"                       scale of the colors: 9 powers of ten                                                 film/box3d.py, speed_color
+ok  B     66 texts, from "0.1 seconds" to "40.0 seconds"                                           time step x number of steps                                                          data/cfd_middle.npz
+ok  B     86 texts, from "25" to "13,715"                                                          time steps, at most 13,715                                                           data/cfd_middle.npz
+ok  C     48 texts, from "x = 0.64" to "z = 0.49"                                                  place of the ball                                                                    data/probe.npz
+ok  C     47 texts, from "−0.0790" to "−0.0007"                                                    velocity and pressure there, network evaluated again                                 data/network.npz
+ok  C     47 texts, from "0" to "10,255"                                                           stored step of the training at this moment                                           data/learning.npz
+ok  C     6 texts, from "0.0001" to "10"                                                           scale                                                                                axis
+ok  D     29 texts, from "6" to "520"                                                              lid speed / typical speed at the height where the picture stands                     speed_by_height_3d.csv
+ok  E     10 texts, from "100%" to "25"                                                            scale                                                                                axis
+ok  E     26 texts, from "0 seconds" to "23 minutes"                                               reading of the clock, checked below                                                  data/race.npz
+ok  B     the clock starts with the water at rest, runs only forward and stops at 40.0 seconds     105 readings, from 0.1 to 40.0 s                                                     
+ok  E     the clock of the race starts at 0, runs only forward, shows 1 and 13 minutes when the narrator says so 107 readings, up to 23 minutes; 1 and 13 minutes                                     
+
+3. PHYSICS
+          test                                                                                     found                                                                                must be
+ok  cell  the shown cell: what flows in flows out again                                            largest flow through a face 0.1112, sum of all six -1e-16                            0
+ok  CFD   small CFD against the CFD of the study with 3.1 million cells                            2.75%; four vortices 2.73%  5.19%  4.12%  4.57%                                      the number of the film; every vortex within a few percent
+ok  CFD   centers of the four vortices, small CFD and the study                                    0.659 -0.321 -1.949 -3.555   and   0.655 -0.314 -1.940 -3.547                        nearly equal
+ok  CFD   two programs for the small CFD, for the processor and for the graphics processor         speed at every depth and stored time differs by at most 3e-09, the plane in the middle at the end by 9e-08 of the speed at this depth equal
+ok  CFD   "nothing changes any more"                                                               largest change of the speed at any depth from 40 to 60 s: 0.025%                     nearly 0
+ok  race  error of the CFD runs, measured again on 6 + 6 + 6 + 6 stored planes                     largest difference to the stored curves 4e-15%, 3e-15%, 6e-15%, 1e-14%               0
+ok  race  the curve of the network belongs to the training shown in scene C                        199 stored steps, 22.9 minutes                                                       equal
+ok  race  equal: 552,960 cells, 13,715 steps, 72 s, 90 s                                           2.75% off, close to it after 0.31 minutes; vortices 2.73%  5.19%  4.12%  4.57%; network as close after 10.5 minutes 
+ok  race  fit: 552,960 cells, 16,667 steps, 263 s, 267 s                                           0.92% off, close to it after 1.11 minutes; vortices 0.881%  3.8%  2.66%  1.2%; network as close after 13.0 minutes 
+ok  race  equal64: 1,310,720 cells, 21,845 steps, 259 s                                            1.58% off, close to it after 0.91 minutes; vortices 1.57%  2.83%  3%  6.53%; network as close after 11.4 minutes 
+ok  race  fit64: 1,310,720 cells, 22,222 steps, 995 s                                              0.52% off, close to it after 4.32 minutes; vortices 0.498%  2.18%  1.49%  4.83%; network as close after 14.6 minutes 
+ok  race  CFD with equal cells: its difference to the network of the study falls with the square of the cell size power 1.85; vortices equal 2.81%  5.38%  7.4%  9.17%; fit 0.925%  4.09%  8.32%  11.8%; equal64 1.65%  3.04%  4.21%  5.04%; fit64 0.537%  2.46%  4.73%  6.47% about 2
+ok  race  CFD with 48 and 64 equal cells per width, extrapolated to cells of no size, in the four vortices: network of the study, CFD of the study, network of the film 0.497%  0.715%  0.705%  0.853%; 0.468%  0.576%  5.36%  11.3%; 0.58%  1.71%  1.93%  2.16% in the two lowest vortices the network of the study is closer than its CFD
+ok  CFD   birth of the vortices: height of the new center when it is first seen                    0.1 s at 0.92; 0.6 s at -3.99; 4.9 s at -3.97; 14.0 s at -3.97                       the floor is at -4
+ok  net   the network keeps to the walls, the floor and the lid                                    difference at the lid 4e-09, speed at walls and floor 7e-10                          0
+ok  net   no water appears or gets lost in the flow of the network                                 largest divergence 1e-07, largest single part 9.5                                    0
+ok  net   the left and the right half of the span are mirror images                                5e-14                                                                                0
+ok  net   error of the network at the end: from its weights again, and stored in the training      0.27% and 0.27%; vortices 0.257%  1.24%  6.33%  10.8%                                equal
+ok  net   red points: what is left over of the law at 34 places, training step 0                   worked out with differences: 0.00015% away from the stored values                    nearly 0
+ok  net   red points: what is left over of the law at 34 places, training step 175                 worked out with differences: 0.0011% away from the stored values                     nearly 0
+ok  net   red points: what is left over of the law at 34 places, training step 10,255              worked out with differences: 0.048% away from the stored values                      nearly 0
+ok  ways  colors of 451 particles in scene B: their speed, and the stored flow                     median difference 0.6% (flow stored with half the cells)                             nearly 0
+ok  ways  particles of scene B go where the stored flow goes                                       median cosine of the angle 0.9995, way per picture 0.0250 widths                     1, and one way per picture for all (drawing speed)
+ok  ways  colors of 740 particles in scene C at the end: their speed, and the network evaluated again median difference 0.3%                                                               nearly 0
+ok  ways  colors of the particles of the study (CFD) in the middle plane, 3221 places              median difference to the stored middle plane 0.02%                                   nearly 0
+ok  ways  colors of the particles of the study (network) in the middle plane, 2175 places          median difference to the stored middle plane 0.01%                                   nearly 0
+ok  fail  error of the network that failed, at every depth: from the middle plane, and from the table (whole box) 5 19 51 67 59 99 36 58 91 28   and   3 12 43 52 65 98 39 61 97 29                    similar (plane and box are not the same)
+
+RESULT: all numbers agree

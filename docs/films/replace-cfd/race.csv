@@ -1,0 +1,590 @@
+run,minutes_of_computing,difference_from_the_accurate_cfd_percent
+CFD with 552960 equal cells,2.285e-06,100.8
+CFD with 552960 equal cells,0.00712,82.67
+CFD with 552960 equal cells,0.01181,74.13
+CFD with 552960 equal cells,0.01799,68.56
+CFD with 552960 equal cells,0.02266,64.2
+CFD with 552960 equal cells,0.02768,60.52
+CFD with 552960 equal cells,0.03253,57.16
+CFD with 552960 equal cells,0.03658,54.15
+CFD with 552960 equal cells,0.04086,51.29
+CFD with 552960 equal cells,0.07465,48.46
+CFD with 552960 equal cells,0.07995,45.79
+CFD with 552960 equal cells,0.08413,43.2
+CFD with 552960 equal cells,0.08854,40.69
+CFD with 552960 equal cells,0.09339,38.19
+CFD with 552960 equal cells,0.09844,35.86
+CFD with 552960 equal cells,0.1038,33.64
+CFD with 552960 equal cells,0.1093,31.47
+CFD with 552960 equal cells,0.1145,29.48
+CFD with 552960 equal cells,0.1191,27.59
+CFD with 552960 equal cells,0.1237,25.82
+CFD with 552960 equal cells,0.1278,24.11
+CFD with 552960 equal cells,0.1321,22.55
+CFD with 552960 equal cells,0.1367,21.1
+CFD with 552960 equal cells,0.1417,19.7
+CFD with 552960 equal cells,0.1459,18.43
+CFD with 552960 equal cells,0.1497,17.25
+CFD with 552960 equal cells,0.1545,16.15
+CFD with 552960 equal cells,0.1602,15.1
+CFD with 552960 equal cells,0.1652,14.15
+CFD with 552960 equal cells,0.1693,13.27
+CFD with 552960 equal cells,0.1737,12.43
+CFD with 552960 equal cells,0.1783,11.67
+CFD with 552960 equal cells,0.1836,10.97
+CFD with 552960 equal cells,0.1877,10.32
+CFD with 552960 equal cells,0.1923,9.701
+CFD with 552960 equal cells,0.1968,9.145
+CFD with 552960 equal cells,0.2013,8.631
+CFD with 552960 equal cells,0.2067,8.142
+CFD with 552960 equal cells,0.2099,7.705
+CFD with 552960 equal cells,0.213,7.3
+CFD with 552960 equal cells,0.216,6.927
+CFD with 552960 equal cells,0.2192,6.574
+CFD with 552960 equal cells,0.2221,6.257
+CFD with 552960 equal cells,0.2251,5.966
+CFD with 552960 equal cells,0.2284,5.69
+CFD with 552960 equal cells,0.2314,5.444
+CFD with 552960 equal cells,0.2344,5.218
+CFD with 552960 equal cells,0.2373,5.01
+CFD with 552960 equal cells,0.2406,4.814
+CFD with 552960 equal cells,0.2435,4.639
+CFD with 552960 equal cells,0.2468,4.479
+CFD with 552960 equal cells,0.2495,4.327
+CFD with 552960 equal cells,0.2526,4.193
+CFD with 552960 equal cells,0.2559,4.07
+CFD with 552960 equal cells,0.259,3.957
+CFD with 552960 equal cells,0.2622,3.851
+CFD with 552960 equal cells,0.2652,3.757
+CFD with 552960 equal cells,0.2678,3.67
+CFD with 552960 equal cells,0.2708,3.589
+CFD with 552960 equal cells,0.2738,3.517
+CFD with 552960 equal cells,0.2766,3.452
+CFD with 552960 equal cells,0.2796,3.392
+CFD with 552960 equal cells,0.2827,3.335
+CFD with 552960 equal cells,0.2856,3.285
+CFD with 552960 equal cells,0.2885,3.24
+CFD with 552960 equal cells,0.2914,3.197
+CFD with 552960 equal cells,0.2943,3.159
+CFD with 552960 equal cells,0.297,3.124
+CFD with 552960 equal cells,0.2998,3.092
+CFD with 552960 equal cells,0.3029,3.063
+CFD with 552960 equal cells,0.3058,3.036
+CFD with 552960 equal cells,0.3085,3.012
+CFD with 552960 equal cells,0.3117,2.99
+CFD with 552960 equal cells,0.3146,2.969
+CFD with 552960 equal cells,0.3179,2.951
+CFD with 552960 equal cells,0.3212,2.934
+CFD with 552960 equal cells,0.3242,2.919
+CFD with 552960 equal cells,0.3272,2.905
+CFD with 552960 equal cells,0.3303,2.892
+CFD with 552960 equal cells,0.3335,2.88
+CFD with 552960 equal cells,0.3367,2.869
+CFD with 552960 equal cells,0.3491,2.835
+CFD with 552960 equal cells,0.3613,2.811
+CFD with 552960 equal cells,0.3743,2.794
+CFD with 552960 equal cells,0.3862,2.782
+CFD with 552960 equal cells,0.3968,2.773
+CFD with 552960 equal cells,0.4076,2.767
+CFD with 552960 equal cells,0.4181,2.763
+CFD with 552960 equal cells,0.4289,2.76
+CFD with 552960 equal cells,0.4394,2.758
+CFD with 552960 equal cells,0.4502,2.757
+CFD with 552960 equal cells,0.4608,2.756
+CFD with 552960 equal cells,0.4714,2.755
+CFD with 552960 equal cells,0.4821,2.754
+CFD with 552960 equal cells,0.4926,2.754
+CFD with 552960 equal cells,0.5031,2.754
+CFD with 552960 equal cells,0.5135,2.754
+CFD with 552960 equal cells,0.5239,2.753
+CFD with 552960 equal cells,0.565,2.753
+CFD with 552960 equal cells,0.5754,2.753
+CFD with 552960 equal cells,0.586,2.753
+CFD with 552960 equal cells,0.5966,2.753
+CFD with 552960 equal cells,0.6072,2.753
+CFD with 552960 equal cells,0.6174,2.753
+CFD with 552960 equal cells,0.6282,2.753
+CFD with 552960 equal cells,0.6686,2.753
+CFD with 552960 equal cells,0.6794,2.753
+CFD with 552960 equal cells,0.6898,2.753
+CFD with 552960 equal cells,0.7006,2.753
+CFD with 552960 equal cells,0.7133,2.753
+CFD with 552960 equal cells,0.726,2.753
+CFD with 552960 equal cells,0.7383,2.753
+CFD with 552960 equal cells,0.7511,2.753
+CFD with 552960 equal cells,0.7618,2.753
+CFD with 552960 equal cells,0.7727,2.753
+CFD with 552960 equal cells,0.7835,2.753
+CFD with 552960 equal cells,0.7943,2.753
+CFD with 552960 equal cells,0.8053,2.753
+CFD with 552960 equal cells,0.8161,2.753
+CFD with 552960 equal cells,0.8267,2.753
+CFD with 552960 equal cells,0.8375,2.753
+CFD with 552960 equal cells,0.8906,2.753
+CFD with 552960 equal cells,0.9438,2.753
+CFD with 552960 equal cells,0.9974,2.753
+CFD with 552960 equal cells,1.051,2.753
+CFD with 552960 equal cells,1.104,2.753
+CFD with 552960 equal cells,1.188,2.753
+CFD with 552960 equal cells,1.255,2.753
+CFD with 552960 equal cells,1.35,2.753
+CFD with 552960 equal cells,1.35,2.753
+CFD with 552960 fitted cells,3.477e-06,100
+CFD with 552960 fitted cells,0.04162,82.14
+CFD with 552960 fitted cells,0.05309,74.02
+CFD with 552960 fitted cells,0.06315,68.35
+CFD with 552960 fitted cells,0.07289,63.9
+CFD with 552960 fitted cells,0.08243,60.22
+CFD with 552960 fitted cells,0.0921,56.86
+CFD with 552960 fitted cells,0.1017,53.75
+CFD with 552960 fitted cells,0.111,50.87
+CFD with 552960 fitted cells,0.1206,48.01
+CFD with 552960 fitted cells,0.1302,45.24
+CFD with 552960 fitted cells,0.1399,42.61
+CFD with 552960 fitted cells,0.1502,39.99
+CFD with 552960 fitted cells,0.1608,37.46
+CFD with 552960 fitted cells,0.1713,35.1
+CFD with 552960 fitted cells,0.1808,32.79
+CFD with 552960 fitted cells,0.1923,30.59
+CFD with 552960 fitted cells,0.2036,28.56
+CFD with 552960 fitted cells,0.215,26.61
+CFD with 552960 fitted cells,0.2261,24.77
+CFD with 552960 fitted cells,0.2372,23.09
+CFD with 552960 fitted cells,0.2486,21.47
+CFD with 552960 fitted cells,0.2611,19.97
+CFD with 552960 fitted cells,0.2729,18.59
+CFD with 552960 fitted cells,0.284,17.28
+CFD with 552960 fitted cells,0.2943,16.06
+CFD with 552960 fitted cells,0.3055,14.96
+CFD with 552960 fitted cells,0.3173,13.9
+CFD with 552960 fitted cells,0.3284,12.93
+CFD with 552960 fitted cells,0.3401,12.04
+CFD with 552960 fitted cells,0.3513,11.2
+CFD with 552960 fitted cells,0.3631,10.42
+CFD with 552960 fitted cells,0.4026,9.709
+CFD with 552960 fitted cells,0.4142,9.038
+CFD with 552960 fitted cells,0.4242,8.418
+CFD with 552960 fitted cells,0.4353,7.857
+CFD with 552960 fitted cells,0.4471,7.325
+CFD with 552960 fitted cells,0.4587,6.834
+CFD with 552960 fitted cells,0.4705,6.39
+CFD with 552960 fitted cells,0.4829,5.97
+CFD with 552960 fitted cells,0.4946,5.582
+CFD with 552960 fitted cells,0.5041,5.232
+CFD with 552960 fitted cells,0.5155,4.901
+CFD with 552960 fitted cells,0.5277,4.595
+CFD with 552960 fitted cells,0.5392,4.32
+CFD with 552960 fitted cells,0.5505,4.059
+CFD with 552960 fitted cells,0.5907,3.819
+CFD with 552960 fitted cells,0.6005,3.602
+CFD with 552960 fitted cells,0.6106,3.397
+CFD with 552960 fitted cells,0.6236,3.208
+CFD with 552960 fitted cells,0.6354,3.038
+CFD with 552960 fitted cells,0.647,2.877
+CFD with 552960 fitted cells,0.6579,2.729
+CFD with 552960 fitted cells,0.6691,2.596
+CFD with 552960 fitted cells,0.6796,2.469
+CFD with 552960 fitted cells,0.6909,2.353
+CFD with 552960 fitted cells,0.7012,2.248
+CFD with 552960 fitted cells,0.7113,2.149
+CFD with 552960 fitted cells,0.7229,2.058
+CFD with 552960 fitted cells,0.7339,1.976
+CFD with 552960 fitted cells,0.7434,1.898
+CFD with 552960 fitted cells,0.753,1.826
+CFD with 552960 fitted cells,0.7621,1.761
+CFD with 552960 fitted cells,0.7715,1.7
+CFD with 552960 fitted cells,0.7809,1.644
+CFD with 552960 fitted cells,0.7899,1.593
+CFD with 552960 fitted cells,0.7995,1.545
+CFD with 552960 fitted cells,0.809,1.5
+CFD with 552960 fitted cells,0.8179,1.46
+CFD with 552960 fitted cells,0.8271,1.422
+CFD with 552960 fitted cells,0.8364,1.387
+CFD with 552960 fitted cells,0.8455,1.355
+CFD with 552960 fitted cells,0.8548,1.325
+CFD with 552960 fitted cells,0.864,1.297
+CFD with 552960 fitted cells,0.8731,1.272
+CFD with 552960 fitted cells,0.8824,1.248
+CFD with 552960 fitted cells,0.8919,1.225
+CFD with 552960 fitted cells,0.9012,1.205
+CFD with 552960 fitted cells,0.9107,1.186
+CFD with 552960 fitted cells,0.9199,1.168
+CFD with 552960 fitted cells,0.9291,1.152
+CFD with 552960 fitted cells,0.9963,1.097
+CFD with 552960 fitted cells,1.034,1.056
+CFD with 552960 fitted cells,1.072,1.025
+CFD with 552960 fitted cells,1.114,1.001
+CFD with 552960 fitted cells,1.152,0.9833
+CFD with 552960 fitted cells,1.222,0.9694
+CFD with 552960 fitted cells,1.264,0.9587
+CFD with 552960 fitted cells,1.31,0.9505
+CFD with 552960 fitted cells,1.352,0.9442
+CFD with 552960 fitted cells,1.392,0.9393
+CFD with 552960 fitted cells,1.439,0.9356
+CFD with 552960 fitted cells,1.573,0.9327
+CFD with 552960 fitted cells,1.613,0.9306
+CFD with 552960 fitted cells,1.658,0.9289
+CFD with 552960 fitted cells,1.697,0.9277
+CFD with 552960 fitted cells,1.737,0.9267
+CFD with 552960 fitted cells,1.778,0.926
+CFD with 552960 fitted cells,1.847,0.9255
+CFD with 552960 fitted cells,1.891,0.9251
+CFD with 552960 fitted cells,1.932,0.9248
+CFD with 552960 fitted cells,1.969,0.9245
+CFD with 552960 fitted cells,2.005,0.9244
+CFD with 552960 fitted cells,2.042,0.9243
+CFD with 552960 fitted cells,2.078,0.9242
+CFD with 552960 fitted cells,2.115,0.9241
+CFD with 552960 fitted cells,2.153,0.9241
+CFD with 552960 fitted cells,2.227,0.924
+CFD with 552960 fitted cells,2.265,0.924
+CFD with 552960 fitted cells,2.303,0.924
+CFD with 552960 fitted cells,2.342,0.924
+CFD with 552960 fitted cells,2.409,0.924
+CFD with 552960 fitted cells,2.447,0.9239
+CFD with 552960 fitted cells,2.486,0.9239
+CFD with 552960 fitted cells,2.524,0.9239
+CFD with 552960 fitted cells,2.562,0.9239
+CFD with 552960 fitted cells,2.599,0.9239
+CFD with 552960 fitted cells,2.637,0.9239
+CFD with 552960 fitted cells,2.674,0.9239
+CFD with 552960 fitted cells,2.711,0.9239
+CFD with 552960 fitted cells,2.748,0.9239
+CFD with 552960 fitted cells,2.966,0.9239
+CFD with 552960 fitted cells,3.19,0.9239
+CFD with 552960 fitted cells,3.406,0.9239
+CFD with 552960 fitted cells,3.617,0.9239
+CFD with 552960 fitted cells,3.802,0.9239
+CFD with 552960 fitted cells,4.019,0.9239
+CFD with 552960 fitted cells,4.235,0.9239
+CFD with 552960 fitted cells,4.419,0.9239
+CFD with 552960 fitted cells,4.419,0.9239
+CFD with 1310720 fitted cells,2.909e-06,100
+CFD with 1310720 fitted cells,0.0367,82.12
+CFD with 1310720 fitted cells,0.08122,73.97
+CFD with 1310720 fitted cells,0.126,68.31
+CFD with 1310720 fitted cells,0.1636,63.95
+CFD with 1310720 fitted cells,0.1985,60.18
+CFD with 1310720 fitted cells,0.2438,56.89
+CFD with 1310720 fitted cells,0.2862,53.79
+CFD with 1310720 fitted cells,0.3287,50.89
+CFD with 1310720 fitted cells,0.3706,48.04
+CFD with 1310720 fitted cells,0.4757,45.27
+CFD with 1310720 fitted cells,0.5194,42.63
+CFD with 1310720 fitted cells,0.5678,40.01
+CFD with 1310720 fitted cells,0.6094,37.53
+CFD with 1310720 fitted cells,0.6518,35.11
+CFD with 1310720 fitted cells,0.6998,32.84
+CFD with 1310720 fitted cells,0.7484,30.64
+CFD with 1310720 fitted cells,0.7899,28.6
+CFD with 1310720 fitted cells,0.8341,26.64
+CFD with 1310720 fitted cells,0.8738,24.8
+CFD with 1310720 fitted cells,0.9097,23.11
+CFD with 1310720 fitted cells,0.9515,21.49
+CFD with 1310720 fitted cells,1.053,20.01
+CFD with 1310720 fitted cells,1.088,18.6
+CFD with 1310720 fitted cells,1.136,17.31
+CFD with 1310720 fitted cells,1.18,16.09
+CFD with 1310720 fitted cells,1.223,14.97
+CFD with 1310720 fitted cells,1.267,13.91
+CFD with 1310720 fitted cells,1.308,12.93
+CFD with 1310720 fitted cells,1.354,12.03
+CFD with 1310720 fitted cells,1.4,11.19
+CFD with 1310720 fitted cells,1.442,10.42
+CFD with 1310720 fitted cells,1.486,9.686
+CFD with 1310720 fitted cells,1.524,9.023
+CFD with 1310720 fitted cells,1.56,8.396
+CFD with 1310720 fitted cells,1.654,7.826
+CFD with 1310720 fitted cells,1.686,7.288
+CFD with 1310720 fitted cells,1.723,6.79
+CFD with 1310720 fitted cells,1.757,6.337
+CFD with 1310720 fitted cells,1.794,5.91
+CFD with 1310720 fitted cells,1.83,5.522
+CFD with 1310720 fitted cells,1.867,5.156
+CFD with 1310720 fitted cells,1.9,4.823
+CFD with 1310720 fitted cells,1.933,4.508
+CFD with 1310720 fitted cells,1.966,4.223
+CFD with 1310720 fitted cells,2.001,3.954
+CFD with 1310720 fitted cells,2.034,3.704
+CFD with 1310720 fitted cells,2.067,3.478
+CFD with 1310720 fitted cells,2.1,3.264
+CFD with 1310720 fitted cells,2.133,3.069
+CFD with 1310720 fitted cells,2.226,2.885
+CFD with 1310720 fitted cells,2.258,2.718
+CFD with 1310720 fitted cells,2.29,2.56
+CFD with 1310720 fitted cells,2.326,2.417
+CFD with 1310720 fitted cells,2.357,2.281
+CFD with 1310720 fitted cells,2.39,2.155
+CFD with 1310720 fitted cells,2.421,2.041
+CFD with 1310720 fitted cells,2.453,1.932
+CFD with 1310720 fitted cells,2.485,1.834
+CFD with 1310720 fitted cells,2.518,1.74
+CFD with 1310720 fitted cells,2.549,1.655
+CFD with 1310720 fitted cells,2.583,1.574
+CFD with 1310720 fitted cells,2.615,1.501
+CFD with 1310720 fitted cells,2.648,1.431
+CFD with 1310720 fitted cells,2.68,1.367
+CFD with 1310720 fitted cells,2.712,1.308
+CFD with 1310720 fitted cells,2.809,1.252
+CFD with 1310720 fitted cells,2.855,1.201
+CFD with 1310720 fitted cells,2.901,1.153
+CFD with 1310720 fitted cells,2.944,1.109
+CFD with 1310720 fitted cells,2.978,1.068
+CFD with 1310720 fitted cells,3.011,1.03
+CFD with 1310720 fitted cells,3.045,0.9939
+CFD with 1310720 fitted cells,3.079,0.9606
+CFD with 1310720 fitted cells,3.111,0.9302
+CFD with 1310720 fitted cells,3.145,0.9014
+CFD with 1310720 fitted cells,3.178,0.8751
+CFD with 1310720 fitted cells,3.212,0.8503
+CFD with 1310720 fitted cells,3.245,0.8276
+CFD with 1310720 fitted cells,3.284,0.8061
+CFD with 1310720 fitted cells,3.321,0.7866
+CFD with 1310720 fitted cells,3.516,0.7204
+CFD with 1310720 fitted cells,3.65,0.6713
+CFD with 1310720 fitted cells,3.815,0.6346
+CFD with 1310720 fitted cells,4.04,0.6072
+CFD with 1310720 fitted cells,4.186,0.5865
+CFD with 1310720 fitted cells,4.317,0.5709
+CFD with 1310720 fitted cells,4.448,0.5592
+CFD with 1310720 fitted cells,4.64,0.5503
+CFD with 1310720 fitted cells,4.771,0.5435
+CFD with 1310720 fitted cells,4.902,0.5383
+CFD with 1310720 fitted cells,5.034,0.5344
+CFD with 1310720 fitted cells,5.224,0.5315
+CFD with 1310720 fitted cells,5.353,0.5292
+CFD with 1310720 fitted cells,5.484,0.5275
+CFD with 1310720 fitted cells,5.613,0.5262
+CFD with 1310720 fitted cells,5.825,0.5252
+CFD with 1310720 fitted cells,5.976,0.5245
+CFD with 1310720 fitted cells,6.119,0.524
+CFD with 1310720 fitted cells,6.25,0.5236
+CFD with 1310720 fitted cells,6.44,0.5233
+CFD with 1310720 fitted cells,6.575,0.523
+CFD with 1310720 fitted cells,6.726,0.5229
+CFD with 1310720 fitted cells,6.88,0.5227
+CFD with 1310720 fitted cells,7.137,0.5226
+CFD with 1310720 fitted cells,7.297,0.5226
+CFD with 1310720 fitted cells,7.451,0.5225
+CFD with 1310720 fitted cells,7.648,0.5225
+CFD with 1310720 fitted cells,7.783,0.5225
+CFD with 1310720 fitted cells,7.941,0.5225
+CFD with 1310720 fitted cells,8.112,0.5224
+CFD with 1310720 fitted cells,8.323,0.5224
+CFD with 1310720 fitted cells,8.461,0.5224
+CFD with 1310720 fitted cells,8.621,0.5224
+CFD with 1310720 fitted cells,8.834,0.5224
+CFD with 1310720 fitted cells,8.994,0.5224
+CFD with 1310720 fitted cells,9.158,0.5224
+CFD with 1310720 fitted cells,9.379,0.5224
+CFD with 1310720 fitted cells,9.547,0.5224
+CFD with 1310720 fitted cells,9.71,0.5224
+CFD with 1310720 fitted cells,9.865,0.5224
+CFD with 1310720 fitted cells,10.81,0.5224
+CFD with 1310720 fitted cells,11.66,0.5224
+CFD with 1310720 fitted cells,12.59,0.5224
+CFD with 1310720 fitted cells,13.39,0.5224
+CFD with 1310720 fitted cells,14.28,0.5224
+CFD with 1310720 fitted cells,15.02,0.5224
+CFD with 1310720 fitted cells,15.76,0.5224
+CFD with 1310720 fitted cells,16.58,0.5224
+CFD with 1310720 fitted cells,16.58,0.5224
+network with 10276 numbers,0,168.5
+network with 10276 numbers,0.0009465,223.2
+network with 10276 numbers,0.001828,262.9
+network with 10276 numbers,0.002547,235.6
+network with 10276 numbers,0.003494,197.1
+network with 10276 numbers,0.004433,169.9
+network with 10276 numbers,0.00538,153.8
+network with 10276 numbers,0.006094,143.3
+network with 10276 numbers,0.006655,135.3
+network with 10276 numbers,0.007174,129.1
+network with 10276 numbers,0.007682,125.8
+network with 10276 numbers,0.008437,126.2
+network with 10276 numbers,0.009615,130.1
+network with 10276 numbers,0.01079,136.9
+network with 10276 numbers,0.01198,152.5
+network with 10276 numbers,0.0134,162.8
+network with 10276 numbers,0.01471,162.6
+network with 10276 numbers,0.01562,159
+network with 10276 numbers,0.0167,148.2
+network with 10276 numbers,0.01771,137.6
+network with 10276 numbers,0.01925,128.2
+network with 10276 numbers,0.02078,126.9
+network with 10276 numbers,0.02142,127.8
+network with 10276 numbers,0.0237,135.5
+network with 10276 numbers,0.02573,141.5
+network with 10276 numbers,0.02638,142.1
+network with 10276 numbers,0.02869,141.7
+network with 10276 numbers,0.03121,138.1
+network with 10276 numbers,0.03681,137.3
+network with 10276 numbers,0.03939,131.7
+network with 10276 numbers,0.04184,128.7
+network with 10276 numbers,0.04288,128.7
+network with 10276 numbers,0.04689,132.5
+network with 10276 numbers,0.05132,134.4
+network with 10276 numbers,0.05183,134.4
+network with 10276 numbers,0.05644,133.3
+network with 10276 numbers,0.05698,133.2
+network with 10276 numbers,0.09939,133.1
+network with 10276 numbers,0.1085,142
+network with 10276 numbers,0.1096,142.5
+network with 10276 numbers,0.1106,141.2
+network with 10276 numbers,0.1121,138.9
+network with 10276 numbers,0.1131,138.9
+network with 10276 numbers,0.1141,139.2
+network with 10276 numbers,0.1168,137.5
+network with 10276 numbers,0.1191,129.8
+network with 10276 numbers,0.1224,126.5
+network with 10276 numbers,0.1261,119.9
+network with 10276 numbers,0.1301,114.5
+network with 10276 numbers,0.1311,113.1
+network with 10276 numbers,0.1367,117.7
+network with 10276 numbers,0.1399,119.5
+network with 10276 numbers,0.1455,117.7
+network with 10276 numbers,0.1506,115.7
+network with 10276 numbers,0.1582,120.5
+network with 10276 numbers,0.164,135.6
+network with 10276 numbers,0.1739,125.2
+network with 10276 numbers,0.177,123.9
+network with 10276 numbers,0.1876,121
+network with 10276 numbers,0.1925,115.6
+network with 10276 numbers,0.1973,106.9
+network with 10276 numbers,0.2072,111.3
+network with 10276 numbers,0.2143,106
+network with 10276 numbers,0.2173,103
+network with 10276 numbers,0.2279,92.51
+network with 10276 numbers,0.2376,86.88
+network with 10276 numbers,0.2424,79.09
+network with 10276 numbers,0.2473,75
+network with 10276 numbers,0.2699,68.01
+network with 10276 numbers,0.2945,61.88
+network with 10276 numbers,0.3206,59.4
+network with 10276 numbers,0.3242,57.15
+network with 10276 numbers,0.3454,53.87
+network with 10276 numbers,0.3798,50.7
+network with 10276 numbers,0.4053,51.37
+network with 10276 numbers,0.4336,51.08
+network with 10276 numbers,0.4517,52.33
+network with 10276 numbers,0.62,46.16
+network with 10276 numbers,0.6615,47.01
+network with 10276 numbers,0.7428,41.53
+network with 10276 numbers,0.8356,38.99
+network with 10276 numbers,0.848,38.12
+network with 10276 numbers,0.9546,34.31
+network with 10276 numbers,1.214,31.94
+network with 10276 numbers,1.234,32.28
+network with 10276 numbers,1.373,30.95
+network with 10276 numbers,1.517,27.69
+network with 10276 numbers,1.55,26.64
+network with 10276 numbers,1.651,24.86
+network with 10276 numbers,1.737,23.78
+network with 10276 numbers,1.83,22.38
+network with 10276 numbers,1.9,21.54
+network with 10276 numbers,1.924,21.44
+network with 10276 numbers,2.01,21.33
+network with 10276 numbers,2.103,20.96
+network with 10276 numbers,2.281,20.46
+network with 10276 numbers,2.422,19.73
+network with 10276 numbers,2.568,19.04
+network with 10276 numbers,2.963,17.1
+network with 10276 numbers,3.143,15.3
+network with 10276 numbers,3.187,15.06
+network with 10276 numbers,3.385,13.95
+network with 10276 numbers,3.569,12.99
+network with 10276 numbers,3.785,12.26
+network with 10276 numbers,4.189,11.96
+network with 10276 numbers,4.235,11.96
+network with 10276 numbers,4.55,11.36
+network with 10276 numbers,4.797,10.92
+network with 10276 numbers,5.102,10.06
+network with 10276 numbers,5.282,9.371
+network with 10276 numbers,5.356,9.807
+network with 10276 numbers,5.458,8.741
+network with 10276 numbers,5.676,7.987
+network with 10276 numbers,5.837,7.256
+network with 10276 numbers,5.997,6.702
+network with 10276 numbers,6.165,6.333
+network with 10276 numbers,6.439,6.471
+network with 10276 numbers,6.475,6.427
+network with 10276 numbers,6.602,6.28
+network with 10276 numbers,6.768,6.062
+network with 10276 numbers,7.008,5.893
+network with 10276 numbers,7.25,5.694
+network with 10276 numbers,7.671,5.547
+network with 10276 numbers,8.078,5.392
+network with 10276 numbers,8.373,5.139
+network with 10276 numbers,8.622,4.999
+network with 10276 numbers,8.654,4.951
+network with 10276 numbers,8.819,4.665
+network with 10276 numbers,9.016,4.614
+network with 10276 numbers,9.287,4.263
+network with 10276 numbers,9.492,3.956
+network with 10276 numbers,9.667,3.653
+network with 10276 numbers,9.889,3.329
+network with 10276 numbers,10.13,3.37
+network with 10276 numbers,10.35,3.083
+network with 10276 numbers,10.5,2.74
+network with 10276 numbers,10.59,2.519
+network with 10276 numbers,10.66,2.384
+network with 10276 numbers,10.81,2.166
+network with 10276 numbers,11.06,2.162
+network with 10276 numbers,11.22,1.893
+network with 10276 numbers,11.38,1.637
+network with 10276 numbers,11.59,1.44
+network with 10276 numbers,11.75,1.285
+network with 10276 numbers,11.93,1.567
+network with 10276 numbers,12.16,1.402
+network with 10276 numbers,12.32,1.188
+network with 10276 numbers,12.48,1.073
+network with 10276 numbers,12.7,0.9359
+network with 10276 numbers,12.89,1.048
+network with 10276 numbers,12.92,1.03
+network with 10276 numbers,13.05,0.8892
+network with 10276 numbers,13.2,0.7789
+network with 10276 numbers,13.42,0.705
+network with 10276 numbers,13.58,0.6341
+network with 10276 numbers,13.77,0.8326
+network with 10276 numbers,14.02,0.7133
+network with 10276 numbers,14.27,0.5995
+network with 10276 numbers,14.6,0.5175
+network with 10276 numbers,14.77,0.4827
+network with 10276 numbers,15.11,0.6619
+network with 10276 numbers,15.37,0.5591
+network with 10276 numbers,15.7,0.4812
+network with 10276 numbers,16.01,0.4289
+network with 10276 numbers,16.33,0.3893
+network with 10276 numbers,16.67,0.6583
+network with 10276 numbers,17,0.5294
+network with 10276 numbers,17.11,0.4974
+network with 10276 numbers,17.33,0.4409
+network with 10276 numbers,17.52,0.4146
+network with 10276 numbers,17.68,0.3591
+network with 10276 numbers,17.94,0.485
+network with 10276 numbers,18.24,0.416
+network with 10276 numbers,18.4,0.3621
+network with 10276 numbers,18.63,0.3387
+network with 10276 numbers,18.79,0.2943
+network with 10276 numbers,18.97,0.4531
+network with 10276 numbers,19.21,0.4075
+network with 10276 numbers,19.4,0.3331
+network with 10276 numbers,19.56,0.3056
+network with 10276 numbers,19.77,0.2611
+network with 10276 numbers,20.03,0.4065
+network with 10276 numbers,20.25,0.3278
+network with 10276 numbers,20.41,0.299
+network with 10276 numbers,20.57,0.2786
+network with 10276 numbers,20.72,0.2713
+network with 10276 numbers,20.97,0.3758
+network with 10276 numbers,21.14,0.2919
+network with 10276 numbers,21.3,0.2523
+network with 10276 numbers,21.42,0.236
+network with 10276 numbers,21.52,0.2263
+network with 10276 numbers,21.68,0.2144
+network with 10276 numbers,21.88,0.2989
+network with 10276 numbers,22.11,0.2395
+network with 10276 numbers,22.28,0.2109
+network with 10276 numbers,22.44,0.1968
+network with 10276 numbers,22.66,0.1835
+network with 10276 numbers,22.84,0.2653
+network with 10276 numbers,22.92,0.2731
