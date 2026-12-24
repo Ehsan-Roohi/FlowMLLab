@@ -354,8 +354,8 @@
         1,
         0.52
       ],
-      "result": "results/pinn/",
-      "intro": "Networks that learn from the flow equations instead of data. Build one, then examine research runs for deep cavities."
+      "result": "results/deep-cavity/",
+      "intro": "Networks that learn from the flow equations instead of data. Build one, then compare research runs for deep boxes with CFD, side by side."
     },
     "14": {
       "image": "results/week14_validation/profiles.png",

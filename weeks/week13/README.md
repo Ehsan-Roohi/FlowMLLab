@@ -31,6 +31,20 @@ examples below. [Data identity](../../data/week13_d5/README.md) ·
 
 Start with Part A of the main notebook: build and train the small streamfunction PINN on CPU, then compare residuals and velocity errors. Continue to the rectangular-cavity research audit and D/W=5 studies. The [seven-Re label-free audit in Week 4 Lab 9](../../notebooks/week04/W4_Lab9_Label_Free_Ghia_PINN_Audit.ipynb) is an advanced follow-on from these foundations; its Week 4 file location does not make it a beginner prerequisite.
 
+## Newest results: CFD and a network side by side
+
+![Middle plane of a box five times deeper than wide, Re = 250: speed, pressure and rotation from CFD and from the network](../../results/deep_cavity_cfd_pinn/midplane_3d_re250.png)
+
+*December 2026, Ehsan Roohi and Christopher J. McDevitt.* The flow in a three-dimensional box, five times deeper
+than wide, from CFD on up to 4.9 million cells and from a physics-informed network trained on the equations alone.
+Inside the box the velocities differ by 0.14%, 0.18% and 0.28% at Re = 100, 250 and 500. At Re = 1000 the
+three-dimensional training still fails. In two dimensions the error fell from 5–8% to less than 0.1%, because of
+a more careful training and a better factor for the walls.
+
+[Page with the video and all comparisons](https://ehsan-roohi.github.io/FlowMLLab/results/deep-cavity/) ·
+[Data, tables and figures](../../results/deep_cavity_cfd_pinn/README.md) ·
+[Code of the networks](https://github.com/Ehsan-Roohi/Cavity/tree/main/deep_cavity_pinn)
+
 ## Experiment and results
 
 The front page retains only two representative comparisons. The notebook has three parts:

@@ -34,6 +34,7 @@ document.querySelectorAll('.talk .player').forEach(box => {
 /* moving picture of the home page: a button to stop it; it does not start by itself for readers who asked for less motion */
 document.querySelectorAll('.moving').forEach(box => {
   const video = box.querySelector('video'), button = document.createElement('button');
+  if (video.dataset.phone && matchMedia('(max-width:700px)').matches) video.poster = video.dataset.phone;
   button.type = 'button';
   button.className = 'stop';
   const label = () => { button.textContent = video.paused ? 'Play' : 'Pause'; };

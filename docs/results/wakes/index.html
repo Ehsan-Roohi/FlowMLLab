@@ -10,6 +10,8 @@
 <p class="toc"><a href="#reference">The computed wake</a><a href="#one-step">One step ahead</a><a href="#forecast">A forecast that keeps time</a><a href="#sensors">Few sensors</a><a href="#pretraining">Practice without labels</a></p>
 
 <section id="reference"><h2>How good is the computed wake?</h2>
+<figure class="hv"><div class="moving"><video width="1920" height="496" autoplay muted loop playsinline preload="metadata" poster="site:assets/wake.jpg" aria-label="Vortices leave a cylinder in turn, one above and one below"><source src="site:assets/wake.mp4" type="video/mp4"></video></div>
+<figcaption>A flow computed with the solver of <a href="site:course/week07/">Week 7</a>, at Reynolds number 105: vortices leave the cylinder in turn, one above, one below. Blue: the fluid turns clockwise. Red: counterclockwise. A network that has to draw the next pictures <a href="site:films/how-far-ahead/">gets lost after a while</a>.</figcaption></figure>
 <p>With growing Reynolds number the wake changes its form, and the solver finds each form where it should be. The numbers in brackets are ranges from the literature.</p>
 <div class="scroll"><table class="num"><thead><tr><th>Re</th><th style="text-align:left">What is seen</th><th>Drag coefficient</th><th>Frequency (Strouhal number)</th><th>Length of the vortex pair, in diameters</th></tr></thead><tbody>
 <tr><td>5</td><td style="text-align:left">the flow stays attached</td><td>{{results/cylinder_lbm/regime_metrics.csv | [Re=5].Cd_mean | f2}} </td><td>–</td><td>–</td></tr>

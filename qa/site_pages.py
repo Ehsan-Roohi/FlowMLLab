@@ -363,7 +363,7 @@ class Site:
                 url = (root or './') + path
             return f'{name}="{html.escape(url)}"'
 
-        text = re.sub(r'\b(href|src|poster|data-src)="(gh|colab|pub|fig|site):([^"]*)"', attempt(attribute), text)
+        text = re.sub(r'\b(href|src|poster|data-src|data-phone)="(gh|colab|pub|fig|site):([^"]*)"', attempt(attribute), text)
         # links to other websites open in a new tab
         text = re.sub(r'<a((?:\s[^>]*?)?)\shref="(https?://[^"]+)"(?![^>]*\btarget=)', r'<a\1 href="\2" target="_blank" rel="noopener"', text)
         if problems:

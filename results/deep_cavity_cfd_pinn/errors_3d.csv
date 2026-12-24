@@ -1,0 +1,49 @@
+Re,solution,reference,region,velocity_error_percent,vorticity_error_percent
+100,network,cfd 96x339x96,interior,0.138,0.3496
+100,network,cfd 96x339x96,corner,0.1868,0.3084
+100,network,cfd 96x339x96,floor,5.95,5.711
+100,cfd 64x225x64,cfd 96x339x96,interior,0.3439,0.7323
+100,cfd 64x225x64,cfd 96x339x96,corner,0.4637,0.6638
+100,cfd 64x225x64,cfd 96x339x96,floor,22.0,10.24
+250,network,cfd 96x339x96,interior,0.1795,0.4357
+250,network,cfd 96x339x96,corner,0.2079,0.2772
+250,network,cfd 96x339x96,floor,4.806,4.88
+250,cfd 64x225x64,cfd 96x339x96,interior,0.4471,0.9765
+250,cfd 64x225x64,cfd 96x339x96,corner,0.5021,0.6651
+250,cfd 64x225x64,cfd 96x339x96,floor,8.084,7.468
+250,network,cfd 96x528x96,interior,0.1796,0.4357
+250,network,cfd 96x528x96,corner,0.2079,0.2772
+250,network,cfd 96x528x96,floor,1.322,1.646
+250,cfd 96x339x96,cfd 96x528x96,interior,0.008337,0.00348
+250,cfd 96x339x96,cfd 96x528x96,corner,0.000788,0.0003713
+250,cfd 96x339x96,cfd 96x528x96,floor,3.441,3.29
+500,network,cfd 96x528x96,interior,0.2759,0.5932
+500,network,cfd 96x528x96,corner,0.2275,0.2963
+500,network,cfd 96x528x96,floor,2.014,1.975
+500,cfd 96x339x96,cfd 96x528x96,interior,0.03224,0.017
+500,cfd 96x339x96,cfd 96x528x96,corner,0.01089,0.004069
+500,cfd 96x339x96,cfd 96x528x96,floor,3.42,3.326
+500,cfd 64x225x64,cfd 96x339x96,interior,0.5966,1.39
+500,cfd 64x225x64,cfd 96x339x96,corner,0.543,0.7638
+500,cfd 64x225x64,cfd 96x339x96,floor,8.005,7.208
+1000,network attempt A stage 1,cfd 96x339x96,interior,17.1,10.41
+1000,network attempt A stage 1,cfd 96x339x96,corner,16.42,6.27
+1000,network attempt A stage 1,cfd 96x339x96,floor,76.74,78.68
+1000,network attempt A stage 2,cfd 96x339x96,interior,12.14,7.34
+1000,network attempt A stage 2,cfd 96x339x96,corner,10.75,4.139
+1000,network attempt A stage 2,cfd 96x339x96,floor,55.67,60.43
+1000,network attempt A stage 3,cfd 96x339x96,interior,10.05,6.125
+1000,network attempt A stage 3,cfd 96x339x96,corner,8.433,3.29
+1000,network attempt A stage 3,cfd 96x339x96,floor,43.04,49.95
+1000,network attempt A stage 4,cfd 96x339x96,interior,8.601,5.275
+1000,network attempt A stage 4,cfd 96x339x96,corner,6.969,2.753
+1000,network attempt A stage 4,cfd 96x339x96,floor,33.13,41.95
+1000,network attempt B stage 1,cfd 96x339x96,interior,54.8,32.5
+1000,network attempt B stage 1,cfd 96x339x96,corner,60.53,22.76
+1000,network attempt B stage 1,cfd 96x339x96,floor,100.0,100.0
+1000,network attempt B stage 3,cfd 96x339x96,interior,46.93,26.29
+1000,network attempt B stage 3,cfd 96x339x96,corner,43.68,17.07
+1000,network attempt B stage 3,cfd 96x339x96,floor,100.0,100.0
+1000,cfd 64x225x64,cfd 96x339x96,interior,0.8861,2.041
+1000,cfd 64x225x64,cfd 96x339x96,corner,0.6542,1.026
+1000,cfd 64x225x64,cfd 96x339x96,floor,4.232,4.596

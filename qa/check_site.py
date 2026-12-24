@@ -18,7 +18,7 @@ class Page(HTMLParser):
     def handle_starttag(self,tag,attrs):
         item=dict(attrs)
         if item.get('id'):self.ids.append(item['id'])
-        self.links+=[item[k] for k in ('href','src','poster') if item.get(k)]
+        self.links+=[item[k] for k in ('href','src','poster','data-phone') if item.get(k)]
         self.no_alt+=tag=='img' and 'alt' not in item
         self.titles+=tag=='title'
 

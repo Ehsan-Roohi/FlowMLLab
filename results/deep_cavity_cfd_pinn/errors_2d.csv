@@ -1,0 +1,42 @@
+depth,Re,solution,reference,region,velocity_error_percent,vorticity_error_percent
+5,100,network before,spectral element,interior,7.605,42.77
+5,100,network before,spectral element,corner,28.25,84
+5,100,network before,spectral element,floor,1.168,1.181
+5,100,old wall factor with new training,spectral element,interior,0.07316,0.2405
+5,100,old wall factor with new training,spectral element,corner,0.2046,0.4453
+5,100,old wall factor with new training,spectral element,floor,1.936,1.949
+5,100,network now,spectral element,interior,0.09738,0.1788
+5,100,network now,spectral element,corner,0.1567,0.2547
+5,100,network now,spectral element,floor,4.525,4.596
+5,250,network before,spectral element,interior,6.711,41.1
+5,250,network before,spectral element,corner,32.25,95.73
+5,250,network before,spectral element,floor,2.987,2.974
+5,250,old wall factor with new training,spectral element,interior,0.5603,0.5539
+5,250,old wall factor with new training,spectral element,corner,0.4599,0.8158
+5,250,old wall factor with new training,spectral element,floor,12.52,11.88
+5,250,network now,spectral element,interior,0.06479,0.2967
+5,250,network now,spectral element,corner,0.2044,0.4485
+5,250,network now,spectral element,floor,0.2529,0.2464
+5,500,network before,spectral element,interior,7.85,44.88
+5,500,network before,spectral element,corner,39.11,128
+5,500,network before,spectral element,floor,3.819,5.064
+5,500,old wall factor with new training,spectral element,interior,2.588,2.333
+5,500,old wall factor with new training,spectral element,corner,1.332,1.18
+5,500,old wall factor with new training,spectral element,floor,74.76,68.2
+5,500,network now,spectral element,interior,0.07183,0.4695
+5,500,network now,spectral element,corner,0.236,0.7886
+5,500,network now,spectral element,floor,1.162,1.459
+5,1000,network before,spectral element,interior,5.13,53.08
+5,1000,network before,spectral element,corner,29.74,198.4
+5,1000,network before,spectral element,floor,3.245,1.903
+5,1000,old wall factor with new training,spectral element,interior,97.38,98.59
+5,1000,old wall factor with new training,spectral element,corner,106.7,61.91
+5,1000,old wall factor with new training,spectral element,floor,99.95,99.96
+5,1000,network now,spectral element,interior,0.0808,0.7013
+5,1000,network now,spectral element,corner,0.2297,1.478
+5,1000,network now,spectral element,floor,2.757,1.82
+5,1000,network now,finite volume,interior,0.05862,0.09656
+5,1000,network now,finite volume,corner,0.02454,0.03173
+5,1000,network now,finite volume,floor,0.09614,0.08159
+10,1000,network now,finite volume,interior,0.3613,0.3972
+10,1000,network now,finite volume,corner,0.3063,0.235
