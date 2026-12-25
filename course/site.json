@@ -534,6 +534,33 @@
         "8",
         "9"
       ]
+    },
+    {
+      "number": "07",
+      "slug": "noise-alone",
+      "title": "Can a network learn from noise alone?",
+      "length": "3 min 4 s",
+      "card": "A network finds the flow in one noisy picture, although nobody ever showed it a clean one. Why does this work, and when does it go wrong?",
+      "alt": "A noisy picture of gas between round posts, a small network, and a second noisy picture as its answer. Below: the same flow, new dice.",
+      "units": [
+        "3",
+        "12"
+      ]
+    },
+    {
+      "number": "08",
+      "slug": "three-sensors",
+      "title": "Can three sensors see a whole flow?",
+      "length": "2 min 37 s",
+      "card": "The water is covered, and only three small sensors stay. Can a computer draw the whole flow from them? And how would you notice if it is wrong?",
+      "alt": "Above: red and blue whirls in the water behind a round post. Below: almost the same picture, drawn by a computer from three sensors.",
+      "units": [
+        "5",
+        "7.2",
+        "7.3",
+        "19",
+        "20"
+      ]
     }
   ]
 }

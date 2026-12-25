@@ -1,0 +1,9 @@
+test_flow,flow_speed_root_mean_square_m_per_s,posts,one_picture_percent,average_over_neighbors_percent,network_percent,network_clean_pictures_percent,noise_left_in_the_true_flow_percent
+1,21.29,5,383.6,24.92,9.529,9.802,1.919
+2,18.92,6,430.6,27.19,9.791,11.87,2.098
+3,28.56,4,284.9,22.45,13.41,9.013,1.427
+4,32.19,5,254.1,20.22,8.888,9.133,1.238
+5,17.77,7,459,29.52,9.154,13.93,2.258
+6,5.426,8,1500,72.9,21.74,29.06,7.753
+7,16.75,8,487.2,30.5,10.36,13.89,2.444
+8,18.97,6,430.4,28.42,11.61,11.87,2.065

@@ -1,0 +1,7 @@
+way,learns_from,simulation_steps_for_the_training,trainings,difference_percent,best_training_percent,worst_training_percent,equal_to_an_average_of_so_many_pictures
+one picture,nothing,0,0,379.3,379.3,379.3,1
+average over neighbors,nothing,0,0,25.36,25.36,25.36,223.8
+network: noisy pairs,"1,024 flows with two noisy pictures",2519040,3,10.81,10.52,11.33,1230
+network: clean pictures,20 flows with clean pictures,2519040,3,10.95,10.1,11.68,1200
+network: nearly clean pictures,160 flows with nearly clean pictures,2519040,1,8.941,8.941,8.941,1800
+network: the same picture as the answer,"1,024 flows with one noisy picture",1259520,1,378.5,378.5,378.5,1.004

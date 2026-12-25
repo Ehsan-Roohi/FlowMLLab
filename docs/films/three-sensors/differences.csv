@@ -1,0 +1,12 @@
+way,sensors,difference_percent
+average picture only,0,100
+fill the gaps between the sensors,3,90.99
+patterns with good places,1,21.95
+patterns with good places,2,12.73
+patterns with good places (the film),3,6.404
+patterns with good places,4,4.594
+patterns with random places: best of 300,3,6.396
+patterns with random places: middle of 300,3,11.85
+patterns with random places: worst of 300,3,22.57
+six patterns and the full picture,128224,3.337
+with the visitor,3,100.8

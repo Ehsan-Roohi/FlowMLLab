@@ -1,0 +1,144 @@
+WEBVTT
+
+1
+00:00:00.900 --> 00:00:03.698
+Water flows past a round post.
+
+2
+00:00:03.758 --> 00:00:10.246
+Behind it, whirls swim away: one turns left,
+the next one right, again and again.
+
+3
+00:00:10.696 --> 00:00:15.390
+Now we cover the water.
+Only three small sensors stay.
+
+4
+00:00:15.450 --> 00:00:19.374
+Each one feels the speed of the water,
+at one single point.
+
+5
+00:00:19.624 --> 00:00:22.036
+Can three sensors see a whole flow?
+
+6
+00:00:22.454 --> 00:00:25.315
+The first idea is to fill the gaps.
+
+7
+00:00:25.375 --> 00:00:30.731
+Between the sensors, the computer takes
+something in between, like on a weather map.
+
+8
+00:00:31.081 --> 00:00:37.562
+It looks smooth. But the whirls are missing.
+This picture is about ninety percent off.
+
+9
+00:00:38.112 --> 00:00:45.825
+But this flow has habits. So, for once, we take
+the cover away, and watch three beats of the wake.
+
+10
+00:00:46.275 --> 00:00:49.702
+All these pictures are
+mixtures of a few patterns.
+
+11
+00:00:49.762 --> 00:00:56.283
+The first two hold ninety-six percent of the
+movement. With six, almost nothing is missing.
+
+12
+00:00:56.633 --> 00:01:02.381
+The computer has learned the habits of this flow.
+And that did not even need a neural network.
+
+13
+00:01:02.931 --> 00:01:09.641
+So a whole picture, a quarter of a million numbers,
+comes down to six: how much of each pattern.
+
+14
+00:01:09.991 --> 00:01:14.925
+And each sensor feels two speeds:
+forward, and sideways.
+
+15
+00:01:14.985 --> 00:01:21.224
+Three sensors, six readings.
+Six readings, for six unknown numbers.
+
+16
+00:01:21.774 --> 00:01:28.547
+We cover the water again. Now the computer reads
+the three sensors, and draws the whole flow.
+
+17
+00:01:28.607 --> 00:01:30.696
+It is only six percent off.
+
+18
+00:01:31.246 --> 00:01:37.889
+But the places matter. Three hundred times,
+we put three sensors at random places.
+
+19
+00:01:37.949 --> 00:01:43.199
+The usual result is twelve percent.
+The worst one, twenty-three.
+
+20
+00:01:43.549 --> 00:01:47.020
+A good place is where different
+flows feel different.
+
+21
+00:01:47.112 --> 00:01:52.785
+Now a visitor comes: a whirl from far away.
+It was not there when we watched.
+
+22
+00:01:53.135 --> 00:01:58.378
+The computer still draws a flow.
+But it knows only the old patterns.
+
+23
+00:01:58.438 --> 00:02:03.593
+The visitor is not in its picture.
+Now it is about one hundred percent off.
+
+24
+00:02:04.143 --> 00:02:09.261
+How can we notice that,
+under the cover? With a fourth sensor.
+
+25
+00:02:09.321 --> 00:02:12.962
+It never helps with the drawing.
+It is a witness.
+
+26
+00:02:13.312 --> 00:02:16.569
+Usually, the drawing and the witness agree.
+
+27
+00:02:16.629 --> 00:02:21.506
+Now they are far apart.
+So we know: this picture is wrong.
+
+28
+00:02:22.156 --> 00:02:25.519
+So, can three sensors see a whole flow?
+
+29
+00:02:25.579 --> 00:02:29.898
+Yes, if the flow has habits,
+and we have watched them before.
+
+30
+00:02:30.248 --> 00:02:32.975
+And keep one sensor as a witness.

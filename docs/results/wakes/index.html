@@ -64,6 +64,8 @@
 <div class="limits"><p><b>An honest warning.</b> The filter also states how sure it is. Its 95% intervals contain the true value in only {{results/week07_2_state_estimation/README.md | "The nominal 95% marginal interval has <<55.10%>> mean pointwise coverage" | p0}} of the points. The rebuilt field is good, but its own statement about the error is far too confident.</p></div>
 <p class="source">Numbers: <a href="gh:results/week07_2_state_estimation/README.md">protocol and result</a> · <a href="gh:results/week07_2_state_estimation/metrics.json">all runs</a></p></section>
 
+{{block film three-sensors}}
+
 <section id="pretraining"><h2>Practice without labels</h2>
 <p>Large models learn by filling in what was hidden. Here three quarters of each wake picture are hidden, and a small Transformer practises on two wakes without any labels. Then a third wake comes, at Re = 110.</p>
 <div class="scroll"><table class="num"><thead><tr><th>Known pictures of the new wake</th><th>Network, no practice</th><th>Network, with practice</th><th>POD, a classical method</th></tr></thead><tbody>

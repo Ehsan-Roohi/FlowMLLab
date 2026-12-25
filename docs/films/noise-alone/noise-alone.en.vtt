@@ -1,0 +1,170 @@
+WEBVTT
+
+1
+00:00:00.900 --> 00:00:03.699
+This is gas between tiny posts.
+
+2
+00:00:03.759 --> 00:00:09.543
+Every dot moves like a molecule:
+four hundred meters per second, in all directions.
+
+3
+00:00:09.993 --> 00:00:13.562
+But the gas as a whole drifts,
+much slower. Where does it go?
+
+4
+00:00:13.622 --> 00:00:21.166
+Each little square shows the average of its
+molecules. And each one says something else.
+
+5
+00:00:21.416 --> 00:00:25.385
+Can a network find the flow,
+if it only ever sees noise?
+
+6
+00:00:25.935 --> 00:00:30.880
+The honest way is patience.
+Take the average of many pictures.
+
+7
+00:00:30.940 --> 00:00:33.838
+Slowly, the flow comes out of the noise.
+
+8
+00:00:34.188 --> 00:00:39.219
+But for ten times less noise,
+you need one hundred times more pictures.
+
+9
+00:00:39.279 --> 00:00:41.538
+This clean one took ten thousand.
+
+10
+00:00:42.088 --> 00:00:48.046
+Usually, a network learns from pairs:
+a noisy picture, and the clean one.
+
+11
+00:00:48.106 --> 00:00:50.906
+But the clean one is just
+what we do not have.
+
+12
+00:00:51.356 --> 00:00:56.980
+In 2018, computer scientists tried
+something that sounds wrong.
+
+13
+00:00:57.040 --> 00:01:03.622
+The answer is a second noisy picture. For us,
+that is the same flow, with new dice.
+
+14
+00:01:04.172 --> 00:01:08.993
+Why can this work? Take a die,
+and guess the next throw.
+
+15
+00:01:09.053 --> 00:01:13.206
+You pay for the square of your
+miss. What is the best guess?
+
+16
+00:01:13.656 --> 00:01:19.799
+Three and a half. No side of the die shows it.
+But it is the middle of all throws.
+
+17
+00:01:20.249 --> 00:01:23.967
+Noise is like a die. Nobody can guess it.
+
+18
+00:01:24.027 --> 00:01:29.711
+So the best answer is the middle of all noisy
+pictures. And the middle is the clean one.
+
+19
+00:01:30.261 --> 00:01:34.400
+So we simulate one thousand
+flows, twice each.
+
+20
+00:01:34.460 --> 00:01:38.683
+From the first picture,
+the network must guess the second one.
+
+21
+00:01:38.743 --> 00:01:43.112
+It fails, every time.
+But look at what it guesses.
+
+22
+00:01:43.362 --> 00:01:49.447
+Step by step, the noise goes away.
+And nobody has ever shown it a clean picture.
+
+23
+00:01:49.997 --> 00:01:56.209
+Now a flow that it has never seen.
+One picture is almost four hundred percent off.
+
+24
+00:01:56.269 --> 00:02:02.724
+Averaging over neighbors helps: twenty-five
+percent. The network: eleven percent.
+
+25
+00:02:03.074 --> 00:02:06.857
+With patience alone,
+this takes twelve hundred pictures.
+
+26
+00:02:07.407 --> 00:02:10.175
+Would clean pictures be better teachers?
+
+27
+00:02:10.235 --> 00:02:16.500
+In the same computer time, we get one
+thousand noisy flows, or twenty clean ones.
+
+28
+00:02:16.560 --> 00:02:20.941
+It is a draw. So nobody has
+to wait for clean pictures.
+
+29
+00:02:21.491 --> 00:02:28.665
+But now, one post spins, and drags the gas
+around. The network has never seen this.
+
+30
+00:02:28.725 --> 00:02:35.420
+Its answer looks perfectly clean. But most
+of the whirl is gone. It took it for noise.
+
+31
+00:02:35.870 --> 00:02:42.319
+How can we notice that, without a clean picture?
+Look at what the network has thrown away.
+
+32
+00:02:42.379 --> 00:02:46.532
+It should be pure noise.
+But here, there is a ring.
+
+33
+00:02:47.182 --> 00:02:50.682
+So, can a network learn from noise alone?
+
+34
+00:02:50.742 --> 00:02:55.312
+Yes, if the noise is fair,
+and the flow is like the ones it knows.
+
+35
+00:02:55.662 --> 00:02:59.642
+And before you trust it, look
+at what it has thrown away.

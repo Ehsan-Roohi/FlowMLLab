@@ -1,0 +1,5 @@
+flow,surface_of_the_post_m_per_s,gas_around_it_simulation_m_per_s,gas_around_it_network_m_per_s,gas_around_it_thrown_away_m_per_s,gas_around_it_network_that_knows_spinning_posts_m_per_s,network_difference_percent,network_that_knows_spinning_posts_difference_percent
+1,-73.17,-34.45,-8.432,-23.58,-31.43,46.72,10.37
+2,65.04,25.58,4.877,19.17,24.1,35.8,11.93
+3,68.24,25.93,3.373,25.28,26.05,26.09,15.28
+4,-68.91,-33.05,-7.572,-25.03,-32.43,49.54,10.3

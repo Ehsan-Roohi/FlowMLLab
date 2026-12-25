@@ -1,0 +1,72 @@
+<!-- page {"title": "Can three sensors see a whole flow?", "description": "A short film about drawing a whole flow from three points. To fill the gaps between the sensors fails. But a wake has habits: after watching three beats of it, six patterns and three sensors are enough. Then a visitor comes that was never there before, and only a fourth sensor notices that the drawing is wrong.", "menu": "films", "image": "films/three-sensors/three-sensors.jpg", "head": "<script defer src=\"site:assets/film-page.js\"></script>\n"} -->
+<!-- written by make_film_pages.py from the film folder; change the texts in films.py -->
+<p class="crumbs"><a href="../">All films</a></p>
+<h1 id="film-title">Can three sensors see a whole flow?</h1>
+<p class="lede">Water flows past a round post. Then the water is covered, and only three small sensors stay. Each one feels the speed of the water at one single point. Can a computer draw the whole flow from that?</p>
+<section class="screening" aria-labelledby="film-title">
+<figure>
+<div class="player">
+<video width="1920" height="1080" controls playsinline preload="none" poster="three-sensors.jpg" aria-labelledby="film-title"><source src="three-sensors.mp4" type="video/mp4"><track kind="captions" src="three-sensors.en.vtt" srclang="en" label="English"><track kind="subtitles" src="three-sensors.fa.vtt" srclang="fa" label="فارسی"><a href="three-sensors.mp4">Download the film (MP4)</a></video>
+<button type="button" class="play" hidden aria-label="Play Can three sensors see a whole flow?"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M25 17 L49 32 L25 47 Z" fill="currentColor"/></svg></button>
+</div>
+<figcaption class="meta"><span>English narration · English and Persian subtitles</span><a href="three-sensors.mp4" download>Download MP4 ({{size docs/films/three-sensors/three-sensors.mp4}})</a></figcaption>
+<p id="status" role="status"></p>
+</figure>
+<div class="chapters">
+<p class="episode">Film 08 &nbsp;·&nbsp; 2 min 37 s</p>
+<h2 class="chapter-title" id="chapters">Jump to a scene</h2>
+<ol aria-labelledby="chapters">
+<li><button class="jump" type="button" data-seconds="0"><span class="stamp">0:00</span>The question</button></li>
+<li><button class="jump" type="button" data-seconds="22"><span class="stamp">0:21</span>Fill the gaps</button></li>
+<li><button class="jump" type="button" data-seconds="37.6"><span class="stamp">0:37</span>Habits</button></li>
+<li><button class="jump" type="button" data-seconds="62.4"><span class="stamp">1:02</span>Six numbers</button></li>
+<li><button class="jump" type="button" data-seconds="81.3"><span class="stamp">1:21</span>The whole flow</button></li>
+<li><button class="jump" type="button" data-seconds="90.7"><span class="stamp">1:30</span>Good places</button></li>
+<li><button class="jump" type="button" data-seconds="106.6"><span class="stamp">1:46</span>A visitor</button></li>
+<li><button class="jump" type="button" data-seconds="123.6"><span class="stamp">2:03</span>The witness</button></li>
+<li><button class="jump" type="button" data-seconds="141.7"><span class="stamp">2:21</span>So, can they?</button></li>
+</ol>
+</div>
+</section>
+<section class="split" id="course"><div><h2>In the course</h2></div><div>
+<p><strong><a href="site:course/week05/">Week 5: guided project</a>.</strong> The notebook on sparse sensing finds the patterns of a wake and draws the wake from a few points. This is the way of the film.</p>
+<p><strong><a href="site:course/week07_2/">Week 7.2: state estimation</a>.</strong> Sensors with much more noise. There, a model of how the wake moves on helps the sensors.</p>
+<p><strong><a href="site:course/week07_3/">Week 7.3: hidden pictures</a>.</strong> Most of the picture is hidden. Patterns fill it in, and so does a network.</p>
+<p><strong><a href="site:course/week19/">Weeks 19</a> and <a href="site:course/week20/">20: sensors for networks</a>.</strong> Where to put sensors that have noise, and what to do when half of them fail.</p>
+<p>The published numbers of the course: <a href="site:results/wakes/#sensors">the whole wake from 32 sensors</a>.</p>
+<h3>Think about it</h3>
+<ul>
+<li>Three sensors at good places are {{docs/films/three-sensors/differences.csv | [way=patterns with good places (the film)].difference_percent | f1}}% off, two {{docs/films/three-sensors/differences.csv | [way=patterns with good places,sensors=2].difference_percent | int}}%, one {{docs/films/three-sensors/differences.csv | [way=patterns with good places,sensors=1].difference_percent | int}}%. How can one sensor with two readings say anything about six unknown numbers?</li>
+<li>The first two patterns belong together: the same whirls, a quarter of a beat apart. Why does a wave that travels need two patterns, and a wave that stands still only one?</li>
+<li>The witness stands to the side of the post. Which visitors would it miss? Where would you put a second witness?</li>
+<li>The computer has watched the wake at one speed of the water. What happens to its habits when the water flows faster?</li>
+<li>Try it yourself: <a href="wake_pictures.npz">232 pictures of the wake</a> are a small file for NumPy, together with the readings of the sensors. <a href="try_it.py">Ten lines of Python</a> are enough to draw the flow from three sensors. What happens with four patterns, and what with eight?</li>
+</ul>
+</div></section>
+<section id="simulated"><h2>What is simulated, and what the computer draws from three sensors</h2>
+<div class="kinds">
+<div class="sim"><h3>Simulated</h3><p>The water, and everything that is hidden under the cover: two-dimensional flow past a round post at Reynolds number 100, for example a post of 1 cm in water that flows with 1 cm per second. It was computed for this film with the lattice Boltzmann method, with 32 cells across the post. The visitor is a whirl that was put into the water far ahead of the post, in a second run.</p></div>
+<div class="net"><h3>Drawn from the sensors</h3><p>Everything with an orange-brown name. No neural network: the average flow, six patterns that were learned from the first 116 pictures, and least squares. For 284 later pictures the drawing is {{docs/films/three-sensors/differences.csv | [way=patterns with good places (the film)].difference_percent | f1}}% off. With three sensors at random places it is {{docs/films/three-sensors/differences.csv | [way=patterns with random places: best of 300].difference_percent | f1}}% to {{docs/films/three-sensors/differences.csv | [way=patterns with random places: worst of 300].difference_percent | f1}}%.</p></div>
+<div class="pub"><h3>Without the habits</h3><p>The filled gaps in the second scene: something in between the readings of the three sensors, on top of the average flow. Eleven widths were tried, and the best one is {{docs/films/three-sensors/differences.csv | [way=fill the gaps between the sensors].difference_percent | int}}% off.</p></div>
+</div>
+<p>Nothing in the film is a measurement. “Off” compares the drawing with the simulated water, as a part of the movement: the water minus its average flow. A drawing that shows only the average flow is 100% off. The readings of the sensors carry a noise of 2% of the usual movement. The later pictures are new in time, but the wake repeats itself; that is why three beats are enough to know it. A turbulent flow needs many more patterns, and then three sensors are not enough. The witness notices a visitor only if it passes nearby.</p>
+<p class="links"><a href="differences.csv">All ways compared (CSV)</a><a href="patterns.csv">The patterns (CSV)</a><a href="sensors.csv">The places of the sensors (CSV)</a><a href="random_places.csv">300 random tries (CSV)</a><a href="visitor.csv">The visitor, picture by picture (CSV)</a><a href="wake_pictures.npz">Pictures and readings (NumPy)</a><a href="try_it.py">Ten lines of Python to start with</a><a href="numbers.txt">Every number of the film, computed again</a></p>
+</section>
+<section class="split" id="sources"><div><h2>Further reading</h2></div><div><ul>
+<li>R. Everson and L. Sirovich, <i>Karhunen–Loève procedure for gappy data</i>, Journal of the Optical Society of America A 12, 1657–1664 (1995). The idea of the film: known patterns fill the gaps. <a href="https://opg.optica.org/abstract.cfm?URI=josaa-12-8-1657">opg.optica.org/abstract.cfm?URI=josaa-12-8-1657</a></li>
+<li>K. Manohar, B. W. Brunton, J. N. Kutz and S. L. Brunton, <i>Data-Driven Sparse Sensor Placement for Reconstruction</i>, arXiv 1701.07569. Good places for few sensors. <a href="https://arxiv.org/abs/1701.07569">arxiv.org/abs/1701.07569</a></li>
+<li>M. Bouzidi, M. Firdaouss and P. Lallemand, <i>Momentum transfer of a Boltzmann-lattice fluid with boundaries</i>, Physics of Fluids 13, 3452–3459 (2001). How the simulation treats the round surface of the post. <a href="https://doi.org/10.1063/1.1399290">doi.org/10.1063/1.1399290</a></li>
+<li>J. Park, K. Kwon and H. Choi, <i>Numerical solutions of flow past a circular cylinder at Reynolds numbers up to 160</i>, KSME International Journal 12, 1200–1205 (1998). Published values that the simulation was compared with. <a href="https://doi.org/10.1007/BF02942594">doi.org/10.1007/BF02942594</a></li>
+</ul></div></section>
+<details class="script"><summary>Read the English transcript</summary>
+<div class="transcript">
+<p><button type="button" class="stamp" data-seconds="0" aria-label="Play from 0:00">0:00</button> Water flows past a round post. Behind it, whirls swim away: one turns left, the next one right, again and again. Now we cover the water. Only three small sensors stay. Each one feels the speed of the water, at one single point. Can three sensors see a whole flow?</p>
+<p><button type="button" class="stamp" data-seconds="22" aria-label="Play from 0:21">0:21</button> The first idea is to fill the gaps. Between the sensors, the computer takes something in between, like on a weather map. It looks smooth. But the whirls are missing. This picture is about ninety percent off.</p>
+<p><button type="button" class="stamp" data-seconds="37.6" aria-label="Play from 0:37">0:37</button> But this flow has habits. So, for once, we take the cover away, and watch three beats of the wake. All these pictures are mixtures of a few patterns. The first two hold ninety-six percent of the movement. With six, almost nothing is missing. The computer has learned the habits of this flow. And that did not even need a neural network.</p>
+<p><button type="button" class="stamp" data-seconds="62.4" aria-label="Play from 1:02">1:02</button> So a whole picture, a quarter of a million numbers, comes down to six: how much of each pattern. And each sensor feels two speeds: forward, and sideways. Three sensors, six readings. Six readings, for six unknown numbers.</p>
+<p><button type="button" class="stamp" data-seconds="81.3" aria-label="Play from 1:21">1:21</button> We cover the water again. Now the computer reads the three sensors, and draws the whole flow. It is only six percent off.</p>
+<p><button type="button" class="stamp" data-seconds="90.7" aria-label="Play from 1:30">1:30</button> But the places matter. Three hundred times, we put three sensors at random places. The usual result is twelve percent. The worst one, twenty-three. A good place is where different flows feel different.</p>
+<p><button type="button" class="stamp" data-seconds="106.6" aria-label="Play from 1:46">1:46</button> Now a visitor comes: a whirl from far away. It was not there when we watched. The computer still draws a flow. But it knows only the old patterns. The visitor is not in its picture. Now it is about one hundred percent off.</p>
+<p><button type="button" class="stamp" data-seconds="123.6" aria-label="Play from 2:03">2:03</button> How can we notice that, under the cover? With a fourth sensor. It never helps with the drawing. It is a witness. Usually, the drawing and the witness agree. Now they are far apart. So we know: this picture is wrong.</p>
+<p><button type="button" class="stamp" data-seconds="141.7" aria-label="Play from 2:21">2:21</button> So, can three sensors see a whole flow? Yes, if the flow has habits, and we have watched them before. And keep one sensor as a witness.</p>
+</div></details>

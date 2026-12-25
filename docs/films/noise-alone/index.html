@@ -1,0 +1,70 @@
+<!-- page {"title": "Can a network learn from noise alone?", "description": "A short film about a network that cleans noisy pictures of a gas flow, although nobody has ever shown it a clean one. For its training it must guess a second noisy picture of the same flow. The film shows why this works, how good it is, and when such a network goes wrong without telling.", "menu": "films", "image": "films/noise-alone/noise-alone.jpg", "head": "<script defer src=\"site:assets/film-page.js\"></script>\n"} -->
+<!-- written by make_film_pages.py from the film folder; change the texts in films.py -->
+<p class="crumbs"><a href="../">All films</a></p>
+<h1 id="film-title">Can a network learn from noise alone?</h1>
+<p class="lede">When a computer follows a gas molecule by molecule, every picture of the flow is full of noise. The honest cure is patience: take the average of many pictures. Can a network find the flow in a single picture, if all it has ever seen is noise?</p>
+<section class="screening" aria-labelledby="film-title">
+<figure>
+<div class="player">
+<video width="1920" height="1080" controls playsinline preload="none" poster="noise-alone.jpg" aria-labelledby="film-title"><source src="noise-alone.mp4" type="video/mp4"><track kind="captions" src="noise-alone.en.vtt" srclang="en" label="English"><track kind="subtitles" src="noise-alone.fa.vtt" srclang="fa" label="فارسی"><a href="noise-alone.mp4">Download the film (MP4)</a></video>
+<button type="button" class="play" hidden aria-label="Play Can a network learn from noise alone?"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M25 17 L49 32 L25 47 Z" fill="currentColor"/></svg></button>
+</div>
+<figcaption class="meta"><span>English narration · English and Persian subtitles</span><a href="noise-alone.mp4" download>Download MP4 ({{size docs/films/noise-alone/noise-alone.mp4}})</a></figcaption>
+<p id="status" role="status"></p>
+</figure>
+<div class="chapters">
+<p class="episode">Film 07 &nbsp;·&nbsp; 3 min 4 s</p>
+<h2 class="chapter-title" id="chapters">Jump to a scene</h2>
+<ol aria-labelledby="chapters">
+<li><button class="jump" type="button" data-seconds="0"><span class="stamp">0:00</span>The question</button></li>
+<li><button class="jump" type="button" data-seconds="25.4"><span class="stamp">0:25</span>Patience</button></li>
+<li><button class="jump" type="button" data-seconds="41.6"><span class="stamp">0:41</span>A strange teacher</button></li>
+<li><button class="jump" type="button" data-seconds="63.7"><span class="stamp">1:03</span>A die</button></li>
+<li><button class="jump" type="button" data-seconds="89.8"><span class="stamp">1:29</span>Only noise</button></li>
+<li><button class="jump" type="button" data-seconds="109.5"><span class="stamp">1:49</span>The test</button></li>
+<li><button class="jump" type="button" data-seconds="126.9"><span class="stamp">2:06</span>The same computer time</button></li>
+<li><button class="jump" type="button" data-seconds="141"><span class="stamp">2:20</span>A post that spins</button></li>
+<li><button class="jump" type="button" data-seconds="166.7"><span class="stamp">2:46</span>So, can it?</button></li>
+</ol>
+</div>
+</section>
+<section class="split" id="course"><div><h2>In the course</h2></div><div>
+<p><strong><a href="site:course/week03/">Week 3: kinetic theory and DSMC</a>.</strong> How a gas is simulated with particles, and why every result has noise in it.</p>
+<p><strong><a href="site:course/week12/">Week 12: cleaning up particle simulations</a>.</strong> In the notebook you train a small network of this kind yourself, with real DSMC results of a cavity. There, simple ways without a network win for one of the two quantities.</p>
+<p>The published numbers of the course: <a href="gh:results/week12_noise2noise/README.md">the noise lab of Week 12</a>.</p>
+<h3>Think about it</h3>
+<ul>
+<li>The network learns from two pictures of the same flow with <em>different</em> dice. What does it learn if the answer is the same picture again? (It was tried: the difference is then {{docs/films/noise-alone/differences.csv | [way=network: the same picture as the answer].difference_percent | f1}}%.)</li>
+<li>One picture is {{docs/films/noise-alone/patience.csv | [pictures=1].difference_percent | int}}% off, the average of 100 pictures {{docs/films/noise-alone/patience.csv | [pictures=100].difference_percent | int}}%. How many pictures would you need for 1%?</li>
+<li>The film shows two ways to use the same computer time: {{docs/films/noise-alone/differences.csv | [way=network: noisy pairs].learns_from | str}} or {{docs/films/noise-alone/differences.csv | [way=network: clean pictures].learns_from | str}}. What would you do with a flow for which one single simulation takes a month?</li>
+<li>The square of the miss makes the middle of all pictures the best guess. What would the network draw if it had to pay for the miss itself, and not for its square? Try it with the die first.</li>
+<li>Take <a href="noisy_pairs.npz">96 pairs of noisy pictures</a> and train a small network yourself. Is it better than the average over neighbors?</li>
+</ul>
+</div></section>
+<section id="simulated"><h2>What is simulated, what the network says, and what needs no network</h2>
+<div class="kinds">
+<div class="sim"><h3>Simulated</h3><p>The gas: hard balls that hit each other and the posts, in a box that goes on at the other side. All simulations were made for this film, with a program that was written for it and compared with a second one. A picture is one instant: about 20 simulated molecules in every little square. The true flow is the average of 51,200 such instants. The gas is thin only in the sense that the posts are tiny: 0.4 to 0.8 thousandths of a millimeter thick, at normal pressure.</p></div>
+<div class="net"><h3>Said by the network</h3><p>Everything that is called network, in orange-brown. For eight new flows together it is {{docs/films/noise-alone/differences.csv | [way=network: noisy pairs].difference_percent | f1}}% off (mean of {{docs/films/noise-alone/differences.csv | [way=network: noisy pairs].trainings | int}} trainings, each from new random numbers). It gets one noisy picture and the places of the posts. In the same computer time, with {{docs/films/noise-alone/differences.csv | [way=network: clean pictures].learns_from | str}}, the difference is {{docs/films/noise-alone/differences.csv | [way=network: clean pictures].difference_percent | f1}}%. That is a draw: the single trainings of one kind lie between those of the other. There is also a way in between: {{docs/films/noise-alone/differences.csv | [way=network: nearly clean pictures].learns_from | str}}, again in the same computer time, gave {{docs/films/noise-alone/differences.csv | [way=network: nearly clean pictures].difference_percent | f1}}% in a single training.</p></div>
+<div class="pub"><h3>Without a network</h3><p>Everything in teal. The average over neighbors is {{docs/films/noise-alone/differences.csv | [way=average over neighbors].difference_percent | f1}}% off. The average of many pictures of the same flow gets better like one over the root of their number.</p></div>
+</div>
+<p>The difference is measured against the true flow, over the eight new flows together. In a slow flow the same noise is a larger part, so the single flows differ a lot: the network is {{docs/films/noise-alone/each_flow.csv | [test_flow=4].network_percent | int}}% off for the fastest of the eight and {{docs/films/noise-alone/each_flow.csv | [test_flow=6].network_percent | int}}% for the slowest. The noise is that of the simulation: one simulated molecule stands for about 56 real ones, if the layer of gas is as deep as one little square is wide. “Fair noise” means that its average is zero, and that the noise of the second picture has nothing to do with the noise of the first one. This flow is so slow that it is simply proportional to the push, and there are methods that compute it without any noise. The film uses it because here the true flow can be known.</p>
+<p class="links"><a href="differences.csv">All ways compared (CSV)</a><a href="each_flow.csv">Every new flow (CSV)</a><a href="patience.csv">More and more pictures (CSV)</a><a href="training.csv">The training, step by step (CSV)</a><a href="spinning_post.csv">The post that spins (CSV)</a><a href="noisy_pairs.npz">96 pairs of noisy pictures and the test flows (NumPy)</a><a href="numbers.txt">Every number of the film, computed again</a></p>
+</section>
+<section class="split" id="sources"><div><h2>Further reading</h2></div><div><ul>
+<li>J. Lehtinen, J. Munkberg, J. Hasselgren, S. Laine, T. Karras, M. Aittala and T. Aila, <i>Noise2Noise: Learning Image Restoration without Clean Data</i>, Proceedings of Machine Learning Research 80, 2965–2974 (2018). The idea of the film. <a href="https://proceedings.mlr.press/v80/lehtinen18a">proceedings.mlr.press/v80/lehtinen18a</a></li>
+<li>A. Buades, B. Coll and J. M. Morel, <i>A review of image denoising algorithms, with a new one</i>, Multiscale Modeling &amp; Simulation 4, 490–530 (2005). To judge a cleaned picture, look at what was removed: the “method noise”. <a href="https://doi.org/10.1137/040616024">doi.org/10.1137/040616024</a></li>
+<li>N. G. Hadjiconstantinou, A. L. Garcia, M. Z. Bazant and G. He, <i>Statistical error in particle simulations of hydrodynamic phenomena</i>, Journal of Computational Physics 187, 274–297 (2003). How many pictures a slow flow needs. <a href="https://doi.org/10.1016/S0021-9991(03)00099-8">doi.org/10.1016/S0021-9991(03)00099-8</a></li>
+<li>E. Roohi, <i>Geometry-native machine learning reconstruction of DSMC moment fields with support monitoring</i>, arXiv 2609.01637 (2026). Research on networks that clean particle simulations, and on noticing when they leave the ground they know. <a href="https://arxiv.org/abs/2609.01637">arxiv.org/abs/2609.01637</a></li>
+</ul></div></section>
+<details class="script"><summary>Read the English transcript</summary>
+<div class="transcript">
+<p><button type="button" class="stamp" data-seconds="0" aria-label="Play from 0:00">0:00</button> This is gas between tiny posts. Every dot moves like a molecule: four hundred meters per second, in all directions. But the gas as a whole drifts, much slower. Where does it go? Each little square shows the average of its molecules. And each one says something else. Can a network find the flow, if it only ever sees noise?</p>
+<p><button type="button" class="stamp" data-seconds="25.4" aria-label="Play from 0:25">0:25</button> The honest way is patience. Take the average of many pictures. Slowly, the flow comes out of the noise. But for ten times less noise, you need one hundred times more pictures. This clean one took ten thousand.</p>
+<p><button type="button" class="stamp" data-seconds="41.6" aria-label="Play from 0:41">0:41</button> Usually, a network learns from pairs: a noisy picture, and the clean one. But the clean one is just what we do not have. In 2018, computer scientists tried something that sounds wrong. The answer is a second noisy picture. For us, that is the same flow, with new dice.</p>
+<p><button type="button" class="stamp" data-seconds="63.7" aria-label="Play from 1:03">1:03</button> Why can this work? Take a die, and guess the next throw. You pay for the square of your miss. What is the best guess? Three and a half. No side of the die shows it. But it is the middle of all throws. Noise is like a die. Nobody can guess it. So the best answer is the middle of all noisy pictures. And the middle is the clean one.</p>
+<p><button type="button" class="stamp" data-seconds="89.8" aria-label="Play from 1:29">1:29</button> So we simulate one thousand flows, twice each. From the first picture, the network must guess the second one. It fails, every time. But look at what it guesses. Step by step, the noise goes away. And nobody has ever shown it a clean picture.</p>
+<p><button type="button" class="stamp" data-seconds="109.5" aria-label="Play from 1:49">1:49</button> Now a flow that it has never seen. One picture is almost four hundred percent off. Averaging over neighbors helps: twenty-five percent. The network: eleven percent. With patience alone, this takes twelve hundred pictures.</p>
+<p><button type="button" class="stamp" data-seconds="126.9" aria-label="Play from 2:06">2:06</button> Would clean pictures be better teachers? In the same computer time, we get one thousand noisy flows, or twenty clean ones. It is a draw. So nobody has to wait for clean pictures.</p>
+<p><button type="button" class="stamp" data-seconds="141" aria-label="Play from 2:20">2:20</button> But now, one post spins, and drags the gas around. The network has never seen this. Its answer looks perfectly clean. But most of the whirl is gone. It took it for noise. How can we notice that, without a clean picture? Look at what the network has thrown away. It should be pure noise. But here, there is a ring.</p>
+<p><button type="button" class="stamp" data-seconds="166.7" aria-label="Play from 2:46">2:46</button> So, can a network learn from noise alone? Yes, if the noise is fair, and the flow is like the ones it knows. And before you trust it, look at what it has thrown away.</p>
+</div></details>

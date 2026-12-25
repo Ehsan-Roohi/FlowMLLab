@@ -1,0 +1,5 @@
+sensor,x_over_diameter,y_over_diameter,use
+1,2.03125,-0.296875,draws the flow
+2,3.53125,-0.046875,draws the flow
+3,5.21875,-0.078125,draws the flow
+witness,2.5,1.203125,only for the comparison
