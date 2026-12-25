@@ -1,0 +1,139 @@
+﻿FlowMLLab film 06, "Can a straight line beat a neural network?": check of all numbers
+data: 20 simulations of gas around a cylinder (course, Week 7.1), 14 simulations of air in a nozzle (made for the film), 5 + 5 trainings of a small network, 3 + 3 trainings of a larger one
+
+1. NARRATION
+    cue   words of the narration                                                                   recomputed                                                                           where it comes from
+ok  A1    "eight times the speed of sound"                                                         simulation at Mach 8                                                                 data of the course
+ok  A1    "at nine times"                                                                          simulation at Mach 9                                                                 data of the course
+ok  A2    "at eight and a half"                                                                    simulation at Mach 8.5                                                               data of the course
+ok  B1    "Mach eight, and at Mach nine"                                                           4,130 K and 5,164 K                                                                  data of the course, one point
+ok  B1    "a straight line between the two"                                                        from 4,130 K to 5,164 K                                                              
+ok  B1    "read it in the middle"                                                                  4,647 K; the simulation at Mach 8.5 has 4,630 K                                      
+ok  B2    "half of one picture, plus half of the other"                                            the straight line, read in the middle                                                
+ok  B3    "off by only a third of a percent"                                                       0.339% (temperature, all 2,225 points)                                               straight line against the simulation at Mach 8.5
+ok  C1    "from ten simulations, from Mach five to Mach fourteen"                                  Mach 5 6 7 8 9 10 11 12 13 14                                                        split of the course
+ok  C1    "five flows"                                                                             Mach 5.5 6.5 7.5 8.5 9.5                                                             split of the course
+ok  C2    "off by two percent"                                                                     2.15%, mean of 2.7%  1.61%  2.75%  2%  1.71%                                         five starts, temperature
+ok  C2    "Less than one percent"                                                                  0.609%                                                                               temperature
+ok  C2    "The straight line wins"                                                                 in every start, and for Mach number, temperature and pressure                        
+ok  D1    "does better: a third of a percent"                                                      0.344%, mean of 0.328%  0.346%  0.358%                                               three starts, temperature
+ok  D1    "ten known values is just as good"                                                       0.314%                                                                               cubic spline through the ten known values, temperature
+ok  E2    "two flows"                                                                              outlet pressure 0.72 and 0.76                                                        
+ok  E2    "Half of one, plus half of the other"                                                    the straight line, read in the middle                                                
+ok  E2    "two weak shocks"                                                                        falls of the Mach number on the middle line: 0.49 at 0.632, 0.56 at 0.684            half of 0.72 + half of 0.76
+ok  E2    "one strong shock"                                                                       fall of the Mach number on the middle line: 1.05 at 0.657                            simulation at 0.74
+ok  E3    "off by thirteen percent"                                                                12.91%; each of the five flows 13.9%  13.1%  12.6%  12.1%  12%                       Mach number, five hidden flows
+ok  F1    "six such flows"                                                                         outlet pressure 0.64 0.68 0.72 0.76 0.80 0.84                                        known flows
+ok  F1    "one shock, at the right place"                                                          network: 1.10 at 0.660; simulation: 1.05 at 0.657                                    first start, outlet pressure 0.74
+ok  F1    "less than two percent"                                                                  1.64%, mean of 2.86%  1.4%  1.45%  1.08%  1.41%                                      five starts, Mach number, five hidden flows
+ok  F1    "the network wins"                                                                       2.86% at most, straight line 12.91%                                                  
+ok  G1    "the place in the middle"                                                                middle line: 0.6835 and 0.6327 -> 0.6581; simulation at 0.74: 0.6573                 steepest rise of the pressure
+ok  G1    "half of each"                                                                           straight line, read in the middle                                                    
+ok  G2    "as good as the small network"                                                           1.61% against 1.64%                                                                  Mach number, five hidden flows
+ok  G2    "Only the larger one is better"                                                          0.45%, mean of 0.48%  0.399%  0.485%                                                 three starts
+ok  H1    "But one good idea can bring it close"                                                   12.9% -> 1.6%                                                                        
+ok  all   every cue has a Persian subtitle                                                         19 and 19                                                                            
+ok  A1    "The color shows how hot the gas gets."                                                  hottest gas 4,354 K at Mach 8, 5,448 K at Mach 9                                     data of the course
+ok  D2    "everything changes slowly and smoothly"                                                 the straight line between two known flows is off by 0.61% only; the smooth curve by 0.31% temperature
+ok  E1    "when the pressure at the outlet rises, the shock moves"                                 pressure 0.66 -> 0.82, shock on the middle line 0.77 0.77 0.77 0.77 0.77 0.77 0.76 0.74 0.71 0.68 0.64 0.60 0.57 data/rise.npz
+ok  F2    "And a step can slide."                                                                  network at 33 pressures from 0.72 to 0.76: always one fall of the Mach number, from 0.6856 to 0.6349 data/nozzle.npz, first start
+ok  F2    "It cannot move anything."                                                               straight line, 15 steps between 0.72 and 0.76: always two falls, at 0.6316 and 0.6836, they move by 0.0003 simulations at 0.72 and 0.76
+
+2. SCREEN
+    scene text on the screen                                                                       recomputed                                                                           where it comes from
+ok  A     06                                                                                       film or chapter number                                                               label
+ok  A     Mach 8                                                                                   a simulation of the course                                                           data of the course
+ok  A     8 times the speed of sound                                                               Mach number                                                                          data of the course
+ok  A     Mach 9                                                                                   a simulation of the course                                                           data of the course
+ok  A     9 times the speed of sound                                                               Mach number                                                                          data of the course
+ok  A     200 K                                                                                    scale; hottest gas at Mach 9: 5,448 K                                                scale
+ok  A     5,450 K                                                                                  scale; hottest gas at Mach 9: 5,448 K                                                scale
+ok  A     Mach 8.5                                                                                 a simulation of the course                                                           data of the course
+ok  B     Mach 8                                                                                   a simulation of the course                                                           data of the course
+ok  B     8 times the speed of sound                                                               Mach number                                                                          data of the course
+ok  B     Mach 9                                                                                   a simulation of the course                                                           data of the course
+ok  B     9 times the speed of sound                                                               Mach number                                                                          data of the course
+ok  B     200 K                                                                                    scale; hottest gas at Mach 9: 5,448 K                                                scale
+ok  B     5,450 K                                                                                  scale; hottest gas at Mach 9: 5,448 K                                                scale
+ok  B     Mach 8.5                                                                                 a simulation of the course                                                           data of the course
+ok  B     Mach 8                                                                                   a simulation of the course                                                           data of the course
+ok  B     Mach 9                                                                                   a simulation of the course                                                           data of the course
+ok  B     temperature; Mach 8 and Mach 9                                                           simulations of the course                                                            data of the course
+ok  B     01                                                                                       film or chapter number                                                               label
+ok  B     4,130 K                                                                                  4,129.9 and 5,163.6 K                                                                one point of the data
+ok  B     5,164 K                                                                                  4,129.9 and 5,163.6 K                                                                one point of the data
+ok  B     4,647 K                                                                                  4646.78                                                                              middle of the two
+ok  B     Mach 8.5                                                                                 a simulation of the course                                                           data of the course
+ok  B     temperature; Mach 8, 8.5 and 9                                                           simulations of the course                                                            data of the course
+ok  B     0.34%                                                                                    0.338748                                                                             straight line against the simulation at Mach 8.5, temperature
+ok  C     02                                                                                       film or chapter number                                                               label
+ok  C     2.2%                                                                                     2.1523                                                                               temperature, five hidden flows
+ok  C     0.61%                                                                                    0.6086                                                                               temperature, five hidden flows
+ok  D     2.2%                                                                                     2.1523                                                                               temperature, five hidden flows
+ok  D     0.61%                                                                                    0.6086                                                                               temperature, five hidden flows
+ok  D     03                                                                                       film or chapter number                                                               label
+ok  D     66,947 adjustable numbers                                                                66,947                                                                               3 -> 128 -> 128 -> 128 -> 128 -> 128 -> 3
+ok  D     0.34%                                                                                    0.3441                                                                               temperature, five hidden flows
+ok  D     0.31%                                                                                    0.3142                                                                               temperature, five hidden flows
+ok  E     04                                                                                       film or chapter number                                                               label
+ok  E     1 = pressure                                                                             unit                                                                                 pressure before the nozzle
+ok  E     Mach number: blue below 1, orange above 1                                                unit                                                                                 Mach number 1 = speed of sound
+ok  E     of 0.72                                                                                  the two known flows                                                                  data/nozzle.npz
+ok  E     of 0.76                                                                                  the two known flows                                                                  data/nozzle.npz
+ok  E     12.9%                                                                                    12.9115                                                                              Mach number, five hidden flows
+ok  F     six known simulations, outlet pressure from 0.64 to 0.84                                 0.64 0.68 0.72 0.76 0.80 0.84                                                        known flows
+ok  F     05                                                                                       film or chapter number                                                               label
+ok  F     1.6%                                                                                     1.6403                                                                               Mach number, five hidden flows
+ok  F     12.9%                                                                                    12.9115                                                                              Mach number, five hidden flows
+ok  F     outlet pressure   0.72                                                                   ends of the slider                                                                   data/nozzle.npz
+ok  F     0.76                                                                                     ends of the slider                                                                   data/nozzle.npz
+ok  G     06                                                                                       film or chapter number                                                               label
+ok  G     12.9%                                                                                    12.9115                                                                              Mach number, five hidden flows
+ok  G     1.6%                                                                                     1.6069                                                                               Mach number, five hidden flows
+ok  G     0.45%                                                                                    0.4547                                                                               Mach number, five hidden flows
+ok  H     06                                                                                       film or chapter number                                                               label
+ok  H     FLOWMLLAB, WEEKS 7.1, 8 AND 9                                                            weeks/week07_1, weeks/week08, weeks/week09                                           repository
+ok  H     F. Ebrahimzadeh Azghadi, Physics of Fluids 38, 057108 (2026), CC BY 4.0.                 doi 10.1063/5.0334590                                                                data/hypersonic_cylinder/DATA_LICENSE.md
+ok  B     8 texts, from "4,000 K" to "120 K"                                                       scale                                                                                axis
+ok  C     10 texts, from "5" to "14"                                                               known flows                                                                          split of the course
+ok  C     5 texts, from "5.5" to "9.5"                                                             hidden flows                                                                         split of the course
+ok  C     2 texts, from "0" to "120 K"                                                             scale                                                                                colors of the difference
+ok  D     43 texts, from "Mach 8.5" to "Mach 11.2"                                                 Mach number that is shown at this moment                                             film/clock.py
+ok  D     14 texts, from "3,000 K" to "14"                                                         scale                                                                                axis
+ok  E     13 texts, from "0.69" to "0.82"                                                          pressure at the outlet at this moment                                                data/rise.npz
+ok  E     3 texts, from "outlet pressure 0.72" to "outlet pressure 0.74"                           one of the simulations                                                               data/nozzle.npz
+ok  F     6 texts, from "0.64" to "0.84"                                                           known flows                                                                          data/nozzle.npz
+ok  F     1 texts, from "network, outlet pressure 0.74" to "network, outlet pressure 0.74"         one of the simulations                                                               data/nozzle.npz
+ok  G     2 texts, from "outlet pressure 0.72" to "outlet pressure 0.76"                           one of the simulations                                                               data/nozzle.npz
+
+3. PHYSICS
+          test                                                                                     found                                                                                must be
+ok  cyl   the data of the course, unchanged                                                        SHA-256 ab55029f5171f9a0..., 44,500 points, 20 flows                                 ab55029f5171f9a0... (manifest of the course)
+ok  cyl   the flows that the film draws are the data of the course                                 largest difference 0e+00                                                             0
+ok  cyl   the straight line, here and in the published results of Week 7.1 (Mach number, temperature, pressure) 0.398%  0.609%  0.779%   and   0.398%  0.609%  0.779%                                equal
+ok  cyl   the small network, first start, here and in the published results of Week 7.1            1.53%  2.7%  2.5%   and   1.53%  2.7%  2.5%                                          equal
+ok  cyl   the temperature is in kelvin: far before the body, and the hottest gas against the highest possible value for a gas of single atoms 200 to 201 K;  Mach 5, 9, 14: 1,829, 5,448, 12,834 K of 1,867, 5,600, 13,267 K       200 K; a little less
+ok  net   small, cylinder: evaluated again from its 19,299 numbers with plain formulas             largest difference to the stored answer 3e-03, largest value 6,104                   nearly 0
+ok  net   larger, cylinder: evaluated again from its 66,947 numbers with plain formulas            largest difference to the stored answer 7e-03, largest value 6,058                   nearly 0
+ok  net   small, nozzle: evaluated again from its 19,299 numbers with plain formulas               largest difference to the stored answer 8e-07, largest value 1.872                   nearly 0
+ok  net   larger, nozzle: evaluated again from its 66,947 numbers with plain formulas              largest difference to the stored answer 4e-06, largest value 1.868                   nearly 0
+ok  cyl   five hidden flows (Mach number, temperature, pressure): small network, each start        1.53%  2.7%  2.5%;  1.2%  1.61%  1.8%;  1.74%  2.75%  2.91%;  1.42%  2%  2.03%;  1.34%  1.71%  1.81% 
+ok  cyl   larger network, each start; smooth curve                                                 0.287%  0.328%  0.336%;  0.296%  0.346%  0.337%;  0.328%  0.358%  0.355%   and   0.212%  0.314%  0.366% 
+ok  noz   five hidden flows (Mach number, temperature, pressure): small network, each start        2.86%  0.808%  1.89%;  1.4%  0.402%  0.84%;  1.45%  0.42%  0.81%;  1.08%  0.305%  0.613%;  1.41%  0.395%  0.808% 
+ok  noz   larger network, each start                                                               0.48%  0.155%  0.329%;  0.399%  0.13%  0.317%;  0.485%  0.155%  0.296%               
+ok  noz   straight line; smooth curve; shock moved first; shock moved to the place on a smooth curve 12.9%  3.81%  7.69%;  14.5%  4.29%  8.68%;  1.61%  0.457%  0.926%;  1.03%  0.287%  0.494% the smooth curve does not help when a shock moves
+ok  noz   energy: temperature x (1 + Mach number squared / 5) is the same everywhere               largest difference from 1 in all 14 flows: 0.06%; in the few cells inside of the shock 2.8% 1
+ok  noz   before the shock nothing is lost: total pressure on the middle line                      largest difference from 1: 0.02%                                                     1
+ok  noz   total pressure behind the shock against the theory of a straight shock (Rankine and Hugoniot) 0.761 0.819 0.876 0.929  and  0.760 0.819 0.876 0.929  at Mach 1.92 1.79 1.65 1.50   nearly equal
+ok  noz   pressure in the last cells before the outlet against the given one                       largest difference 0.0000                                                            nearly 0
+ok  noz   no air is lost: mass flow through every cross-section (outlet pressure 0.74)             0.05194 to 0.05194; theory for a throat of this height: 0.05208                      equal
+ok  noz   the same flow on a grid with four times as many cells (600 x 72)                         shock at 0.6581 and 0.6573; Mach number differs by 1.27%, without a strip at the shock by 0.09% close; the shock itself gets thinner on a finer grid
+ok  noz   place of the shock against the theory of the flow along one line, five hidden flows      0.7641 0.7071 0.6541 0.6038 0.5509  and  0.7641 0.7060 0.6535 0.6027 0.5501          close (the theory knows only the area of the nozzle)
+ok  noz   place of the shock on the middle line, all flows                                         0.64: 0.7998, 0.65: 0.7832, 0.66: 0.7669, 0.68: 0.7376, 0.70: 0.7101, 0.72: 0.6835, 0.73: 0.6703, 0.74: 0.6573, 0.76: 0.6327, 0.78: 0.6065, 0.80: 0.5799, 0.81: 0.5665, 0.82: 0.5529, 0.84: 0.5232 
+ok  net   the sliding shock of the network against two simulations that it has not learned from (0.73, 0.74) 0.6728 0.6601  and  0.6704 0.6574                                                    close
+ok  noz   the flow with a rising pressure starts with the steady flow at 0.66 and comes close to the one at 0.82 first picture 0.001% off; shock at the end at 0.5579, steady flow at 0.82: 0.5519    equal; close
+ok  ways  307 particles in the nozzle: their speed against the stored flow                         median difference 0.66%                                                              nearly 0
+ok  ways  particles around the cylinder: their speed against the data (Mach number x root of the temperature), Mach 8 and 9 median difference 0.495%  0.482%                                                     nearly 0
+ok  ways  more particles where the gas is denser: hot layer in front of the body against the gas far before it 4.28 times more particles, density 4.03 times larger; 4.31 times more particles, density 4.07 times larger nearly equal
+
+RESULT: all numbers agree

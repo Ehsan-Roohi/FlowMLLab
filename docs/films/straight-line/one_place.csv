@@ -1,0 +1,21 @@
+mach_number,use,temperature_kelvin_simulation
+5,known,1742.9
+5.5,hidden,2064.8
+6,known,2417.0
+6.5,hidden,2799.8
+7,known,3212.1
+7.5,hidden,3655.6
+8,known,4129.9
+8.25,chooses the moment to stop the training,4376.7
+8.5,hidden,4629.6
+8.75,chooses the moment to stop the training,4894.5
+9,known,5163.6
+9.25,chooses the moment to stop the training,5440.3
+9.5,hidden,5726.9
+9.75,chooses the moment to stop the training,6019.2
+10,known,6323.4
+11,known,7589.7
+12,known,8974.9
+13,known,10490.9
+14,known,12126.5
+15,beyond the known flows,13875.8

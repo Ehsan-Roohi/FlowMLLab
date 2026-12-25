@@ -1,0 +1,15 @@
+outlet_pressure,use,shock_on_the_middle_line,shock_at_the_wall,theory_along_one_line
+0.64,known,0.7998,0.7921,0.7972
+0.65,chooses the moment to stop the training,0.7832,0.7753,0.7802
+0.66,hidden,0.7669,0.7587,0.7641
+0.68,known,0.7376,0.7287,0.7340
+0.70,hidden,0.7101,0.7015,0.7060
+0.72,known,0.6835,0.6748,0.6793
+0.73,chooses the moment to stop the training,0.6703,0.6615,0.6663
+0.74,hidden,0.6573,0.6483,0.6535
+0.76,known,0.6327,0.6237,0.6281
+0.78,hidden,0.6065,0.5987,0.6027
+0.80,known,0.5799,0.5732,0.5769
+0.81,chooses the moment to stop the training,0.5665,0.5604,0.5636
+0.82,hidden,0.5529,0.5471,0.5501
+0.84,known,0.5232,0.5190,0.5214

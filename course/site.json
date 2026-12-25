@@ -521,6 +521,19 @@
         "13",
         "4"
       ]
+    },
+    {
+      "number": "06",
+      "slug": "straight-line",
+      "title": "Can a straight line beat a neural network?",
+      "length": "2 min 58 s",
+      "card": "Two flows are known, one between them is wanted. When is a straight line enough, and when is it not?",
+      "alt": "Hot gas around a round body at Mach 8 and Mach 9. Between them an empty frame with a question mark, a small network and a straight line.",
+      "units": [
+        "7.1",
+        "8",
+        "9"
+      ]
     }
   ]
 }

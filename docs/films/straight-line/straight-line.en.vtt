@@ -1,0 +1,157 @@
+WEBVTT
+
+1
+00:00:00.900 --> 00:00:04.874
+A gas hits a round body
+at eight times the speed of sound.
+
+2
+00:00:04.934 --> 00:00:10.186
+And here, at nine times.
+The color shows how hot the gas gets.
+
+3
+00:00:10.536 --> 00:00:15.969
+And in between, at eight and a half?
+We could ask a neural network.
+
+4
+00:00:16.029 --> 00:00:20.592
+But first, let us try something
+much simpler: a straight line.
+
+5
+00:00:20.842 --> 00:00:23.666
+Can a straight line beat a neural network?
+
+6
+00:00:23.924 --> 00:00:30.136
+Take one place in the gas. We know its
+temperature at Mach eight, and at Mach nine.
+
+7
+00:00:30.196 --> 00:00:33.811
+Draw a straight line between the two,
+and read it in the middle.
+
+8
+00:00:34.261 --> 00:00:37.925
+Do this for every place,
+and you get a whole flow.
+
+9
+00:00:37.985 --> 00:00:41.727
+It is simply half of one picture,
+plus half of the other.
+
+10
+00:00:42.177 --> 00:00:48.195
+Now compare it with a real simulation. The
+straight line is off by only a third of a percent.
+
+11
+00:00:48.745 --> 00:00:54.424
+The neural network learns from ten simulations,
+from Mach five to Mach fourteen.
+
+12
+00:00:54.484 --> 00:00:57.767
+Then it must find five flows
+that it has never seen.
+
+13
+00:00:58.217 --> 00:01:06.199
+It is off by two percent. And the straight line?
+Less than one percent. The straight line wins.
+
+14
+00:01:06.749 --> 00:01:12.548
+A larger network, trained much longer,
+does better: a third of a percent.
+
+15
+00:01:12.608 --> 00:01:18.266
+But a smooth curve through the ten known values
+is just as good. And it needs no training.
+
+16
+00:01:18.616 --> 00:01:24.517
+In this flow, everything changes slowly
+and smoothly. There is little left to learn.
+
+17
+00:01:25.167 --> 00:01:30.810
+Now air in a nozzle. Blue is slower
+than sound, orange is faster.
+
+18
+00:01:30.870 --> 00:01:34.629
+In a shock wave, the air suddenly slows down.
+
+19
+00:01:34.689 --> 00:01:38.531
+And when the pressure
+at the outlet rises, the shock moves.
+
+20
+00:01:39.081 --> 00:01:46.744
+Again, we know two flows, and want the one
+in between. Half of one, plus half of the other.
+
+21
+00:01:46.804 --> 00:01:52.258
+But now, we get two weak shocks.
+The real flow has one strong shock.
+
+22
+00:01:52.608 --> 00:01:55.410
+The straight line is off by thirteen percent.
+
+23
+00:01:55.960 --> 00:02:03.150
+The same small network learns from six such flows.
+It finds one shock, at the right place.
+
+24
+00:02:03.210 --> 00:02:08.509
+It is off by less than two percent.
+This time, the network wins.
+
+25
+00:02:08.959 --> 00:02:13.836
+Why? A straight line can only fade
+from one picture to the other.
+
+26
+00:02:13.896 --> 00:02:20.635
+It cannot move anything. But a network is
+made of soft steps. And a step can slide.
+
+27
+00:02:21.185 --> 00:02:23.477
+We can help the straight line.
+
+28
+00:02:23.537 --> 00:02:29.547
+First, move both shocks to the place
+in the middle. And then, take half of each.
+
+29
+00:02:29.897 --> 00:02:35.240
+Now, it is as good as the small network.
+Only the larger one is better.
+
+30
+00:02:35.890 --> 00:02:42.737
+So, can a straight line beat a neural network?
+Yes, when the flow changes smoothly.
+
+31
+00:02:42.797 --> 00:02:47.960
+No, when a shock moves. But one
+good idea can bring it close.
+
+32
+00:02:48.310 --> 00:02:54.182
+So look at the flow before you train a network.
+And always give it a strong rival.

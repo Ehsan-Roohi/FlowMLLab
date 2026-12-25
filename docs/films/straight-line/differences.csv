@@ -1,0 +1,11 @@
+flow,method,training,adjustable_numbers,attempts,difference_mach_number_percent,difference_temperature_percent,difference_pressure_percent,best_attempt_percent,worst_attempt_percent
+cylinder,straight line,no,0,1,0.3979,0.6086,0.7786,0.6086,0.6086
+cylinder,smooth curve,no,0,1,0.2122,0.3142,0.3657,0.3142,0.3142
+cylinder,small network,yes,19299,5,1.446,2.152,2.207,1.606,2.755
+cylinder,larger network,yes,66947,3,0.3036,0.3441,0.3427,0.3283,0.3577
+nozzle,straight line,no,0,1,12.91,3.808,7.685,12.91,12.91
+nozzle,smooth curve,no,0,1,14.54,4.289,8.676,14.54,14.54
+nozzle,shock moved first,no,0,1,1.607,0.457,0.9258,1.607,1.607
+nozzle,shock moved to a smooth curve,no,0,1,1.035,0.2866,0.4939,1.035,1.035
+nozzle,small network,yes,19299,5,1.64,0.466,0.9921,1.08,2.861
+nozzle,larger network,yes,66947,3,0.4547,0.1465,0.3136,0.3992,0.4846

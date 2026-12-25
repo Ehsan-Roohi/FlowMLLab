@@ -1,0 +1,51 @@
+flow,mach_number_or_outlet_pressure,method,difference_mach_number_percent,difference_temperature_percent,difference_pressure_percent
+cylinder,5.5,straight line,0.9585,1.766,2.465
+cylinder,5.5,smooth curve,0.419,1.035,1.299
+cylinder,5.5,small network,1.973,3.662,4.354
+cylinder,5.5,larger network,0.4255,0.5288,0.6233
+cylinder,6.5,straight line,0.3671,0.8055,1.08
+cylinder,6.5,smooth curve,0.1315,0.2915,0.3659
+cylinder,6.5,small network,1.725,2.865,3.049
+cylinder,6.5,larger network,0.3086,0.4063,0.4229
+cylinder,7.5,straight line,0.1875,0.4768,0.5581
+cylinder,7.5,smooth curve,0.08613,0.1219,0.1283
+cylinder,7.5,small network,1.44,2.203,2.298
+cylinder,7.5,larger network,0.2611,0.3394,0.3197
+cylinder,8.5,straight line,0.1696,0.3387,0.3648
+cylinder,8.5,smooth curve,0.1037,0.1112,0.113
+cylinder,8.5,small network,1.258,1.877,1.836
+cylinder,8.5,larger network,0.2524,0.3002,0.2789
+cylinder,9.5,straight line,0.2052,0.3086,0.3747
+cylinder,9.5,smooth curve,0.2437,0.208,0.215
+cylinder,9.5,small network,1.132,1.712,1.614
+cylinder,9.5,larger network,0.3046,0.3174,0.311
+nozzle,0.66,straight line,13.93,4.911,9.366
+nozzle,0.66,smooth curve,16.63,5.874,11.46
+nozzle,0.66,shock moved first,2.544,0.8781,1.767
+nozzle,0.66,shock moved to a smooth curve,1.248,0.4166,0.5606
+nozzle,0.66,small network,1.831,0.6191,1.213
+nozzle,0.66,larger network,0.4842,0.1911,0.448
+nozzle,0.70,straight line,13.07,4.196,8.371
+nozzle,0.70,smooth curve,13.45,4.32,8.673
+nozzle,0.70,shock moved first,0.9259,0.3155,0.6741
+nozzle,0.70,shock moved to a smooth curve,0.9399,0.3077,0.6798
+nozzle,0.70,small network,1.878,0.5889,1.244
+nozzle,0.70,larger network,0.3607,0.121,0.2049
+nozzle,0.74,straight line,12.6,3.677,7.538
+nozzle,0.74,smooth curve,12.96,3.783,7.754
+nozzle,0.74,shock moved first,1.447,0.3687,0.6394
+nozzle,0.74,shock moved to a smooth curve,1.4,0.3588,0.5894
+nozzle,0.74,small network,1.322,0.3691,0.8482
+nozzle,0.74,larger network,0.3425,0.1345,0.3668
+nozzle,0.78,straight line,12.1,3.223,7.012
+nozzle,0.78,smooth curve,12.72,3.386,7.295
+nozzle,0.78,shock moved first,0.6566,0.1792,0.4516
+nozzle,0.78,shock moved to a smooth curve,0.4826,0.1281,0.3707
+nozzle,0.78,small network,1.211,0.3178,0.8187
+nozzle,0.78,larger network,0.4418,0.1159,0.2125
+nozzle,0.82,straight line,11.95,2.882,6.495
+nozzle,0.82,smooth curve,15.96,3.843,8.344
+nozzle,0.82,shock moved first,1.083,0.2484,0.7605
+nozzle,0.82,shock moved to a smooth curve,0.4374,0.1095,0.2101
+nozzle,0.82,small network,1.271,0.2965,0.7525
+nozzle,0.82,larger network,0.6277,0.1561,0.2941
