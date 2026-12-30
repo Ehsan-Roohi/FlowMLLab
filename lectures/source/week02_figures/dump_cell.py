@@ -13,3 +13,5 @@ _d["deg80"], _d["degall"] = _deg[80], _deg[len(X_train)]
 _n.savez(OUT_NPZ, **_d)
 import json as _j
 _j.dump(dict(inside=summary.to_dict(), outside=comparison.to_dict(), regime=regime_table.to_dict(), kn=kn_table.to_dict(), epochs=[len(history.history["loss"]), len(extrap_hist.history["loss"])], best=[int(_n.argmin(history.history["val_loss"]))+1, int(_n.argmin(extrap_hist.history["val_loss"]))+1], n=[len(X_low_fit), len(X_low_val), len(X_low_test), len(X_high)], params=int(model.count_params())), open(OUT_NPZ.replace(".npz", ".json"), "w"), indent=1, default=float)
+
+_j.dump({f"{r:g}/{s}": [float(v.min()), int(v.argmin())+1] for (r, s), v in study.items()}, open(OUT_NPZ.replace(".npz", "_rates.json"), "w"), indent=1)

@@ -24,11 +24,11 @@ Gases that slip, learning from data, and when not to trust a model.
 
 - Part 2A: mean free path, Knudsen number, slip in Couette and microchannel flow, a synthetic dataset
 - Part 2B: continuum, slip, transition and free-molecular regimes
-- Part 2C: splitting and scaling data, data leakage, overfitting; polynomial, nearest neighbors and a neural network inside and outside the training range
+- Part 2C: splitting and scaling data, data leakage, overfitting; one neuron by hand; choosing a learning rate; polynomial, nearest neighbors and a neural network inside and outside the training range
 
 ## Suggested route
 
-Complete Week 1 Python and the Keras readiness checklist. Work through Parts 2A, 2B and 2C in order. Appendices A and B (one neuron by hand, the Adam optimizer) are an optional refresher. Then take [Week 1.3 optimizers](../week01_3/README.md) or continue to Week 3/4 according to the [learning path](../../START_HERE.md#learning-order-and-optional-branches).
+Complete Week 1 Python and the Keras readiness checklist. Work through Parts 2A, 2B and 2C in order. The neuron by hand (Sections 9.1-9.2) and the learning-rate experiment (Section 9.6) belong to Coding Lab 1; the appendix on the Adam optimizer is optional. Then take [Week 1.3 optimizers](../week01_3/README.md) or continue to Week 3/4 according to the [learning path](../../START_HERE.md#learning-order-and-optional-branches).
 
 ## Experiment and results
 
