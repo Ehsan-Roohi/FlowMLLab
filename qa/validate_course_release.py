@@ -842,7 +842,10 @@ def validate_notebooks() -> tuple[int, int]:
             code = [cell for cell in cells if cell.get('cell_type') == 'code']
             assert all(cell.get('execution_count') is not None for cell in code), relative
             assert all(item.get('output_type') != 'error' for cell in code for item in cell.get('outputs', [])), relative
-            revision = 'Revision 2026-12-29' if relative.startswith('notebooks/week02/') else 'Revision 2026-12-20'
+            revision = {
+                'notebooks/week01/03_cavity_ghia.ipynb': 'Revision 2026-12-22',
+                'notebooks/week02/AI_in_Fluids_Week2_Colab_Expanded.ipynb': 'Revision 2026-12-29',
+            }.get(relative, 'Revision 2026-12-20')
             assert revision in full_source and 'hat to submit' in full_source, relative
         # The new continuation companion has its own data/execution contract;
         # it is not one of the historical article-aligned notebooks.
