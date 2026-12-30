@@ -836,12 +836,14 @@ def validate_notebooks() -> tuple[int, int]:
         # Week 1 notebooks are short student lessons with their own contract: fully
         # executed, error-free, and one explicit submission list. The instructions
         # for article authors were removed from them on 2026-12-20.
-        week01_lesson = relative.startswith('notebooks/week01/')
+        # The Week 2 notebook has followed the same contract since 2026-12-29.
+        week01_lesson = relative.startswith(('notebooks/week01/', 'notebooks/week02/'))
         if week01_lesson:
             code = [cell for cell in cells if cell.get('cell_type') == 'code']
             assert all(cell.get('execution_count') is not None for cell in code), relative
             assert all(item.get('output_type') != 'error' for cell in code for item in cell.get('outputs', [])), relative
-            assert 'Revision 2026-12-20' in full_source and 'hat to submit' in full_source, relative
+            revision = 'Revision 2026-12-29' if relative.startswith('notebooks/week02/') else 'Revision 2026-12-20'
+            assert revision in full_source and 'hat to submit' in full_source, relative
         # The new continuation companion has its own data/execution contract;
         # it is not one of the historical article-aligned notebooks.
         assert week01_lesson or week14_lab or week15_local or reconstruction_lab or week16_lab or optional_bridge or week01_2_lab or startup_lab or settling_lab or week01_3_lab or week01_4_lab or cavity_followon or kinetic_shock_lab or transformer_week is not None or any(

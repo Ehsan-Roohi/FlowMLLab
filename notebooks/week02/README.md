@@ -1,31 +1,23 @@
-# Week 2: learn, train and inspect a fluid surrogate
+# Week 2: a rarefied gas, three models, and the training range
 
-[Open the student notebook in Colab](https://colab.research.google.com/github/Ehsan-Roohi/FlowMLLab/blob/main/notebooks/week02/AI_in_Fluids_Week2_Colab_Expanded.ipynb) | [Lecture PDF](../../lectures/week02_supervised_learning_rarefaction.pdf)
+[Open the student notebook in Colab](https://colab.research.google.com/github/Ehsan-Roohi/FlowMLLab/blob/main/notebooks/week02/AI_in_Fluids_Week2_Colab_Expanded.ipynb) | [Slides](../../lectures/slides/week02_slides.pdf) | [Lecture note](../../lectures/week02_supervised_learning_rarefaction.pdf)
 
-Run the notebook from top to bottom with its default settings first. The opening
-route identifies each stage, its expected output and the evidence to submit.
-The target is a synthetic teaching relation, not a measured or validated CFD field.
+The notebook runs alone: it does not download the repository. Run it from top to
+bottom with the default settings first. Two cells train a network and take one to
+three minutes each on a CPU; they print their progress.
 
-The lesson connects a hand-calculated neuron update to a repeated learning-rate
-experiment, then checks feature/target shapes and training-only standardization.
-The DNN controls expose learning rate, batch size, epoch budget, patience,
-hidden-layer widths and seed. Parameter and update counts come from the actual
-array shapes and controls.
+| Part | Sections | Content |
+| --- | --- | --- |
+| 2A | 1-3 | mean free path, Knudsen number, slip in Couette and microchannel flow, 5000 synthetic cases |
+| 2B | 4 | flow regimes |
+| 2C | 5-12 | split, scaling, data leakage, errors, overfitting; polynomial, nearest neighbors and network inside and outside the training range |
+| Submit | 13 | Coding Lab 1 |
+| Optional | Appendices A, B | one neuron by hand, the Adam optimizer, more experiments |
 
-Compare polynomial regression, nearest neighbors and the DNN using both errors
-and fixed-parameter flow profiles against the noise-free synthetic reference.
-The final investigation separates validation-based rate selection, final test
-evaluation and the out-of-range experiment. Trying three rates with three seeds
-means nine network fits and can take much longer than the single default fit.
+The target is a synthetic teaching formula, not a measured or validated flow.
+The saved outputs come from a CPU run of the whole notebook on 29 December 2026.
+The figures of the slides and of the lecture note are made by the scripts in
+[`lectures/source/week02_figures`](../../lectures/source/week02_figures/README.md).
 
-## Reproduce the educational checks
-
-```bash
-python qa/improve_week02_student_path.py
-python qa/validate_week02_student_path.py
-```
-
-The validator executes the NumPy/scikit-learn exercises and baselines, checks
-the split, scaling, metric arithmetic and physical-sweep inputs, and audits the
-TensorFlow cell syntax and settings. It does not claim to train the DNN without
-a TensorFlow runtime. Run the full notebook in Colab to obtain its DNN results.
+`qa/improve_week02_student_path.py` and `qa/validate_week02_student_path.py` belong to the
+earlier version of this notebook. Do not run them on the current one.

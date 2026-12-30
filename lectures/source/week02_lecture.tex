@@ -14,6 +14,7 @@
 \usepackage{caption}
 \usepackage{float}
 \usepackage{microtype}
+\graphicspath{{week02_figures/}{lectures/source/week02_figures/}}
 
 \hypersetup{
     colorlinks=true,
@@ -82,9 +83,9 @@
 }
 
 \title{\textbf{AI in Fluids -- Week 2}\\[2mm]
-Neural Networks for Fluid Surrogates and Rarefied-Flow Variables}
+Machine-Learning Foundations and Rarefied-Flow Fundamentals}
 \author{Instructor: Ehsan Roohi\\M\&I-ENG 690A: AI in Fluid Mechanics}
-\date{Summer Online Course}
+\date{Winter session 2027 \quad Week 2: 31 December 2026 -- 6 January 2027}
 
 \input{lecture_typography.tex}
 \tcbset{coltitle=black,colbacktitle=black!5}
@@ -95,7 +96,7 @@ Neural Networks for Fluid Surrogates and Rarefied-Flow Variables}
 \begin{center}
 \begin{tcolorbox}[width=0.92\linewidth,colback=lightblue,colframe=fluidblue]
 \textbf{Course theme:} learn the physics, learn the code, learn from data, and test the limits.\\[2pt]
-\textbf{Week 2 theme:} understand what a neural network is, how it makes a prediction, how it learns from data, and how this learning workflow becomes a small rarefied-flow surrogate.
+\textbf{Question of the week:} a model has seen a gas flow only at low Knudsen number. Can we trust it at high Knudsen number?
 \end{tcolorbox}
 \end{center}
 
@@ -107,7 +108,9 @@ Neural Networks for Fluid Surrogates and Rarefied-Flow Variables}
 
 Week 1 built a common starting point: fluid variables, Python arrays, TensorFlow tensors, finite differences, residuals, and the lid-driven cavity benchmark at $\re=100$.  By the end of Week 1, a student should know that a velocity field can be stored as a two-dimensional array, derivatives can be approximated from neighboring grid values, and a numerical result must be validated against a benchmark or a residual.
 
-Week 2 has a different purpose.  It teaches the first real machine-learning model used in the course: a feed-forward neural network.  The main goal is not to memorize software commands.  The goal is to understand the model itself.
+Week 2 has two subjects. The first is a gas in which the no-slip condition of Week 1 fails (Section~\ref{sec:rarefied}). The second is learning from data: how to split and scale a dataset, how a neural network works, how to compare it with simpler models, and how to find out where it fails. The two subjects meet in the question above, and Section~\ref{sec:extrap} answers it with numbers.
+
+\textbf{How to read this note.} Read Section~\ref{sec:rarefied} first, together with Part 2A of the notebook. If you know neurons, activations and gradient descent from Week 1, go quickly through the sections on the neuron, on learning and on the learning rate; they repeat Week 1 with the variables of this week. Backpropagation and the details of Adam are for readers who want the derivations. Do not skip the sections on training, validation and testing, on normalization, and on extrapolation: Coding Lab 1 is built on them.
 
 \begin{keybox}{Main objective}
 By the end of this lecture, a neural network should no longer feel like a black box.  A student should be able to explain:
@@ -138,7 +141,9 @@ After reading this lecture and completing the lab, students should be able to:
     \item train a small neural network in Python or TensorFlow/Keras;
     \item compare a neural network against a simple baseline;
     \item interpret training and validation curves;
-    \item classify continuum, slip, transition, and free-molecular regimes using $\kn$;
+    \item compute a mean free path and a Knudsen number, and name the flow regime;
+    \item explain slip, temperature jump, accommodation and the Knudsen layer, and state where Navier--Stokes with no slip fails;
+    \item split a dataset, scale the features, and explain data leakage;
     \item explain why extrapolation across rarefaction regimes is dangerous.
 \end{enumerate}
 
@@ -163,6 +168,210 @@ After reading this lecture and completing the lab, students should be able to:
 \end{center}
 
 Week 2 is the bridge.  Without it, later topics such as surrogate modeling, PINNs, DeepONet, and neural operators become vocabulary without understanding.
+
+% ============================================================
+\section{When a gas slips: rarefied-flow fundamentals}
+\label{sec:rarefied}
+
+In Week 1 the fluid at a wall moved exactly with the wall. That no-slip condition is the result of very many molecular collisions near the wall. This section shows what happens when there are fewer.
+
+\subsection{Three dimensionless numbers}
+
+The Reynolds number is
+\begin{equation}
+    \re=\frac{\rho U L_c}{\mu}=\frac{U L_c}{\nu}.
+    \label{eq:reynolds}
+\end{equation}
+Here $\re$ is the Reynolds number, $\rho$ is density, $U$ is a characteristic velocity, $L_c$ is a characteristic length, $\mu$ is dynamic viscosity, and $\nu=\mu/\rho$ is kinematic viscosity.
+
+The Knudsen number is
+\begin{equation}
+    \kn=\frac{\lambda}{L_c}.
+    \label{eq:knudsen}
+\end{equation}
+Here $\kn$ is the Knudsen number, $\lambda$ is the molecular mean free path, and $L_c$ is a characteristic macroscopic length.
+
+The Mach number is
+\begin{equation}
+    \ma=\frac{U}{a}.
+    \label{eq:mach}
+\end{equation}
+Here $\ma$ is the Mach number, $U$ is a characteristic flow velocity, and $a$ is the speed of sound.
+
+\subsection{Mean free path}
+
+The molecular mean free path is the average distance traveled by a molecule between collisions.  A common hard-sphere estimate is
+\begin{equation}
+    \lambda = \frac{k_B T}{\sqrt{2}\pi d^2 p}.
+    \label{eq:mean_free_path}
+\end{equation}
+Here $\lambda$ is the mean free path, $k_B$ is Boltzmann's constant, $T$ is gas temperature, $d$ is the molecular diameter, and $p$ is gas pressure.
+
+Equation~\eqref{eq:mean_free_path} shows that lower pressure increases $\lambda$.  Small devices also increase $\kn$ because $L_c$ becomes small in Eq.~\eqref{eq:knudsen}.
+
+\begin{examplebox}{Worked example: a microchannel in room air}
+Take $T=300$ K, $p=101\,325$ Pa and an effective molecular diameter for air $d=3.7\times10^{-10}$ m. Then
+\[
+\lambda=\frac{(1.380649\times10^{-23})(300)}{\sqrt2\,\pi\,(3.7\times10^{-10})^2(101\,325)}\approx6.7\times10^{-8}\ \mathrm{m}=0.067\ \mu\mathrm{m}.
+\]
+In a channel of height $1\ \mu$m, $\kn=0.067$: the slip regime. Around a wing of chord 0.2 m, $\kn\approx3\times10^{-7}$: continuum. The gas is the same; only the size has changed. At an altitude of about 100 km ($p\approx0.03$ Pa, $T\approx195$ K) the same formula gives $\lambda\approx0.14$ m, so a part of a satellite 0.5 m long has $\kn\approx0.3$: transition. The pressures and temperatures are rounded values.
+\end{examplebox}
+
+\begin{figure}[H]\centering\includegraphics[width=0.72\linewidth]{knmap}
+\caption{The Knudsen number of air at 300 K for every pressure and size. Moving left (lower pressure) or down (smaller size) makes the gas rarefied. Black lines: $\kn=10^{-3}$, $10^{-1}$ and $10$. White dots: the flows of the notebook.}\end{figure}
+
+
+\subsection{Knudsen-number regimes}
+
+A common regime classification is
+\begin{center}
+\begin{tabular}{p{0.22\linewidth}p{0.23\linewidth}p{0.43\linewidth}}
+\toprule
+Regime & Approximate range & Modeling implication \\
+\midrule
+Continuum & $\kn<10^{-3}$ & Navier-Stokes with no-slip walls is often appropriate. \\
+Slip & $10^{-3}\le \kn<10^{-1}$ & Continuum equations may work with velocity-slip and temperature-jump boundary conditions. \\
+Transition & $10^{-1}\le \kn<10$ & Strong non-equilibrium effects; DSMC, Boltzmann-type, BGK, or Fokker-Planck methods are often needed. \\
+Free molecular & $\kn\ge 10$ & Molecule-wall interactions dominate over molecule-molecule collisions. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here $\kn$ is the Knudsen number defined in Eq.~\eqref{eq:knudsen}.  The boundaries between regimes are approximate; real model validity depends on geometry, gradients, Mach number, and wall physics.
+
+\begin{center}
+\begin{tikzpicture}[xscale=1.1,yscale=0.9,>=Latex,every node/.style={font=\small}]
+\draw[->] (0,0) -- (10.5,0) node[right,text=black] {$\log_{10}\kn$};
+\foreach \x/\lab in {1/$-3$,4/$-1$,7/$1$}{\draw (\x,0.1)--(\x,-0.1) node[below,text=black] {\lab};}
+\fill[fluidgreen!25] (0,0.15) rectangle (1,1.0);
+\fill[fluidblue!20] (1,0.15) rectangle (4,1.0);
+\fill[orange!30] (4,0.15) rectangle (7,1.0);
+\fill[fluidred!25] (7,0.15) rectangle (10,1.0);
+\draw (0,0.15) rectangle (10,1.0);
+\draw (1,0.15)--(1,1.0); \draw (4,0.15)--(4,1.0); \draw (7,0.15)--(7,1.0);
+\node at (0.5,0.58) {continuum};
+\node at (2.5,0.58) {slip};
+\node at (5.5,0.58) {transition};
+\node at (8.5,0.58) {free molecular};
+\node[below,text=black] at (1,-0.35) {$\kn=10^{-3}$};
+\node[below,text=black] at (4,-0.35) {$\kn=10^{-1}$};
+\node[below,text=black] at (7,-0.35) {$\kn=10^{1}$};
+\end{tikzpicture}
+\end{center}
+
+\subsection{Reynolds number versus Knudsen number}
+
+The Reynolds number in Eq.~\eqref{eq:reynolds} compares inertia to viscous diffusion.  The Knudsen number in Eq.~\eqref{eq:knudsen} compares molecular length scale to device length scale.  They answer different questions.
+
+\begin{center}
+\begin{tabular}{p{0.22\linewidth}p{0.34\linewidth}p{0.34\linewidth}}
+\toprule
+Number & Measures & Main question \\
+\midrule
+$\re$ & inertia relative to viscosity & Is the flow dominated by inertia, viscosity, instability, or turbulence? \\
+$\kn$ & molecular mean free path relative to geometry & Is the continuum assumption valid? \\
+$\ma$ & flow speed relative to sound speed & Is compressibility important? \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Velocity slip}
+
+\begin{figure}[H]\centering\includegraphics[width=0.92\linewidth]{why_slip}
+\caption{Molecules bring to the wall the speed of the place of their last collision, about one mean free path away. Left: $\lambda$ is tiny and the gas at the wall moves with the wall. Right: $\lambda$ is not tiny and the gas slips.}\end{figure}
+
+At a no-slip continuum wall,
+\begin{equation}
+    u_{\rm gas}|_w = u_w.
+    \label{eq:no_slip}
+\end{equation}
+Here $u_{\rm gas}|_w$ is the gas tangential velocity evaluated at the wall, and $u_w$ is the wall tangential velocity.
+
+In rarefied flow, a simplified first-order slip relation is
+\begin{equation}
+    u_{\rm slip}=u_{\rm gas}|_w-u_w \approx C_u\lambda\left.\frac{\partial u_t}{\partial n}\right|_w.
+    \label{eq:slip}
+\end{equation}
+Here $u_{\rm slip}$ is the slip velocity, $u_{\rm gas}|_w$ is gas tangential velocity at the wall, $u_w$ is wall tangential velocity, $C_u$ is a slip coefficient depending on gas-surface interaction, $\lambda$ is mean free path, $u_t$ is tangential gas velocity, $n$ is the wall-normal coordinate, and $|_w$ indicates evaluation at the wall. Maxwell's first-order model uses
+\begin{equation}
+    C_u=\frac{2-\alpha}{\alpha},
+    \label{eq:maxwell}
+\end{equation}
+where $\alpha$ is the accommodation coefficient described below. For $\alpha=1$ the factor is 1; for $\alpha=0.6$ it is 2.3.
+
+\subsection{Two flows with slip: Couette and microchannel}
+\textbf{Couette flow.} Two parallel plates are a distance $H$ apart. The lower one is at rest and the upper one moves with speed $U$. No pressure difference acts, so the shear stress is the same at every height and $\dd^2u/\dd y^2=0$: the profile is a straight line $u=a+by$. With $\kn=\lambda/H$ and $A=C_u\kn$, slip at both plates requires
+\[
+u(0)=AH\,b,\qquad U-u(H)=AH\,b .
+\]
+Adding $u(H)-u(0)=bH$ gives $U=bH(1+2A)$, so
+\begin{equation}
+    \frac{u}{U}=\frac{y/H+A}{1+2A},\qquad \frac{\text{drag}}{\text{drag without slip}}=\frac{1}{1+2A}.
+    \label{eq:couette_slip}
+\end{equation}
+The plates hold the gas less firmly, so the slope and the drag fall. \emph{Example:} $\kn=0.067$ and $\alpha=0.8$ give $A=1.5\times0.067=0.10$. The gas slips by $0.10/1.20=8\%$ of $U$ at each plate, and the drag falls to $83\%$.
+
+\textbf{Microchannel flow.} Now both plates are at rest and a pressure gradient pushes the gas. Without slip the profile is the parabola $6\,(y/H)(1-y/H)$ times the mean speed. With slip the whole parabola is shifted by the same amount:
+\begin{equation}
+    \frac{u}{u_{\rm mean,\,no\,slip}}=6\left[\frac yH\left(1-\frac yH\right)+A\right],\qquad \frac{\text{flow rate}}{\text{flow rate without slip}}=1+6A .
+    \label{eq:channel_slip}
+\end{equation}
+At $\kn=0.1$ and $\alpha=1$ the flow rate is 1.6 times the no-slip value. (These formulas are local: they use one value of $\kn$. In a long microchannel the pressure, and with it $\kn$, changes along the channel.)
+
+\begin{figure}[H]\centering\includegraphics[width=0.95\linewidth]{channel_field}
+\caption{Gas speed in a microchannel without slip (top) and with slip at $\kn=0.1$, $\alpha=1$ (bottom). The pressure gradient is the same.}\end{figure}
+
+\subsection{Temperature jump}
+
+At a continuum isothermal wall,
+\begin{equation}
+    T_{\rm gas}|_w = T_w.
+    \label{eq:no_jump}
+\end{equation}
+Here $T_{\rm gas}|_w$ is the gas temperature at the wall and $T_w$ is the wall temperature.
+
+In rarefied flow, a simplified temperature-jump relation is
+\begin{equation}
+    T_{\rm gas}|_w-T_w \approx C_T\lambda\left.\frac{\partial T}{\partial n}\right|_w.
+    \label{eq:temperature_jump}
+\end{equation}
+Here $T_{\rm gas}|_w-T_w$ is the temperature jump, $C_T$ is a temperature-jump coefficient, $\lambda$ is mean free path, $T$ is gas temperature, $n$ is the wall-normal coordinate, and $|_w$ indicates wall evaluation.
+
+\subsection{Accommodation coefficient}
+
+The accommodation coefficient $\alpha$ measures how strongly gas molecules equilibrate with a surface.  In simplified terms:
+\begin{itemize}
+    \item $\alpha\approx1$ means strong accommodation, often associated with diffuse-like reflection;
+    \item $\alpha<1$ means partial accommodation and more memory of incoming molecular velocity.
+\end{itemize}
+
+Accommodation affects slip, temperature jump, and energy exchange at walls.  Therefore, it is a natural feature in rarefied-flow machine-learning datasets.
+
+\subsection{Knudsen layer}
+
+A Knudsen layer is a near-wall non-equilibrium region with thickness on the order of a few mean free paths.  Inside this layer, continuum constitutive laws may not accurately describe stress and heat flux.
+
+Figure~\ref{fig:klayer} shows this layer. The red curve was computed for this course from the linearized BGK equation, a simple kinetic equation that you will meet in Week 3, for plates with $\alpha=1$. In the middle of the gap the profile is a straight line. Near the plate it bends away from the line, and the gas at the wall slips less than the extended line says.
+
+\begin{figure}[H]\centering\includegraphics[width=0.95\linewidth]{knudsen_layer}
+\caption{The Knudsen layer in Couette flow at $\kn=0.1$. Orange: one mean free path.\label{fig:klayer}}\end{figure}
+
+\subsection{Where does Navier--Stokes with no slip fail?}
+\begin{center}\begin{tabular}{lccc}\toprule
+$\kn$ & no slip & slip, Eq.~\eqref{eq:couette_slip}, $\alpha=1$ & kinetic solution (BGK)\\\midrule
+0.01 & 1.00 & 0.98 & 0.98\\
+0.05 & 1.00 & 0.91 & 0.90\\
+0.1 & 1.00 & 0.83 & 0.81\\
+0.5 & 1.00 & 0.50 & 0.47\\
+1 & 1.00 & 0.33 & 0.31\\
+10 & 1.00 & 0.05 & 0.05\\
+\bottomrule\end{tabular}\end{center}
+The table gives the drag on the plates divided by its value without slip. At $\kn=0.1$ the no-slip value is already 23\% too high. Navier--Stokes with slip gives a drag close to the kinetic one at every $\kn$, but its straight profile is wrong near the walls, and in the transition regime these wall layers fill the gap (Figure~\ref{fig:couetteall}). This flow is very simple, and one number comes out nearly right for a model whose profile is wrong. \textbf{One correct number does not prove that a model is correct.} The same sentence returns for neural networks in Section~\ref{sec:extrap}.
+
+\begin{figure}[H]\centering\includegraphics[width=0.95\linewidth]{couette_all}
+\caption{Couette flow from continuum to free-molecular conditions. Left: speed profiles of the kinetic solution. Right: drag on the plates. (Check of the solver: the slip length extrapolated from the middle of the gap is $1.1465\,\lambda$ at $\kn=0.01$; the known BGK value is $1.1466\,\lambda$.)\label{fig:couetteall}}\end{figure}
+
+For ML, the important message is: a model can have low global error but still fail near the wall.  Therefore, wall error and near-wall validation are important.
 
 % ============================================================
 \section{From a CFD field to a machine-learning dataset}
@@ -436,12 +645,19 @@ The root-mean-squared error is
 \end{equation}
 Here $\rmse$ has the same units as the target quantity, while $N$, $i$, $y^{(i)}$, and $\widehat{y}^{(i)}$ are defined as in Eq.~\eqref{eq:mse_scalar}.
 
+The mean absolute error is
+\begin{equation}
+    \mae=\frac1N\sum_{i=1}^{N}\left|y^{(i)}-\widehat y^{(i)}\right| .
+    \label{eq:mae_scalar}
+\end{equation}
+\emph{Example:} five predictions have errors 0.1, 0.1, 0.1, 0.1 and 1.0. Then $\mae=1.4/5=0.28$, $\mse=1.04/5=0.208$ and $\rmse=0.46$. The one large error moves the RMSE much more than the MAE.
+
 For a predicted field, a relative $L_2$ error is often useful:
 \begin{equation}
     \relL = \frac{\left\|\by-\widehat{\by}\right\|_2}{\left\|\by\right\|_2}.
     \label{eq:rel_l2}
 \end{equation}
-Here $\by$ is the vector of true field values, $\widehat{\by}$ is the vector of predicted field values, $\|\cdot\|_2$ is the Euclidean norm, and $\relL$ is the relative $L_2$ error.
+Here $\by$ is the vector of true field values, $\widehat{\by}$ is the vector of predicted field values, $\|\cdot\|_2$ is the Euclidean norm, and $\relL$ is the relative $L_2$ error. It is a ratio: 0.01 means one percent. In Week 1 you used it as $E_u$ and $E_v$.
 
 \begin{warnbox}{Low loss is not enough}
 A neural-network surrogate can have a small average error but still violate physics.  In fluids, always ask additional questions: Is density positive?  Does the wall behavior make sense?  Is mass conserved?  Is the shock location correct?  Is the prediction being made outside the training regime?
@@ -457,7 +673,7 @@ For a linear-output neuron,
     o = z = \sum_{j=1}^{d_x} w_jx_j+b.
     \label{eq:linear_neuron_output}
 \end{equation}
-Here $o$ is the scalar output, $z$ is the pre-activation value, $m$ is the number of features, $x_j$ is the $j$th feature, $w_j$ is the $j$th weight, and $b$ is the bias.
+Here $o$ is the scalar output, $z$ is the pre-activation value, $d_x$ is the number of features, $x_j$ is the $j$th feature, $w_j$ is the $j$th weight, and $b$ is the bias.
 
 Using the one-sample loss in Eq.~\eqref{eq:single_loss}, the derivative of $C$ with respect to weight $w_j$ is
 \begin{equation}
@@ -784,12 +1000,35 @@ Overfitting occurs when the model performs well on training data but poorly on u
 \end{tikzpicture}
 \end{center}
 
-An epoch is one complete pass through the training data; the horizontal axis counts completed epochs.  Training loss often decreases continuously, but validation loss can increase after overfitting begins.
+This drawing is a sketch. An epoch is one complete pass through the training data.  Training loss often decreases continuously, but validation loss can increase after overfitting begins.
+
+\subsection{Overfitting that you can measure}
+The notebook fits polynomials of degree 1 to 7 in four features, first with 80 training cases, then with 3500. With 80 cases, a polynomial of degree 5 has 125 terms, more than there are cases, so it can pass through every training point, noise included. The validation RMSE is smallest at degree 3 (0.143) and reaches 1.03 at degree 7, while the training error keeps falling. With 3500 cases the validation error of degree 7 is 0.013. The remedy for overfitting is a simpler model or more data, and only data that were not used in the training can reveal it.
+
+\begin{figure}[H]\centering\includegraphics[width=0.95\linewidth]{degree}
+\caption{Training error and validation error of polynomials. Left: 80 training cases. Right: 3500 training cases.}\end{figure}
+
+\subsection{Data leakage}
+\label{sec:leakage}
+\textbf{Data leakage} means that information from the validation or test data reaches the training. The reported error can then look better than the error on really new cases. Two forms are common:
+\begin{enumerate}
+    \item \textbf{Scaling with all the data.} The mean and the standard deviation of a scaler must come from the training cases only (Section~\ref{sec:normalization}).
+    \item \textbf{Neighbors from the same simulation.} One CFD or DSMC run gives thousands of grid points, and neighboring points are nearly copies of each other. If points are split at random, almost every test point has neighbors from its own run in the training set.
+\end{enumerate}
+The notebook shows the second form with 40 small channel flows of 25 points each. Each flow has its own $\kn$, its own $\alpha$ and a hidden factor of a few percent, like a calibration error that belongs to one simulation. The same nearest-neighbor model has a relative error of 6.8\% when points are held out and 9.8\% when whole flows are held out. Only the second number tells us how the model does on a new flow.
+
+\begin{figure}[H]\centering\includegraphics[width=0.92\linewidth]{leakage}
+\caption{Two ways to hold out data (red). The drawing shows six flows; the errors come from the experiment with 40 flows in the notebook.}\end{figure}
+
+\begin{keybox}{Rule}
+Hold out whole simulations, not grid points.
+\end{keybox}
 
 % ============================================================
-\section{Normalization and nondimensionalization}
+\section{Normalization}
+\label{sec:normalization}
 
-Neural networks train better when inputs and targets have reasonable scales.  In fluids, scaling has two meanings: statistical normalization and physical nondimensionalization.
+Neural networks train better when inputs and targets have reasonable scales.  In fluids, scaling has two meanings: physical nondimensionalization (Section~\ref{sec:rarefied}) and statistical normalization, described here.
 
 \subsection{Statistical normalization}
 
@@ -807,150 +1046,9 @@ Min-max scaling is
 \end{equation}
 Here $x$ is the original scalar feature, $x_{\min}$ is the minimum training-set value, $x_{\max}$ is the maximum training-set value, and $x_{\rm mm}$ is the min-max scaled feature.
 
-\subsection{Physical nondimensionalization}
-
-The Reynolds number is
-\begin{equation}
-    \re=\frac{\rho U L_c}{\mu}=\frac{U L_c}{\nu}.
-    \label{eq:reynolds}
-\end{equation}
-Here $\re$ is the Reynolds number, $\rho$ is density, $U$ is a characteristic velocity, $L_c$ is a characteristic length, $\mu$ is dynamic viscosity, and $\nu=\mu/\rho$ is kinematic viscosity.
-
-The Knudsen number is
-\begin{equation}
-    \kn=\frac{\lambda}{L_c}.
-    \label{eq:knudsen}
-\end{equation}
-Here $\kn$ is the Knudsen number, $\lambda$ is the molecular mean free path, and $L_c$ is a characteristic macroscopic length.
-
-The Mach number is
-\begin{equation}
-    \ma=\frac{U}{a}.
-    \label{eq:mach}
-\end{equation}
-Here $\ma$ is the Mach number, $U$ is a characteristic flow velocity, and $a$ is the speed of sound.
-
 \begin{keybox}{Practical rule for rarefied-flow ML}
 Use physical nondimensional groups first, then apply statistical normalization to those groups.  For rarefied-flow datasets, use $\log_{10}\kn$ more often than $\kn$, because $\kn$ may span several orders of magnitude.
 \end{keybox}
-
-% ============================================================
-\section{Rarefied-flow fundamentals for Week 2}
-
-This course is not only about generic neural networks.  It is about neural networks for fluid dynamics, especially rarefied and non-equilibrium gas flows.  Therefore, students need the main rarefied-flow variables before building a surrogate.
-
-\subsection{Mean free path}
-
-The molecular mean free path is the average distance traveled by a molecule between collisions.  A common hard-sphere estimate is
-\begin{equation}
-    \lambda = \frac{k_B T}{\sqrt{2}\pi d^2 p}.
-    \label{eq:mean_free_path}
-\end{equation}
-Here $\lambda$ is the mean free path, $k_B$ is Boltzmann's constant, $T$ is gas temperature, $d$ is the molecular diameter, and $p$ is gas pressure.
-
-Equation~\eqref{eq:mean_free_path} shows that lower pressure increases $\lambda$.  Small devices also increase $\kn$ because $L_c$ becomes small in Eq.~\eqref{eq:knudsen}.
-
-\subsection{Knudsen-number regimes}
-
-A common regime classification is
-\begin{center}
-\begin{tabular}{p{0.22\linewidth}p{0.23\linewidth}p{0.43\linewidth}}
-\toprule
-Regime & Approximate range & Modeling implication \\
-\midrule
-Continuum & $\kn<10^{-3}$ & Navier-Stokes with no-slip walls is often appropriate. \\
-Slip & $10^{-3}\le \kn<10^{-1}$ & Continuum equations may work with velocity-slip and temperature-jump boundary conditions. \\
-Transition & $10^{-1}\le \kn<10$ & Strong non-equilibrium effects; DSMC, Boltzmann-type, BGK, or Fokker-Planck methods are often needed. \\
-Free molecular & $\kn\ge 10$ & Molecule-wall interactions dominate over molecule-molecule collisions. \\
-\bottomrule
-\end{tabular}
-\end{center}
-
-Here $\kn$ is the Knudsen number defined in Eq.~\eqref{eq:knudsen}.  The boundaries between regimes are approximate; real model validity depends on geometry, gradients, Mach number, and wall physics.
-
-\begin{center}
-\begin{tikzpicture}[xscale=1.1,yscale=0.9,>=Latex,every node/.style={font=\small}]
-\draw[->] (0,0) -- (10.5,0) node[right,text=black] {$\log_{10}\kn$};
-\foreach \x/\lab in {1/$-3$,4/$-1$,7/$1$}{\draw (\x,0.1)--(\x,-0.1) node[below,text=black] {\lab};}
-\fill[fluidgreen!25] (0,0.15) rectangle (1,1.0);
-\fill[fluidblue!20] (1,0.15) rectangle (4,1.0);
-\fill[orange!30] (4,0.15) rectangle (7,1.0);
-\fill[fluidred!25] (7,0.15) rectangle (10,1.0);
-\draw (0,0.15) rectangle (10,1.0);
-\draw (1,0.15)--(1,1.0); \draw (4,0.15)--(4,1.0); \draw (7,0.15)--(7,1.0);
-\node at (0.5,0.58) {continuum};
-\node at (2.5,0.58) {slip};
-\node at (5.5,0.58) {transition};
-\node at (8.5,0.58) {free molecular};
-\node[below,text=black] at (1,-0.35) {$\kn=10^{-3}$};
-\node[below,text=black] at (4,-0.35) {$\kn=10^{-1}$};
-\node[below,text=black] at (7,-0.35) {$\kn=10^{1}$};
-\end{tikzpicture}
-\end{center}
-
-\subsection{Reynolds number versus Knudsen number}
-
-The Reynolds number in Eq.~\eqref{eq:reynolds} compares inertia to viscous diffusion.  The Knudsen number in Eq.~\eqref{eq:knudsen} compares molecular length scale to device length scale.  They answer different questions.
-
-\begin{center}
-\begin{tabular}{p{0.22\linewidth}p{0.34\linewidth}p{0.34\linewidth}}
-\toprule
-Number & Measures & Main question \\
-\midrule
-$\re$ & inertia relative to viscosity & Is the flow dominated by inertia, viscosity, instability, or turbulence? \\
-$\kn$ & molecular mean free path relative to geometry & Is the continuum assumption valid? \\
-$\ma$ & flow speed relative to sound speed & Is compressibility important? \\
-\bottomrule
-\end{tabular}
-\end{center}
-
-\subsection{Velocity slip}
-
-At a no-slip continuum wall,
-\begin{equation}
-    u_{\rm gas}|_w = u_w.
-    \label{eq:no_slip}
-\end{equation}
-Here $u_{\rm gas}|_w$ is the gas tangential velocity evaluated at the wall, and $u_w$ is the wall tangential velocity.
-
-In rarefied flow, a simplified first-order slip relation is
-\begin{equation}
-    u_{\rm slip}=u_{\rm gas}|_w-u_w \approx C_u\lambda\left.\frac{\partial u_t}{\partial n}\right|_w.
-    \label{eq:slip}
-\end{equation}
-Here $u_{\rm slip}$ is the slip velocity, $u_{\rm gas}|_w$ is gas tangential velocity at the wall, $u_w$ is wall tangential velocity, $C_u$ is a slip coefficient depending on gas-surface interaction, $\lambda$ is mean free path, $u_t$ is tangential gas velocity, $n$ is the wall-normal coordinate, and $|_w$ indicates evaluation at the wall.
-
-\subsection{Temperature jump}
-
-At a continuum isothermal wall,
-\begin{equation}
-    T_{\rm gas}|_w = T_w.
-    \label{eq:no_jump}
-\end{equation}
-Here $T_{\rm gas}|_w$ is the gas temperature at the wall and $T_w$ is the wall temperature.
-
-In rarefied flow, a simplified temperature-jump relation is
-\begin{equation}
-    T_{\rm gas}|_w-T_w \approx C_T\lambda\left.\frac{\partial T}{\partial n}\right|_w.
-    \label{eq:temperature_jump}
-\end{equation}
-Here $T_{\rm gas}|_w-T_w$ is the temperature jump, $C_T$ is a temperature-jump coefficient, $\lambda$ is mean free path, $T$ is gas temperature, $n$ is the wall-normal coordinate, and $|_w$ indicates wall evaluation.
-
-\subsection{Accommodation coefficient}
-
-The accommodation coefficient $\alpha$ measures how strongly gas molecules equilibrate with a surface.  In simplified terms:
-\begin{itemize}
-    \item $\alpha\approx1$ means strong accommodation, often associated with diffuse-like reflection;
-    \item $\alpha<1$ means partial accommodation and more memory of incoming molecular velocity.
-\end{itemize}
-
-Accommodation affects slip, temperature jump, and energy exchange at walls.  Therefore, it is a natural feature in rarefied-flow machine-learning datasets.
-
-\subsection{Knudsen layer}
-
-A Knudsen layer is a near-wall non-equilibrium region with thickness on the order of a few mean free paths.  Inside this layer, continuum constitutive laws may not accurately describe stress and heat flux.
-
-For ML, the important message is: a model can have low global error but still fail near the wall.  Therefore, wall error and near-wall validation are important.
 
 % ============================================================
 \section{Neural-network surrogate for a rarefied-flow quantity}
@@ -1029,31 +1127,64 @@ Here $\rmse_{\mathcal{R}}$ is the root-mean-squared error in regime $\mathcal{R}
 
 A model can have acceptable total RMSE while failing badly in the transition regime.  Regime-wise reporting is therefore essential.
 
-\subsection{Extrapolation check}
+\subsection{Results inside the training range}
+These numbers come from the saved run of the notebook: 750 test cases from the same range as the training cases. Your numbers can differ a little, because TensorFlow versions and computers differ.
+\begin{center}\begin{tabular}{lccc}\toprule
+Model & RMSE & MAE & relative $L_2$\\\midrule
+Polynomial, degree 3 & 0.0864 & 0.0691 & 7.9\%\\
+Nearest neighbors & 0.0702 & 0.0438 & 6.4\%\\
+Neural network & 0.0133 & 0.0105 & 1.2\%\\
+\bottomrule\end{tabular}\end{center}
+The noise in the data has a standard deviation of 0.01, so on noisy test cases no model can reach an RMSE much below 0.01. The network is close to this limit. The error of the polynomial has a pattern: it is a wave around the true curve.
 
-If training uses only
+\begin{figure}[H]\centering\includegraphics[width=0.95\linewidth]{profile}
+\caption{A cut through the data at $\alpha=0.85$, $\Pi=3$, $\Theta=1$. Right: prediction minus the formula without noise.}\end{figure}
+
+% ============================================================
+\section{Outside the training range}
+\label{sec:extrap}
+Data at low Knudsen number are cheap, because Navier--Stokes with slip works there. Data in the transition regime are expensive, because each case needs a kinetic simulation. It is tempting to train where data are cheap and to use the model where they are expensive. The notebook tests this. All three models are trained only with
 \begin{equation}
-    -3\le \log_{10}\kn \le -1,
+    -4\le \log_{10}\kn \le -1,
     \label{eq:train_kn_range}
 \end{equation}
-where $\kn$ is Knudsen number, then predictions at $\log_{10}\kn> -1$ are extrapolations into transition or free-molecular regimes.  A DNN may return smooth outputs there, but smoothness is not physical validity.
+that is with continuum and slip cases (1664 for training, 555 for validation, 555 for testing). Then they are asked about the 2226 cases with $\log_{10}\kn>-1$. This is \textbf{extrapolation}.
+\begin{center}\begin{tabular}{lccc}\toprule
+Model & relative $L_2$ inside & relative $L_2$ outside & RMSE outside / inside\\\midrule
+Polynomial, degree 3 & 2.4\% & 20\% & 21\\
+Nearest neighbors & 6.3\% & 58\% & 24\\
+Neural network & 1.8\% & 40\% & 58\\
+\bottomrule\end{tabular}\end{center}
+
+\begin{figure}[H]\centering\includegraphics[width=0.92\linewidth]{extrap}
+\caption{The three models, trained only in the green range, at $\alpha=0.85$, $\Pi=3$, $\Theta=1$.}\end{figure}
+
+\begin{figure}[H]\centering\includegraphics[width=0.98\linewidth]{errormaps}
+\caption{Error in percent for every $\kn$ and $\Pi$ at $\alpha=0.85$, $\Theta=1$, on a logarithmic color scale. Dashed line: the edge of the training data.}\end{figure}
+
+\textbf{Why did nothing warn us?} The validation cases also come from the low-$\kn$ range. Early stopping chose the network that is best \emph{inside} that range. A validation set cannot say anything about a region that it does not contain.
+
+\textbf{Why does each model fail in its own way?} The polynomial follows its highest powers. The nearest neighbors repeat the closest cases that they know, all with $\kn$ near 0.1, and an average of known answers can never exceed the largest of them. In the network each tanh goes to its flat end, one after the other; what remains depends on the random starting weights. In this run the polynomial fails least. That is luck: its curve happens to cross the right answer near $\kn=10$, and nothing in the inside errors announced it. Nothing in the data showed that slip levels off at large $\kn$, so no model could know it.
+
+\textbf{What can you do?}
+\begin{enumerate}
+    \item Add data where you need the prediction. Even a few kinetic simulations change extrapolation into interpolation.
+    \item Add physics: good dimensionless inputs, a known formula plus a learned correction, or the equations themselves in the loss (Week 5).
+    \item Use a model that also estimates its uncertainty (optional notebook 2.1), and remember that this estimate can also be wrong far from the data.
+    \item Store the limits of the training data with the model, and refuse requests outside them.
+\end{enumerate}
 
 % ============================================================
 \section{How the Week-2 Colab matches this lecture}
 
-The Colab notebook follows this sequence:
-\begin{enumerate}
-    \item build one-neuron predictions by hand;
-    \item plot activation functions;
-    \item demonstrate one gradient-descent update;
-    \item generate the synthetic rarefied-flow dataset from Eq.~\eqref{eq:synthetic_Q};
-    \item classify samples by $\kn$ regime;
-    \item split data into training, validation, and test sets;
-    \item train polynomial-regression and nearest-neighbor baselines;
-    \item train a small DNN;
-    \item compare errors inside and outside the training range;
-    \item perform physical validation checks.
-\end{enumerate}
+\begin{center}\begin{tabular}{p{.12\linewidth}p{.15\linewidth}p{.6\linewidth}}\toprule
+Part & Sections & Content\\\midrule
+2A & 1--3 & mean free path and Knudsen number; Couette and microchannel flow with slip; 5000 synthetic cases from Eq.~\eqref{eq:synthetic_Q}\\
+2B & 4 & regimes of all cases\\
+2C & 5--12 & split, scaling and leakage; errors; polynomial, nearest neighbors and network; physical checks; inside and outside the training range\\
+Submit & 13 & Coding Lab 1, due Wednesday 6 January 2027, 11:59 pm Eastern\\
+Optional & A, B & one neuron by hand; Adam; more experiments\\\bottomrule
+\end{tabular}\end{center}
 
 \begin{lstlisting}[language=Python,caption={Typical Keras model for the Week-2 lab.}]
 model = keras.Sequential([
@@ -1081,7 +1212,7 @@ If the same samples are used for training and testing, the reported error is not
 \end{warnbox}
 
 \begin{warnbox}{Mistake 3: Scaling the test set using test statistics}
-Scalers must be fit on the training set only.  Then the same scaling transformation is applied to validation and test data.
+This is data leakage (Section~\ref{sec:leakage}). Scalers must be fit on the training set only.  Then the same scaling transformation is applied to validation and test data.
 \end{warnbox}
 
 \begin{warnbox}{Mistake 4: Ignoring extrapolation}
@@ -1109,6 +1240,8 @@ Students should be able to answer the following without looking at code:
     \item Why is extrapolation from the slip regime to the transition regime risky?
     \item What two physical checks would you apply to a rarefied mass-flow surrogate?
     \item Why should every DNN be compared against a simpler baseline?
+    \item Why does the drag on the plates fall when a gas slips?
+    \item You have 20 cavity simulations with 4000 grid points each. How do you make a test set?
 \end{enumerate}
 
 % ============================================================

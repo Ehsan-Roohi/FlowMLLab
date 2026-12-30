@@ -10,7 +10,7 @@
   },
   "counts": {
     "active_lecture_pdfs": 39,
-    "lecture_pages": 809,
+    "lecture_pages": 812,
     "student_notebooks": 66,
     "historical_student_companions": 1,
     "optional_notebooks": 1,
@@ -47,7 +47,7 @@
     },
     {
       "path": "lectures/week02_supervised_learning_rarefaction.pdf",
-      "pages": 26
+      "pages": 29
     },
     {
       "path": "lectures/week03_kinetic_dsmc.pdf",
@@ -527,7 +527,13 @@
       "compute_estimate": "20–45 min.",
       "estimate_status": "Planning estimate carried from course guides, or explicitly unmeasured; not a timing measurement of this revision.",
       "execution_status": "Colab link is an entry point, not a guarantee of a fresh hosted Run All.",
-      "keywords": ""
+      "keywords": "",
+      "followups": [
+        {
+          "title": "Lecture 2 slides (PDF)",
+          "page": "lectures/slides/week02_slides.pdf"
+        }
+      ]
     },
     {
       "id": "2.1",

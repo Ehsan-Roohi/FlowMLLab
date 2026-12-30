@@ -1,4 +1,4 @@
-\clearpage
+
 \subsection{Learning rate: follow one parameter}
 A parameter is a trainable weight or bias. The vector $\theta$ collects all of
 them. A batch is a subset of training samples; its loss $C_B$ is their average
@@ -48,7 +48,7 @@ The first memory smooths the direction; the second measures recent gradient
 magnitude. Dividing by a square-root magnitude makes the step scale adaptive
 for each parameter. The second memory averages squared gradients; it is not a statistical variance. It does not remove the base learning-rate choice.
 
-\clearpage
+
 \subsection{Bias correction and the implemented update}
 The zero initial memories underestimate the early average magnitudes. After
 $k$ updates their bias-corrected versions are
@@ -91,7 +91,7 @@ $\theta_1=1.2$, while Adam moves by approximately $0.1$. With uncorrected
 memories, the alternative update $-\eta m_1/(\sqrt{v_1}+\epsilon_K)$ would
 move by approximately $0.316$. Bias correction changes the early step scale.
 
-\clearpage
+
 \subsection{Read the actual training settings}
 The 5000 samples split into 3500 training, 750 validation and 750 test samples.
 The $4$--$32$--$32$--$1$ network has
@@ -116,4 +116,4 @@ Training loss alone does not establish physical accuracy or extrapolation.
 \textbf{Sources.} Kingma and Ba, \emph{Adam: A Method for Stochastic Optimization}
 (ICLR 2015), \url{https://arxiv.org/abs/1412.6980}; Keras Adam documentation,
 \url{https://keras.io/api/optimizers/adam/}.
-\clearpage
+

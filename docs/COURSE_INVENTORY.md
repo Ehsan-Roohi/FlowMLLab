@@ -7,7 +7,7 @@ Course version **v1.15.0**. These counts describe the current checkout; they do 
 | Asset | Count |
 | --- | ---: |
 | Active lecture PDFs | 39 |
-| Pages in those PDFs | 809 |
+| Pages in those PDFs | 812 |
 | Student notebooks, including historical companion | 66 |
 | Historical student audit companion (included above) | 1 |
 | Optional self-study notebooks (separate) | 1 |
@@ -31,7 +31,7 @@ Course version **v1.15.0**. These counts describe the current checkout; they do 
 | [week01_4_spectral_dg.pdf](../lectures/week01_4_spectral_dg.pdf) | 25 |
 | [week01_numerical_foundations.pdf](../lectures/week01_numerical_foundations.pdf) | 39 |
 | [week02_1_probabilistic_uq.pdf](../lectures/week02_1_probabilistic_uq.pdf) | 9 |
-| [week02_supervised_learning_rarefaction.pdf](../lectures/week02_supervised_learning_rarefaction.pdf) | 26 |
+| [week02_supervised_learning_rarefaction.pdf](../lectures/week02_supervised_learning_rarefaction.pdf) | 29 |
 | [week03_kinetic_dsmc.pdf](../lectures/week03_kinetic_dsmc.pdf) | 47 |
 | [week04_2_grid51_validation.pdf](../lectures/week04_2_grid51_validation.pdf) | 4 |
 | [week04_2_pinn_cavity.pdf](../lectures/week04_2_pinn_cavity.pdf) | 12 |
